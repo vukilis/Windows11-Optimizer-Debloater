@@ -3,6 +3,10 @@ function Invoke-UninstallDebloat {
 
     .SYNOPSIS
         This function uninstall all selected MS APPX.
+
+    .DESCRIPTION
+        The selection is read and checked on the UI thread; the APPX packages and Teams are
+        removed in the background runspace.
     #>
 
     $DblSelectPanel = $psform.FindName("SetDebloat")
@@ -12,39 +16,50 @@ function Invoke-UninstallDebloat {
     $GetPanelCount = $DblGetPanel.Children.Count -gt 0
 
     # Check if the DoubleSelectPanel exists and has children
-    $matched = $false
-    if (($DblSelectPanel -and $SelectPanelCount) -and ($DblGetPanel -and $GetPanelCount)) {
-        foreach ($childSelect in $DblSelectPanel.Children) {
-            if ($childSelect -is [Windows.Controls.Label]) {
-                $nameFromSelect = $childSelect.Content
+    if (-not (($DblSelectPanel -and $SelectPanelCount) -and ($DblGetPanel -and $GetPanelCount))) {
+        Write-Host "Please select an APPX!" -ForegroundColor Magenta
+        Invoke-MessageBox -msg "debloatInfo"
+        return
+    }
 
-                foreach ($childGet in $DblGetPanel.Children) {
-                    if ($childGet -is [Windows.Controls.CheckBox]) {
-                        $nameFromGet = $childGet.Content
-                        $isChecked = $childGet.IsChecked
+    # Selected APPX names whose checkbox is still checked
+    $appxNames = New-Object System.Collections.Generic.List[string]
+    foreach ($childSelect in $DblSelectPanel.Children) {
+        if ($childSelect -is [Windows.Controls.Label]) {
+            $nameFromSelect = $childSelect.Content
 
-                        if ($nameFromSelect -eq $nameFromGet -and $isChecked) {
-                            #Write-Host "Found label select: $nameFromSelect, State: $isChecked)"
-                            Remove-WinDebloatAPPX -Name $nameFromSelect
-                            $matched = $true
-                            break
-                        }
+            foreach ($childGet in $DblGetPanel.Children) {
+                if ($childGet -is [Windows.Controls.CheckBox]) {
+                    $nameFromGet = $childGet.Content
+                    $isChecked = $childGet.IsChecked
+
+                    if ($nameFromSelect -eq $nameFromGet -and $isChecked) {
+                        $appxNames.Add([string]$nameFromSelect)
+                        break
                     }
                 }
             }
         }
+    }
 
-        if (-not $matched) {
-            Write-Host "Application is unchecked and is not unselect from the list. Please unselect all unchecked APPXs!" -ForegroundColor Red
-            Invoke-MessageBox -msg "debloatError"
-        }else {
-            Invoke-UninstallTeams
-            Invoke-MessageBox -msg "debloat"
+    if ($appxNames.Count -eq 0) {
+        Write-Host "Application is unchecked and is not unselect from the list. Please unselect all unchecked APPXs!" -ForegroundColor Red
+        Invoke-MessageBox -msg "debloatError"
+        return
+    }
+
+    Start-BackgroundTask -Name "Remove APPX packages" -ArgumentList @{ AppxNames = $appxNames.ToArray() } -ScriptBlock {
+        param($AppxNames)
+
+        for ($i = 0; $i -lt $AppxNames.Count; $i++) {
+            Assert-TaskNotCancelled
+            Write-TaskProgress "Removing $($AppxNames[$i])" -Step ($i + 1) -Total $AppxNames.Count
+            Remove-WinDebloatAPPX -Name $AppxNames[$i]
         }
 
-    } else {
-        Write-Host "Please select an APPX!" -ForegroundColor Magenta
-        Invoke-MessageBox -msg "debloatInfo"
+        Assert-TaskNotCancelled
+        Write-TaskProgress "Removing Microsoft Teams"
+        Invoke-UninstallTeams
+        Invoke-MessageBox -msg "debloat"
     }
 }
-

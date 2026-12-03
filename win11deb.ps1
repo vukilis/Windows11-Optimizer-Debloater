@@ -5877,7 +5877,7 @@ if ($SmokeTest) {
     Website        : https://vukilis.com
     GitHub         : https://github.com/vukilis
     Name:          : Windows11 Optimizer&Debloater
-    Version        : 4.3
+    Version        : 5.0
 #>
 
 #requires -Version 5.1
@@ -5906,8 +5906,13 @@ Add-Type -AssemblyName PresentationFramework
 
 Start-Transcript $ENV:TEMP\win11deb.log -Append
 
-$ScriptVersion = "4.3 - 2026-11-25"
+$ScriptVersion = "5.0 - 2026-12-03"
 $ErrorActionPreference = 'SilentlyContinue'
+
+# Functions that exist before this script defines any (built-in and profile functions).
+# Initialize-BackgroundTasks copies every other function into the background runspace.
+$script:BaselineFunctionNames = @(Get-ChildItem -Path Function: | ForEach-Object { $_.Name })
+
 $xamlFile = $null
 $branch = "dev"
 
@@ -5971,8 +5976,8 @@ function Invoke-CloseButton {
     .PARAMETER Button
     #>
 
+    # The Closing handler (Initialize-BackgroundTasks) may keep the window open while a task runs
     $psform.Close()
-    Write-Host "Goodbye! :)" -ForegroundColor Red
 }
 function Invoke-MinButton {
     <#
@@ -6174,8 +6179,9 @@ foreach ($box in $checkbox){
     })
 }
 
-# Load all JSON configs automatically
-$sync = @{
+# Load all JSON configs automatically.
+# Synchronized because the background runspace reads the same object (see Start-BackgroundTask).
+$sync = [hashtable]::Synchronized(@{
     configs = @{
         tweaks = $tweaks
         preset = $preset
@@ -6183,7 +6189,18 @@ $sync = @{
         configuration = $configuration
         applications = $applications
     }
-}
+})
+
+# Headless (-Config) mode is switched on in closure.ps1
+$script:HeadlessMode = $false
+
+# Background task state, used by the *BackgroundTask* helpers in functions/private/helper
+$script:BackgroundTaskPool = $null
+$script:BackgroundTaskPoolOpening = $null
+$script:BackgroundTaskTimer = $null
+$script:BackgroundTask = $null
+$script:BackgroundTaskTickActive = $false
+$script:TaskPanelHideAt = $null
 
 function Invoke-ToggleButtons {
     Param ([string]$ToggleButton, [bool]$isChecked)
@@ -6198,78 +6215,90 @@ function Invoke-ToggleButtons {
         default {
             $toggleName = $ToggleButton -replace '^wpf_', ''
             $toggleEntry = $null
-            
 
             if ($sync.configs.tweaks.PSObject.Properties.Name -contains $toggleName) {
                 $toggleEntry = $sync.configs.tweaks.$toggleName
             }
-                
 
             if (-not $toggleEntry) {
                 Write-Warning "No toggle matched for '$toggleName'"
                 return
             }
 
-            $EnableMessage = $toggleEntry.EnableMessage
-            $DisableMessage = $toggleEntry.DisableMessage
-            $action = if ($isChecked) { "$EnableMessage" } else { "$DisableMessage" }
+            $messageName = if ($isChecked) { "EnableMessage" } else { "DisableMessage" }
+            $action = if ($toggleEntry.PSObject.Properties.Name -contains $messageName) { "$($toggleEntry.$messageName)" } else { "$($toggleEntry.Content)" }
 
-            Write-Host "$action" -ForegroundColor Green
-            
-            foreach ($regEntry in $toggleEntry.registry) {
-                $value = if ($isChecked) { $regEntry.Value } else { $regEntry.OriginalValue }
-                try { Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $value } catch {
-                    Write-Warning "Failed to set registry value at $($regEntry.Path)\$($regEntry.Name): $_"
-                }
-            }
+            # Registry, scripts, services and firewall changes run in the background runspace
+            $started = Start-BackgroundTask -Name $action -ArgumentList @{ ToggleName = $toggleName; IsChecked = $isChecked; Action = $action } -ScriptBlock {
+                param($ToggleName, $IsChecked, $Action)
 
-            $scriptType = if ($isChecked) { "InvokeScript" } else { "UndoScript" }
-            if ($toggleEntry.PSObject.Properties.Name -contains $scriptType) {
-                foreach ($script in $toggleEntry.$scriptType) {
-                    try {
-                        Write-Host "Running $scriptType for '$toggleName'" -ForegroundColor Cyan
-                        # Invoke-Expression $script
-                        Invoke-Scripts -Name $toggleEntry.Content -Script $script
-                    } catch {
-                        Write-Warning "Failed to run $scriptType for '$toggleName': $_"
+                $toggleEntry = $sync.configs.tweaks.$toggleName
+
+                Write-Host "$action" -ForegroundColor Green
+
+                foreach ($regEntry in $toggleEntry.registry) {
+                    $value = if ($isChecked) { $regEntry.Value } else { $regEntry.OriginalValue }
+                    try { Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $value } catch {
+                        Write-Warning "Failed to set registry value at $($regEntry.Path)\$($regEntry.Name): $_"
                     }
                 }
-            }
 
-            if ($toggleEntry.PSObject.Properties.Name -contains 'service') {
-                foreach ($svc in $toggleEntry.service) {
-                    try {
-                        $service = Get-Service -Name $svc.Name -ErrorAction Stop
-                        $desiredType = if ($isChecked) { $svc.StartupType } else { $svc.OriginalType }
-
-                        Write-Host "Setting service $($svc.Name) startup type to $desiredType" -ForegroundColor Yellow
-                        Set-WinService -Name $svc.Name -StartupType $desiredType
-                    }
-                    catch {
-                        Write-Warning "Service $($svc.Name) not found or could not be modified: $_"
-                    }
-                }
-            }
-
-            if ($toggleEntry.PSObject.Properties.Name -contains 'firewall') {
-                foreach ($fw in $toggleEntry.firewall) {
-                    try {
-                        $desiredAction = if ($isChecked) { $fw.Action } else { 
-                            if ($fw.Action -eq "Disable") { "Enable" } else { "Disable" }
+                $scriptType = if ($isChecked) { "InvokeScript" } else { "UndoScript" }
+                if ($toggleEntry.PSObject.Properties.Name -contains $scriptType) {
+                    foreach ($script in $toggleEntry.$scriptType) {
+                        try {
+                            Write-Host "Running $scriptType for '$toggleName'" -ForegroundColor Cyan
+                            # Invoke-Expression $script
+                            Invoke-Scripts -Name $toggleEntry.Content -Script $script
+                        } catch {
+                            Write-Warning "Failed to run $scriptType for '$toggleName': $_"
                         }
-                        Write-Host "Setting firewall group '$($fw.Group)' on profile '$($fw.Profile)' to $desiredAction" -ForegroundColor Cyan
-                        Set-FirewallRule -Group $fw.Group -Profile $fw.Profile -Action $desiredAction
                     }
-                    catch {
-                        Write-Warning "Failed to modify firewall rule group '$($fw.Group)': $_"
+                }
+
+                if ($toggleEntry.PSObject.Properties.Name -contains 'service') {
+                    foreach ($svc in $toggleEntry.service) {
+                        try {
+                            $service = Get-Service -Name $svc.Name -ErrorAction Stop
+                            $desiredType = if ($isChecked) { $svc.StartupType } else { $svc.OriginalType }
+
+                            Write-Host "Setting service $($svc.Name) startup type to $desiredType" -ForegroundColor Yellow
+                            Set-WinService -Name $svc.Name -StartupType $desiredType
+                        }
+                        catch {
+                            Write-Warning "Service $($svc.Name) not found or could not be modified: $_"
+                        }
+                    }
+                }
+
+                if ($toggleEntry.PSObject.Properties.Name -contains 'firewall') {
+                    foreach ($fw in $toggleEntry.firewall) {
+                        try {
+                            $desiredAction = if ($isChecked) { $fw.Action } else { 
+                                if ($fw.Action -eq "Disable") { "Enable" } else { "Disable" }
+                            }
+                            Write-Host "Setting firewall group '$($fw.Group)' on profile '$($fw.Profile)' to $desiredAction" -ForegroundColor Cyan
+                            Set-FirewallRule -Group $fw.Group -Profile $fw.Profile -Action $desiredAction
+                        }
+                        catch {
+                            Write-Warning "Failed to modify firewall rule group '$($fw.Group)': $_"
+                        }
                     }
                 }
             }
 
+            if (-not $started) {
+                # Another task is still running: flip the toggle back so it keeps matching the system
+                $toggle = Get-Variable -Name $ToggleButton -ValueOnly -ErrorAction Ignore
+                if ($toggle) { $toggle.IsChecked = -not $isChecked }
+            }
         }
     }
 }
 
+# Handlers that only change the system are wrapped in Start-BackgroundTask here.
+# Handlers that read controls (install, debloat, optimization, features, ...) read them first and
+# then start their own background task, see e.g. Invoke-installButton.
 $script:ButtonActions = @{
     'wpf_CloseButton'      = { Invoke-CloseButton }
     'wpf_MinButton'        = { Invoke-MinButton }
@@ -6288,12 +6317,22 @@ $script:ButtonActions = @{
     'wpf_GetInstalledTweaks' = { Invoke-GetInstalledTweaks }
     'wpf_ImportButton' = { Invoke-ImportConfig }
     'wpf_ExportButton' = { Invoke-ExportConfig }
-    'wpf_ApplyDNS' = { Invoke-ApplyDNS -Provider $wpf_ddlDNS.SelectedItem.Content }
-    'wpf_Updatesdefault'   = { Invoke-UpdatesDefault }
-    'wpf_PauseUpdate'      = { Invoke-PauseUpdate }
-    'wpf_FixesUpdate'      = { Invoke-FixesUpdate }
-    'wpf_Updatesdisable'   = { Invoke-UpdatesDisable }
-    'wpf_Updatessecurity'  = { Invoke-UpdatesSecurity }
+    'wpf_ApplyDNS' = {
+        if (-not $wpf_ddlDNS.SelectedItem) {
+            Write-Warning "Select a DNS provider first."
+            return
+        }
+        $provider = [string]$wpf_ddlDNS.SelectedItem.Content
+        Start-BackgroundTask -Name "Apply DNS: $provider" -ArgumentList @{ Provider = $provider } -ScriptBlock {
+            param($Provider)
+            Invoke-ApplyDNS -Provider $Provider
+        }
+    }
+    'wpf_Updatesdefault'   = { Start-BackgroundTask -Name "Set updates to default" -ScriptBlock { Invoke-UpdatesDefault } }
+    'wpf_PauseUpdate'      = { Start-BackgroundTask -Name "Pause Windows Update" -ScriptBlock { Invoke-PauseUpdate } }
+    'wpf_FixesUpdate'      = { Start-BackgroundTask -Name "Reset Windows Update" -ScriptBlock { Invoke-FixesUpdate } }
+    'wpf_Updatesdisable'   = { Start-BackgroundTask -Name "Disable Windows Update" -ScriptBlock { Invoke-UpdatesDisable } }
+    'wpf_Updatessecurity'  = { Start-BackgroundTask -Name "Set security updates only" -ScriptBlock { Invoke-UpdatesSecurity } }
     'wpf_PanelControl'     = { Invoke-Configs -Panel $button }
     'wpf_PanelPnF'         = { Invoke-Configs -Panel $button }
     'wpf_PanelNetwork'     = { Invoke-Configs -Panel $button }
@@ -6314,31 +6353,32 @@ $script:ButtonActions = @{
     'wpf_PanelSysInfo'     = { Invoke-Configs -Panel $button }
     'wpf_PanelDiskManagement' = { Invoke-Configs -Panel $button }
     'wpf_PanelComputer'    = { Invoke-Configs -Panel $button }
-    'wpf_PanelAutologin'   = { Invoke-PanelAutologin }
+    'wpf_PanelAutologin'   = { Start-BackgroundTask -Name "Autologon" -ScriptBlock { Invoke-PanelAutologin } }
     'wpf_PanelRegion'      = { Invoke-Configs -Panel $button }
     'wpf_DblInstall'       = { Invoke-installButton }
     'wpf_DblGetInstalled'  = { Invoke-getInstallButton }
     'wpf_DblUninstall'     = { Invoke-UninstallButton }
     'wpf_DblUpgrade'       = { Invoke-UpgradeButton }
     'wpf_DblClearPrograms' = { Invoke-ClearProgramsButton }
-    'wpf_DblChocoInstall'  = { Invoke-ChocoInstall }
-    'wpf_DblChocoUpgrade'  = { Invoke-ChocoUpgrade }
-    'wpf_DblChocoUninstall' = { Invoke-ChocoUninstall }
-    'wpf_DblWingetFix'     = { Invoke-FixesWinget }
-    'wpf_DblMsStoreFix'    = { Invoke-MsStoreFix }
+    'wpf_DblChocoInstall'  = { Start-BackgroundTask -Name "Install Chocolatey" -ScriptBlock { Invoke-ChocoInstall } }
+    'wpf_DblChocoUpgrade'  = { Start-BackgroundTask -Name "Upgrade Chocolatey" -ScriptBlock { Invoke-ChocoUpgrade } }
+    'wpf_DblChocoUninstall' = { Start-BackgroundTask -Name "Uninstall Chocolatey" -ScriptBlock { Invoke-ChocoUninstall } }
+    'wpf_DblWingetFix'     = { Start-BackgroundTask -Name "Install winget" -ScriptBlock { Invoke-FixesWinget } }
+    'wpf_DblMsStoreFix'    = { Start-BackgroundTask -Name "Repair Microsoft Store" -ScriptBlock { Invoke-MsStoreFix } }
     'wpf_ShortcutApp'      = {
         $iconType = "Light"
         if ($wpf_ShortcutAppDarkIcon.IsChecked -eq $true) { $iconType = "Dark" }
         Invoke-ShortcutApp -ShortcutToAdd "Win11Deb" -IconType $iconType
     }
-    'wpf_FixesNetwork'     = { Invoke-FixesNetwork }
-    'wpf_FixesSound'       = { Invoke-FixesSound }
+    'wpf_FixesNetwork'     = { Start-BackgroundTask -Name "Reset network" -ScriptBlock { Invoke-FixesNetwork } }
+    'wpf_FixesSound'       = { Start-BackgroundTask -Name "Restart audio service" -ScriptBlock { Invoke-FixesSound } }
     'wpf_RegistryBackup'   = { Invoke-RegistryBackup }
-    'wpf_VsCodeMenu'       = { Invoke-VsCodeMenu }
-    'wpf_VsCodeMenuRemove' = { Invoke-VsCodeMenuRemove }
+    'wpf_VsCodeMenu'       = { Start-BackgroundTask -Name "Add VS Code context menu" -ScriptBlock { Invoke-VsCodeMenu } }
+    'wpf_VsCodeMenuRemove' = { Start-BackgroundTask -Name "Remove VS Code context menu" -ScriptBlock { Invoke-VsCodeMenuRemove } }
     'wpf_WingetConfig'     = { Set-WingetConfig }
     'wpf_FixesADB'         = { Invoke-FixADB }
     'wpf_ActivateWindows'  = { Invoke-ActivateWindows }
+    'wpf_TaskCancelButton' = { Stop-BackgroundTask }
 }
 
 function Invoke-Button {
@@ -6539,6 +6579,195 @@ if (-not (Test-Path $destinationPath)) {
 ###                                                                                                          ###
 ################################################################################################################
 
+function Assert-TaskNotCancelled {
+    <#
+    .SYNOPSIS
+        Ends the current background task here if the user pressed Cancel.
+
+    .DESCRIPTION
+        Call it between the steps of a background task (before each app, each tweak, ...), where
+        stopping leaves nothing half done. Outside a background task it does nothing.
+
+        The task is ended by stopping its own pipeline. Unlike throw, a stop is not swallowed by
+        $ErrorActionPreference = 'SilentlyContinue' or by a catch block in the task code. Unlike
+        exit, it does not ask the PowerShell console to close.
+    #>
+
+    $context = Get-BackgroundTaskContext
+    if (-not $context -or -not $context.CancelRequested) { return }
+
+    Write-Host "'$($context.Name)' cancelled." -ForegroundColor Yellow
+    $null = $context.PowerShell.BeginStop($null, $null)
+
+    # The stop takes effect at the next statement; wait here so no further step starts
+    for ($i = 0; $i -lt 200; $i++) {
+        [System.Threading.Thread]::Sleep(50)
+    }
+    Write-Warning "'$($context.Name)' could not be stopped and continues."
+}
+function Close-BackgroundTasks {
+    <#
+    .SYNOPSIS
+        Shuts the background runspace down after the window has closed.
+
+    .DESCRIPTION
+        Stops a task that is still running (the Closing handler already asked the user), waits up to
+        5 seconds for it, then disposes the runspace pool. If the task does not stop in time, the pool
+        is left alone rather than blocking the console.
+    #>
+
+    if ($script:BackgroundTaskTimer) {
+        $script:BackgroundTaskTimer.Stop()
+    }
+
+    $task = $script:BackgroundTask
+    if ($task) {
+        if (-not $task.Handle.IsCompleted) {
+            Stop-BackgroundTask -Force
+            if (-not $task.Handle.AsyncWaitHandle.WaitOne(5000)) {
+                Write-Warning "'$($task.Context.Name)' did not stop within 5 seconds and is left to finish in the background."
+                return
+            }
+        }
+        $task.PowerShell.Dispose()
+        $script:BackgroundTask = $null
+    }
+
+    $pool = $script:BackgroundTaskPool
+    if ($pool) {
+        $script:BackgroundTaskPool = $null
+        try {
+            if ($pool.RunspacePoolStateInfo.State -eq [System.Management.Automation.Runspaces.RunspacePoolState]::Opening) {
+                $pool.EndOpen($script:BackgroundTaskPoolOpening)
+            }
+            $pool.Dispose()
+        } catch {
+            Write-Warning "Could not close the background runspace: $($_.Exception.Message)"
+        }
+    }
+}
+function Complete-BackgroundTask {
+    <#
+    .SYNOPSIS
+        Collects the background task that has ended (UI thread): reports its outcome, runs its
+        OnComplete script block and shows the dialogs it asked for.
+    #>
+
+    $task = $script:BackgroundTask
+    if (-not $task) { return }
+
+    $context = $task.Context
+    $powershell = $task.PowerShell
+
+    $output = @()
+    $failure = $null
+    try {
+        $output = @($powershell.EndInvoke($task.Handle))
+    } catch {
+        # A cancelled task ends with PipelineStoppedException; anything else is a real failure
+        $failure = $_.Exception
+        if ($failure.InnerException) { $failure = $failure.InnerException }
+    }
+
+    if ($context.Status -eq "Completed") {
+        $status = "Completed"
+    } elseif ($context.CancelRequested) {
+        $status = "Cancelled"
+    } else {
+        $status = "Failed"
+    }
+
+    $errorText = $null
+    if ($status -eq "Failed") {
+        if ($failure) {
+            $errorText = $failure.Message
+        } elseif ($powershell.InvocationStateInfo.Reason) {
+            $errorText = $powershell.InvocationStateInfo.Reason.Message
+        } else {
+            $errorText = "The task ended unexpectedly."
+        }
+    }
+
+    # Count first: the runspaces share the console host, so the Write-Warning calls below could
+    # otherwise end up in this task's warning stream as well
+    $warningCount = $powershell.Streams.Warning.Count + $powershell.Streams.Error.Count
+
+    # Warnings were already printed by the console host. Errors were not: print them now.
+    foreach ($record in @($powershell.Streams.Error)) {
+        Write-Warning "[$($context.Name)] $record"
+    }
+
+    $powershell.Dispose()
+    $script:BackgroundTask = $null
+
+    $duration = [DateTime]::Now - $task.StartedAt
+    $time = '{0:00}:{1:00}' -f [math]::Floor($duration.TotalMinutes), $duration.Seconds
+
+    switch ($status) {
+        "Completed" {
+            if ($warningCount -gt 0) {
+                $text = "$($context.Name): finished in $time with $warningCount warning(s), see the console"
+                $mode = "Warning"
+                Write-Host "[Task] Finished with $warningCount warning(s): $($context.Name) ($time)" -ForegroundColor Yellow
+            } else {
+                $text = "$($context.Name): finished in $time"
+                $mode = "Completed"
+                Write-Host "[Task] Finished: $($context.Name) ($time)" -ForegroundColor DarkCyan
+            }
+        }
+        "Cancelled" {
+            $text = "$($context.Name): cancelled after $time"
+            $mode = "Warning"
+            Write-Host "[Task] Cancelled: $($context.Name) ($time)" -ForegroundColor Yellow
+        }
+        "Failed" {
+            $text = "$($context.Name): failed - $errorText"
+            $mode = "Failed"
+            Write-Warning "[Task] Failed: $($context.Name) ($time): $errorText"
+        }
+    }
+
+    # Quick tasks that went well leave no trace in the status bar
+    if ($task.Shown -or $mode -ne "Completed") {
+        Set-TaskStatusPanel -Mode $mode -Percent 100 -Text $text
+        $seconds = if ($mode -eq "Completed") { 5 } else { 12 }
+        $script:TaskPanelHideAt = [DateTime]::Now.AddSeconds($seconds)
+    } else {
+        Set-TaskStatusPanel -Mode Hidden
+    }
+
+    if ($task.OnComplete) {
+        $result = [PSCustomObject]@{
+            Name     = $context.Name
+            Status   = $status
+            Result   = if ($output.Count -gt 0) { $output[-1] } else { $null }
+            Output   = $output
+            Error    = $errorText
+            Warnings = $warningCount
+            Duration = $duration
+            State    = $task.State
+        }
+        $null = & $task.OnComplete $result
+    }
+
+    # Dialogs requested by the task (Invoke-MessageBox), shown now that the work is done
+    $dialog = $null
+    while ($context.Dialogs.TryDequeue([ref]$dialog)) {
+        $null = Invoke-MessageBox -msg $dialog.msg -Text $dialog.Text
+    }
+}
+function Get-BackgroundTaskContext {
+    <#
+    .SYNOPSIS
+        Returns the state of the background task the caller runs in, or $null outside a task.
+
+    .DESCRIPTION
+        Helpers use it to tell whether they run in the background runspace (Write-TaskProgress,
+        Assert-TaskNotCancelled, Invoke-MessageBox) or on the UI thread / in headless mode.
+    #>
+
+    Get-Variable -Name BackgroundTaskContext -Scope Global -ValueOnly -ErrorAction Ignore
+}
 function Get-NavigateUri {
     <#
     .SYNOPSIS
@@ -6557,6 +6786,123 @@ function Get-NavigateUri {
     return $null
 }
 
+function Initialize-BackgroundTasks {
+    <#
+    .SYNOPSIS
+        Prepares the background runspace, the status-bar timer and the window-closing guard.
+
+    .DESCRIPTION
+        Slow work (installs, tweaks, Windows Update changes, ...) runs in a background runspace so
+        the WPF window keeps responding. This function:
+          1. Builds an InitialSessionState that contains every function defined by this script and
+             the shared variables those functions read ($sync, $programs, $appx, $branch, ...).
+          2. Opens a single-thread runspace pool asynchronously, so the first task starts quickly.
+          3. Creates the DispatcherTimer that runs Update-BackgroundTaskStatus on the UI thread.
+          4. Asks for confirmation when the window is closed while a task is still running.
+
+        Call it once, after all function files are loaded and before ShowDialog() (see closure.ps1).
+        See Start-BackgroundTask for how to run work in the background.
+    #>
+
+    $sessionState = [System.Management.Automation.Runspaces.InitialSessionState]::CreateDefault()
+
+    # Copy the functions defined by this script into the worker. Built-in and profile functions
+    # existed before main.ps1 ran ($script:BaselineFunctionNames) and are left out.
+    foreach ($function in Get-ChildItem -Path Function:) {
+        if ($script:BaselineFunctionNames -contains $function.Name) { continue }
+        $entry = [System.Management.Automation.Runspaces.SessionStateFunctionEntry]::new($function.Name, $function.ScriptBlock.ToString())
+        $sessionState.Commands.Add($entry)
+    }
+
+    # Shared data. $sync is a synchronized hashtable, so the worker sees the very same object.
+    # WPF controls ($psform, $wpf_*) are deliberately NOT shared: only the UI thread may touch them.
+    $sharedVariables = @{
+        sync          = $sync
+        programs      = $programs
+        appx          = $appx
+        branch        = $branch
+        ScriptVersion = $ScriptVersion
+        HeadlessMode  = $false
+    }
+    foreach ($name in $sharedVariables.Keys) {
+        $entry = [System.Management.Automation.Runspaces.SessionStateVariableEntry]::new($name, $sharedVariables[$name], $null)
+        $sessionState.Variables.Add($entry)
+    }
+
+    # One worker thread: tasks run one at a time, so two of them never change the system at once.
+    # Passing $Host sends Write-Host / Write-Warning output of the tasks to this console and the log.
+    $pool = [runspacefactory]::CreateRunspacePool(1, 1, $sessionState, $Host)
+    # STA like the UI thread: several tweaks use COM objects (WScript.Shell, Windows Update agent)
+    $pool.ApartmentState = [System.Threading.ApartmentState]::STA
+    $pool.ThreadOptions = [System.Management.Automation.Runspaces.PSThreadOptions]::ReuseThread
+    $script:BackgroundTaskPoolOpening = $pool.BeginOpen($null, $null)
+    $script:BackgroundTaskPool = $pool
+
+    # The timer only runs while a task is running or its result is on screen
+    $timer = New-Object System.Windows.Threading.DispatcherTimer
+    $timer.Interval = [TimeSpan]::FromMilliseconds(150)
+    $timer.Add_Tick({ Update-BackgroundTaskStatus })
+    $script:BackgroundTaskTimer = $timer
+
+    $psform.Add_Closing({
+        param($sender, $e)
+
+        $task = $script:BackgroundTask
+        if (-not $task -or $task.Handle.IsCompleted) { return }
+
+        $answer = [System.Windows.MessageBox]::Show(
+            $sender,
+            "'$($task.Context.Name)' is still running.`n`nClose the window anyway? The task is stopped at its current step. Programs it already started (an installer, for example) keep running until they finish.",
+            "A task is still running",
+            [System.Windows.MessageBoxButton]::YesNo,
+            [System.Windows.MessageBoxImage]::Warning)
+
+        if ($answer -ne [System.Windows.MessageBoxResult]::Yes) {
+            $e.Cancel = $true
+            return
+        }
+
+        Stop-BackgroundTask -Force
+    })
+}
+function Invoke-BackgroundTaskRunner {
+    <#
+    .SYNOPSIS
+        Entry point of a task inside the background runspace. Use Start-BackgroundTask instead.
+
+    .DESCRIPTION
+        Recreates the task script block in this runspace (a script block belongs to the runspace
+        that created it) and runs it with the same error settings as the UI thread.
+
+        There is deliberately no try/catch (or try/finally) here. Inside a try block the first
+        failing statement would abort the whole task, while the existing handlers rely on
+        PowerShell skipping a failing statement and carrying on. Cancellation therefore stops the
+        pipeline (see Assert-TaskNotCancelled) instead of throwing.
+
+    .PARAMETER Context
+        The synchronized task state created by Start-BackgroundTask.
+
+    .PARAMETER TaskScript
+        The text of the task script block.
+
+    .PARAMETER Arguments
+        Named arguments, splatted onto the task script block.
+    #>
+    param (
+        $Context,
+        [string]$TaskScript,
+        [hashtable]$Arguments
+    )
+
+    Set-StrictMode -Version Latest
+    $ErrorActionPreference = 'SilentlyContinue'
+
+    $global:BackgroundTaskContext = $Context
+    $taskBlock = [scriptblock]::Create($TaskScript)
+    & $taskBlock @Arguments
+    $Context.Status = "Completed"
+    $global:BackgroundTaskContext = $null
+}
 function Invoke-ExplorerUpdate {
     <#
     .SYNOPSIS
@@ -6606,11 +6952,28 @@ function Invoke-MessageBox {
     .SYNOPSIS
         Handler function for [System.Windows.MessageBox]
         Invoke-MessageBox -msg "install"
+
+    .DESCRIPTION
+        Inside a background task the dialog is queued and shown on the UI thread when the task has
+        finished (see Complete-BackgroundTask). In headless mode no dialog is shown.
+
+    .PARAMETER msg
+        The message type, which selects the dialog title.
+
+    .PARAMETER Text
+        The dialog text. Defaults to "Done".
     #>
 
     param (
-        [string]$msg
+        [string]$msg,
+        [string]$Text = "Done"
     )
+
+    $taskContext = Get-BackgroundTaskContext
+    if ($taskContext) {
+        $taskContext.Dialogs.Enqueue(@{ msg = $msg; Text = $Text })
+        return
+    }
 
     if ($script:HeadlessMode) {
         Write-Host "[Headless] Skipped MessageBox: $msg" -ForegroundColor DarkGray
@@ -6636,16 +6999,18 @@ function Invoke-MessageBox {
         "soundReset"   { "Audio Service restarted" }
         "backup"   { "Backup are finished" }
         "shortcut"   { "Shortcut is created" }
+        "taskBusy"   { "Another task is still running" }
         default     {
             Write-Warning "Unknown message type: $msg"
             return
         }
     }
 
-    [System.Windows.MessageBox]::Show("Done", $MessageboxTitle, [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    $icon = [System.Windows.MessageBoxImage]::Information
+    if ($msg -eq "taskBusy") { $icon = [System.Windows.MessageBoxImage]::Warning }
+
+    $null = [System.Windows.MessageBox]::Show($Text, $MessageboxTitle, [System.Windows.MessageBoxButton]::OK, $icon)
 }
-
-
 function Invoke-Scripts {
     <#
     .SYNOPSIS
@@ -7024,6 +7389,73 @@ function Set-RestorePoint {
         Write-Warning "Failed to create the System Restore Point: $($_.Exception.Message)"
     }
 }
+function Set-TaskStatusPanel {
+    <#
+    .SYNOPSIS
+        Updates the task status bar at the bottom of the window. UI thread only.
+
+    .PARAMETER Text
+        The status line.
+
+    .PARAMETER Percent
+        Progress from 0 to 100, or -1 when unknown (the bar then shows that the task is busy).
+
+    .PARAMETER Mode
+        Running, Cancelling, Completed, Warning, Failed or Hidden.
+
+    .EXAMPLE
+        Set-TaskStatusPanel -Mode Running -Percent 40 -Text "Install applications: Installing Git (3 of 7)"
+    #>
+    param (
+        [string]$Text = "",
+
+        [int]$Percent = -1,
+
+        [ValidateSet("Running", "Cancelling", "Completed", "Warning", "Failed", "Hidden")]
+        [string]$Mode = "Running"
+    )
+
+    # A MainWindow.xaml from before the status bar existed has none of these controls
+    $panel = Get-Variable -Name wpf_TaskStatusPanel -ValueOnly -ErrorAction Ignore
+    $statusText = Get-Variable -Name wpf_TaskStatusText -ValueOnly -ErrorAction Ignore
+    $progressBar = Get-Variable -Name wpf_TaskProgressBar -ValueOnly -ErrorAction Ignore
+    $cancelButton = Get-Variable -Name wpf_TaskCancelButton -ValueOnly -ErrorAction Ignore
+    if (-not ($panel -and $statusText -and $progressBar -and $cancelButton)) { return }
+
+    if ($Mode -eq "Hidden") {
+        $panel.Visibility = [System.Windows.Visibility]::Collapsed
+        return
+    }
+
+    $colors = @{
+        Running    = "#a69f6c"
+        Cancelling = "#FFF4AB51"
+        Completed  = "#7CC47F"
+        Warning    = "#fac664"
+        Failed     = "#FF7070"
+    }
+
+    $panel.Visibility = [System.Windows.Visibility]::Visible
+    $statusText.Text = $Text
+    $statusText.ToolTip = $Text
+    $statusText.Foreground = $colors[$Mode]
+
+    $isActive = ($Mode -eq "Running" -or $Mode -eq "Cancelling")
+    if ($isActive -or $Mode -eq "Completed") {
+        $progressBar.Visibility = [System.Windows.Visibility]::Visible
+        $progressBar.IsIndeterminate = ($Percent -lt 0)
+        if ($Percent -ge 0) { $progressBar.Value = [math]::Min(100, $Percent) }
+    } else {
+        $progressBar.Visibility = [System.Windows.Visibility]::Collapsed
+    }
+
+    if ($isActive) {
+        $cancelButton.Visibility = [System.Windows.Visibility]::Visible
+        $cancelButton.Content = if ($Mode -eq "Cancelling") { "Stop now" } else { "Cancel" }
+    } else {
+        $cancelButton.Visibility = [System.Windows.Visibility]::Collapsed
+    }
+}
 Function Set-WinService {
     <#
     .SYNOPSIS
@@ -7065,6 +7497,162 @@ Function Set-WinService {
         Write-Warning "Unable to set service '$Name': $($_.Exception.Message)"
     }
 }
+function Start-BackgroundTask {
+    <#
+    .SYNOPSIS
+        Runs slow work in the background runspace so the window stays responsive.
+
+    .DESCRIPTION
+        Only one task runs at a time. While it runs, the status bar at the bottom of the window shows
+        its progress and a Cancel button. If another task is still running, the user is told so and
+        the new task is not started.
+
+        The script block runs on another thread, in another runspace. Rules:
+          - Do NOT touch WPF controls ($psform, $wpf_*, $script:DynamicAppCheckBoxes, ...). Read what
+            you need from the controls first and pass it in -ArgumentList.
+          - Variables of the caller are NOT visible. Everything comes from -ArgumentList (splatted onto
+            the script block's param() block) or from the shared variables listed in
+            Initialize-BackgroundTasks ($sync, $programs, $appx, $branch).
+          - Every function of this script is available.
+          - Report progress with Write-TaskProgress and call Assert-TaskNotCancelled between steps.
+          - Invoke-MessageBox works: the dialog is shown on the UI thread when the task ends.
+          - Errors behave as on the UI thread ($ErrorActionPreference = 'SilentlyContinue' and
+            StrictMode Latest): a failing statement is skipped and the task carries on.
+
+        In headless mode (-Config), or when called from inside a task, the script block runs inline.
+
+    .PARAMETER Name
+        Short description, shown in the status bar and the console. Example: "Install applications".
+
+    .PARAMETER ScriptBlock
+        The work to run.
+
+    .PARAMETER ArgumentList
+        Named arguments for the script block's param() block. Pass plain data only (strings, numbers,
+        arrays, PSCustomObjects), never WPF controls.
+
+    .PARAMETER OnComplete
+        Optional. Runs on the UI thread when the task has ended, with one argument: an object with
+        Name, Status (Completed, Cancelled or Failed), Result (the last object the task output),
+        Output (all output), Error, Warnings (count), Duration and State. Update controls here.
+
+    .PARAMETER State
+        Optional. UI-side data for OnComplete, for example controls. It is not passed to the worker.
+
+    .OUTPUTS
+        $true when the task was started (or ran inline), $false when another task is still running.
+
+    .EXAMPLE
+        Start-BackgroundTask -Name "Reset Windows Update" -ScriptBlock { Invoke-FixesUpdate }
+
+    .EXAMPLE
+        Start-BackgroundTask -Name "Apply DNS" -ArgumentList @{ Provider = "Google" } -ScriptBlock {
+            param($Provider)
+            Invoke-ApplyDNS -Provider $Provider
+        }
+    #>
+    param (
+        [Parameter(Mandatory)]
+        [string]$Name,
+
+        [Parameter(Mandatory)]
+        [scriptblock]$ScriptBlock,
+
+        [hashtable]$ArgumentList = @{},
+
+        [scriptblock]$OnComplete,
+
+        $State
+    )
+
+    # Inline: already inside a task, headless mode, or no GUI task host (Initialize-BackgroundTasks)
+    if ((Get-BackgroundTaskContext) -or $script:HeadlessMode -or -not $script:BackgroundTaskPool) {
+        $startedAt = [DateTime]::Now
+        $output = @(& $ScriptBlock @ArgumentList)
+        if ($OnComplete) {
+            $result = [PSCustomObject]@{
+                Name     = $Name
+                Status   = "Completed"
+                Result   = if ($output.Count -gt 0) { $output[-1] } else { $null }
+                Output   = $output
+                Error    = $null
+                Warnings = 0
+                Duration = [DateTime]::Now - $startedAt
+                State    = $State
+            }
+            $null = & $OnComplete $result
+        }
+        return $true
+    }
+
+    $running = $script:BackgroundTask
+    if ($running -and $running.Handle.IsCompleted -and -not $script:BackgroundTaskTickActive) {
+        # It has finished, but the status timer has not collected it yet
+        Complete-BackgroundTask
+        $running = $script:BackgroundTask
+    }
+    if ($running) {
+        $runningName = $running.Context.Name
+        # Write-Host, not Write-Warning: the runspaces share the console host, so a warning written
+        # now would also be counted as a warning of the running task
+        Write-Host "'$Name' was not started: '$runningName' is still running." -ForegroundColor Yellow
+        $null = Invoke-MessageBox -msg "taskBusy" -Text "'$runningName' is still running.`n`nWait until it has finished, or cancel it in the status bar at the bottom of the window. Then start '$Name' again."
+        return $false
+    }
+
+    $pool = $script:BackgroundTaskPool
+    if ($pool.RunspacePoolStateInfo.State -eq [System.Management.Automation.Runspaces.RunspacePoolState]::Opening) {
+        # First task right after start-up: wait until the pool has finished opening
+        try {
+            $pool.EndOpen($script:BackgroundTaskPoolOpening)
+        } catch {
+            Write-Warning "The background runspace could not be opened: $($_.Exception.Message)"
+        }
+    }
+    if ($pool.RunspacePoolStateInfo.State -ne [System.Management.Automation.Runspaces.RunspacePoolState]::Opened) {
+        Write-Warning "The background runspace is not available ($($pool.RunspacePoolStateInfo.State)). '$Name' runs on the UI thread, so the window does not respond until it has finished."
+        $script:BackgroundTaskPool = $null
+        return (Start-BackgroundTask @PSBoundParameters)
+    }
+
+    $powershell = [powershell]::Create()
+    $powershell.RunspacePool = $pool
+
+    # State shared with the worker. Only plain values, so both threads can use it safely.
+    $context = [hashtable]::Synchronized(@{
+        Name            = $Name
+        Status          = "Running"
+        Message         = ""
+        Percent         = -1
+        CancelRequested = $false
+        PowerShell      = $powershell
+        Dialogs         = New-Object 'System.Collections.Concurrent.ConcurrentQueue[object]'
+    })
+
+    # A script block belongs to the runspace that created it, so the worker gets its text and
+    # recreates it (see Invoke-BackgroundTaskRunner)
+    $null = $powershell.AddCommand("Invoke-BackgroundTaskRunner")
+    $null = $powershell.AddParameter("Context", $context)
+    $null = $powershell.AddParameter("TaskScript", $ScriptBlock.ToString())
+    $null = $powershell.AddParameter("Arguments", $ArgumentList)
+
+    $handle = $powershell.BeginInvoke()
+    $script:BackgroundTask = @{
+        Context      = $context
+        PowerShell   = $powershell
+        Handle       = $handle
+        OnComplete   = $OnComplete
+        State        = $State
+        StartedAt    = [DateTime]::Now
+        Shown        = $false
+        ForceStopped = $false
+    }
+
+    Write-Host "[Task] Started: $Name" -ForegroundColor DarkCyan
+    $script:TaskPanelHideAt = $null
+    $script:BackgroundTaskTimer.Start()
+    return $true
+}
 function Start-Sleep($seconds) {
     <#
 
@@ -7082,6 +7670,137 @@ function Start-Sleep($seconds) {
     Write-Progress -Activity "Loading" -Status "Loading..." -SecondsRemaining 0 -Completed
 }
 
+function Stop-BackgroundTask {
+    <#
+    .SYNOPSIS
+        Cancels the running background task.
+
+    .DESCRIPTION
+        The first call asks the task to stop at its next safe point (between two apps, two tweaks,
+        ...), so no step is left half done. The Cancel button then reads "Stop now". A second call,
+        or -Force, stops the task right away. Programs the task already started (an installer, for
+        example) keep running until they finish on their own.
+
+    .PARAMETER Force
+        Stop right away instead of after the current step. Used when the window closes.
+    #>
+    param (
+        [switch]$Force
+    )
+
+    $task = $script:BackgroundTask
+    if (-not $task -or $task.Handle.IsCompleted) { return }
+
+    $context = $task.Context
+    if (-not $context.CancelRequested) {
+        $context.CancelRequested = $true
+        Write-Host "Cancelling '$($context.Name)': it stops after the current step." -ForegroundColor Yellow
+    } else {
+        # Cancel pressed a second time
+        $Force = $true
+    }
+
+    if ($Force -and -not $task.ForceStopped) {
+        $task.ForceStopped = $true
+        Write-Host "Stopping '$($context.Name)' now." -ForegroundColor Yellow
+        try {
+            $null = $task.PowerShell.BeginStop($null, $null)
+        } catch {
+            Write-Warning "Could not stop '$($context.Name)': $($_.Exception.Message)"
+        }
+    }
+
+    $task.Shown = $true
+    Update-BackgroundTaskStatus
+}
+function Update-BackgroundTaskStatus {
+    <#
+    .SYNOPSIS
+        Status-bar timer tick (UI thread): shows the progress of the running task and collects it
+        once it has ended.
+    #>
+
+    # A modal dialog shown from here (Complete-BackgroundTask) keeps the dispatcher running, so the
+    # timer can fire again before this call returns
+    if ($script:BackgroundTaskTickActive) { return }
+    $script:BackgroundTaskTickActive = $true
+
+    $task = $script:BackgroundTask
+    if ($task -and $task.Handle.IsCompleted) {
+        Complete-BackgroundTask
+    } elseif ($task) {
+        $elapsed = [DateTime]::Now - $task.StartedAt
+
+        # Quick tasks (a single registry toggle) end before the bar would just flicker
+        if (-not $task.Shown -and $elapsed.TotalMilliseconds -ge 400) {
+            $task.Shown = $true
+        }
+
+        if ($task.Shown) {
+            $context = $task.Context
+            $time = '{0:00}:{1:00}' -f [math]::Floor($elapsed.TotalMinutes), $elapsed.Seconds
+            if ($context.CancelRequested) {
+                Set-TaskStatusPanel -Mode Cancelling -Text "$($context.Name): cancelling, the current step finishes first  [$time]"
+            } elseif ($context.Message) {
+                Set-TaskStatusPanel -Mode Running -Percent $context.Percent -Text "$($context.Name): $($context.Message)  [$time]"
+            } else {
+                Set-TaskStatusPanel -Mode Running -Text "$($context.Name)  [$time]"
+            }
+        }
+    } elseif ($script:TaskPanelHideAt -and [DateTime]::Now -ge $script:TaskPanelHideAt) {
+        $script:TaskPanelHideAt = $null
+        Set-TaskStatusPanel -Mode Hidden
+    }
+
+    # Idle and nothing on screen: no need to keep ticking
+    if (-not $script:BackgroundTask -and -not $script:TaskPanelHideAt) {
+        $script:BackgroundTaskTimer.Stop()
+    }
+
+    $script:BackgroundTaskTickActive = $false
+}
+function Write-TaskProgress {
+    <#
+    .SYNOPSIS
+        Reports the progress of the current background task in the status bar.
+
+    .DESCRIPTION
+        Outside a background task (UI thread, headless mode) it does nothing: the console output of
+        the task already says what is happening.
+
+    .PARAMETER Status
+        What the task is doing now, e.g. "Installing Git".
+
+    .PARAMETER Step
+        Number of the current step, starting at 1. Use it together with -Total.
+
+    .PARAMETER Total
+        Number of steps. When given, the status shows "(Step of Total)" and the bar a percentage;
+        otherwise the bar shows that the task is busy.
+
+    .EXAMPLE
+        Write-TaskProgress "Installing $($package.Name)" -Step ($i + 1) -Total $packages.Count
+    #>
+    param (
+        [Parameter(Mandatory, Position = 0)]
+        [string]$Status,
+
+        [int]$Step = 0,
+
+        [int]$Total = 0
+    )
+
+    $context = Get-BackgroundTaskContext
+    if (-not $context) { return }
+
+    if ($Total -gt 0) {
+        $context.Message = "$Status ($Step of $Total)"
+        $context.Percent = [int][math]::Max(0, [math]::Floor((($Step - 1) / $Total) * 100))
+    } else {
+        $context.Message = $Status
+        $context.Percent = -1
+    }
+}
 
 ################################################################################################################
 ###                                                                                                          ###
@@ -7089,86 +7808,95 @@ function Start-Sleep($seconds) {
 ###                                                                                                          ###
 ################################################################################################################
 
+# SYSTEM INFO
+# This runs while the window loads, so every query below asks only for the properties it needs.
+# Get-ComputerInfo is not used: it collects about 180 properties and takes 2+ seconds.
+
+$osInfo = Get-CimInstance -ClassName Win32_OperatingSystem -Property Caption, OSArchitecture, Version, InstallDate
+$csInfo = Get-CimInstance -ClassName Win32_ComputerSystem -Property DNSHostName, TotalPhysicalMemory
+
 # HARDWARE INFO
+$wpf_pcName.Content = "Welcome $($csInfo.DNSHostName)"
 
-$ComputerInfo = Get-ComputerInfo
+# Asking only for Name skips LoadPercentage and the clock speeds, which take about a second to compute.
+$cpuInfo = @(Get-CimInstance -ClassName Win32_Processor -Property Name)
+$wpf_cpuInfo.Content = if ($cpuInfo.Count -gt 0 -and $cpuInfo[0].Name) { $cpuInfo[0].Name.Trim() } else { "Unknown" }
 
-$pcName = $ComputerInfo.CsDNSHostName
-$wpf_pcName.Content="Welcome $pcName"
+Get-CimInstance -ClassName Win32_VideoController -Property Name | ForEach-Object { [void]$wpf_gpuInfo.Items.Add($_.Name) }
 
-$cpuInfo = $ComputerInfo.CsProcessors
-$wpf_cpuInfo.Content=$cpuInfo.Name
-
-Get-CimInstance -ClassName win32_VideoController | ForEach-Object {[void]$wpf_gpuInfo.Items.Add($_.VideoProcessor)}
-
-$ramInfo = get-wmiobject -class Win32_ComputerSystem
-$ramInfoGB = [math]::Ceiling($ramInfo.TotalPhysicalMemory / 1024 / 1024 / 1024)
-$ramSpeed = Get-WmiObject Win32_PhysicalMemory | Select-Object *
-$IsVirtual = $ramInfo.Model.Contains("Virtual")
-if ($IsVirtual -like 'False'){
-    Write-Output "This Machine is Physical Platform"
-    $wpf_ramInfo.Content=[string]$ramInfoGB+"GB"+" "+ $ramSpeed.ConfiguredClockSpeed[0]+"MT/s"
-} else{
-    Write-Output "This Machine is Virtual Platform"
-    $wpf_ramInfo.Content=[string]$ramInfoGB+"GB"
+# Installed RAM is the sum of the memory modules. TotalPhysicalMemory is a fallback for VMs that
+# report no modules; it excludes hardware-reserved memory, hence the rounding up.
+$ramBytes = [double]0
+$ramSpeed = 0
+foreach ($module in @(Get-CimInstance -ClassName Win32_PhysicalMemory -Property Capacity, ConfiguredClockSpeed)) {
+    $ramBytes += [double]$module.Capacity
+    if ($ramSpeed -eq 0 -and $module.ConfiguredClockSpeed) { $ramSpeed = $module.ConfiguredClockSpeed }
 }
+if ($ramBytes -eq 0) { $ramBytes = [double]$csInfo.TotalPhysicalMemory }
+$ramText = "{0}GB" -f [math]::Ceiling($ramBytes / 1GB)
+# Virtual machines usually report a speed of 0, so the speed is shown only when it is known.
+if ($ramSpeed -gt 0) { $ramText += " $($ramSpeed)MT/s" }
+$wpf_ramInfo.Content = $ramText
 
-$mbInfo = Get-CimInstance -ClassName win32_baseboard -ErrorAction SilentlyContinue
+$mbInfo = Get-CimInstance -ClassName Win32_BaseBoard -Property Product
 $wpf_mbInfo.Content = if ($mbInfo -and $mbInfo.Product) { $mbInfo.Product } else { "Unknown" }
 
 # OS INFO
-$osInfo = $ComputerInfo.OSName
-$wpf_osInfo.Content=$osInfo + " " + $ComputerInfo.OsArchitecture
+$wpf_osInfo.Content = "$($osInfo.Caption.Trim()) $($osInfo.OSArchitecture)"
 
-$version = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion").DisplayVersion
-$verInfo = "Version " + $version + " " + "($($ComputerInfo.OsVersion))"
-$wpf_verInfo.Content=$verInfo
+$displayVersion = (Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion" -Name DisplayVersion).DisplayVersion
+$wpf_verInfo.Content = "Version $displayVersion ($($osInfo.Version))"
 
-$installTimeInfo = $ComputerInfo.OsInstallDate
-$wpf_installTimeInfo.Content=$installTimeInfo.ToString('dd-MMM-yyyy HH:mm')
+$wpf_installTimeInfo.Content = $osInfo.InstallDate.ToString('dd-MMM-yyyy HH:mm')
 
-$licenceInfo=Get-CimInstance SoftwareLicensingProduct -Filter "partialproductkey is not null" | Where-Object name -like windows*
-$licenceCheckInfo=$licenceInfo.LicenseStatus
-if ($licenceCheckInfo -eq 1) {
-    $licenceCheckInfo = "Active"
-}else {
-    $licenceCheckInfo = "Not Active"
-}
-$wpf_licenceInfo.Content=$licenceCheckInfo
+# Filtering on the Windows ApplicationID in the query is several times faster than
+# reading every licensing product and filtering by name afterwards.
+$windowsAppId = "55c92734-d682-4d71-983e-d6ec3f16059f"
+$licenceInfo = @(Get-CimInstance -ClassName SoftwareLicensingProduct -Filter "ApplicationID='$windowsAppId' AND PartialProductKey IS NOT NULL" -Property LicenseStatus)
+$wpf_licenceInfo.Content = if (@($licenceInfo | Where-Object { $_.LicenseStatus -eq 1 }).Count -gt 0) { "Active" } else { "Not Active" }
 
-#DISK INFO
-Get-Disk | ForEach-Object {[void]$wpf_diskNameInfo.Items.Add($_.FriendlyName)}
+# DISK INFO
+# The CIM classes behind Get-Disk and Get-Volume are queried directly, which skips loading the
+# Storage module (about a second). The results are kept, so selecting a disk does not query again.
+$storageNamespace = "root/Microsoft/Windows/Storage"
+
+$script:DiskDetails = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Disk -Property Number, FriendlyName, HealthStatus, PartitionStyle | Sort-Object Number)
+foreach ($disk in $script:DiskDetails) { [void]$wpf_diskNameInfo.Items.Add($disk.FriendlyName) }
 function Get-DiskInfo {
-    $diskSelected=$wpf_diskNameInfo.SelectedItem
-    $details=Get-Disk -FriendlyName "$diskSelected" | Select-Object *
-    $wpf_diskStatus.Content=$details.HealthStatus
-    $wpf_diskStyle.Content=$details.PartitionStyle
+    $index = $wpf_diskNameInfo.SelectedIndex
+    if ($index -lt 0 -or $index -ge $script:DiskDetails.Count) { return }
+    $disk = $script:DiskDetails[$index]
+
+    # MSFT_Disk returns numbers; these are the names Get-Disk shows for them.
+    $healthNames = @{ 0 = "Healthy"; 1 = "Warning"; 2 = "Unhealthy"; 5 = "Unknown" }
+    $styleNames = @{ 0 = "RAW"; 1 = "MBR"; 2 = "GPT" }
+    $health = $healthNames[[int]$disk.HealthStatus]
+    $style = $styleNames[[int]$disk.PartitionStyle]
+
+    $wpf_diskStatus.Content = if ($health) { $health } else { $disk.HealthStatus }
+    $wpf_diskStyle.Content = if ($style) { $style } else { $disk.PartitionStyle }
 }
 
-$volumes = Get-Volume
-foreach ($volume in $volumes) { if ($volume.DriveLetter -notlike "") {[void]$wpf_diskName.Items.Add($volume.DriveLetter)} }
+$script:VolumeDetails = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Volume -Property DriveLetter, Size, SizeRemaining | Where-Object { $_.DriveLetter } | Sort-Object DriveLetter)
+foreach ($volume in $script:VolumeDetails) { [void]$wpf_diskName.Items.Add($volume.DriveLetter) }
 function Get-DiskSize {
-    $diskSelected = $wpf_diskName.SelectedItem
-    foreach ($volume in $volumes) {
-        if ($volume.DriveLetter -eq $diskSelected) {
-            $maxSizeGB = $volume.Size / 1GB
-            $freeSizeGB = $volume.SizeRemaining / 1GB
-            $maxSizeFormatted = if ($maxSizeGB -ge 1000) {
-                "{0}TB" -f [math]::Round($maxSizeGB / 1024)
-            } else {
-                "{0}GB" -f [math]::Round($maxSizeGB)
-            }
-            $freeSizeFormatted = if ($freeSizeGB -ge 1000) {
-                "{0:N1}TB" -f ($freeSizeGB / 1024)
-            } else {
-                "{0:N1}GB" -f ($freeSizeGB)
-            }
-            $wpf_diskMaxSize.Content = $maxSizeFormatted
-            $wpf_diskFreeSize.Content = $freeSizeFormatted
-        }
+    $index = $wpf_diskName.SelectedIndex
+    if ($index -lt 0 -or $index -ge $script:VolumeDetails.Count) { return }
+    $volume = $script:VolumeDetails[$index]
+
+    $maxSizeGB = $volume.Size / 1GB
+    $freeSizeGB = $volume.SizeRemaining / 1GB
+    $wpf_diskMaxSize.Content = if ($maxSizeGB -ge 1000) {
+        "{0}TB" -f [math]::Round($maxSizeGB / 1024)
+    } else {
+        "{0}GB" -f [math]::Round($maxSizeGB)
+    }
+    $wpf_diskFreeSize.Content = if ($freeSizeGB -ge 1000) {
+        "{0:N1}TB" -f ($freeSizeGB / 1024)
+    } else {
+        "{0:N1}GB" -f ($freeSizeGB)
     }
 }
-
 
 ################################################################################################################
 ###                                                                                                          ###
@@ -7176,6 +7904,34 @@ function Get-DiskSize {
 ###                                                                                                          ###
 ################################################################################################################
 
+function Get-SelectedPackages {
+    <#
+    .SYNOPSIS
+        Reads the checked apps on the INSTALL tab and returns which package to run for each.
+
+    .DESCRIPTION
+        Runs on the UI thread, because it reads the app checkboxes. Returns plain objects
+        (Name, PackageManager, PackageName) that can be handed to a background task.
+        Chocolatey is used when it is the selected package manager and the app has a choco
+        package; otherwise winget is used.
+    #>
+
+    $packageManager = $script:SelectedPackageManager
+
+    foreach ($program in Invoke-APPX) {
+        $checkBox = $script:DynamicAppCheckBoxes[$program.Id]
+        if (-not $checkBox -or $checkBox.IsChecked -ne $true -or $checkBox.IsEnabled -ne $true) {
+            continue
+        }
+
+        if ($packageManager -eq "choco" -and $program.Choco -ne $null -and $program.Choco -ne '') {
+            [PSCustomObject]@{ Name = $program.Name; PackageManager = "choco"; PackageName = $program.Choco }
+        }
+        elseif ($program.Winget) {
+            [PSCustomObject]@{ Name = $program.Name; PackageManager = "winget"; PackageName = $program.Winget }
+        }
+    }
+}
 function Invoke-APPX {
     #$jsonfile = Get-Content ./config/applications.json | ConvertFrom-Json
     $result = @()
@@ -7312,6 +8068,39 @@ function Invoke-ManageInstall {
     }
 }
 
+function Invoke-ManagePackages {
+    <#
+    .SYNOPSIS
+        Installs, uninstalls or upgrades a list of packages, one after the other.
+
+    .DESCRIPTION
+        Meant to run in a background task: it reports progress per package and stops between two
+        packages when the user cancels.
+
+    .PARAMETER Packages
+        Objects with Name, PackageManager and PackageName, as returned by Get-SelectedPackages.
+
+    .PARAMETER Manage
+        Installing, Uninstalling or Upgrading.
+
+    .EXAMPLE
+        Invoke-ManagePackages -Packages $packages -Manage "Installing"
+    #>
+    param (
+        $Packages,
+
+        [ValidateSet("Installing", "Uninstalling", "Upgrading")]
+        [string]$Manage
+    )
+
+    $packageList = @($Packages)
+    for ($i = 0; $i -lt $packageList.Count; $i++) {
+        Assert-TaskNotCancelled
+        $package = $packageList[$i]
+        Write-TaskProgress "$Manage $($package.Name)" -Step ($i + 1) -Total $packageList.Count
+        Invoke-ManageInstall -PackageManger $package.PackageManager -manage $Manage -program $package.Name -PackageName $package.PackageName
+    }
+}
 Function Install-ProgramWinget {
     <#
     .SYNOPSIS
@@ -7554,88 +8343,92 @@ function Invoke-getInstallButton {
 
     .SYNOPSIS
         This function select all installed apps
-        Read installed winget and choco packages  
+        Read installed winget and choco packages
+
+    .DESCRIPTION
+        winget and choco are queried in the background runspace. The matching checkboxes are
+        checked on the UI thread when the query has finished.
     #>
 
     Write-Host "Selecting Installed applications" -ForegroundColor Green
 
-    # Process winget packages
-    try {
-        $wingetExportPath = Join-Path $env:TEMP "wingetPackage.json"
-        $exportResult = winget export -o $wingetExportPath 2>&1
-        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -Path $wingetExportPath)) {
-            throw "winget export failed with exit code $LASTEXITCODE. Output: $exportResult"
-        }
-        $jsonObject = Get-Content -Raw -Path $wingetExportPath -ErrorAction Stop | ConvertFrom-Json
+    Start-BackgroundTask -Name "Detect installed applications" -ScriptBlock {
+        $wingetIds = @()
+        $chocoIds = @()
 
-        foreach ($package in $jsonObject.Sources.Packages) {
-            $matchingProgram = Invoke-APPX | Where-Object { $_.Winget -eq $package.PackageIdentifier }
-
-            if ($matchingProgram -ne $null) {
-                $checkBox = $script:DynamicAppCheckBoxes[$matchingProgram.Id]
-                if ($checkBox -and $checkBox.IsEnabled) {
-                    $checkBox.IsChecked = $true
-                }
+        # Process winget packages
+        try {
+            Write-TaskProgress "Reading installed winget packages"
+            $wingetExportPath = Join-Path $env:TEMP "wingetPackage.json"
+            $exportResult = winget export -o $wingetExportPath --accept-source-agreements 2>&1
+            if ($LASTEXITCODE -ne 0 -or -not (Test-Path -Path $wingetExportPath)) {
+                throw "winget export failed with exit code $LASTEXITCODE. Output: $exportResult"
             }
-
+            $jsonObject = Get-Content -Raw -Path $wingetExportPath -ErrorAction Stop | ConvertFrom-Json
+            $wingetIds = @(foreach ($package in $jsonObject.Sources.Packages) { $package.PackageIdentifier })
+        } catch {
+            Write-Warning "Failed to process winget packages: $_"
         }
-    } catch {
-        Write-Warning "Failed to process winget packages: $_"
-    }
 
-    # Process Choco packages
-    try {
-        $chocoExportPath = Join-Path $env:TEMP "chocoPackage.json"
-        if (Get-Command -Name choco -ErrorAction SilentlyContinue) {
-            choco export -o $chocoExportPath -ErrorAction Stop
-            $chocoObject = Get-Content -Path $chocoExportPath -ErrorAction Stop
-            $xml = [xml]$chocoObject
+        Assert-TaskNotCancelled
 
-            foreach ($package in $xml.packages.package) {
-                $matchingProgram = Invoke-APPX | Where-Object { $_.Choco -eq $package.id }
-                if ($matchingProgram -ne $null) {
-                    $checkBox = $script:DynamicAppCheckBoxes[$matchingProgram.Id]
-                    if ($checkBox -and $checkBox.IsEnabled) {
-                        $checkBox.IsChecked = $true
-                    }
+        # Process Choco packages
+        try {
+            $chocoExportPath = Join-Path $env:TEMP "chocoPackage.json"
+            if (Get-Command -Name choco -ErrorAction SilentlyContinue) {
+                Write-TaskProgress "Reading installed Chocolatey packages"
+                choco export -o $chocoExportPath | Out-Null
+                if ($LASTEXITCODE -ne 0) {
+                    throw "choco export failed with exit code $LASTEXITCODE."
                 }
+                $chocoObject = Get-Content -Path $chocoExportPath -ErrorAction Stop
+                $xml = [xml]$chocoObject
+                $chocoIds = @(foreach ($package in $xml.packages.package) { $package.id })
+            } else {
+                Write-Warning "Chocolatey is not installed. Skipping choco package detection."
             }
-        } else {
-            Write-Warning "Chocolatey is not installed. Skipping choco package detection."
+        } catch {
+            Write-Warning "Failed to process Chocolatey packages: $_"
         }
-    } catch {
-        Write-Warning "Failed to process Chocolatey packages: $_"
+
+        [PSCustomObject]@{ Winget = $wingetIds; Choco = $chocoIds }
+    } -OnComplete {
+        param($Task)
+
+        if ($Task.Status -ne "Completed" -or -not $Task.Result) { return }
+
+        $installed = $Task.Result
+        foreach ($program in Invoke-APPX) {
+            $isInstalled = ($program.Winget -and $installed.Winget -contains $program.Winget) -or
+                           ($program.Choco -and $installed.Choco -contains $program.Choco)
+            if (-not $isInstalled) { continue }
+
+            $checkBox = $script:DynamicAppCheckBoxes[$program.Id]
+            if ($checkBox -and $checkBox.IsEnabled) {
+                $checkBox.IsChecked = $true
+            }
+        }
     }
 }
-
 function Invoke-installButton {
     <#
 
     .SYNOPSIS
         This function install all selected apps
-        Support winget and choco packages  
+        Support winget and choco packages
+
+    .DESCRIPTION
+        The selection is read on the UI thread; the installs run in the background runspace.
     #>
 
-    $matchingProgram = Invoke-APPX
-    $packageManager = $script:SelectedPackageManager
-    foreach ($program in $matchingProgram) {
-        $checkBox = $script:DynamicAppCheckBoxes[$program.Id]
-        $isChecked = $checkBox.IsChecked
-        $isEnabled = $checkBox.IsEnabled
+    $packages = @(Get-SelectedPackages)
 
-        if ($isChecked -eq $true -and $isEnabled -eq $true) {
-            if ($packageManager -eq "choco" -and $program.Choco -ne $null -and $program.Choco -ne '') {
-                Invoke-ManageInstall -PackageManger "choco" -manage "Installing" -program $program.Name -PackageName $program.Choco
-            }
-            elseif ($program.Winget) {
-                Invoke-ManageInstall -PackageManger "winget" -manage "Installing" -program $program.Name -PackageName $program.Winget
-            }
-        }
+    Start-BackgroundTask -Name "Install applications" -ArgumentList @{ Packages = $packages } -ScriptBlock {
+        param($Packages)
+        Invoke-ManagePackages -Packages $Packages -Manage "Installing"
+        Invoke-MessageBox -msg "install"
     }
-    
-    Invoke-MessageBox -msg "install"
 }
-
 function Invoke-MsStoreFix {
     <#
 
@@ -7751,55 +8544,37 @@ function Invoke-UninstallButton {
 
     .SYNOPSIS
         This function uninstall all selected apps
+
+    .DESCRIPTION
+        The selection is read on the UI thread; the uninstalls run in the background runspace.
     #>
 
-    $matchingProgram = Invoke-APPX
-    $packageManager = $script:SelectedPackageManager
-    foreach ($program in $matchingProgram) {
-        $checkBox = $script:DynamicAppCheckBoxes[$program.Id]
-        $isChecked = $checkBox.IsChecked
-        $isEnabled = $checkBox.IsEnabled
+    $packages = @(Get-SelectedPackages)
 
-        if ($isChecked -eq $true -and $isEnabled -eq $true) {
-            if ($packageManager -eq "choco" -and $program.Choco -ne $null -and $program.Choco -ne '') {
-                Invoke-ManageInstall -PackageManger "choco" -manage "Uninstalling" -program $program.Name -PackageName $program.Choco
-            }
-            elseif ($program.Winget) {
-                Invoke-ManageInstall -PackageManger "winget" -manage "Uninstalling" -program $program.Name -PackageName $program.Winget
-            }
-        }
+    Start-BackgroundTask -Name "Uninstall applications" -ArgumentList @{ Packages = $packages } -ScriptBlock {
+        param($Packages)
+        Invoke-ManagePackages -Packages $Packages -Manage "Uninstalling"
+        Invoke-MessageBox -msg "uninstall"
     }
-    
-    Invoke-MessageBox -msg "uninstall"
 }
-
 function Invoke-UpgradeButton {
     <#
 
     .SYNOPSIS
         This function upgrade all selected apps
+
+    .DESCRIPTION
+        The selection is read on the UI thread; the upgrades run in the background runspace.
     #>
 
-    $matchingProgram = Invoke-APPX
-    $packageManager = $script:SelectedPackageManager
-    foreach ($program in $matchingProgram) {
-        $checkBox = $script:DynamicAppCheckBoxes[$program.Id]
-        $isChecked = $checkBox.IsChecked
-        $isEnabled = $checkBox.IsEnabled
+    $packages = @(Get-SelectedPackages)
 
-        if ($isChecked -eq $true -and $isEnabled -eq $true) {
-            if ($packageManager -eq "choco" -and $program.Choco -ne $null -and $program.Choco -ne '') {
-                Invoke-ManageInstall -PackageManger "choco" -manage "Upgrading" -program $program.Name -PackageName $program.Choco
-            }
-            elseif ($program.Winget) {
-                Invoke-ManageInstall -PackageManger "winget" -manage "Upgrading" -program $program.Name -PackageName $program.Winget
-            }
-        }
+    Start-BackgroundTask -Name "Upgrade applications" -ArgumentList @{ Packages = $packages } -ScriptBlock {
+        param($Packages)
+        Invoke-ManagePackages -Packages $Packages -Manage "Upgrading"
+        Invoke-MessageBox -msg "upgrade"
     }
-    
-    Invoke-MessageBox -msg "upgrade"
 }
-
 
 ################################################################################################################
 ###                                                                                                          ###
@@ -7957,6 +8732,10 @@ function Invoke-UninstallDebloat {
 
     .SYNOPSIS
         This function uninstall all selected MS APPX.
+
+    .DESCRIPTION
+        The selection is read and checked on the UI thread; the APPX packages and Teams are
+        removed in the background runspace.
     #>
 
     $DblSelectPanel = $psform.FindName("SetDebloat")
@@ -7966,42 +8745,53 @@ function Invoke-UninstallDebloat {
     $GetPanelCount = $DblGetPanel.Children.Count -gt 0
 
     # Check if the DoubleSelectPanel exists and has children
-    $matched = $false
-    if (($DblSelectPanel -and $SelectPanelCount) -and ($DblGetPanel -and $GetPanelCount)) {
-        foreach ($childSelect in $DblSelectPanel.Children) {
-            if ($childSelect -is [Windows.Controls.Label]) {
-                $nameFromSelect = $childSelect.Content
+    if (-not (($DblSelectPanel -and $SelectPanelCount) -and ($DblGetPanel -and $GetPanelCount))) {
+        Write-Host "Please select an APPX!" -ForegroundColor Magenta
+        Invoke-MessageBox -msg "debloatInfo"
+        return
+    }
 
-                foreach ($childGet in $DblGetPanel.Children) {
-                    if ($childGet -is [Windows.Controls.CheckBox]) {
-                        $nameFromGet = $childGet.Content
-                        $isChecked = $childGet.IsChecked
+    # Selected APPX names whose checkbox is still checked
+    $appxNames = New-Object System.Collections.Generic.List[string]
+    foreach ($childSelect in $DblSelectPanel.Children) {
+        if ($childSelect -is [Windows.Controls.Label]) {
+            $nameFromSelect = $childSelect.Content
 
-                        if ($nameFromSelect -eq $nameFromGet -and $isChecked) {
-                            #Write-Host "Found label select: $nameFromSelect, State: $isChecked)"
-                            Remove-WinDebloatAPPX -Name $nameFromSelect
-                            $matched = $true
-                            break
-                        }
+            foreach ($childGet in $DblGetPanel.Children) {
+                if ($childGet -is [Windows.Controls.CheckBox]) {
+                    $nameFromGet = $childGet.Content
+                    $isChecked = $childGet.IsChecked
+
+                    if ($nameFromSelect -eq $nameFromGet -and $isChecked) {
+                        $appxNames.Add([string]$nameFromSelect)
+                        break
                     }
                 }
             }
         }
+    }
 
-        if (-not $matched) {
-            Write-Host "Application is unchecked and is not unselect from the list. Please unselect all unchecked APPXs!" -ForegroundColor Red
-            Invoke-MessageBox -msg "debloatError"
-        }else {
-            Invoke-UninstallTeams
-            Invoke-MessageBox -msg "debloat"
+    if ($appxNames.Count -eq 0) {
+        Write-Host "Application is unchecked and is not unselect from the list. Please unselect all unchecked APPXs!" -ForegroundColor Red
+        Invoke-MessageBox -msg "debloatError"
+        return
+    }
+
+    Start-BackgroundTask -Name "Remove APPX packages" -ArgumentList @{ AppxNames = $appxNames.ToArray() } -ScriptBlock {
+        param($AppxNames)
+
+        for ($i = 0; $i -lt $AppxNames.Count; $i++) {
+            Assert-TaskNotCancelled
+            Write-TaskProgress "Removing $($AppxNames[$i])" -Step ($i + 1) -Total $AppxNames.Count
+            Remove-WinDebloatAPPX -Name $AppxNames[$i]
         }
 
-    } else {
-        Write-Host "Please select an APPX!" -ForegroundColor Magenta
-        Invoke-MessageBox -msg "debloatInfo"
+        Assert-TaskNotCancelled
+        Write-TaskProgress "Removing Microsoft Teams"
+        Invoke-UninstallTeams
+        Invoke-MessageBox -msg "debloat"
     }
 }
-
 function Invoke-UninstallTeams {
     <#
 
@@ -8324,116 +9114,157 @@ function Invoke-GetInstalledTweaks {
     <#
     .SYNOPSIS
         Checks all tweaks that were previously applied by checking actual system state (registry, scheduled tasks, services).
+
+    .DESCRIPTION
+        The system state is read in the background runspace. The checkboxes are updated on the UI
+        thread when the check has finished.
     #>
 
-    $checkedCount = 0
+    # Only tweaks with a CheckBox on the OPTIMIZATION tab can be shown; find them on the UI thread
+    $checkBoxes = @{}
     $skippedCount = 0
-
     foreach ($toggleName in $sync.configs.tweaks.PSObject.Properties.Name) {
-        $tweak = $sync.configs.tweaks.$toggleName
-        $isApplied = $false
+        $controlVar = Get-Variable -Name "wpf_$toggleName" -ErrorAction SilentlyContinue
+        if ($controlVar -and $controlVar.Value -is [System.Windows.Controls.CheckBox]) {
+            $checkBoxes[$toggleName] = $controlVar.Value
+        } else {
+            $skippedCount++
+        }
+    }
 
-        # Check registry tweaks
-        if ($tweak.PSObject.Properties.Name -contains 'registry' -and $tweak.registry) {
-            $registryEntries = @($tweak.registry)
-            foreach ($regEntry in $registryEntries) {
-                try {
-                    if (Test-Path $regEntry.Path) {
-                        $regValue = Get-ItemProperty -Path $regEntry.Path -Name $regEntry.Name -ErrorAction SilentlyContinue
-                        if ($null -ne $regValue) {
-                            $currentValue = $regValue.($regEntry.Name)
-                            if ($currentValue -eq $regEntry.Value) {
-                                $isApplied = $true
-                                break
+    $tweakNames = @($checkBoxes.Keys)
+    Start-BackgroundTask -Name "Detect applied tweaks" -ArgumentList @{ TweakNames = $tweakNames } -State @{ CheckBoxes = $checkBoxes; SkippedCount = $skippedCount } -ScriptBlock {
+        param($TweakNames)
+
+        $appliedTweaks = New-Object System.Collections.Generic.List[string]
+
+        for ($i = 0; $i -lt $TweakNames.Count; $i++) {
+            Assert-TaskNotCancelled
+
+            $toggleName = $TweakNames[$i]
+            $tweak = $sync.configs.tweaks.$toggleName
+            $isApplied = $false
+            Write-TaskProgress "Checking $($tweak.Content)" -Step ($i + 1) -Total $TweakNames.Count
+
+            # Check registry tweaks
+            if ($tweak.PSObject.Properties.Name -contains 'registry' -and $tweak.registry) {
+                $registryEntries = @($tweak.registry)
+                foreach ($regEntry in $registryEntries) {
+                    try {
+                        if (Test-Path $regEntry.Path) {
+                            $regValue = Get-ItemProperty -Path $regEntry.Path -Name $regEntry.Name -ErrorAction SilentlyContinue
+                            if ($null -ne $regValue) {
+                                $currentValue = $regValue.($regEntry.Name)
+                                if ($currentValue -eq $regEntry.Value) {
+                                    $isApplied = $true
+                                    break
+                                }
                             }
                         }
+                    } catch {
+                        # Skip registry read errors
                     }
-                } catch {
-                    # Skip registry read errors
                 }
             }
-        }
 
-        # Check scheduled task tweaks
-        if (-not $isApplied -and $tweak.PSObject.Properties.Name -contains 'ScheduledTask' -and $tweak.ScheduledTask) {
-            $allTasksMatch = $true
-            $matchedTasks = 0
-            foreach ($task in $tweak.ScheduledTask) {
-                try {
-                    $taskName = Split-Path -Path $task.Name -Leaf
-                    $taskFolder = Split-Path -Path $task.Name -Parent
-                    if ([string]::IsNullOrWhiteSpace($taskFolder)) {
-                        $taskPath = "\"
-                    } else {
-                        $taskPath = "\" + $taskFolder.Trim("\") + "\"
-                    }
+            # Check scheduled task tweaks
+            if (-not $isApplied -and $tweak.PSObject.Properties.Name -contains 'ScheduledTask' -and $tweak.ScheduledTask) {
+                $allTasksMatch = $true
+                $matchedTasks = 0
+                foreach ($task in $tweak.ScheduledTask) {
+                    try {
+                        $taskName = Split-Path -Path $task.Name -Leaf
+                        $taskFolder = Split-Path -Path $task.Name -Parent
+                        if ([string]::IsNullOrWhiteSpace($taskFolder)) {
+                            $taskPath = "\"
+                        } else {
+                            $taskPath = "\" + $taskFolder.Trim("\") + "\"
+                        }
 
-                    $scheduledTask = Get-ScheduledTask -TaskPath $taskPath -TaskName $taskName -ErrorAction SilentlyContinue
-                    # Tasks differ between Windows builds, skip the ones that are not present
-                    if (-not $scheduledTask) {
-                        continue
-                    }
+                        $scheduledTask = Get-ScheduledTask -TaskPath $taskPath -TaskName $taskName -ErrorAction SilentlyContinue
+                        # Tasks differ between Windows builds, skip the ones that are not present
+                        if (-not $scheduledTask) {
+                            continue
+                        }
 
-                    $matchedTasks++
-                    if ($scheduledTask.State -ne $task.State) {
+                        $matchedTasks++
+                        if ($scheduledTask.State -ne $task.State) {
+                            $allTasksMatch = $false
+                            break
+                        }
+                    } catch {
                         $allTasksMatch = $false
                         break
                     }
-                } catch {
-                    $allTasksMatch = $false
-                    break
+                }
+                if ($allTasksMatch -and $matchedTasks -gt 0) {
+                    $isApplied = $true
                 }
             }
-            if ($allTasksMatch -and $matchedTasks -gt 0) {
-                $isApplied = $true
-            }
-        }
 
-        # Check service tweaks
-        if (-not $isApplied -and $tweak.PSObject.Properties.Name -contains 'service' -and $tweak.service) {
-            $allServicesMatch = $true
-            foreach ($service in $tweak.service) {
-                try {
-                    $svc = Get-Service -Name $service.Name -ErrorAction SilentlyContinue
-                    if ($svc -and $svc.StartType -ne $service.StartupType) {
+            # Check service tweaks
+            if (-not $isApplied -and $tweak.PSObject.Properties.Name -contains 'service' -and $tweak.service) {
+                $allServicesMatch = $true
+                foreach ($service in $tweak.service) {
+                    try {
+                        $svc = Get-Service -Name $service.Name -ErrorAction SilentlyContinue
+                        if ($svc -and $svc.StartType -ne $service.StartupType) {
+                            $allServicesMatch = $false
+                            break
+                        }
+                    } catch {
                         $allServicesMatch = $false
                         break
                     }
-                } catch {
-                    $allServicesMatch = $false
-                    break
+                }
+                if ($allServicesMatch) {
+                    $isApplied = $true
                 }
             }
-            if ($allServicesMatch) {
-                $isApplied = $true
+
+            if ($isApplied) {
+                $appliedTweaks.Add($toggleName)
             }
         }
 
+        [PSCustomObject]@{ AppliedTweaks = $appliedTweaks.ToArray() }
+    } -OnComplete {
+        param($Task)
+
+        if ($Task.Status -ne "Completed" -or -not $Task.Result) { return }
+
+        $appliedTweaks = @($Task.Result.AppliedTweaks)
+        $checkedCount = 0
+        $skippedCount = $Task.State.SkippedCount
+
         # Update checkbox state
-        $controlVar = Get-Variable -Name "wpf_$toggleName" -ErrorAction SilentlyContinue
-        if ($controlVar -and $controlVar.Value -is [System.Windows.Controls.CheckBox]) {
-            $controlVar.Value.IsChecked = $isApplied
+        foreach ($toggleName in $Task.State.CheckBoxes.Keys) {
+            $isApplied = $appliedTweaks -contains $toggleName
+            $Task.State.CheckBoxes[$toggleName].IsChecked = $isApplied
             if ($isApplied) {
                 # Write-Host "Checked: $toggleName" -ForegroundColor Green
                 $checkedCount++
             } else {
                 $skippedCount++
             }
-        } else {
-            $skippedCount++
         }
-    }
 
-    Write-Host "$checkedCount installed tweaks loaded, $skippedCount skipped." -ForegroundColor Cyan
-    Invoke-MessageBox -msg "tweak"
+        Write-Host "$checkedCount installed tweaks loaded, $skippedCount skipped." -ForegroundColor Cyan
+        Invoke-MessageBox -msg "tweak"
+    }
 }
 function Invoke-OptimizationButton {
     <#
     .SYNOPSIS
         Applies all selected CheckBox tweaks dynamically and resets their state.
+
+    .DESCRIPTION
+        Which tweaks to apply is read from the checkboxes on the UI thread. The tweaks are applied
+        in the background runspace, one after the other.
     #>
 
-    # Loop through all tweaks
+    # Read the checkboxes on the UI thread; the background task only gets the tweak names
+    $selectedTweaks = New-Object System.Collections.Generic.List[string]
     foreach ($toggleName in $sync.configs.tweaks.PSObject.Properties.Name) {
         $tweak = $sync.configs.tweaks.$toggleName
 
@@ -8456,8 +9287,21 @@ function Invoke-OptimizationButton {
             }
         }
 
-        # Apply registry changes if available and checkbox is checked
         if ($apply) {
+            $selectedTweaks.Add($toggleName)
+        }
+    }
+
+    Start-BackgroundTask -Name "Apply tweaks" -ArgumentList @{ TweakNames = $selectedTweaks.ToArray() } -ScriptBlock {
+        param($TweakNames)
+
+        for ($i = 0; $i -lt $TweakNames.Count; $i++) {
+            Assert-TaskNotCancelled
+
+            $toggleName = $TweakNames[$i]
+            $tweak = $sync.configs.tweaks.$toggleName
+            Write-TaskProgress "Applying $($tweak.Content)" -Step ($i + 1) -Total $TweakNames.Count
+
             if ($tweak.PSObject.Properties.Name -contains 'ScheduledTask' -and $tweak.ScheduledTask) {
                 foreach ($msg in "DisableMessage","EnableMessage") {
                     if ($tweak.PSObject.Properties.Name -contains $msg -and $tweak.$msg) { Write-Host "ScheduledTask:" $tweak.$msg -ForegroundColor Yellow }
@@ -8476,9 +9320,9 @@ function Invoke-OptimizationButton {
                     if ($tweak.PSObject.Properties.Name -contains $msg -and $tweak.$msg) { Write-Host "InvokeScript:" $tweak.$msg -ForegroundColor Green }
                 }
                 foreach ($regEntry in $tweak.registry) {
-                    try { 
+                    try {
                         Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $regEntry.Value }
-                    catch { 
+                    catch {
                         Write-Warning "Failed to apply registry tweak: $_" }
                 }
             }
@@ -8504,11 +9348,9 @@ function Invoke-OptimizationButton {
             }
         }
 
+        Invoke-MessageBox -msg "tweak"
     }
-
-    Invoke-MessageBox -msg "tweak"
 }
-
 function Invoke-OptimizationClear {
     Write-Host "Clearing all checkboxes in the optimization form..." -ForegroundColor Cyan
     
@@ -8539,9 +9381,14 @@ function Invoke-OptimizationUndo {
     <#
     .SYNOPSIS
         Undo all selected CheckBox tweaks dynamically and resets their state.
+
+    .DESCRIPTION
+        Which tweaks to undo is read from the checkboxes on the UI thread. The tweaks are reverted
+        in the background runspace, one after the other.
     #>
 
-    # Loop through all tweaks
+    # Read the checkboxes on the UI thread; the background task only gets the tweak names
+    $selectedTweaks = New-Object System.Collections.Generic.List[string]
     foreach ($toggleName in $sync.configs.tweaks.PSObject.Properties.Name) {
         $tweak = $sync.configs.tweaks.$toggleName
 
@@ -8564,8 +9411,21 @@ function Invoke-OptimizationUndo {
             }
         }
 
-        # Apply registry changes if available and checkbox is checked
         if ($apply) {
+            $selectedTweaks.Add($toggleName)
+        }
+    }
+
+    Start-BackgroundTask -Name "Undo tweaks" -ArgumentList @{ TweakNames = $selectedTweaks.ToArray() } -ScriptBlock {
+        param($TweakNames)
+
+        for ($i = 0; $i -lt $TweakNames.Count; $i++) {
+            Assert-TaskNotCancelled
+
+            $toggleName = $TweakNames[$i]
+            $tweak = $sync.configs.tweaks.$toggleName
+            Write-TaskProgress "Reverting $($tweak.Content)" -Step ($i + 1) -Total $TweakNames.Count
+
             if ($tweak.PSObject.Properties.Name -contains 'ScheduledTask' -and $tweak.ScheduledTask) {
                 Write-Host "ScheduledTask: Revert the $($tweak.Content) to the default settings!" -ForegroundColor Yellow
                 foreach ($task in $tweak.ScheduledTask) {
@@ -8580,9 +9440,9 @@ function Invoke-OptimizationUndo {
             if ($tweak.PSObject.Properties.Name -contains 'registry' -and $tweak.registry) {
                 Write-Host "Registry: Revert the $($tweak.Content) to the default settings!" -ForegroundColor Green
                 foreach ($regEntry in $tweak.registry) {
-                    try { 
+                    try {
                         Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $regEntry.OriginalValue }
-                    catch { 
+                    catch {
                         Write-Warning "Failed to apply registry tweak: $_" }
                 }
             }
@@ -8604,11 +9464,9 @@ function Invoke-OptimizationUndo {
             }
         }
 
+        Invoke-MessageBox -msg "undotweak"
     }
-
-    Invoke-MessageBox -msg "undotweak"
 }
-
 function Invoke-ToggleFastPreset {
     param(
         [switch]$IsChecked  # Optional: allows forcing check/uncheck
@@ -10149,9 +11007,14 @@ function Invoke-FeatureInstall {
     <#
     .SYNOPSIS
         Applies all selected CheckBox feature dynamically and resets their state.
+
+    .DESCRIPTION
+        Which features to install is read from the checkboxes on the UI thread. The features are
+        installed in the background runspace, one after the other.
     #>
 
-    # Loop through all features
+    # Read the checkboxes on the UI thread; the background task only gets the feature names
+    $selectedFeatures = New-Object System.Collections.Generic.List[string]
     foreach ($featureName in $sync.configs.feature.PSObject.Properties.Name) {
         $tweak = $sync.configs.feature.$featureName
         $apply = $false
@@ -10167,17 +11030,30 @@ function Invoke-FeatureInstall {
         }
 
         if ($apply) {
+            $selectedFeatures.Add($featureName)
+        }
+    }
+
+    Start-BackgroundTask -Name "Install Windows features" -ArgumentList @{ FeatureNames = $selectedFeatures.ToArray() } -ScriptBlock {
+        param($FeatureNames)
+
+        for ($i = 0; $i -lt $FeatureNames.Count; $i++) {
+            Assert-TaskNotCancelled
+
+            $tweak = $sync.configs.feature.($FeatureNames[$i])
+            Write-TaskProgress "Installing $($tweak.Content)" -Step ($i + 1) -Total $FeatureNames.Count
+
             if ($tweak.PSObject.Properties.Name -contains 'registry' -and $tweak.registry) {
                 Write-Host "Applying feature: $($tweak.Content)" -ForegroundColor Green
                 foreach ($msg in "DisableMessage","EnableMessage") {
                     if ($tweak.PSObject.Properties.Name -contains $msg -and $tweak.$msg) { Write-Host "InvokeScript:" $tweak.$msg -ForegroundColor Green }
                 }
                 foreach ($regEntry in $tweak.registry) {
-                    try { 
-                        Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $regEntry.Value 
+                    try {
+                        Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $regEntry.Value
                     }
-                    catch { 
-                        Write-Warning "Failed to apply registry tweak: $_" 
+                    catch {
+                        Write-Warning "Failed to apply registry tweak: $_"
                     }
                 }
             }
@@ -10208,11 +11084,10 @@ function Invoke-FeatureInstall {
                 }
             }
         }
-    }
-    
-    Invoke-MessageBox -msg "feature"
-}
 
+        Invoke-MessageBox -msg "feature"
+    }
+}
 function Invoke-FixesNetwork {
     <#
 
@@ -10408,7 +11283,10 @@ function Invoke-RegistryBackup {
     <#
 
     .SYNOPSIS
-        Creating a backup registry. 
+        Creating a backup registry.
+
+    .DESCRIPTION
+        The save dialog is shown on the UI thread; the export runs in the background runspace.
     #>
 
     Art -artN "
@@ -10428,24 +11306,30 @@ function Invoke-RegistryBackup {
     $DialogResult = $FileBrowser.ShowDialog()
 
     if ($DialogResult -eq [System.Windows.Forms.DialogResult]::OK) {
-        $FilePath = $FileBrowser.FileName
-        $TempFilePath = [System.IO.Path]::GetTempFileName()
-        $RegistryRoots = @("HKEY_CURRENT_USER", "HKEY_LOCAL_MACHINE", "HKEY_CURRENT_CONFIG")
+        Start-BackgroundTask -Name "Registry backup" -ArgumentList @{ FilePath = $FileBrowser.FileName } -ScriptBlock {
+            param($FilePath)
 
-        foreach ($Root in $RegistryRoots) {
-            reg export $Root $TempFilePath /y
-            Get-Content -Path $TempFilePath | Out-File -Append -FilePath $FilePath
-        }
-        Remove-Item -Path $TempFilePath
+            $TempFilePath = [System.IO.Path]::GetTempFileName()
+            $RegistryRoots = @("HKEY_CURRENT_USER", "HKEY_LOCAL_MACHINE", "HKEY_CURRENT_CONFIG")
 
-        Art -artN "
+            for ($i = 0; $i -lt $RegistryRoots.Count; $i++) {
+                Assert-TaskNotCancelled
+                $Root = $RegistryRoots[$i]
+                Write-TaskProgress "Exporting $Root" -Step ($i + 1) -Total $RegistryRoots.Count
+                reg export $Root $TempFilePath /y | Out-Null
+                Get-Content -Path $TempFilePath | Out-File -Append -FilePath $FilePath
+            }
+            Remove-Item -Path $TempFilePath
+
+            Art -artN "
 ==========================================
 == Backup registry created successfully ==
 == Location: $FilePath ==
 ==========================================
 " -ch DarkGreen
 
-    Invoke-MessageBox -msg "backup"
+            Invoke-MessageBox -msg "backup"
+        }
     } else {
         Art -artN "
 ======================================
@@ -10455,12 +11339,15 @@ function Invoke-RegistryBackup {
     }
 }
 
-
 function Invoke-ShortcutApp {
     <#
 
     .SYNOPSIS
         Creates a shortcut and prompts for a save location
+
+    .DESCRIPTION
+        The save dialog is shown on the UI thread; the icon download and the shortcut creation run
+        in the background runspace.
 
     .PARAMETER ShortcutToAdd
         The name of the shortcut to add
@@ -10475,8 +11362,9 @@ function Invoke-ShortcutApp {
         [string]$IconType = "Light"
     )
 
-        $iconPath = $null
-        Switch ($ShortcutToAdd) {
+    $downloadUrl = $null
+    $destinationPath = $null
+    Switch ($ShortcutToAdd) {
         "Win11Deb" {
             $SourceExe = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
             $IRM = 'irm https://vukilis.com/win11deb | iex'
@@ -10487,23 +11375,13 @@ function Invoke-ShortcutApp {
             switch ($IconType) {
                 "Dark" {
                     $downloadUrl = "https://raw.githubusercontent.com/vukilis/Windows11-Optimizer-Debloater/$branch/icon.ico"
-                    $destinationPath = "$env:SystempRoot\win11deb-dark.ico"
+                    $destinationPath = "$env:SystemRoot\win11deb-dark.ico"
                 }
                 "Light" {
                     $downloadUrl = "https://raw.githubusercontent.com/vukilis/Windows11-Optimizer-Debloater/$branch/icon-light.ico"
-                    $destinationPath = "$env:SystempRoot\win11deb-light.ico"
+                    $destinationPath = "$env:SystemRoot\win11deb-light.ico"
                 }
             }
-
-            # Check if the file already exists
-            if (-not (Test-Path -Path $destinationPath)) {
-                # File does not exist, download it
-                Invoke-WebRequest -Uri $downloadUrl -OutFile $destinationPath
-                Write-Host "File downloaded to: $destinationPath" -ForegroundColor Green
-            } else {
-                Write-Host "File already exists at: $destinationPath" -ForegroundColor Magenta
-            }
-            $iconPath = $destinationPath
         }
     }
 
@@ -10514,24 +11392,50 @@ function Invoke-ShortcutApp {
     $DialogResult = $FileBrowser.ShowDialog()
 
     if ($DialogResult -eq [System.Windows.Forms.DialogResult]::OK) {
-        $WshShell = New-Object -comObject WScript.Shell
-        $Shortcut = $WshShell.CreateShortcut($FileBrowser.FileName)
-        $Shortcut.TargetPath = $SourceExe
-        $Shortcut.Arguments = $ArgumentsToSourceExe
-        if ($null -ne $iconPath) {
-            $shortcut.IconLocation = $iconPath
+        $shortcutArguments = @{
+            ShortcutToAdd        = "$ShortcutToAdd"
+            ShortcutPath         = $FileBrowser.FileName
+            SourceExe            = $SourceExe
+            ArgumentsToSourceExe = $ArgumentsToSourceExe
+            DownloadUrl          = $downloadUrl
+            IconPath             = $destinationPath
         }
-        $Shortcut.Save()
 
-        $bytes = [System.IO.File]::ReadAllBytes($($FileBrowser.FileName))
-        $bytes[0x15] = $bytes[0x15] -bor 0x20 #set byte 21 (0x15) bit 6 (0x20) ON
-        [System.IO.File]::WriteAllBytes("$($FileBrowser.FileName)", $bytes)
+        Start-BackgroundTask -Name "Create shortcut" -ArgumentList $shortcutArguments -ScriptBlock {
+            param($ShortcutToAdd, $ShortcutPath, $SourceExe, $ArgumentsToSourceExe, $DownloadUrl, $IconPath)
 
-        Art -artN "
-Shortcut for $ShortcutToAdd has been saved to $($FileBrowser.FileName)
+            if ($null -ne $IconPath) {
+                # Check if the file already exists
+                if (-not (Test-Path -Path $IconPath)) {
+                    # File does not exist, download it
+                    Write-TaskProgress "Downloading the icon"
+                    Invoke-WebRequest -Uri $DownloadUrl -OutFile $IconPath -UseBasicParsing
+                    Write-Host "File downloaded to: $IconPath" -ForegroundColor Green
+                } else {
+                    Write-Host "File already exists at: $IconPath" -ForegroundColor Magenta
+                }
+            }
+
+            Write-TaskProgress "Saving the shortcut"
+            $WshShell = New-Object -comObject WScript.Shell
+            $Shortcut = $WshShell.CreateShortcut($ShortcutPath)
+            $Shortcut.TargetPath = $SourceExe
+            $Shortcut.Arguments = $ArgumentsToSourceExe
+            if ($null -ne $IconPath) {
+                $shortcut.IconLocation = $IconPath
+            }
+            $Shortcut.Save()
+
+            $bytes = [System.IO.File]::ReadAllBytes($ShortcutPath)
+            $bytes[0x15] = $bytes[0x15] -bor 0x20 #set byte 21 (0x15) bit 6 (0x20) ON
+            [System.IO.File]::WriteAllBytes($ShortcutPath, $bytes)
+
+            Art -artN "
+Shortcut for $ShortcutToAdd has been saved to $ShortcutPath
 " -ch DarkGreen
 
-    Invoke-MessageBox -msg "shortcut"
+            Invoke-MessageBox -msg "shortcut"
+        }
     }else {
         Art -artN "
 ======================================
@@ -10872,12 +11776,19 @@ $wpf_PkgMgrChoco.Add_Checked({
     }
 })
 
+# Background runspace for slow tasks, status bar timer and the closing guard
+Initialize-BackgroundTasks
+
 # Check if the window is already opened or not
 if ($psform.IsVisible -eq $false -or $psform.IsLoaded -eq $false) {
     $psform.ShowDialog() | Out-Null
 } else {
     Write-Host "The window is already open and cannot be shown again."
 }
+
+# The window is closed: stop a task that may still run and release the runspace
+Close-BackgroundTasks
+Write-Host "Goodbye! :)" -ForegroundColor Red
 
 Stop-Transcript
 

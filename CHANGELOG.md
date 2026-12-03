@@ -8,6 +8,42 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **display performance tweak** - shows incorrect settings, but visually it's correct, after restart computer it shows how need to be.
 
+## [5.0] - 2026-12-03
+
+### Added
+
+- A status bar at the bottom of the window shows the running task, its progress (for example "Installing Git (2 of 5)") and the elapsed time. When the task finishes, it shows whether it completed, was cancelled, failed or produced warnings.
+- **Cancel** button in the status bar. The first press stops the task after its current step (between two apps, tweaks, features, ...). The second press, labelled **Stop now**, stops it right away.
+- Closing the window while a task is running asks for confirmation. The task is then stopped, and the runspace is released.
+- New background task helpers in `functions/private/helper/`:
+  - `Start-BackgroundTask` runs slow work in the background runspace, so the window stays responsive.
+  - `Write-TaskProgress` reports the progress of the current task in the status bar.
+  - `Assert-TaskNotCancelled` ends the current task when the user presses **Cancel**.
+  - `Stop-BackgroundTask` cancels the running task.
+  - `Get-BackgroundTaskContext` returns the state of the task the caller runs in, or `$null` outside a task.
+  - `Initialize-BackgroundTasks` and `Close-BackgroundTasks` create and release the runspace, the status bar timer and the window-closing guard.
+  - `Invoke-BackgroundTaskRunner` is the entry point of a task inside the runspace.
+  - `Update-BackgroundTaskStatus`, `Complete-BackgroundTask` and `Set-TaskStatusPanel` update the status bar and collect a task once it has ended.
+- New install helpers in `functions/private/installs/`, shared by the install, uninstall and upgrade buttons:
+  - `Get-SelectedPackages` reads the checked apps on the INSTALL tab and returns the package to run for each one.
+  - `Invoke-ManagePackages` installs, uninstalls or upgrades a list of packages, one after the other.
+
+### Changed
+
+- Slow actions now run in a background runspace, so the window stays responsive. This covers app install/uninstall/upgrade and installed-app detection, Chocolatey/winget/Store fixes, APPX debloat, applying, undoing and detecting tweaks, toggle tweaks, DNS, all Windows Update actions, Windows features, network/sound fixes, registry backup, shortcut creation, the VS Code menu and Autologon. Only one task runs at a time; starting another one shows a "still running" message.
+- Detecting installed apps now reads the app list once instead of once per installed package.
+- The window opens 2.5 to 5 seconds sooner. The system info panel no longer calls `Get-ComputerInfo` and `Get-Disk`; it runs targeted CIM queries that ask only for the properties it shows. Selecting a disk no longer queries the disks again.
+- The GPU list shows the adapter name (for example "Intel(R) UHD Graphics 770") instead of the more generic video processor name ("Intel(R) UHD Graphics Family").
+- Drive letters in the DISK SIZE list are sorted alphabetically.
+
+### Fixed
+
+- `Invoke-ShortcutApp` saves the shortcut icon to `%SystemRoot%`. A typo (`$env:SystempRoot`) put it in the root of the current drive.
+- `Invoke-getInstallButton` no longer passes `-ErrorAction Stop` to `choco export` as a command-line argument. It now checks the exit code instead.
+- RAM no longer shows "0MT/s" on virtual machines whose model name does not contain "Virtual" (for example QEMU). The speed is now shown only when Windows reports one. Installed RAM is the sum of the memory modules.
+- With two or more CPU sockets, the CPU label was given an array of names instead of a single name. It now shows the first processor's name.
+- `$script:HeadlessMode` is now initialized in GUI mode. Before, `Invoke-MessageBox` only worked because PowerShell silently skipped the undefined-variable check.
+
 ## [4.3] - 2026-11-25
 
 ### Added

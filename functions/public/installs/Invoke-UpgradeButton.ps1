@@ -3,25 +3,16 @@ function Invoke-UpgradeButton {
 
     .SYNOPSIS
         This function upgrade all selected apps
+
+    .DESCRIPTION
+        The selection is read on the UI thread; the upgrades run in the background runspace.
     #>
 
-    $matchingProgram = Invoke-APPX
-    $packageManager = $script:SelectedPackageManager
-    foreach ($program in $matchingProgram) {
-        $checkBox = $script:DynamicAppCheckBoxes[$program.Id]
-        $isChecked = $checkBox.IsChecked
-        $isEnabled = $checkBox.IsEnabled
+    $packages = @(Get-SelectedPackages)
 
-        if ($isChecked -eq $true -and $isEnabled -eq $true) {
-            if ($packageManager -eq "choco" -and $program.Choco -ne $null -and $program.Choco -ne '') {
-                Invoke-ManageInstall -PackageManger "choco" -manage "Upgrading" -program $program.Name -PackageName $program.Choco
-            }
-            elseif ($program.Winget) {
-                Invoke-ManageInstall -PackageManger "winget" -manage "Upgrading" -program $program.Name -PackageName $program.Winget
-            }
-        }
+    Start-BackgroundTask -Name "Upgrade applications" -ArgumentList @{ Packages = $packages } -ScriptBlock {
+        param($Packages)
+        Invoke-ManagePackages -Packages $Packages -Manage "Upgrading"
+        Invoke-MessageBox -msg "upgrade"
     }
-    
-    Invoke-MessageBox -msg "upgrade"
 }
-

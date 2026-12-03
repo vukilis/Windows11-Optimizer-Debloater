@@ -960,6 +960,7 @@
             <RowDefinition Height="30px"/>
             <RowDefinition Height="50px"/>
             <RowDefinition Height=".9*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -2593,5 +2594,18 @@
         <StatusBar Name="ElevatorStatus"  DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Grid.Row="2" Background="Transparent" Visibility="Collapsed">
             <StatusBarItem Name="ElevatorMode" Content="" FontWeight="Bold" FontSize="16"/>
         </StatusBar>
+        <!-- Background task status: shown by Set-TaskStatusPanel while a slow task runs in the background runspace -->
+        <Border Name="TaskStatusPanel" Grid.Row="3" Background="#141415" BorderBrush="#fac664" BorderThickness="0,1,0,0" Padding="12,6" Visibility="Collapsed">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Name="TaskStatusText" Grid.Column="0" Foreground="#a69f6c" FontFamily="Gadugi" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <ProgressBar Name="TaskProgressBar" Grid.Column="1" Height="10" Margin="12,0" Minimum="0" Maximum="100" IsIndeterminate="True" Foreground="#fac664" Background="#2d2d30" BorderThickness="0" VerticalAlignment="Center"/>
+                <Button Name="TaskCancelButton" Grid.Column="2" Content="Cancel" Width="100" Height="26" FontSize="13" Cursor="Hand" ToolTip="Stop the running task after its current step. Press again to stop it right away." Style="{StaticResource ButtonStyle}"/>
+            </Grid>
+        </Border>
     </Grid>
 </Window>

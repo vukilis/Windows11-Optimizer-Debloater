@@ -1,4 +1,9 @@
 $ErrorActionPreference = 'SilentlyContinue'
+
+# Functions that exist before this script defines any (built-in and profile functions).
+# Initialize-BackgroundTasks copies every other function into the background runspace.
+$script:BaselineFunctionNames = @(Get-ChildItem -Path Function: | ForEach-Object { $_.Name })
+
 $xamlFile = $null
 $branch = "dev"
 
@@ -62,8 +67,8 @@ function Invoke-CloseButton {
     .PARAMETER Button
     #>
 
+    # The Closing handler (Initialize-BackgroundTasks) may keep the window open while a task runs
     $psform.Close()
-    Write-Host "Goodbye! :)" -ForegroundColor Red
 }
 function Invoke-MinButton {
     <#
@@ -265,8 +270,9 @@ foreach ($box in $checkbox){
     })
 }
 
-# Load all JSON configs automatically
-$sync = @{
+# Load all JSON configs automatically.
+# Synchronized because the background runspace reads the same object (see Start-BackgroundTask).
+$sync = [hashtable]::Synchronized(@{
     configs = @{
         tweaks = $tweaks
         preset = $preset
@@ -274,7 +280,18 @@ $sync = @{
         configuration = $configuration
         applications = $applications
     }
-}
+})
+
+# Headless (-Config) mode is switched on in closure.ps1
+$script:HeadlessMode = $false
+
+# Background task state, used by the *BackgroundTask* helpers in functions/private/helper
+$script:BackgroundTaskPool = $null
+$script:BackgroundTaskPoolOpening = $null
+$script:BackgroundTaskTimer = $null
+$script:BackgroundTask = $null
+$script:BackgroundTaskTickActive = $false
+$script:TaskPanelHideAt = $null
 
 function Invoke-ToggleButtons {
     Param ([string]$ToggleButton, [bool]$isChecked)
@@ -289,78 +306,90 @@ function Invoke-ToggleButtons {
         default {
             $toggleName = $ToggleButton -replace '^wpf_', ''
             $toggleEntry = $null
-            
 
             if ($sync.configs.tweaks.PSObject.Properties.Name -contains $toggleName) {
                 $toggleEntry = $sync.configs.tweaks.$toggleName
             }
-                
 
             if (-not $toggleEntry) {
                 Write-Warning "No toggle matched for '$toggleName'"
                 return
             }
 
-            $EnableMessage = $toggleEntry.EnableMessage
-            $DisableMessage = $toggleEntry.DisableMessage
-            $action = if ($isChecked) { "$EnableMessage" } else { "$DisableMessage" }
+            $messageName = if ($isChecked) { "EnableMessage" } else { "DisableMessage" }
+            $action = if ($toggleEntry.PSObject.Properties.Name -contains $messageName) { "$($toggleEntry.$messageName)" } else { "$($toggleEntry.Content)" }
 
-            Write-Host "$action" -ForegroundColor Green
-            
-            foreach ($regEntry in $toggleEntry.registry) {
-                $value = if ($isChecked) { $regEntry.Value } else { $regEntry.OriginalValue }
-                try { Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $value } catch {
-                    Write-Warning "Failed to set registry value at $($regEntry.Path)\$($regEntry.Name): $_"
-                }
-            }
+            # Registry, scripts, services and firewall changes run in the background runspace
+            $started = Start-BackgroundTask -Name $action -ArgumentList @{ ToggleName = $toggleName; IsChecked = $isChecked; Action = $action } -ScriptBlock {
+                param($ToggleName, $IsChecked, $Action)
 
-            $scriptType = if ($isChecked) { "InvokeScript" } else { "UndoScript" }
-            if ($toggleEntry.PSObject.Properties.Name -contains $scriptType) {
-                foreach ($script in $toggleEntry.$scriptType) {
-                    try {
-                        Write-Host "Running $scriptType for '$toggleName'" -ForegroundColor Cyan
-                        # Invoke-Expression $script
-                        Invoke-Scripts -Name $toggleEntry.Content -Script $script
-                    } catch {
-                        Write-Warning "Failed to run $scriptType for '$toggleName': $_"
+                $toggleEntry = $sync.configs.tweaks.$toggleName
+
+                Write-Host "$action" -ForegroundColor Green
+
+                foreach ($regEntry in $toggleEntry.registry) {
+                    $value = if ($isChecked) { $regEntry.Value } else { $regEntry.OriginalValue }
+                    try { Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $value } catch {
+                        Write-Warning "Failed to set registry value at $($regEntry.Path)\$($regEntry.Name): $_"
                     }
                 }
-            }
 
-            if ($toggleEntry.PSObject.Properties.Name -contains 'service') {
-                foreach ($svc in $toggleEntry.service) {
-                    try {
-                        $service = Get-Service -Name $svc.Name -ErrorAction Stop
-                        $desiredType = if ($isChecked) { $svc.StartupType } else { $svc.OriginalType }
-
-                        Write-Host "Setting service $($svc.Name) startup type to $desiredType" -ForegroundColor Yellow
-                        Set-WinService -Name $svc.Name -StartupType $desiredType
-                    }
-                    catch {
-                        Write-Warning "Service $($svc.Name) not found or could not be modified: $_"
-                    }
-                }
-            }
-
-            if ($toggleEntry.PSObject.Properties.Name -contains 'firewall') {
-                foreach ($fw in $toggleEntry.firewall) {
-                    try {
-                        $desiredAction = if ($isChecked) { $fw.Action } else { 
-                            if ($fw.Action -eq "Disable") { "Enable" } else { "Disable" }
+                $scriptType = if ($isChecked) { "InvokeScript" } else { "UndoScript" }
+                if ($toggleEntry.PSObject.Properties.Name -contains $scriptType) {
+                    foreach ($script in $toggleEntry.$scriptType) {
+                        try {
+                            Write-Host "Running $scriptType for '$toggleName'" -ForegroundColor Cyan
+                            # Invoke-Expression $script
+                            Invoke-Scripts -Name $toggleEntry.Content -Script $script
+                        } catch {
+                            Write-Warning "Failed to run $scriptType for '$toggleName': $_"
                         }
-                        Write-Host "Setting firewall group '$($fw.Group)' on profile '$($fw.Profile)' to $desiredAction" -ForegroundColor Cyan
-                        Set-FirewallRule -Group $fw.Group -Profile $fw.Profile -Action $desiredAction
                     }
-                    catch {
-                        Write-Warning "Failed to modify firewall rule group '$($fw.Group)': $_"
+                }
+
+                if ($toggleEntry.PSObject.Properties.Name -contains 'service') {
+                    foreach ($svc in $toggleEntry.service) {
+                        try {
+                            $service = Get-Service -Name $svc.Name -ErrorAction Stop
+                            $desiredType = if ($isChecked) { $svc.StartupType } else { $svc.OriginalType }
+
+                            Write-Host "Setting service $($svc.Name) startup type to $desiredType" -ForegroundColor Yellow
+                            Set-WinService -Name $svc.Name -StartupType $desiredType
+                        }
+                        catch {
+                            Write-Warning "Service $($svc.Name) not found or could not be modified: $_"
+                        }
+                    }
+                }
+
+                if ($toggleEntry.PSObject.Properties.Name -contains 'firewall') {
+                    foreach ($fw in $toggleEntry.firewall) {
+                        try {
+                            $desiredAction = if ($isChecked) { $fw.Action } else { 
+                                if ($fw.Action -eq "Disable") { "Enable" } else { "Disable" }
+                            }
+                            Write-Host "Setting firewall group '$($fw.Group)' on profile '$($fw.Profile)' to $desiredAction" -ForegroundColor Cyan
+                            Set-FirewallRule -Group $fw.Group -Profile $fw.Profile -Action $desiredAction
+                        }
+                        catch {
+                            Write-Warning "Failed to modify firewall rule group '$($fw.Group)': $_"
+                        }
                     }
                 }
             }
 
+            if (-not $started) {
+                # Another task is still running: flip the toggle back so it keeps matching the system
+                $toggle = Get-Variable -Name $ToggleButton -ValueOnly -ErrorAction Ignore
+                if ($toggle) { $toggle.IsChecked = -not $isChecked }
+            }
         }
     }
 }
 
+# Handlers that only change the system are wrapped in Start-BackgroundTask here.
+# Handlers that read controls (install, debloat, optimization, features, ...) read them first and
+# then start their own background task, see e.g. Invoke-installButton.
 $script:ButtonActions = @{
     'wpf_CloseButton'      = { Invoke-CloseButton }
     'wpf_MinButton'        = { Invoke-MinButton }
@@ -379,12 +408,22 @@ $script:ButtonActions = @{
     'wpf_GetInstalledTweaks' = { Invoke-GetInstalledTweaks }
     'wpf_ImportButton' = { Invoke-ImportConfig }
     'wpf_ExportButton' = { Invoke-ExportConfig }
-    'wpf_ApplyDNS' = { Invoke-ApplyDNS -Provider $wpf_ddlDNS.SelectedItem.Content }
-    'wpf_Updatesdefault'   = { Invoke-UpdatesDefault }
-    'wpf_PauseUpdate'      = { Invoke-PauseUpdate }
-    'wpf_FixesUpdate'      = { Invoke-FixesUpdate }
-    'wpf_Updatesdisable'   = { Invoke-UpdatesDisable }
-    'wpf_Updatessecurity'  = { Invoke-UpdatesSecurity }
+    'wpf_ApplyDNS' = {
+        if (-not $wpf_ddlDNS.SelectedItem) {
+            Write-Warning "Select a DNS provider first."
+            return
+        }
+        $provider = [string]$wpf_ddlDNS.SelectedItem.Content
+        Start-BackgroundTask -Name "Apply DNS: $provider" -ArgumentList @{ Provider = $provider } -ScriptBlock {
+            param($Provider)
+            Invoke-ApplyDNS -Provider $Provider
+        }
+    }
+    'wpf_Updatesdefault'   = { Start-BackgroundTask -Name "Set updates to default" -ScriptBlock { Invoke-UpdatesDefault } }
+    'wpf_PauseUpdate'      = { Start-BackgroundTask -Name "Pause Windows Update" -ScriptBlock { Invoke-PauseUpdate } }
+    'wpf_FixesUpdate'      = { Start-BackgroundTask -Name "Reset Windows Update" -ScriptBlock { Invoke-FixesUpdate } }
+    'wpf_Updatesdisable'   = { Start-BackgroundTask -Name "Disable Windows Update" -ScriptBlock { Invoke-UpdatesDisable } }
+    'wpf_Updatessecurity'  = { Start-BackgroundTask -Name "Set security updates only" -ScriptBlock { Invoke-UpdatesSecurity } }
     'wpf_PanelControl'     = { Invoke-Configs -Panel $button }
     'wpf_PanelPnF'         = { Invoke-Configs -Panel $button }
     'wpf_PanelNetwork'     = { Invoke-Configs -Panel $button }
@@ -405,31 +444,32 @@ $script:ButtonActions = @{
     'wpf_PanelSysInfo'     = { Invoke-Configs -Panel $button }
     'wpf_PanelDiskManagement' = { Invoke-Configs -Panel $button }
     'wpf_PanelComputer'    = { Invoke-Configs -Panel $button }
-    'wpf_PanelAutologin'   = { Invoke-PanelAutologin }
+    'wpf_PanelAutologin'   = { Start-BackgroundTask -Name "Autologon" -ScriptBlock { Invoke-PanelAutologin } }
     'wpf_PanelRegion'      = { Invoke-Configs -Panel $button }
     'wpf_DblInstall'       = { Invoke-installButton }
     'wpf_DblGetInstalled'  = { Invoke-getInstallButton }
     'wpf_DblUninstall'     = { Invoke-UninstallButton }
     'wpf_DblUpgrade'       = { Invoke-UpgradeButton }
     'wpf_DblClearPrograms' = { Invoke-ClearProgramsButton }
-    'wpf_DblChocoInstall'  = { Invoke-ChocoInstall }
-    'wpf_DblChocoUpgrade'  = { Invoke-ChocoUpgrade }
-    'wpf_DblChocoUninstall' = { Invoke-ChocoUninstall }
-    'wpf_DblWingetFix'     = { Invoke-FixesWinget }
-    'wpf_DblMsStoreFix'    = { Invoke-MsStoreFix }
+    'wpf_DblChocoInstall'  = { Start-BackgroundTask -Name "Install Chocolatey" -ScriptBlock { Invoke-ChocoInstall } }
+    'wpf_DblChocoUpgrade'  = { Start-BackgroundTask -Name "Upgrade Chocolatey" -ScriptBlock { Invoke-ChocoUpgrade } }
+    'wpf_DblChocoUninstall' = { Start-BackgroundTask -Name "Uninstall Chocolatey" -ScriptBlock { Invoke-ChocoUninstall } }
+    'wpf_DblWingetFix'     = { Start-BackgroundTask -Name "Install winget" -ScriptBlock { Invoke-FixesWinget } }
+    'wpf_DblMsStoreFix'    = { Start-BackgroundTask -Name "Repair Microsoft Store" -ScriptBlock { Invoke-MsStoreFix } }
     'wpf_ShortcutApp'      = {
         $iconType = "Light"
         if ($wpf_ShortcutAppDarkIcon.IsChecked -eq $true) { $iconType = "Dark" }
         Invoke-ShortcutApp -ShortcutToAdd "Win11Deb" -IconType $iconType
     }
-    'wpf_FixesNetwork'     = { Invoke-FixesNetwork }
-    'wpf_FixesSound'       = { Invoke-FixesSound }
+    'wpf_FixesNetwork'     = { Start-BackgroundTask -Name "Reset network" -ScriptBlock { Invoke-FixesNetwork } }
+    'wpf_FixesSound'       = { Start-BackgroundTask -Name "Restart audio service" -ScriptBlock { Invoke-FixesSound } }
     'wpf_RegistryBackup'   = { Invoke-RegistryBackup }
-    'wpf_VsCodeMenu'       = { Invoke-VsCodeMenu }
-    'wpf_VsCodeMenuRemove' = { Invoke-VsCodeMenuRemove }
+    'wpf_VsCodeMenu'       = { Start-BackgroundTask -Name "Add VS Code context menu" -ScriptBlock { Invoke-VsCodeMenu } }
+    'wpf_VsCodeMenuRemove' = { Start-BackgroundTask -Name "Remove VS Code context menu" -ScriptBlock { Invoke-VsCodeMenuRemove } }
     'wpf_WingetConfig'     = { Set-WingetConfig }
     'wpf_FixesADB'         = { Invoke-FixADB }
     'wpf_ActivateWindows'  = { Invoke-ActivateWindows }
+    'wpf_TaskCancelButton' = { Stop-BackgroundTask }
 }
 
 function Invoke-Button {

@@ -5,6 +5,10 @@ function Invoke-ShortcutApp {
     .SYNOPSIS
         Creates a shortcut and prompts for a save location
 
+    .DESCRIPTION
+        The save dialog is shown on the UI thread; the icon download and the shortcut creation run
+        in the background runspace.
+
     .PARAMETER ShortcutToAdd
         The name of the shortcut to add
 
@@ -18,8 +22,9 @@ function Invoke-ShortcutApp {
         [string]$IconType = "Light"
     )
 
-        $iconPath = $null
-        Switch ($ShortcutToAdd) {
+    $downloadUrl = $null
+    $destinationPath = $null
+    Switch ($ShortcutToAdd) {
         "Win11Deb" {
             $SourceExe = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
             $IRM = 'irm https://vukilis.com/win11deb | iex'
@@ -30,23 +35,13 @@ function Invoke-ShortcutApp {
             switch ($IconType) {
                 "Dark" {
                     $downloadUrl = "https://raw.githubusercontent.com/vukilis/Windows11-Optimizer-Debloater/$branch/icon.ico"
-                    $destinationPath = "$env:SystempRoot\win11deb-dark.ico"
+                    $destinationPath = "$env:SystemRoot\win11deb-dark.ico"
                 }
                 "Light" {
                     $downloadUrl = "https://raw.githubusercontent.com/vukilis/Windows11-Optimizer-Debloater/$branch/icon-light.ico"
-                    $destinationPath = "$env:SystempRoot\win11deb-light.ico"
+                    $destinationPath = "$env:SystemRoot\win11deb-light.ico"
                 }
             }
-
-            # Check if the file already exists
-            if (-not (Test-Path -Path $destinationPath)) {
-                # File does not exist, download it
-                Invoke-WebRequest -Uri $downloadUrl -OutFile $destinationPath
-                Write-Host "File downloaded to: $destinationPath" -ForegroundColor Green
-            } else {
-                Write-Host "File already exists at: $destinationPath" -ForegroundColor Magenta
-            }
-            $iconPath = $destinationPath
         }
     }
 
@@ -57,24 +52,50 @@ function Invoke-ShortcutApp {
     $DialogResult = $FileBrowser.ShowDialog()
 
     if ($DialogResult -eq [System.Windows.Forms.DialogResult]::OK) {
-        $WshShell = New-Object -comObject WScript.Shell
-        $Shortcut = $WshShell.CreateShortcut($FileBrowser.FileName)
-        $Shortcut.TargetPath = $SourceExe
-        $Shortcut.Arguments = $ArgumentsToSourceExe
-        if ($null -ne $iconPath) {
-            $shortcut.IconLocation = $iconPath
+        $shortcutArguments = @{
+            ShortcutToAdd        = "$ShortcutToAdd"
+            ShortcutPath         = $FileBrowser.FileName
+            SourceExe            = $SourceExe
+            ArgumentsToSourceExe = $ArgumentsToSourceExe
+            DownloadUrl          = $downloadUrl
+            IconPath             = $destinationPath
         }
-        $Shortcut.Save()
 
-        $bytes = [System.IO.File]::ReadAllBytes($($FileBrowser.FileName))
-        $bytes[0x15] = $bytes[0x15] -bor 0x20 #set byte 21 (0x15) bit 6 (0x20) ON
-        [System.IO.File]::WriteAllBytes("$($FileBrowser.FileName)", $bytes)
+        Start-BackgroundTask -Name "Create shortcut" -ArgumentList $shortcutArguments -ScriptBlock {
+            param($ShortcutToAdd, $ShortcutPath, $SourceExe, $ArgumentsToSourceExe, $DownloadUrl, $IconPath)
 
-        Art -artN "
-Shortcut for $ShortcutToAdd has been saved to $($FileBrowser.FileName)
+            if ($null -ne $IconPath) {
+                # Check if the file already exists
+                if (-not (Test-Path -Path $IconPath)) {
+                    # File does not exist, download it
+                    Write-TaskProgress "Downloading the icon"
+                    Invoke-WebRequest -Uri $DownloadUrl -OutFile $IconPath -UseBasicParsing
+                    Write-Host "File downloaded to: $IconPath" -ForegroundColor Green
+                } else {
+                    Write-Host "File already exists at: $IconPath" -ForegroundColor Magenta
+                }
+            }
+
+            Write-TaskProgress "Saving the shortcut"
+            $WshShell = New-Object -comObject WScript.Shell
+            $Shortcut = $WshShell.CreateShortcut($ShortcutPath)
+            $Shortcut.TargetPath = $SourceExe
+            $Shortcut.Arguments = $ArgumentsToSourceExe
+            if ($null -ne $IconPath) {
+                $shortcut.IconLocation = $IconPath
+            }
+            $Shortcut.Save()
+
+            $bytes = [System.IO.File]::ReadAllBytes($ShortcutPath)
+            $bytes[0x15] = $bytes[0x15] -bor 0x20 #set byte 21 (0x15) bit 6 (0x20) ON
+            [System.IO.File]::WriteAllBytes($ShortcutPath, $bytes)
+
+            Art -artN "
+Shortcut for $ShortcutToAdd has been saved to $ShortcutPath
 " -ch DarkGreen
 
-    Invoke-MessageBox -msg "shortcut"
+            Invoke-MessageBox -msg "shortcut"
+        }
     }else {
         Art -artN "
 ======================================

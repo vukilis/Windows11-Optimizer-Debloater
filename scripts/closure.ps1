@@ -254,12 +254,19 @@ $wpf_PkgMgrChoco.Add_Checked({
     }
 })
 
+# Background runspace for slow tasks, status bar timer and the closing guard
+Initialize-BackgroundTasks
+
 # Check if the window is already opened or not
 if ($psform.IsVisible -eq $false -or $psform.IsLoaded -eq $false) {
     $psform.ShowDialog() | Out-Null
 } else {
     Write-Host "The window is already open and cannot be shown again."
 }
+
+# The window is closed: stop a task that may still run and release the runspace
+Close-BackgroundTasks
+Write-Host "Goodbye! :)" -ForegroundColor Red
 
 Stop-Transcript
 
