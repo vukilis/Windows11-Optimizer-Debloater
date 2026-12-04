@@ -40,6 +40,9 @@ $psform.Add_Loaded({
     Invoke-SetDynamicToolTip
 })
 
+# Fit the window to the user's screen and scale the content down on small screens
+Initialize-WindowSize
+
 # Dynamically populate INSTALL tab app checkboxes from $programs
 $script:DynamicAppCheckBoxes = @{}
 $script:DynamicAppChocoSupport = @{}
