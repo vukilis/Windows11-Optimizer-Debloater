@@ -39,6 +39,12 @@ $psform.Add_Loaded({
     Invoke-SetDynamicToolTip
 })
 
+# Follow the Windows app mode (dark or light): palette, logos, and changes while the window is open
+Initialize-AppTheme
+
+# The Text size slider in the title bar scales every text size in the window
+Initialize-FontScale
+
 # Fit the window to the user's screen and scale the content down on very small screens
 Initialize-WindowSize
 

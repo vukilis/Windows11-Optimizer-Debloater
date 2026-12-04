@@ -83,12 +83,23 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
   - When the task ends, `Complete-BackgroundTask` reports the outcome, runs `OnComplete` on the UI thread, and shows the dialogs the task requested.
   - In headless mode (`-Config`), and when called from inside a task, `Start-BackgroundTask` runs the script block inline.
 - **`$branch`** (top of `scripts/main.ps1`) selects which GitHub branch the XAML, logo and icons are downloaded from. It is `"dev"` on `dev` and `"main"` on `main`. Two places hardcode the branch instead: `Invoke-ShortcutApp.ps1` and the cursor tweak scripts in `tweaks.json` (`raw/dev/cursor.zip`).
+- **Theme:** the window follows the Windows app mode (`AppsUseLightTheme` under `HKCU:\...\Themes\Personalize`).
+  - `MainWindow.xaml` holds both palettes: the top-level brushes are the dark palette and the default look, and the `LightPalette` dictionary holds the light brushes under the same keys.
+  - `Initialize-AppTheme` (called from `closure.ps1`) applies the current mode and checks it every 2 seconds, so the window also follows a change made while it is open, including through the `ToggleDarkMode` toggle.
+  - `Set-AppTheme` swaps the brushes and the logos: `logo-light.png` (gold) in dark mode, `logo.png` (blue) in light mode.
+- **Text size:** the `FontSizeButton` in the title bar opens the `FontSizePopup` flyout, whose slider sets the text size from 80 to 150 %.
+  - `MainWindow.xaml` keeps every text size in a `sys:Double` token (`FontSizeCaption`, `FontSizeBody`, ..., `LineHeightBody`).
+  - `Set-FontScale` sets every resource whose name starts with `FontSize` or `LineHeight` to its design value times the scale. `Initialize-FontScale` (called from `closure.ps1`) connects the slider, the percent label and the Reset button.
+  - The flyout's own text has fixed sizes, so the slider does not move under the mouse while the window resizes its text.
 - **Log:** `$env:TEMP\win11deb.log` (transcript).
 
 ## Coding rules and gotchas
 
 - **Stay compatible with PowerShell 5.1.** It is a supported runtime (`closure.ps1` branches on 5.1 vs 7.1+), even though CONTRIBUTING says 7.0+. Do not use the ternary operator, `??`, `&&`/`||` pipeline chains, or `` `e `` escapes. The exception is code that runs only on 7, like `Get-Author7`.
 - **StrictMode Latest is on:** reading a missing property throws an error. Guard optional JSON fields the way the codebase already does: `$obj.PSObject.Properties.Name -contains 'field'`.
+  - Reading a variable that was never set is an error too. Because of `SilentlyContinue` (next rule), the error is hidden and the whole statement is skipped: an `if (-not $script:X)` on an unset `$script:X` never runs its body.
+  - Give `$script:` state a starting value in `main.ps1`, next to the background task and theme state.
+  - A test script without `Set-StrictMode -Version Latest` and `$ErrorActionPreference = 'SilentlyContinue'` does not catch this.
 - **Errors are hidden by default:** `main.ps1` sets `$ErrorActionPreference = 'SilentlyContinue'` globally. If you need a `catch` to fire, pass `-ErrorAction Stop`. Never write an empty `catch {}`. At minimum, use `Write-Warning`.
 - **Threads:** only the UI thread may touch `$psform`, `$wpf_*`, `$script:DynamicAppCheckBoxes` or `$global:FeatureControls`. Code inside a `Start-BackgroundTask` script block must not read or set controls.
   - Read the controls first, and pass plain data in `-ArgumentList`. Caller variables are not visible in the script block.
@@ -100,6 +111,8 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
 - **No `try` around a whole task body:** with `SilentlyContinue` and StrictMode, a failing statement is skipped and the handler carries on. Inside a `try`, even `try/finally`, the first error aborts the whole block instead. Keep `try/catch` around single operations, as the existing code does.
 - **Running tweak code:** run JSON script strings through `Invoke-Scripts` (which builds a `[scriptblock]::Create`), not through `Invoke-Expression`.
 - **`Start-Sleep` is overridden:** `functions/private/helper/Start-Sleep.ps1` replaces the built-in with a progress-bar version that only accepts positional seconds. `Start-Sleep -Milliseconds` does not work in the compiled script. Use `[System.Threading.Thread]::Sleep()` instead.
+- **Colours:** in `MainWindow.xaml`, use a brush token with `{DynamicResource XBrush}`. Do not use a hex value or `StaticResource`, because the element would then keep its dark colour in light mode. A new token needs an entry in both palettes (the top-level brushes and `LightPalette`). In code, use `$element.SetResourceReference(<property>, "XBrush")` (see `Set-TaskStatusPanel`). The red hover of the Close button is the only hardcoded colour, because Windows uses that red in both modes.
+- **Text sizes:** in `MainWindow.xaml`, give text a size with `{DynamicResource FontSize...}`, never a number, or it keeps its size when the Text size slider moves. The Text size flyout is the only exception. A new token only needs a `sys:Double` entry whose name starts with `FontSize` or `LineHeight`.
 - **Registry helpers:** use `Set-RegistryValue` for registry writes. Use `<RemoveEntry>` as the value to delete a registry value. Use `Set-WinService`, `Set-ScheduledTaskState` and `Set-FirewallRule` for the other kinds of change. Do not rename `Set-ScheduledTaskState` back to `Set-ScheduledTask`, because that name collides with the built-in ScheduledTasks module cmdlet.
 - **Public functions** carry comment-based help (`.SYNOPSIS`, and `.PARAMETER`/`.EXAMPLE` where useful). Generally there is one function per file, and the file is named after the function.
 - **Odd names to preserve:** several names look like typos but other code depends on them. Do not "fix" them unless you change every reference:
@@ -174,5 +187,5 @@ After any of these recipes, compile, run the smoke test, and run the Pester test
 
 - `dev` is where work happens. `main` is stable. `vukilis.com/win11dev` serves `dev` and `vukilis.com/win11deb` serves `main`. Pull requests target `dev`.
 - When you merge `dev` into `main`, set `$branch = "main"` in `scripts/main.ps1`, then recompile. On `dev`, keep `$branch = "dev"`. Do not change `$branch` as a side effect of other work.
-- **Version bump:** update both places in `scripts/start.ps1` (the `.NOTES` `Version` line and `$ScriptVersion = "X.Y - YYYY-MM-DD"`), add a new section to `CHANGELOG.md` ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format), and recompile.
+- **Version bump:** update both places in `scripts/start.ps1` (the `.NOTES` `Version` line and `$ScriptVersion = "X.Y - YYYY-MM-DD"`), add a new section to `CHANGELOG.md` ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format; a release from `dev` gets `[DEV]` after the date, as in `## [5.2] - 2026-12-04 [DEV]`), and recompile.
 - Commit messages use Conventional Commits: `feat(ui): ...`, `fix(config): ...`, `refactor(...)`, `chore: ...`, `docs: ...`.

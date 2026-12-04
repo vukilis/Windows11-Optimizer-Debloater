@@ -4,11 +4,36 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+Versions marked `[DEV]` are development releases from the `dev` branch (`vukilis.com/win11dev`).
+
 ## [Known Issues]
 
 - **display performance tweak** - shows incorrect settings, but visually it's correct, after restart computer it shows how need to be.
 
-## [5.1] - 2026-12-04
+## [5.2] - 2026-12-04 [DEV]
+
+### Added
+
+- The window follows the Windows app mode (Settings > Personalization > Colors > Choose your app mode).
+  - Light mode has a white and blue palette with dark navy text, and shows the blue logo (`logo.png`). The green of the logo highlights the selected page, switches that are on, bullets, badges and the progress bar. Buttons, checkboxes and links stay blue.
+  - Dark mode keeps the dark palette and the gold logo (`logo-light.png`).
+  - The theme also changes while the window is open, including when you flip the Dark Theme toggle in the title bar. When the mode changes outside the app, the toggle updates to match.
+- New theme helpers in `functions/private/helper/`:
+  - `Get-WindowsAppTheme` reads the app mode.
+  - `Set-AppTheme` swaps the palette and the logos.
+  - `Initialize-AppTheme`, called from `closure.ps1`, applies the mode and checks for changes every 2 seconds.
+- Text size: a new button in the title bar, before the Dark Theme toggle, opens a slider that makes all the text in the window larger or smaller, from 80 to 150 % in steps of 5 %. The text changes while the slider moves, and the flyout shows the size in percent. Reset returns to 100 %.
+  - `Set-FontScale` scales the text size tokens, and `Initialize-FontScale`, called from `closure.ps1`, connects the slider.
+  - Sliders have a Windows 11 style.
+
+### Changed
+
+- `MainWindow.xaml` refers to every colour through a brush token with `DynamicResource`. The colours that templates used to hardcode are tokens now: tooltips, combo box popups, checkboxes, switches, scroll bars, the About page and the status bar. The light palette is the `LightPalette` dictionary.
+- The status bar text colour follows the theme.
+- `MainWindow.xaml` refers to every text size through a token with `DynamicResource` (`FontSizeCaption`, `FontSizeBody`, `FontSizeBodyLarge`, `FontSizeSubtitle`, `FontSizeTitle`, `FontSizeDisplay` and `LineHeightBody`), instead of fixed numbers.
+- The On/Off label of the switches grows with the text instead of cutting it off.
+
+## [5.1] - 2026-12-04 [DEV]
 
 ### Added
 
@@ -36,7 +61,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Clicking the package manager (winget/Chocolatey) or shortcut icon (dark/light) radio buttons no longer shows a blank page. Only the sidebar page buttons switch tabs now.
 - Category headers on the INSTALL tab expand and collapse again. Dragging the window swallowed the mouse release.
 
-## [5.0] - 2026-12-03
+## [5.0] - 2026-12-03 [DEV]
 
 ### Added
 

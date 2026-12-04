@@ -56,9 +56,7 @@ $xaml.SelectNodes("//*[@Name]") | ForEach-Object {
 }
 
 $wpf_AppVersion.Content = "Version: $ScriptVersion"
-$wpf_Icon.Source = "https://raw.githubusercontent.com/vukilis/Windows11-Optimizer-Debloater/$branch/logo-light.png"
-$wpf_LogoAbout.Source = "https://raw.githubusercontent.com/vukilis/Windows11-Optimizer-Debloater/$branch/logo-light.png"
-$wpf_SidebarLogo.Source = "https://raw.githubusercontent.com/vukilis/Windows11-Optimizer-Debloater/$branch/logo-light.png"
+# The logos (Icon, SidebarLogo, LogoAbout) follow the Windows theme: see Set-AppTheme
 
 function Invoke-CloseButton {
     <#
@@ -304,11 +302,23 @@ $script:BackgroundTask = $null
 $script:BackgroundTaskTickActive = $false
 $script:TaskPanelHideAt = $null
 
+# Theme state, used by Set-AppTheme and Initialize-AppTheme in functions/private/helper.
+# Set here because StrictMode makes reading an unset variable an error, which SilentlyContinue then hides.
+$script:AppTheme = "Dark"          # MainWindow.xaml opens with the dark palette
+$script:DarkPalette = $null        # the dark brushes, kept by the first Set-AppTheme call
+$script:ThemeLogos = @{}           # one logo image per theme, downloaded once
+$script:AppThemeTimer = $null
+
+# Text size state, used by Set-FontScale and Initialize-FontScale in functions/private/helper
+$script:FontScale = 1.0            # 1 = the design sizes in MainWindow.xaml (100 %)
+$script:BaseFontSizes = $null      # the design value of each text size token, kept by the first Set-FontScale call
+
 function Invoke-ToggleButtons {
     Param ([string]$ToggleButton, [bool]$isChecked)
 
     switch -Wildcard ($ToggleButton) {
         "wpf_AboutButton"    { Invoke-AboutButton }
+        "wpf_FontSizeButton" { }   # opens FontSizePopup through its IsOpen binding (Initialize-FontScale)
         "wpf_SettingsButton" { Invoke-SettingsButton }
         "wpf_megaPresetButton" { Invoke-ToggleMegaPreset }
         "wpf_fastPresetButton" {Invoke-ToggleFastPreset}
@@ -481,6 +491,7 @@ $script:ButtonActions = @{
     'wpf_FixesADB'         = { Invoke-FixADB }
     'wpf_ActivateWindows'  = { Invoke-ActivateWindows }
     'wpf_TaskCancelButton' = { Stop-BackgroundTask }
+    'wpf_FontSizeReset'    = { $wpf_FontSizeSlider.Value = 100 }   # the slider's ValueChanged applies it (Initialize-FontScale)
 }
 
 function Invoke-Button {

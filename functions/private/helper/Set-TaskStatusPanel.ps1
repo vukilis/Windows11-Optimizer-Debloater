@@ -36,18 +36,25 @@ function Set-TaskStatusPanel {
         return
     }
 
+    # Theme brushes from MainWindow.xaml, and the dark colour for a MainWindow.xaml that lacks the brush
     $colors = @{
-        Running    = "#C8C8C8"
-        Cancelling = "#F4AB51"
-        Completed  = "#6CCB5F"
-        Warning    = "#FCE100"
-        Failed     = "#FF99A4"
+        Running    = @("TextSecondaryBrush", "#C8C8C8")
+        Cancelling = @("AccentBrush", "#F4AB51")
+        Completed  = @("SuccessBrush", "#6CCB5F")
+        Warning    = @("WarningBrush", "#FCE100")
+        Failed     = @("CriticalTextBrush", "#FF99A4")
     }
+    $brushKey = $colors[$Mode][0]
 
     $panel.Visibility = [System.Windows.Visibility]::Visible
     $statusText.Text = $Text
     $statusText.ToolTip = $Text
-    $statusText.Foreground = $colors[$Mode]
+    if ($statusText.TryFindResource($brushKey)) {
+        # A resource reference keeps following the theme when Windows switches between dark and light
+        $statusText.SetResourceReference([System.Windows.Controls.TextBlock]::ForegroundProperty, $brushKey)
+    } else {
+        $statusText.Foreground = $colors[$Mode][1]
+    }
 
     $isActive = ($Mode -eq "Running" -or $Mode -eq "Cancelling")
     if ($isActive -or $Mode -eq "Completed") {
