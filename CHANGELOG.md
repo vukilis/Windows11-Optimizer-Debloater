@@ -8,6 +8,29 @@ Releases are named by their date, as `Release YYYY.MM.DD`. Releases up to 5.0 us
 
 Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis.com/win11dev`).
 
+## Release 2026.12.05
+
+### Added
+
+- Debloat: the list has the apps of Windows 11 26H2 (build 26300) that were missing: Bing Search (`Microsoft.BingSearch`), Copilot (`Microsoft.Copilot`), Photos, Calculator, Camera, Notepad, Paint, Windows Terminal, Widgets (`MicrosoftWindows.Client.WebExperience`) and Cross Device Experience Host (`MicrosoftWindows.CrossDevice`).
+
+### Changed
+
+- Debloat: the list now holds exactly the removable apps of Windows 11 26H2, sorted by package name (32 entries, 84 before). It leaves out what Windows or this tool needs: the Microsoft Store, App Installer (winget), Windows Security, Edge and the media codecs. Microsoft Teams is not in the list, because every debloat run already removes it.
+- Debloat: the "Select all apps" tooltip names the everyday apps it now selects (Calculator, Notepad, Paint, Photos, Camera, Snipping Tool, Terminal) and the ones that are never in the list.
+
+### Removed
+
+- Debloat: 61 entries for apps that no longer ship with Windows 11, plus the duplicate entries:
+  - Retired or no longer preinstalled Microsoft apps: Mail and Calendar, Maps, Movies & TV, Tips, People, Skype, Sway, OneNote for Windows 10, Office Lens, 3D Viewer, Print 3D, Mixed Reality Portal, Xbox Console Companion, Xbox Game Overlay, Dev Home, Whiteboard, Family Safety, Mobile Plans, Wallet, Messaging, the old MSN apps (Finance, Sports, Travel, Food & Drink, Health & Fitness, Translator), the old `Microsoft.News` package (Microsoft News is `Microsoft.BingNews`, which stays) and other Windows 10 apps.
+  - The Windows 10 sponsored third-party apps (Candy Crush, Netflix, Facebook, Twitter, Hulu, ...). Windows 11 only pins placeholders for promoted apps and installs nothing until you click one.
+  - `Microsoft.MinecraftUWP`, `Microsoft.GamingServices` and `Microsoft.Advertising.Xaml`, which are not part of Windows.
+  - `Microsoft.XboxGameCallableUI`, a system component that Windows does not let you remove.
+
+### Fixed
+
+- Debloat: the Xbox preset selected the Xbox app (`Microsoft.GamingApp`) for removal. It kept the retired Xbox Console Companion (`Microsoft.XboxApp`) instead. It now keeps the Xbox app.
+
 ## Release 2026.12.04 [DEV]
 
 ### Added

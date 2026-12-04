@@ -144,7 +144,12 @@ Add an entry `{id, category, content, winget, choco, description}` to `config/ap
 
 ### Add a debloat AppX entry
 
-Add `{id, name}` to `config/msAppxDebloat.json`. `name` is the AppX package name.
+Add `{id, name}` to `config/msAppxDebloat.json`. `name` is the AppX package name, and the checkbox shows it. `id` is the name without dots.
+
+- The list holds the removable apps that ship with the current Windows 11 release, sorted by `name`. Remove entries when Microsoft stops shipping the app.
+- Keep out what Windows or this tool needs: the Microsoft Store, App Installer (winget), Windows Security, Edge, the media codecs and system packages (`NonRemovable` in `Get-AppxPackage`). Microsoft Teams stays out too: `Invoke-UninstallTeams` removes it on every debloat run.
+- `Remove-WinDebloatAPPX` matches `*<name>*`, so pick a `name` that matches no other package.
+- The Xbox preset keeps the apps in `$xboxApps` (`Invoke-ToggleXboxPreset.ps1`). If you rename an Xbox entry, rename it there too.
 
 ### Add a Windows feature
 

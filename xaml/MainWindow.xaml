@@ -1709,7 +1709,7 @@
                                         <StackPanel Margin="16">
                                             <TextBlock Text="Actions" Style="{StaticResource CardTitle}" Margin="0,0,0,12"/>
                                             <Button Name="SelectDebloat" Content="Update removal list" Style="{StaticResource StackButtonStyle}" ToolTip="Build the removal list from the apps you ticked."/>
-                                            <Button Name="SelectDebloatAll" Content="Select all apps" Style="{StaticResource StackDangerButtonStyle}" ToolTip="USE WITH CAUTION!!!!! This will remove ALL Microsoft store apps other than the essentials to make winget work. Games installed by MS Store ARE INCLUDED!"/>
+                                            <Button Name="SelectDebloatAll" Content="Select all apps" Style="{StaticResource StackDangerButtonStyle}" ToolTip="USE WITH CAUTION! Selects every app in the list, including Calculator, Notepad, Paint, Photos, Camera, Snipping Tool and Terminal. The Microsoft Store, App Installer (winget), Windows Security and the media codecs are not in the list."/>
                                             <Button Name="UnselectDebloatAll" Content="Clear selection" Style="{StaticResource StackButtonStyle}"/>
                                             <Separator Margin="0,8,0,14"/>
                                             <Border Style="{StaticResource Badge}" HorizontalAlignment="Left" Margin="0,0,0,10">
