@@ -4,7 +4,7 @@
     Website        : https://vukilis.com
     GitHub         : https://github.com/vukilis
     Name:          : Windows11 Optimizer&Debloater
-    Version        : 5.0
+    Version        : 5.1
 #>
 
 #requires -Version 5.1
@@ -33,4 +33,4 @@ Add-Type -AssemblyName PresentationFramework
 
 Start-Transcript $ENV:TEMP\win11deb.log -Append
 
-$ScriptVersion = "5.0 - 2026-12-03"
+$ScriptVersion = "5.1 - 2026-12-04"

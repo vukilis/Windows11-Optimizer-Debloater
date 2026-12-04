@@ -8,6 +8,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **display performance tweak** - shows incorrect settings, but visually it's correct, after restart computer it shows how need to be.
 
+## [5.1] - 2026-12-04
+
+### Added
+
+- The window fits the screen it opens on. If the preferred size is larger than the work area (the screen minus the taskbar), the window shrinks to fit and is centered.
+- Responsive layout: on narrow windows the sidebar collapses to its icons, and the page names move to tooltips. The INSTALL tab and the classic tools on the CONFIG tab show as many columns as fit the width.
+- The sidebar shows the logo.
+- Clicking the dimmed area around the About page closes it.
+- New layout helpers in `functions/private/helper/`, both called from `closure.ps1` before the window opens:
+  - `Initialize-WindowSize` fits the window to the work area of its monitor, sets its minimum size, and scales the content down when the window is smaller than the minimum layout size.
+  - `Initialize-ResponsiveLayout` collapses the sidebar on narrow windows and sets the number of app and tool columns from the available width.
+- New contributor docs:
+  - `AGENTS.md` is the project guide for AI coding agents. It covers the build order, runtime architecture, coding rules and recipes for common changes.
+  - `CLAUDE.md` imports `AGENTS.md` for Claude Code and adds a few Claude Code specific rules.
+
+### Changed
+
+- The window has a Windows 11 style dark theme: a new colour palette and shared styles for cards, buttons, checkboxes and labels in `MainWindow.xaml`.
+- Checkboxes and labels created in code (apps, AppX packages, Windows features) take their look from these styles. Before, each one hardcoded its colour and font and was scaled up 1.5x. The styling parameters of `AddCustomCheckBox` and `AddCustomLabel` are now optional and override the style only when you pass them.
+- The minimum layout size is 1000x600. The content is scaled down only when the window is smaller than that, on very small screens, and never scaled up.
+- The About page fades in and out instead of sliding open.
+- The status bar uses colours that match the new theme.
+
+### Fixed
+
+- Clicking the package manager (winget/Chocolatey) or shortcut icon (dark/light) radio buttons no longer shows a blank page. Only the sidebar page buttons switch tabs now.
+- Category headers on the INSTALL tab expand and collapse again. Dragging the window swallowed the mouse release.
+
 ## [5.0] - 2026-12-03
 
 ### Added
