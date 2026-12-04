@@ -48,7 +48,7 @@ function Set-RegistryValue {
     } catch [System.Management.Automation.ItemNotFoundException] {
         Write-Warning $_.Exception.ErrorRecord
     } catch [System.UnauthorizedAccessException] {
-        Write-Warning $_.Exception.Message
+        Write-Warning "Access denied, could not change $Path\$Name."
     } catch {
         Write-Warning "Unable to set $Name due to unhandled exception"
         Write-Warning $_.Exception.StackTrace

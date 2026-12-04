@@ -1,8 +1,12 @@
 $ErrorActionPreference = 'SilentlyContinue'
 
-# Functions that exist before this script defines any (built-in and profile functions).
-# Initialize-BackgroundTasks copies every other function into the background runspace.
-$script:BaselineFunctionNames = @(Get-ChildItem -Path Function: | ForEach-Object { $_.Name })
+# Functions that exist before this script defines any, with their script blocks: built-in and profile
+# functions, and functions left over from an earlier run in the same console (`iwr ... | iex` defines
+# them in the global scope, so they outlive the run). Initialize-BackgroundTasks copies every function
+# this run defines into the background runspace: one that is not listed here, or that has a new script
+# block because this run defined it again.
+$script:BaselineFunctions = @{}
+Get-ChildItem -Path Function: | ForEach-Object { $script:BaselineFunctions[$_.Name] = $_.ScriptBlock }
 
 $xamlFile = $null
 $branch = "dev"

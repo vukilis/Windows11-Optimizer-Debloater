@@ -18,10 +18,13 @@ function Initialize-BackgroundTasks {
 
     $sessionState = [System.Management.Automation.Runspaces.InitialSessionState]::CreateDefault()
 
-    # Copy the functions defined by this script into the worker. Built-in and profile functions
-    # existed before main.ps1 ran ($script:BaselineFunctionNames) and are left out.
+    # Copy the functions defined by this script into the worker. A function that existed before
+    # main.ps1 ran ($script:BaselineFunctions) and still has the same script block is left out: a
+    # built-in or profile function, or a leftover of an earlier run that this run does not define.
+    # A function this run defined again has a new script block, so it is copied.
     foreach ($function in Get-ChildItem -Path Function:) {
-        if ($script:BaselineFunctionNames -contains $function.Name) { continue }
+        $baselineScriptBlock = $script:BaselineFunctions[$function.Name]
+        if ($null -ne $baselineScriptBlock -and [object]::ReferenceEquals($baselineScriptBlock, $function.ScriptBlock)) { continue }
         $entry = [System.Management.Automation.Runspaces.SessionStateFunctionEntry]::new($function.Name, $function.ScriptBlock.ToString())
         $sessionState.Commands.Add($entry)
     }

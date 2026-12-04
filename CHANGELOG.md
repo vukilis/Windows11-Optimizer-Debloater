@@ -4,13 +4,9 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-Releases are named by their date, as `Release - YYYY.MM.DD`. Releases up to 5.0 used version numbers.
+Releases are named by their date, as `Release YYYY.MM.DD`. Releases up to 5.0 used version numbers.
 
 Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis.com/win11dev`).
-
-## [Known Issues]
-
-- **display performance tweak** - shows incorrect settings, but visually it's correct, after restart computer it shows how need to be.
 
 ## Release 2026.12.04 [DEV]
 
@@ -48,11 +44,19 @@ Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis
 - The About page fades in and out instead of sliding open.
 - The status bar uses colours that match the theme, and its text colour follows the dark or light mode.
 - The On/Off label of the switches grows with the text instead of cutting it off.
+- "Set Display for Performance" also turns off "Show window contents while dragging", "Enable Peek" and "Animate controls and elements inside windows". The last one is the "Animation effects" switch in Settings > Accessibility > Visual effects, which also drives the animations of the Start menu and of apps. Before, the tweak kept these three on, so windows still moved with their contents while dragged and most Windows 11 animations stayed. The tweak now matches "Adjust for best performance" in Performance Options, except that smooth screen fonts and thumbnails stay on. Its description no longer promises to turn off transparency effects, which the "Personalization Settings" tweak does.
+- Undoing "Set Display for Performance" sets `UserPreferencesMask` to the Windows default (`9E 3E 07 80 12 00 00 00`, every visual effect on) instead of deleting it.
 
 ### Fixed
 
 - Clicking the package manager (winget/Chocolatey) or shortcut icon (dark/light) radio buttons no longer shows a blank page. Only the sidebar page buttons switch tabs now.
 - Category headers on the INSTALL tab expand and collapse again. Dragging the window swallowed the mouse release.
+- Background tasks failed with "The term 'Invoke-BackgroundTaskRunner' is not recognized" when the tool had already run in the same PowerShell console through `iwr ... | iex`. `iex` leaves the functions in the console, and the next run took them for built-in functions and did not copy them into the background runspace. `main.ps1` now records the script block of each function that already exists (`$script:BaselineFunctions`), and `Initialize-BackgroundTasks` copies every function this run defines, including the ones it defines again.
+- "Set Display for Performance": Performance Options (System Properties > Advanced > Performance) shows the new settings as soon as the tweak is applied or undone. Before, it kept showing the old settings until the next restart. The tweak only wrote the registry, which Windows reads at sign-in, while Performance Options shows the settings of the running session. The new `Update-VisualEffects` helper in `functions/private/optimization/` now also applies the visual effects to the running session with `SystemParametersInfo`.
+- "Set Display for Performance" no longer writes `TaskbarDa` (the Widgets button). Windows protects that value with the User Choice Protection Driver (UCPD), so the write always failed with "Attempted to perform an unauthorized operation", both when the tweak was applied and when it was undone.
+- When a tweak's registry changes are applied, the console shows `Registry:` before the tweak's message. Before, it showed `InvokeScript:`, so tweaks that also run scripts printed the same line twice.
+- When a registry write is denied, the warning names the value: `Access denied, could not change <path>\<name>.`
+- `compile.ps1` could build a `win11deb.ps1` with a missing file and still finish without an error. It appended each source file to `win11deb.ps1` separately, and when another program (an editor or a virus scanner) had the file open at that moment, the append failed. It now writes the build to a temporary file and copies it over `win11deb.ps1` once at the end, retrying for up to 5 seconds while the file is open. Any error ends the build with exit code 1 and leaves the previous `win11deb.ps1` in place.
 
 ## Release 2026.12.03 [DEV]
 

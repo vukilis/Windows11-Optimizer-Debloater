@@ -62,7 +62,7 @@ function Invoke-OptimizationButton {
 
             if ($tweak.PSObject.Properties.Name -contains 'registry' -and $tweak.registry) {
                 foreach ($msg in "DisableMessage","EnableMessage") {
-                    if ($tweak.PSObject.Properties.Name -contains $msg -and $tweak.$msg) { Write-Host "InvokeScript:" $tweak.$msg -ForegroundColor Green }
+                    if ($tweak.PSObject.Properties.Name -contains $msg -and $tweak.$msg) { Write-Host "Registry:" $tweak.$msg -ForegroundColor Green }
                 }
                 foreach ($regEntry in $tweak.registry) {
                     try {

@@ -17,7 +17,7 @@ Windows 11 Optimizer & Debloater: a PowerShell + WPF GUI tool, run as administra
 Run all commands from the repo root. `compile.ps1` and the tests use relative paths. Inside Git Bash, use forward slashes (`./compile.ps1`), because backslashes are stripped.
 
 ```powershell
-pwsh -NoProfile -File ./compile.ps1                         # build win11deb.ps1 (validates JSON first, exits 1 on invalid JSON)
+pwsh -NoProfile -File ./compile.ps1                         # build win11deb.ps1 (validates JSON first; on any error exits 1 and keeps the old file)
 pwsh -NoProfile -File ./win11deb.ps1 -SmokeTest             # validate embedded configs and exit, no GUI, no elevation
 pwsh -NoProfile -c "Invoke-Pester -Path ./tests/Core.Tests.ps1"   # Pester 5 (CONTRIBUTING's `-Script` is Pester 4 syntax)
 ```
@@ -78,7 +78,8 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
 - **Background tasks:** slow work runs in a background runspace so the window stays responsive. `Start-BackgroundTask -Name -ScriptBlock [-ArgumentList] [-OnComplete] [-State]` starts it. The helpers are the `*BackgroundTask*` and `*Task*` files in `functions/private/helper/`.
   - `closure.ps1` calls `Initialize-BackgroundTasks` before `ShowDialog()` and `Close-BackgroundTasks` after it.
   - The pool has one STA thread, so only one task runs at a time. Starting a second task shows a "still running" dialog and returns `$false`.
-  - The worker gets every function defined after `$script:BaselineFunctionNames` (top of `main.ps1`), plus `$sync`, `$programs`, `$appx`, `$branch` and `$ScriptVersion`. It does **not** get WPF controls.
+  - The worker gets every function this run defines, plus `$sync`, `$programs`, `$appx`, `$branch` and `$ScriptVersion`. It does **not** get WPF controls.
+  - `$script:BaselineFunctions` (top of `main.ps1`) holds the functions that existed before the run, with their script blocks. A function the run defines again gets a new script block, so it is still copied. This matters when an earlier `iwr ... | iex` run in the same console left its functions in the global scope.
   - A `DispatcherTimer` (`Update-BackgroundTaskStatus`) drives the status bar at the bottom of the window: `TaskStatusPanel`, `TaskStatusText`, `TaskProgressBar` and `TaskCancelButton` in the XAML.
   - When the task ends, `Complete-BackgroundTask` reports the outcome, runs `OnComplete` on the UI thread, and shows the dialogs the task requested.
   - In headless mode (`-Config`), and when called from inside a task, `Start-BackgroundTask` runs the script block inline.
@@ -114,6 +115,7 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
 - **Colours:** in `MainWindow.xaml`, use a brush token with `{DynamicResource XBrush}`. Do not use a hex value or `StaticResource`, because the element would then keep its dark colour in light mode. A new token needs an entry in both palettes (the top-level brushes and `LightPalette`). In code, use `$element.SetResourceReference(<property>, "XBrush")` (see `Set-TaskStatusPanel`). The red hover of the Close button is the only hardcoded colour, because Windows uses that red in both modes.
 - **Text sizes:** in `MainWindow.xaml`, give text a size with `{DynamicResource FontSize...}`, never a number, or it keeps its size when the Text size slider moves. The Text size flyout is the only exception. A new token only needs a `sys:Double` entry whose name starts with `FontSize` or `LineHeight`.
 - **Registry helpers:** use `Set-RegistryValue` for registry writes. Use `<RemoveEntry>` as the value to delete a registry value. Use `Set-WinService`, `Set-ScheduledTaskState` and `Set-FirewallRule` for the other kinds of change. Do not rename `Set-ScheduledTaskState` back to `Set-ScheduledTask`, because that name collides with the built-in ScheduledTasks module cmdlet.
+  - Windows reads the visual effects (`UserPreferencesMask`, `DragFullWindows`, `MinAnimate`) only at sign-in. A tweak that writes them must end its `InvokeScript` and `UndoScript` with `Update-VisualEffects`, which applies them to the running session (see `DblDisplay`).
 - **Public functions** carry comment-based help (`.SYNOPSIS`, and `.PARAMETER`/`.EXAMPLE` where useful). Generally there is one function per file, and the file is named after the function.
 - **Odd names to preserve:** several names look like typos but other code depends on them. Do not "fix" them unless you change every reference:
   - The function `Invoke-ToggleXboxPreseta`, defined in `Invoke-ToggleXboxPreset.ps1`.
