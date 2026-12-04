@@ -8,7 +8,7 @@ $wpf_DblSelected.Content = "Selected: 0 of $($appx.Count)"
 $matchingMsAppx = Invoke-MsAppxDebloat
 if ($DblGetPanel) {
     foreach ($app in $matchingMsAppx) {
-        AddCustomCheckBox -Id "$($app.Id)" -Name "$($app.Name)" -panel $DblGetPanel -Foreground "#a69f6c" -HorizontalAlignment "Left" -Cursor "Hand" -Margin @(15, 10, 15, 5) -FontSize 11 -FontFamily "Gadugi"
+        AddCustomCheckBox -Id "$($app.Id)" -Name "$($app.Name)" -panel $DblGetPanel -Margin @(0, 5, 0, 5)
     }
 }
 

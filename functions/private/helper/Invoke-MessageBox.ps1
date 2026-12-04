@@ -4,11 +4,28 @@ function Invoke-MessageBox {
     .SYNOPSIS
         Handler function for [System.Windows.MessageBox]
         Invoke-MessageBox -msg "install"
+
+    .DESCRIPTION
+        Inside a background task the dialog is queued and shown on the UI thread when the task has
+        finished (see Complete-BackgroundTask). In headless mode no dialog is shown.
+
+    .PARAMETER msg
+        The message type, which selects the dialog title.
+
+    .PARAMETER Text
+        The dialog text. Defaults to "Done".
     #>
 
     param (
-        [string]$msg
+        [string]$msg,
+        [string]$Text = "Done"
     )
+
+    $taskContext = Get-BackgroundTaskContext
+    if ($taskContext) {
+        $taskContext.Dialogs.Enqueue(@{ msg = $msg; Text = $Text })
+        return
+    }
 
     if ($script:HeadlessMode) {
         Write-Host "[Headless] Skipped MessageBox: $msg" -ForegroundColor DarkGray
@@ -34,13 +51,15 @@ function Invoke-MessageBox {
         "soundReset"   { "Audio Service restarted" }
         "backup"   { "Backup are finished" }
         "shortcut"   { "Shortcut is created" }
+        "taskBusy"   { "Another task is still running" }
         default     {
             Write-Warning "Unknown message type: $msg"
             return
         }
     }
 
-    [System.Windows.MessageBox]::Show("Done", $MessageboxTitle, [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    $icon = [System.Windows.MessageBoxImage]::Information
+    if ($msg -eq "taskBusy") { $icon = [System.Windows.MessageBoxImage]::Warning }
+
+    $null = [System.Windows.MessageBox]::Show($Text, $MessageboxTitle, [System.Windows.MessageBoxButton]::OK, $icon)
 }
-
-

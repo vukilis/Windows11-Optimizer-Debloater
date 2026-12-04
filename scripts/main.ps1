@@ -1,6 +1,15 @@
 $ErrorActionPreference = 'SilentlyContinue'
-$branch = "main"
+
+# Functions that exist before this script defines any, with their script blocks: built-in and profile
+# functions, and functions left over from an earlier run in the same console (`iwr ... | iex` defines
+# them in the global scope, so they outlive the run). Initialize-BackgroundTasks copies every function
+# this run defines into the background runspace: one that is not listed here, or that has a new script
+# block because this run defined it again.
+$script:BaselineFunctions = @{}
+Get-ChildItem -Path Function: | ForEach-Object { $script:BaselineFunctions[$_.Name] = $_.ScriptBlock }
+
 $xamlFile = $null
+$branch = "main"
 
 if ($PSScriptRoot) {
     $xamlFile = Join-Path $PSScriptRoot "..\xaml\MainWindow.xaml"
@@ -50,9 +59,8 @@ $xaml.SelectNodes("//*[@Name]") | ForEach-Object {
     }
 }
 
-$wpf_AppVersion.Content = "Version: $ScriptVersion"
-$wpf_Icon.Source = "https://raw.githubusercontent.com/vukilis/Windows11-Optimizer-Debloater/$branch/logo-light.png"
-$wpf_LogoAbout.Source = "https://raw.githubusercontent.com/vukilis/Windows11-Optimizer-Debloater/$branch/logo-light.png"
+$wpf_AppVersion.Content = $ScriptVersion
+# The logos (Icon, SidebarLogo, LogoAbout) follow the Windows theme: see Set-AppTheme
 
 function Invoke-CloseButton {
     <#
@@ -62,8 +70,8 @@ function Invoke-CloseButton {
     .PARAMETER Button
     #>
 
+    # The Closing handler (Initialize-BackgroundTasks) may keep the window open while a task runs
     $psform.Close()
-    Write-Host "Goodbye! :)" -ForegroundColor Red
 }
 function Invoke-MinButton {
     <#
@@ -206,34 +214,44 @@ $wpf_DockerPanel.Add_MouseLeftButtonDown($doubleLeftClickEvent)
 
 function Invoke-AboutButton {
     <#
-        .DESCRIPTION
-        This function show and hide about page.
-    #>
-    $AboutButton = $psform.FindName("AboutButton")
-    $aboutGrid = $psform.FindName("AboutGrid")
-    $version = $psform.FindName("CurrentScriptVersion")
-    $version.Content = "Version: $ScriptVersion"
+    .SYNOPSIS
+        Shows or hides the About page, following the state of the About button.
 
-    
-        if ($AboutButton.IsChecked) {
-            $aboutGrid.Visibility = "Visible"
-            $animation = New-Object Windows.Media.Animation.DoubleAnimation
-            $animation.From = 0
-            $animation.To = 607.663333333333
-            $animation.Duration = [Windows.Duration]::new([TimeSpan]::FromSeconds(0.5))
-            $aboutGrid.BeginAnimation([Windows.FrameworkElement]::WidthProperty, $animation)
-        } else {
-            $animation = New-Object Windows.Media.Animation.DoubleAnimation
-            $animation.From = 607.663333333333
-            $animation.To = 0
-            $animation.Duration = [Windows.Duration]::new([TimeSpan]::FromSeconds(0.5))
-            $aboutGrid.BeginAnimation([Windows.FrameworkElement]::WidthProperty, $animation)
-            # $aboutGrid.Visibility = "Collapsed"
-        }
+    .DESCRIPTION
+        The page fades in over the content area and fades out again. When it has faded out it is
+        collapsed, so it no longer catches clicks. Clicking the dimmed area around the page closes it.
+    #>
+    $wpf_CurrentScriptVersion.Content = $ScriptVersion
+
+    $fade = New-Object Windows.Media.Animation.DoubleAnimation
+    $fade.Duration = [Windows.Duration]::new([TimeSpan]::FromMilliseconds(160))
+    if ($wpf_AboutButton.IsChecked) {
+        $wpf_AboutGrid.Visibility = "Visible"
+        $fade.To = 1
+    } else {
+        $fade.To = 0
+        $fade.Add_Completed({
+            # The button may have been checked again while the page faded out
+            if (-not $wpf_AboutButton.IsChecked) { $wpf_AboutGrid.Visibility = "Collapsed" }
+        })
+    }
+    $wpf_AboutGrid.BeginAnimation([Windows.UIElement]::OpacityProperty, $fade)
 }
 
+# A click on the dimmed area around the About page closes it (a click on the page itself does not)
+$wpf_AboutGrid.Add_MouseLeftButtonDown({
+    param($source, $e)
+    if ($e.OriginalSource -eq $wpf_AboutGrid) {
+        $wpf_AboutButton.IsChecked = $false
+        Invoke-AboutButton
+        $e.Handled = $true
+    }
+})
 
-$radioButtons = get-variable | Where-Object {$psitem.name -like "wpf_*" -and $psitem.value -ne $null -and $psitem.value.GetType().name -eq "RadioButton"}
+
+# Only the sidebar page buttons (Tab<N>BT) switch tabs. Other radio buttons, such as the package manager
+# and shortcut icon choices, would otherwise make Invoke-Tabs deselect every tab and show a blank page.
+$radioButtons = get-variable | Where-Object {$psitem.name -match '^wpf_Tab\d+BT$' -and $psitem.value -ne $null -and $psitem.value.GetType().name -eq "RadioButton"}
 foreach ($radioButton in $radioButtons){
     $radioButton.value.Add_Click({
         [System.Object]$Sender = $args[0]
@@ -265,8 +283,9 @@ foreach ($box in $checkbox){
     })
 }
 
-# Load all JSON configs automatically
-$sync = @{
+# Load all JSON configs automatically.
+# Synchronized because the background runspace reads the same object (see Start-BackgroundTask).
+$sync = [hashtable]::Synchronized(@{
     configs = @{
         tweaks = $tweaks
         preset = $preset
@@ -274,13 +293,36 @@ $sync = @{
         configuration = $configuration
         applications = $applications
     }
-}
+})
+
+# Headless (-Config) mode is switched on in closure.ps1
+$script:HeadlessMode = $false
+
+# Background task state, used by the *BackgroundTask* helpers in functions/private/helper
+$script:BackgroundTaskPool = $null
+$script:BackgroundTaskPoolOpening = $null
+$script:BackgroundTaskTimer = $null
+$script:BackgroundTask = $null
+$script:BackgroundTaskTickActive = $false
+$script:TaskPanelHideAt = $null
+
+# Theme state, used by Set-AppTheme and Initialize-AppTheme in functions/private/helper.
+# Set here because StrictMode makes reading an unset variable an error, which SilentlyContinue then hides.
+$script:AppTheme = "Dark"          # MainWindow.xaml opens with the dark palette
+$script:DarkPalette = $null        # the dark brushes, kept by the first Set-AppTheme call
+$script:ThemeLogos = @{}           # one logo image per theme, downloaded once
+$script:AppThemeTimer = $null
+
+# Text size state, used by Set-FontScale and Initialize-FontScale in functions/private/helper
+$script:FontScale = 1.0            # 1 = the design sizes in MainWindow.xaml (100 %)
+$script:BaseFontSizes = $null      # the design value of each text size token, kept by the first Set-FontScale call
 
 function Invoke-ToggleButtons {
     Param ([string]$ToggleButton, [bool]$isChecked)
 
     switch -Wildcard ($ToggleButton) {
         "wpf_AboutButton"    { Invoke-AboutButton }
+        "wpf_FontSizeButton" { }   # opens FontSizePopup through its IsOpen binding (Initialize-FontScale)
         "wpf_SettingsButton" { Invoke-SettingsButton }
         "wpf_megaPresetButton" { Invoke-ToggleMegaPreset }
         "wpf_fastPresetButton" {Invoke-ToggleFastPreset}
@@ -289,78 +331,90 @@ function Invoke-ToggleButtons {
         default {
             $toggleName = $ToggleButton -replace '^wpf_', ''
             $toggleEntry = $null
-            
 
             if ($sync.configs.tweaks.PSObject.Properties.Name -contains $toggleName) {
                 $toggleEntry = $sync.configs.tweaks.$toggleName
             }
-                
 
             if (-not $toggleEntry) {
                 Write-Warning "No toggle matched for '$toggleName'"
                 return
             }
 
-            $EnableMessage = $toggleEntry.EnableMessage
-            $DisableMessage = $toggleEntry.DisableMessage
-            $action = if ($isChecked) { "$EnableMessage" } else { "$DisableMessage" }
+            $messageName = if ($isChecked) { "EnableMessage" } else { "DisableMessage" }
+            $action = if ($toggleEntry.PSObject.Properties.Name -contains $messageName) { "$($toggleEntry.$messageName)" } else { "$($toggleEntry.Content)" }
 
-            Write-Host "$action" -ForegroundColor Green
-            
-            foreach ($regEntry in $toggleEntry.registry) {
-                $value = if ($isChecked) { $regEntry.Value } else { $regEntry.OriginalValue }
-                try { Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $value } catch {
-                    Write-Warning "Failed to set registry value at $($regEntry.Path)\$($regEntry.Name): $_"
-                }
-            }
+            # Registry, scripts, services and firewall changes run in the background runspace
+            $started = Start-BackgroundTask -Name $action -ArgumentList @{ ToggleName = $toggleName; IsChecked = $isChecked; Action = $action } -ScriptBlock {
+                param($ToggleName, $IsChecked, $Action)
 
-            $scriptType = if ($isChecked) { "InvokeScript" } else { "UndoScript" }
-            if ($toggleEntry.PSObject.Properties.Name -contains $scriptType) {
-                foreach ($script in $toggleEntry.$scriptType) {
-                    try {
-                        Write-Host "Running $scriptType for '$toggleName'" -ForegroundColor Cyan
-                        # Invoke-Expression $script
-                        Invoke-Scripts -Name $toggleEntry.Content -Script $script
-                    } catch {
-                        Write-Warning "Failed to run $scriptType for '$toggleName': $_"
+                $toggleEntry = $sync.configs.tweaks.$toggleName
+
+                Write-Host "$action" -ForegroundColor Green
+
+                foreach ($regEntry in $toggleEntry.registry) {
+                    $value = if ($isChecked) { $regEntry.Value } else { $regEntry.OriginalValue }
+                    try { Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $value } catch {
+                        Write-Warning "Failed to set registry value at $($regEntry.Path)\$($regEntry.Name): $_"
                     }
                 }
-            }
 
-            if ($toggleEntry.PSObject.Properties.Name -contains 'service') {
-                foreach ($svc in $toggleEntry.service) {
-                    try {
-                        $service = Get-Service -Name $svc.Name -ErrorAction Stop
-                        $desiredType = if ($isChecked) { $svc.StartupType } else { $svc.OriginalType }
-
-                        Write-Host "Setting service $($svc.Name) startup type to $desiredType" -ForegroundColor Yellow
-                        Set-WinService -Name $svc.Name -StartupType $desiredType
-                    }
-                    catch {
-                        Write-Warning "Service $($svc.Name) not found or could not be modified: $_"
-                    }
-                }
-            }
-
-            if ($toggleEntry.PSObject.Properties.Name -contains 'firewall') {
-                foreach ($fw in $toggleEntry.firewall) {
-                    try {
-                        $desiredAction = if ($isChecked) { $fw.Action } else { 
-                            if ($fw.Action -eq "Disable") { "Enable" } else { "Disable" }
+                $scriptType = if ($isChecked) { "InvokeScript" } else { "UndoScript" }
+                if ($toggleEntry.PSObject.Properties.Name -contains $scriptType) {
+                    foreach ($script in $toggleEntry.$scriptType) {
+                        try {
+                            Write-Host "Running $scriptType for '$toggleName'" -ForegroundColor Cyan
+                            # Invoke-Expression $script
+                            Invoke-Scripts -Name $toggleEntry.Content -Script $script
+                        } catch {
+                            Write-Warning "Failed to run $scriptType for '$toggleName': $_"
                         }
-                        Write-Host "Setting firewall group '$($fw.Group)' on profile '$($fw.Profile)' to $desiredAction" -ForegroundColor Cyan
-                        Set-FirewallRule -Group $fw.Group -Profile $fw.Profile -Action $desiredAction
                     }
-                    catch {
-                        Write-Warning "Failed to modify firewall rule group '$($fw.Group)': $_"
+                }
+
+                if ($toggleEntry.PSObject.Properties.Name -contains 'service') {
+                    foreach ($svc in $toggleEntry.service) {
+                        try {
+                            $service = Get-Service -Name $svc.Name -ErrorAction Stop
+                            $desiredType = if ($isChecked) { $svc.StartupType } else { $svc.OriginalType }
+
+                            Write-Host "Setting service $($svc.Name) startup type to $desiredType" -ForegroundColor Yellow
+                            Set-WinService -Name $svc.Name -StartupType $desiredType
+                        }
+                        catch {
+                            Write-Warning "Service $($svc.Name) not found or could not be modified: $_"
+                        }
+                    }
+                }
+
+                if ($toggleEntry.PSObject.Properties.Name -contains 'firewall') {
+                    foreach ($fw in $toggleEntry.firewall) {
+                        try {
+                            $desiredAction = if ($isChecked) { $fw.Action } else { 
+                                if ($fw.Action -eq "Disable") { "Enable" } else { "Disable" }
+                            }
+                            Write-Host "Setting firewall group '$($fw.Group)' on profile '$($fw.Profile)' to $desiredAction" -ForegroundColor Cyan
+                            Set-FirewallRule -Group $fw.Group -Profile $fw.Profile -Action $desiredAction
+                        }
+                        catch {
+                            Write-Warning "Failed to modify firewall rule group '$($fw.Group)': $_"
+                        }
                     }
                 }
             }
 
+            if (-not $started) {
+                # Another task is still running: flip the toggle back so it keeps matching the system
+                $toggle = Get-Variable -Name $ToggleButton -ValueOnly -ErrorAction Ignore
+                if ($toggle) { $toggle.IsChecked = -not $isChecked }
+            }
         }
     }
 }
 
+# Handlers that only change the system are wrapped in Start-BackgroundTask here.
+# Handlers that read controls (install, debloat, optimization, features, ...) read them first and
+# then start their own background task, see e.g. Invoke-installButton.
 $script:ButtonActions = @{
     'wpf_CloseButton'      = { Invoke-CloseButton }
     'wpf_MinButton'        = { Invoke-MinButton }
@@ -379,12 +433,22 @@ $script:ButtonActions = @{
     'wpf_GetInstalledTweaks' = { Invoke-GetInstalledTweaks }
     'wpf_ImportButton' = { Invoke-ImportConfig }
     'wpf_ExportButton' = { Invoke-ExportConfig }
-    'wpf_ApplyDNS' = { Invoke-ApplyDNS -Provider $wpf_ddlDNS.SelectedItem.Content }
-    'wpf_Updatesdefault'   = { Invoke-UpdatesDefault }
-    'wpf_PauseUpdate'      = { Invoke-PauseUpdate }
-    'wpf_FixesUpdate'      = { Invoke-FixesUpdate }
-    'wpf_Updatesdisable'   = { Invoke-UpdatesDisable }
-    'wpf_Updatessecurity'  = { Invoke-UpdatesSecurity }
+    'wpf_ApplyDNS' = {
+        if (-not $wpf_ddlDNS.SelectedItem) {
+            Write-Warning "Select a DNS provider first."
+            return
+        }
+        $provider = [string]$wpf_ddlDNS.SelectedItem.Content
+        Start-BackgroundTask -Name "Apply DNS: $provider" -ArgumentList @{ Provider = $provider } -ScriptBlock {
+            param($Provider)
+            Invoke-ApplyDNS -Provider $Provider
+        }
+    }
+    'wpf_Updatesdefault'   = { Start-BackgroundTask -Name "Set updates to default" -ScriptBlock { Invoke-UpdatesDefault } }
+    'wpf_PauseUpdate'      = { Start-BackgroundTask -Name "Pause Windows Update" -ScriptBlock { Invoke-PauseUpdate } }
+    'wpf_FixesUpdate'      = { Start-BackgroundTask -Name "Reset Windows Update" -ScriptBlock { Invoke-FixesUpdate } }
+    'wpf_Updatesdisable'   = { Start-BackgroundTask -Name "Disable Windows Update" -ScriptBlock { Invoke-UpdatesDisable } }
+    'wpf_Updatessecurity'  = { Start-BackgroundTask -Name "Set security updates only" -ScriptBlock { Invoke-UpdatesSecurity } }
     'wpf_PanelControl'     = { Invoke-Configs -Panel $button }
     'wpf_PanelPnF'         = { Invoke-Configs -Panel $button }
     'wpf_PanelNetwork'     = { Invoke-Configs -Panel $button }
@@ -405,31 +469,33 @@ $script:ButtonActions = @{
     'wpf_PanelSysInfo'     = { Invoke-Configs -Panel $button }
     'wpf_PanelDiskManagement' = { Invoke-Configs -Panel $button }
     'wpf_PanelComputer'    = { Invoke-Configs -Panel $button }
-    'wpf_PanelAutologin'   = { Invoke-PanelAutologin }
+    'wpf_PanelAutologin'   = { Start-BackgroundTask -Name "Autologon" -ScriptBlock { Invoke-PanelAutologin } }
     'wpf_PanelRegion'      = { Invoke-Configs -Panel $button }
     'wpf_DblInstall'       = { Invoke-installButton }
     'wpf_DblGetInstalled'  = { Invoke-getInstallButton }
     'wpf_DblUninstall'     = { Invoke-UninstallButton }
     'wpf_DblUpgrade'       = { Invoke-UpgradeButton }
     'wpf_DblClearPrograms' = { Invoke-ClearProgramsButton }
-    'wpf_DblChocoInstall'  = { Invoke-ChocoInstall }
-    'wpf_DblChocoUpgrade'  = { Invoke-ChocoUpgrade }
-    'wpf_DblChocoUninstall' = { Invoke-ChocoUninstall }
-    'wpf_DblWingetFix'     = { Invoke-FixesWinget }
-    'wpf_DblMsStoreFix'    = { Invoke-MsStoreFix }
+    'wpf_DblChocoInstall'  = { Start-BackgroundTask -Name "Install Chocolatey" -ScriptBlock { Invoke-ChocoInstall } }
+    'wpf_DblChocoUpgrade'  = { Start-BackgroundTask -Name "Upgrade Chocolatey" -ScriptBlock { Invoke-ChocoUpgrade } }
+    'wpf_DblChocoUninstall' = { Start-BackgroundTask -Name "Uninstall Chocolatey" -ScriptBlock { Invoke-ChocoUninstall } }
+    'wpf_DblWingetFix'     = { Start-BackgroundTask -Name "Install winget" -ScriptBlock { Invoke-FixesWinget } }
+    'wpf_DblMsStoreFix'    = { Start-BackgroundTask -Name "Repair Microsoft Store" -ScriptBlock { Invoke-MsStoreFix } }
     'wpf_ShortcutApp'      = {
         $iconType = "Light"
         if ($wpf_ShortcutAppDarkIcon.IsChecked -eq $true) { $iconType = "Dark" }
         Invoke-ShortcutApp -ShortcutToAdd "Win11Deb" -IconType $iconType
     }
-    'wpf_FixesNetwork'     = { Invoke-FixesNetwork }
-    'wpf_FixesSound'       = { Invoke-FixesSound }
+    'wpf_FixesNetwork'     = { Start-BackgroundTask -Name "Reset network" -ScriptBlock { Invoke-FixesNetwork } }
+    'wpf_FixesSound'       = { Start-BackgroundTask -Name "Restart audio service" -ScriptBlock { Invoke-FixesSound } }
     'wpf_RegistryBackup'   = { Invoke-RegistryBackup }
-    'wpf_VsCodeMenu'       = { Invoke-VsCodeMenu }
-    'wpf_VsCodeMenuRemove' = { Invoke-VsCodeMenuRemove }
+    'wpf_VsCodeMenu'       = { Start-BackgroundTask -Name "Add VS Code context menu" -ScriptBlock { Invoke-VsCodeMenu } }
+    'wpf_VsCodeMenuRemove' = { Start-BackgroundTask -Name "Remove VS Code context menu" -ScriptBlock { Invoke-VsCodeMenuRemove } }
     'wpf_WingetConfig'     = { Set-WingetConfig }
     'wpf_FixesADB'         = { Invoke-FixADB }
     'wpf_ActivateWindows'  = { Invoke-ActivateWindows }
+    'wpf_TaskCancelButton' = { Stop-BackgroundTask }
+    'wpf_FontSizeReset'    = { $wpf_FontSizeSlider.Value = 100 }   # the slider's ValueChanged applies it (Initialize-FontScale)
 }
 
 function Invoke-Button {
@@ -497,9 +563,6 @@ function Invoke-Tabs {
     $TabNav = Get-Variable wpf_TabNav
     $x = [int]($ClickedTab -replace "wpf_Tab","" -replace "BT","") - 1
 
-    $TabSearchName = "Tab2"
-    $TabSearchItem = $psform.FindName($TabSearchName)
-
     0..($Tabs.Count -1 ) | ForEach-Object {
         
         if ($x -eq $psitem){
@@ -509,8 +572,6 @@ function Invoke-Tabs {
             $TabNav.value.Items[$psitem].IsSelected = $false
         }
     }
-
-    $isVisible = if ($TabSearchItem.isSelected) {"Visible"} else {"Collapsed"}; $wpf_CheckboxFilter.Visibility = $isVisible
 }
 Invoke-Tabs "wpf_Tab1BT"
 

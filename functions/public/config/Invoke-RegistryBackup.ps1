@@ -2,7 +2,10 @@ function Invoke-RegistryBackup {
     <#
 
     .SYNOPSIS
-        Creating a backup registry. 
+        Creating a backup registry.
+
+    .DESCRIPTION
+        The save dialog is shown on the UI thread; the export runs in the background runspace.
     #>
 
     Art -artN "
@@ -22,24 +25,30 @@ function Invoke-RegistryBackup {
     $DialogResult = $FileBrowser.ShowDialog()
 
     if ($DialogResult -eq [System.Windows.Forms.DialogResult]::OK) {
-        $FilePath = $FileBrowser.FileName
-        $TempFilePath = [System.IO.Path]::GetTempFileName()
-        $RegistryRoots = @("HKEY_CURRENT_USER", "HKEY_LOCAL_MACHINE", "HKEY_CURRENT_CONFIG")
+        Start-BackgroundTask -Name "Registry backup" -ArgumentList @{ FilePath = $FileBrowser.FileName } -ScriptBlock {
+            param($FilePath)
 
-        foreach ($Root in $RegistryRoots) {
-            reg export $Root $TempFilePath /y
-            Get-Content -Path $TempFilePath | Out-File -Append -FilePath $FilePath
-        }
-        Remove-Item -Path $TempFilePath
+            $TempFilePath = [System.IO.Path]::GetTempFileName()
+            $RegistryRoots = @("HKEY_CURRENT_USER", "HKEY_LOCAL_MACHINE", "HKEY_CURRENT_CONFIG")
 
-        Art -artN "
+            for ($i = 0; $i -lt $RegistryRoots.Count; $i++) {
+                Assert-TaskNotCancelled
+                $Root = $RegistryRoots[$i]
+                Write-TaskProgress "Exporting $Root" -Step ($i + 1) -Total $RegistryRoots.Count
+                reg export $Root $TempFilePath /y | Out-Null
+                Get-Content -Path $TempFilePath | Out-File -Append -FilePath $FilePath
+            }
+            Remove-Item -Path $TempFilePath
+
+            Art -artN "
 ==========================================
 == Backup registry created successfully ==
 == Location: $FilePath ==
 ==========================================
 " -ch DarkGreen
 
-    Invoke-MessageBox -msg "backup"
+            Invoke-MessageBox -msg "backup"
+        }
     } else {
         Art -artN "
 ======================================
@@ -48,4 +57,3 @@ function Invoke-RegistryBackup {
 " -ch DarkRed
     }
 }
-

@@ -17,14 +17,7 @@ foreach ($featureName in $sync.configs.feature.PSObject.Properties.Name) {
             $cb.Name = $featureName
             $cb.Content = $feature.Content
             $cb.ToolTip = $feature.Description
-            $cb.Margin = "8,5,0,0"
-            $cb.FontSize = 11
-            $cb.FontFamily = "Gadugi"
-            $cb.Foreground = "#a69f6c"
-            $cb.Cursor = "Hand"
-            
-            $transform = New-Object Windows.Media.ScaleTransform 1.5, 1.5
-            $cb.LayoutTransform = $transform
+            # Look comes from the CheckBox style in MainWindow.xaml
 
             $global:FeatureControls[$featureName] = $cb
 
@@ -35,15 +28,12 @@ foreach ($featureName in $sync.configs.feature.PSObject.Properties.Name) {
             $btn.Name = $featureName
             $btn.Content = $feature.Content
             $btn.ToolTip = $feature.Description
-            $btn.Margin = "0,10,0,0"
-            $btn.Padding = "10"
-            $btn.Height = 30
-            $btn.Width = 190
-            $btn.Cursor = "Hand"
-            $btn.FontSize = 16
-            $btn.FontFamily = "Helvetica"
-            
-            $style = $psform.FindResource("ButtonStyle")
+            $btn.Margin = "0,12,0,0"
+            $btn.HorizontalAlignment = "Left"
+
+            # AccentButtonStyle needs a MainWindow.xaml with the refreshed design; fall back to ButtonStyle
+            $style = $psform.TryFindResource("AccentButtonStyle")
+            if (-not $style) { $style = $psform.TryFindResource("ButtonStyle") }
             if ($style) {
                 $btn.Style = $style
             }

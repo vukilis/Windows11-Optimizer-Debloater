@@ -2,9 +2,14 @@ function Invoke-OptimizationButton {
     <#
     .SYNOPSIS
         Applies all selected CheckBox tweaks dynamically and resets their state.
+
+    .DESCRIPTION
+        Which tweaks to apply is read from the checkboxes on the UI thread. The tweaks are applied
+        in the background runspace, one after the other.
     #>
 
-    # Loop through all tweaks
+    # Read the checkboxes on the UI thread; the background task only gets the tweak names
+    $selectedTweaks = New-Object System.Collections.Generic.List[string]
     foreach ($toggleName in $sync.configs.tweaks.PSObject.Properties.Name) {
         $tweak = $sync.configs.tweaks.$toggleName
 
@@ -27,8 +32,21 @@ function Invoke-OptimizationButton {
             }
         }
 
-        # Apply registry changes if available and checkbox is checked
         if ($apply) {
+            $selectedTweaks.Add($toggleName)
+        }
+    }
+
+    Start-BackgroundTask -Name "Apply tweaks" -ArgumentList @{ TweakNames = $selectedTweaks.ToArray() } -ScriptBlock {
+        param($TweakNames)
+
+        for ($i = 0; $i -lt $TweakNames.Count; $i++) {
+            Assert-TaskNotCancelled
+
+            $toggleName = $TweakNames[$i]
+            $tweak = $sync.configs.tweaks.$toggleName
+            Write-TaskProgress "Applying $($tweak.Content)" -Step ($i + 1) -Total $TweakNames.Count
+
             if ($tweak.PSObject.Properties.Name -contains 'ScheduledTask' -and $tweak.ScheduledTask) {
                 foreach ($msg in "DisableMessage","EnableMessage") {
                     if ($tweak.PSObject.Properties.Name -contains $msg -and $tweak.$msg) { Write-Host "ScheduledTask:" $tweak.$msg -ForegroundColor Yellow }
@@ -44,12 +62,12 @@ function Invoke-OptimizationButton {
 
             if ($tweak.PSObject.Properties.Name -contains 'registry' -and $tweak.registry) {
                 foreach ($msg in "DisableMessage","EnableMessage") {
-                    if ($tweak.PSObject.Properties.Name -contains $msg -and $tweak.$msg) { Write-Host "InvokeScript:" $tweak.$msg -ForegroundColor Green }
+                    if ($tweak.PSObject.Properties.Name -contains $msg -and $tweak.$msg) { Write-Host "Registry:" $tweak.$msg -ForegroundColor Green }
                 }
                 foreach ($regEntry in $tweak.registry) {
-                    try { 
+                    try {
                         Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $regEntry.Value }
-                    catch { 
+                    catch {
                         Write-Warning "Failed to apply registry tweak: $_" }
                 }
             }
@@ -75,8 +93,6 @@ function Invoke-OptimizationButton {
             }
         }
 
+        Invoke-MessageBox -msg "tweak"
     }
-
-    Invoke-MessageBox -msg "tweak"
 }
-

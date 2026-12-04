@@ -14,10 +14,10 @@ function Invoke-ToggleXboxPreseta {
     $checkedCheckboxes = $DblGetPanel.Children
     $state = $wpf_ToggleXboxPreset.IsChecked
     
+    # Apps the preset keeps. Names must match msAppxDebloat.json; Microsoft.GamingApp is the Xbox app.
     $xboxApps = @(
-        "Microsoft.BingWeather", "Microsoft.GamingServices", "Microsoft.XboxApp", "Microsoft.Xbox.TCUI",
-        "Microsoft.XboxGameOverlay", "Microsoft.XboxGamingOverlay", "Microsoft.XboxGameCallableUI", "Microsoft.XboxSpeechToTextOverlay",
-        "Microsoft.XboxIdentityProvider", "Microsoft.ZuneMusic", "Microsoft.ZuneVideo", "Microsoft.MixedReality.Portal"
+        "Microsoft.BingWeather", "Microsoft.GamingApp", "Microsoft.Xbox.TCUI", "Microsoft.XboxGamingOverlay",
+        "Microsoft.XboxSpeechToTextOverlay", "Microsoft.XboxIdentityProvider", "Microsoft.ZuneMusic"
     )
 
     $checkedCount = 0
@@ -25,7 +25,7 @@ function Invoke-ToggleXboxPreseta {
         if ($cb -is [System.Windows.Controls.CheckBox]){
             if ($state -and $xboxApps -notcontains $cb.Content) {
                 $cb.IsChecked = $true
-                AddCustomLabel -content $cb.Content -panel $DblSelectPanel -Foreground "#a69f6c" -Margin @(15, 5, 15, 4) -FontSize 14 -FontWeight "Bold" -FontFamily "Gadugi"
+                AddCustomLabel -content $cb.Content -panel $DblSelectPanel
                 $checkedCount++
             } else {
                 $cb.IsChecked = $false

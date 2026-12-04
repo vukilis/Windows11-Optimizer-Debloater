@@ -2,9 +2,14 @@ function Invoke-OptimizationUndo {
     <#
     .SYNOPSIS
         Undo all selected CheckBox tweaks dynamically and resets their state.
+
+    .DESCRIPTION
+        Which tweaks to undo is read from the checkboxes on the UI thread. The tweaks are reverted
+        in the background runspace, one after the other.
     #>
 
-    # Loop through all tweaks
+    # Read the checkboxes on the UI thread; the background task only gets the tweak names
+    $selectedTweaks = New-Object System.Collections.Generic.List[string]
     foreach ($toggleName in $sync.configs.tweaks.PSObject.Properties.Name) {
         $tweak = $sync.configs.tweaks.$toggleName
 
@@ -27,8 +32,21 @@ function Invoke-OptimizationUndo {
             }
         }
 
-        # Apply registry changes if available and checkbox is checked
         if ($apply) {
+            $selectedTweaks.Add($toggleName)
+        }
+    }
+
+    Start-BackgroundTask -Name "Undo tweaks" -ArgumentList @{ TweakNames = $selectedTweaks.ToArray() } -ScriptBlock {
+        param($TweakNames)
+
+        for ($i = 0; $i -lt $TweakNames.Count; $i++) {
+            Assert-TaskNotCancelled
+
+            $toggleName = $TweakNames[$i]
+            $tweak = $sync.configs.tweaks.$toggleName
+            Write-TaskProgress "Reverting $($tweak.Content)" -Step ($i + 1) -Total $TweakNames.Count
+
             if ($tweak.PSObject.Properties.Name -contains 'ScheduledTask' -and $tweak.ScheduledTask) {
                 Write-Host "ScheduledTask: Revert the $($tweak.Content) to the default settings!" -ForegroundColor Yellow
                 foreach ($task in $tweak.ScheduledTask) {
@@ -43,9 +61,9 @@ function Invoke-OptimizationUndo {
             if ($tweak.PSObject.Properties.Name -contains 'registry' -and $tweak.registry) {
                 Write-Host "Registry: Revert the $($tweak.Content) to the default settings!" -ForegroundColor Green
                 foreach ($regEntry in $tweak.registry) {
-                    try { 
+                    try {
                         Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $regEntry.OriginalValue }
-                    catch { 
+                    catch {
                         Write-Warning "Failed to apply registry tweak: $_" }
                 }
             }
@@ -67,8 +85,6 @@ function Invoke-OptimizationUndo {
             }
         }
 
+        Invoke-MessageBox -msg "undotweak"
     }
-
-    Invoke-MessageBox -msg "undotweak"
 }
-

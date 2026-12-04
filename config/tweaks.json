@@ -1238,14 +1238,14 @@
   "DblDisplay": {
     "Type": "CheckBox",
     "Content": "Set Display for Performance",
-    "Description": "Adjusts visual effects for best performance by disabling animations and transparency effects.",
+    "Description": "Turns off animations, fades and shadows, like 'Adjust for best performance' in Performance Options, but keeps smooth screen fonts and thumbnails. Also hides the Chat and Task View buttons on the taskbar.",
     "EnableMessage": "Adjusting visual effects for best performance...",
     "registry": [
       {
         "Path": "HKCU:\\Control Panel\\Desktop",
         "OriginalValue": "1",
         "Name": "DragFullWindows",
-        "Value": "1",
+        "Value": "0",
         "Type": "String"
       },
       {
@@ -1301,7 +1301,7 @@
         "Path": "HKCU:\\Software\\Microsoft\\Windows\\DWM",
         "OriginalValue": "1",
         "Name": "EnableAeroPeek",
-        "Value": "1",
+        "Value": "0",
         "Type": "DWord"
       },
       {
@@ -1314,23 +1314,18 @@
       {
         "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
         "OriginalValue": "1",
-        "Name": "TaskbarDa",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-        "OriginalValue": "1",
         "Name": "ShowTaskViewButton",
         "Value": "0",
         "Type": "DWord"
       }
     ],
     "InvokeScript": [
-      "Set-ItemProperty -Path \"HKCU:\\Control Panel\\Desktop\" -Name \"UserPreferencesMask\" -Type Binary -Value ([byte[]](144,18,3,128,18,0,0,0))"
+      "Set-ItemProperty -Path \"HKCU:\\Control Panel\\Desktop\" -Name \"UserPreferencesMask\" -Type Binary -Value ([byte[]](144,18,3,128,16,0,0,0))",
+      "Update-VisualEffects"
     ],
     "UndoScript": [
-      "Remove-ItemProperty -Path \"HKCU:\\Control Panel\\Desktop\" -Name \"UserPreferencesMask\""
+      "Set-ItemProperty -Path \"HKCU:\\Control Panel\\Desktop\" -Name \"UserPreferencesMask\" -Type Binary -Value ([byte[]](158,62,7,128,18,0,0,0))",
+      "Update-VisualEffects"
     ]
   },
   "DblDisableUAC": {

@@ -13,7 +13,7 @@ function Invoke-SelectApplicationAll {
     foreach ($cb in $checkedCheckboxes) {
         if ($cb -is [System.Windows.Controls.CheckBox]) {
             $cb.IsChecked = $true
-            AddCustomLabel -content $cb.Content -panel $DblSelectPanel -Foreground "#a69f6c" -Margin @(15, 5, 15, 4) -FontSize 14 -FontWeight "Bold" -FontFamily "Gadugi"
+            AddCustomLabel -content $cb.Content -panel $DblSelectPanel
             $checkedCount++
         }
     }

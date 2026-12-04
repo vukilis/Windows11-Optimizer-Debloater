@@ -4,9 +4,118 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Known Issues]
+Releases are named by their date, as `Release YYYY.MM.DD`. Releases up to 5.0 used version numbers.
 
-- **display performance tweak** - shows incorrect settings, but visually it's correct, after restart computer it shows how need to be.
+Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis.com/win11dev`).
+
+## Release 2026.12.05
+
+### Added
+
+- Debloat: the list has the apps of Windows 11 26H2 (build 26300) that were missing: Bing Search (`Microsoft.BingSearch`), Copilot (`Microsoft.Copilot`), Photos, Calculator, Camera, Notepad, Paint, Windows Terminal, Widgets (`MicrosoftWindows.Client.WebExperience`) and Cross Device Experience Host (`MicrosoftWindows.CrossDevice`).
+
+### Changed
+
+- Debloat: the list now holds exactly the removable apps of Windows 11 26H2, sorted by package name (32 entries, 84 before). It leaves out what Windows or this tool needs: the Microsoft Store, App Installer (winget), Windows Security, Edge and the media codecs. Microsoft Teams is not in the list, because every debloat run already removes it.
+- Debloat: the "Select all apps" tooltip names the everyday apps it now selects (Calculator, Notepad, Paint, Photos, Camera, Snipping Tool, Terminal) and the ones that are never in the list.
+
+### Removed
+
+- Debloat: 61 entries for apps that no longer ship with Windows 11, plus the duplicate entries:
+  - Retired or no longer preinstalled Microsoft apps: Mail and Calendar, Maps, Movies & TV, Tips, People, Skype, Sway, OneNote for Windows 10, Office Lens, 3D Viewer, Print 3D, Mixed Reality Portal, Xbox Console Companion, Xbox Game Overlay, Dev Home, Whiteboard, Family Safety, Mobile Plans, Wallet, Messaging, the old MSN apps (Finance, Sports, Travel, Food & Drink, Health & Fitness, Translator), the old `Microsoft.News` package (Microsoft News is `Microsoft.BingNews`, which stays) and other Windows 10 apps.
+  - The Windows 10 sponsored third-party apps (Candy Crush, Netflix, Facebook, Twitter, Hulu, ...). Windows 11 only pins placeholders for promoted apps and installs nothing until you click one.
+  - `Microsoft.MinecraftUWP`, `Microsoft.GamingServices` and `Microsoft.Advertising.Xaml`, which are not part of Windows.
+  - `Microsoft.XboxGameCallableUI`, a system component that Windows does not let you remove.
+
+### Fixed
+
+- Debloat: the Xbox preset selected the Xbox app (`Microsoft.GamingApp`) for removal. It kept the retired Xbox Console Companion (`Microsoft.XboxApp`) instead. It now keeps the Xbox app.
+
+## Release 2026.12.04 [DEV]
+
+### Added
+
+- The window follows the Windows app mode (Settings > Personalization > Colors > Choose your app mode).
+  - Dark mode has a Windows 11 style dark palette and shows the gold logo (`logo-light.png`).
+  - Light mode has a white and blue palette with dark navy text, and shows the blue logo (`logo.png`). The green of the logo highlights the selected page, switches that are on, bullets, badges and the progress bar. Buttons, checkboxes and links stay blue.
+  - The theme also changes while the window is open, including when you flip the Dark Theme toggle in the title bar. When the mode changes outside the app, the toggle updates to match.
+- Text size: a new button in the title bar, before the Dark Theme toggle, opens a slider that makes all the text in the window larger or smaller, from 80 to 150 % in steps of 5 %. The text changes while the slider moves, and the flyout shows the size in percent. Reset returns to 100 %.
+- The window fits the screen it opens on. If the preferred size is larger than the work area (the screen minus the taskbar), the window shrinks to fit and is centered.
+- Responsive layout: on narrow windows the sidebar collapses to its icons, and the page names move to tooltips. The INSTALL tab and the classic tools on the CONFIG tab show as many columns as fit the width.
+- The sidebar shows the logo.
+- Clicking the dimmed area around the About page closes it.
+- New helpers in `functions/private/helper/`. `closure.ps1` calls the `Initialize-*` ones before the window opens:
+  - `Get-WindowsAppTheme` reads the app mode.
+  - `Set-AppTheme` swaps the palette and the logos.
+  - `Initialize-AppTheme` applies the mode and checks for changes every 2 seconds.
+  - `Set-FontScale` scales the text size tokens.
+  - `Initialize-FontScale` connects the text size slider.
+  - `Initialize-WindowSize` fits the window to the work area of its monitor, sets its minimum size, and scales the content down when the window is smaller than the minimum layout size.
+  - `Initialize-ResponsiveLayout` collapses the sidebar on narrow windows and sets the number of app and tool columns from the available width.
+- New contributor docs:
+  - `AGENTS.md` is the project guide for AI coding agents. It covers the build order, runtime architecture, coding rules and recipes for common changes.
+  - `CLAUDE.md` imports `AGENTS.md` for Claude Code and adds a few Claude Code specific rules.
+
+### Changed
+
+- Releases are named by their date (`Release - 2026.12.04`) instead of a version number. The About page, the title bar and the console banner show this name.
+- The window has a Windows 11 style: a new colour palette and shared styles for cards, buttons, checkboxes, labels and sliders in `MainWindow.xaml`.
+- `MainWindow.xaml` refers to every colour through a brush token with `DynamicResource`. The colours that templates used to hardcode are tokens now: tooltips, combo box popups, checkboxes, switches, scroll bars, the About page and the status bar. The light palette is the `LightPalette` dictionary.
+- `MainWindow.xaml` refers to every text size through a token with `DynamicResource` (`FontSizeCaption`, `FontSizeBody`, `FontSizeBodyLarge`, `FontSizeSubtitle`, `FontSizeTitle`, `FontSizeDisplay` and `LineHeightBody`), instead of fixed numbers.
+- Checkboxes and labels created in code (apps, AppX packages, Windows features) take their look from these styles. Before, each one hardcoded its colour and font and was scaled up 1.5x. The styling parameters of `AddCustomCheckBox` and `AddCustomLabel` are now optional and override the style only when you pass them.
+- The minimum layout size is 1000x600. The content is scaled down only when the window is smaller than that, on very small screens, and never scaled up.
+- The About page fades in and out instead of sliding open.
+- The status bar uses colours that match the theme, and its text colour follows the dark or light mode.
+- The On/Off label of the switches grows with the text instead of cutting it off.
+- "Set Display for Performance" also turns off "Show window contents while dragging", "Enable Peek" and "Animate controls and elements inside windows". The last one is the "Animation effects" switch in Settings > Accessibility > Visual effects, which also drives the animations of the Start menu and of apps. Before, the tweak kept these three on, so windows still moved with their contents while dragged and most Windows 11 animations stayed. The tweak now matches "Adjust for best performance" in Performance Options, except that smooth screen fonts and thumbnails stay on. Its description no longer promises to turn off transparency effects, which the "Personalization Settings" tweak does.
+- Undoing "Set Display for Performance" sets `UserPreferencesMask` to the Windows default (`9E 3E 07 80 12 00 00 00`, every visual effect on) instead of deleting it.
+
+### Fixed
+
+- Clicking the package manager (winget/Chocolatey) or shortcut icon (dark/light) radio buttons no longer shows a blank page. Only the sidebar page buttons switch tabs now.
+- Category headers on the INSTALL tab expand and collapse again. Dragging the window swallowed the mouse release.
+- Background tasks failed with "The term 'Invoke-BackgroundTaskRunner' is not recognized" when the tool had already run in the same PowerShell console through `iwr ... | iex`. `iex` leaves the functions in the console, and the next run took them for built-in functions and did not copy them into the background runspace. `main.ps1` now records the script block of each function that already exists (`$script:BaselineFunctions`), and `Initialize-BackgroundTasks` copies every function this run defines, including the ones it defines again.
+- "Set Display for Performance": Performance Options (System Properties > Advanced > Performance) shows the new settings as soon as the tweak is applied or undone. Before, it kept showing the old settings until the next restart. The tweak only wrote the registry, which Windows reads at sign-in, while Performance Options shows the settings of the running session. The new `Update-VisualEffects` helper in `functions/private/optimization/` now also applies the visual effects to the running session with `SystemParametersInfo`.
+- "Set Display for Performance" no longer writes `TaskbarDa` (the Widgets button). Windows protects that value with the User Choice Protection Driver (UCPD), so the write always failed with "Attempted to perform an unauthorized operation", both when the tweak was applied and when it was undone.
+- When a tweak's registry changes are applied, the console shows `Registry:` before the tweak's message. Before, it showed `InvokeScript:`, so tweaks that also run scripts printed the same line twice.
+- When a registry write is denied, the warning names the value: `Access denied, could not change <path>\<name>.`
+- `compile.ps1` could build a `win11deb.ps1` with a missing file and still finish without an error. It appended each source file to `win11deb.ps1` separately, and when another program (an editor or a virus scanner) had the file open at that moment, the append failed. It now writes the build to a temporary file and copies it over `win11deb.ps1` once at the end, retrying for up to 5 seconds while the file is open. Any error ends the build with exit code 1 and leaves the previous `win11deb.ps1` in place.
+
+## Release 2026.12.03 [DEV]
+
+### Added
+
+- A status bar at the bottom of the window shows the running task, its progress (for example "Installing Git (2 of 5)") and the elapsed time. When the task finishes, it shows whether it completed, was cancelled, failed or produced warnings.
+- **Cancel** button in the status bar. The first press stops the task after its current step (between two apps, tweaks, features, ...). The second press, labelled **Stop now**, stops it right away.
+- Closing the window while a task is running asks for confirmation. The task is then stopped, and the runspace is released.
+- New background task helpers in `functions/private/helper/`:
+  - `Start-BackgroundTask` runs slow work in the background runspace, so the window stays responsive.
+  - `Write-TaskProgress` reports the progress of the current task in the status bar.
+  - `Assert-TaskNotCancelled` ends the current task when the user presses **Cancel**.
+  - `Stop-BackgroundTask` cancels the running task.
+  - `Get-BackgroundTaskContext` returns the state of the task the caller runs in, or `$null` outside a task.
+  - `Initialize-BackgroundTasks` and `Close-BackgroundTasks` create and release the runspace, the status bar timer and the window-closing guard.
+  - `Invoke-BackgroundTaskRunner` is the entry point of a task inside the runspace.
+  - `Update-BackgroundTaskStatus`, `Complete-BackgroundTask` and `Set-TaskStatusPanel` update the status bar and collect a task once it has ended.
+- New install helpers in `functions/private/installs/`, shared by the install, uninstall and upgrade buttons:
+  - `Get-SelectedPackages` reads the checked apps on the INSTALL tab and returns the package to run for each one.
+  - `Invoke-ManagePackages` installs, uninstalls or upgrades a list of packages, one after the other.
+
+### Changed
+
+- Slow actions now run in a background runspace, so the window stays responsive. This covers app install/uninstall/upgrade and installed-app detection, Chocolatey/winget/Store fixes, APPX debloat, applying, undoing and detecting tweaks, toggle tweaks, DNS, all Windows Update actions, Windows features, network/sound fixes, registry backup, shortcut creation, the VS Code menu and Autologon. Only one task runs at a time; starting another one shows a "still running" message.
+- Detecting installed apps now reads the app list once instead of once per installed package.
+- The window opens 2.5 to 5 seconds sooner. The system info panel no longer calls `Get-ComputerInfo` and `Get-Disk`; it runs targeted CIM queries that ask only for the properties it shows. Selecting a disk no longer queries the disks again.
+- The GPU list shows the adapter name (for example "Intel(R) UHD Graphics 770") instead of the more generic video processor name ("Intel(R) UHD Graphics Family").
+- Drive letters in the DISK SIZE list are sorted alphabetically.
+
+### Fixed
+
+- `Invoke-ShortcutApp` saves the shortcut icon to `%SystemRoot%`. A typo (`$env:SystempRoot`) put it in the root of the current drive.
+- `Invoke-getInstallButton` no longer passes `-ErrorAction Stop` to `choco export` as a command-line argument. It now checks the exit code instead.
+- RAM no longer shows "0MT/s" on virtual machines whose model name does not contain "Virtual" (for example QEMU). The speed is now shown only when Windows reports one. Installed RAM is the sum of the memory modules.
+- With two or more CPU sockets, the CPU label was given an array of names instead of a single name. It now shows the first processor's name.
+- `$script:HeadlessMode` is now initialized in GUI mode. Before, `Invoke-MessageBox` only worked because PowerShell silently skipped the undefined-variable check.
 
 ## [4.3] - 2026-11-25
 
