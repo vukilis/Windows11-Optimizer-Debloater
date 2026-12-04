@@ -1,4 +1,14 @@
 function AddCustomCheckBox {
+    <#
+    .SYNOPSIS
+        Adds a CheckBox to a panel. Its look comes from the CheckBox style in MainWindow.xaml.
+
+    .DESCRIPTION
+        The styling parameters are optional and override the style only when you pass them.
+
+    .EXAMPLE
+        AddCustomCheckBox -Id "Microsoft.BingNews" -Name "Microsoft.BingNews" -panel $wpf_GetDebloat
+    #>
     param (
         [string]$Id,
         [string]$Name,
@@ -14,29 +24,12 @@ function AddCustomCheckBox {
     $cbox = New-Object Windows.Controls.CheckBox
     $cbox.Name = $Id
     $cbox.Content = $Name
-    $cbox.Foreground = $Foreground
-    $cbox.HorizontalAlignment = $HorizontalAlignment
-    $cbox.Cursor = $Cursor
-    $cbox.Margin = New-Object Windows.Thickness $Margin[0], $Margin[1], $Margin[2], $Margin[3]
-    $cbox.FontSize = $FontSize
-    $cbox.FontFamily = New-Object Windows.Media.FontFamily("$FontFamily")
-
-    $scaleTransform = New-Object Windows.Media.ScaleTransform
-    $scaleTransform.ScaleX = 1.5
-    $scaleTransform.ScaleY = 1.5
-    $cbox.LayoutTransform = $scaleTransform
+    if ($PSBoundParameters.ContainsKey('Foreground')) { $cbox.Foreground = $Foreground }
+    if ($PSBoundParameters.ContainsKey('HorizontalAlignment')) { $cbox.HorizontalAlignment = $HorizontalAlignment }
+    if ($PSBoundParameters.ContainsKey('Cursor')) { $cbox.Cursor = $Cursor }
+    if ($PSBoundParameters.ContainsKey('Margin')) { $cbox.Margin = New-Object Windows.Thickness $Margin[0], $Margin[1], $Margin[2], $Margin[3] }
+    if ($PSBoundParameters.ContainsKey('FontSize')) { $cbox.FontSize = $FontSize }
+    if ($PSBoundParameters.ContainsKey('FontFamily')) { $cbox.FontFamily = New-Object Windows.Media.FontFamily("$FontFamily") }
 
     $panel.Children.Add($cbox) | Out-Null
 }
-
-
-# $cbox = New-Object Windows.Controls.CheckBox
-# $cbox.Name = $app.Id
-# $cbox.Content = $app.Name
-# $cbox.Foreground = "#a69f6c"
-# $cbox.HorizontalAlignment = "Left"
-# $cbox.Cursor = "Hand"
-# $cbox.Margin = New-Object Windows.Thickness(15, 5, 15, 5)
-# $cbox.FontSize = 11
-# $cbox.FontFamily = New-Object Windows.Media.FontFamily("Gadugi")
-

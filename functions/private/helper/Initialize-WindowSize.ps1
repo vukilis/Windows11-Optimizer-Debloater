@@ -1,29 +1,33 @@
 function Initialize-WindowSize {
     <#
     .SYNOPSIS
-        Fits the main window to the user's screen and scales the content so it always fits the window.
+        Fits the main window to the user's screen, sets its minimum size, and scales the content down
+        only when the window is smaller than the minimum layout size.
 
     .DESCRIPTION
-        Width and Height in MainWindow.xaml are the design size: the size at which the whole UI fits.
-        On a small screen (a 1366x768 laptop, or 1920x1080 at 150% scaling) that size is larger than
-        the screen, so this function:
-          1. Shrinks the window to the work area (the screen minus the taskbar) of the monitor it
-             opens on, and centers it there. Width and height shrink by the same factor, so the
-             window keeps the proportions of the design size. This runs in SourceInitialized: the
-             window handle exists, so the monitor and its DPI are known, but the window is not
-             visible yet.
-          2. Scales the whole UI down uniformly whenever the window is smaller than the design size,
-             so everything stays visible instead of being cut off. It never scales up: on large
-             screens and when maximized, the layout stretches as before.
+        Width and Height in MainWindow.xaml are the preferred size. The layout itself is responsive:
+        cards reflow, every tab scrolls vertically, and Initialize-ResponsiveLayout collapses the
+        sidebar and changes the number of app columns as the window narrows. It works down to
+        $script:LayoutMinWidth x $script:LayoutMinHeight.
+
+        This function:
+          1. On SourceInitialized (the window handle exists, so the monitor and its DPI are known, but
+             the window is not visible yet), reads the work area of the monitor the window opens on
+             (the screen minus the taskbar). It sets MinWidth/MinHeight to the minimum layout size, or
+             to the work area when the screen is even smaller. If the preferred size does not fit,
+             width and height are each clamped to the work area and the window is centered there.
+          2. On SizeChanged, scales the whole UI down uniformly, as a fallback, when the window is
+             smaller than the minimum layout size. That only happens on very small screens. It never
+             scales up.
 
         Call it once, before ShowDialog() (see closure.ps1).
     #>
 
-    $script:WindowDesignWidth  = $psform.Width
-    $script:WindowDesignHeight = $psform.Height
+    $script:LayoutMinWidth = 1000
+    $script:LayoutMinHeight = 600
     $script:WindowContentScale = 1.0
 
-    if ([double]::IsNaN($script:WindowDesignWidth) -or [double]::IsNaN($script:WindowDesignHeight)) {
+    if ([double]::IsNaN($psform.Width) -or [double]::IsNaN($psform.Height)) {
         Write-Warning "MainWindow.xaml sets no Width/Height, so the window is not fitted to the screen."
         return
     }
@@ -43,13 +47,17 @@ function Initialize-WindowSize {
         $areaWidth = $bottomRight.X - $topLeft.X
         $areaHeight = $bottomRight.Y - $topLeft.Y
 
-        # Shrink width and height by the same factor, so the window keeps the design proportions
-        $gap = 10   # free space left between the window and each edge of the work area
-        $fit = [Math]::Min(($areaWidth - 2 * $gap) / $script:WindowDesignWidth, ($areaHeight - 2 * $gap) / $script:WindowDesignHeight)
-        if ($fit -ge 1.0) { return }
+        $psform.MinWidth = [Math]::Min($script:LayoutMinWidth, $areaWidth)
+        $psform.MinHeight = [Math]::Min($script:LayoutMinHeight, $areaHeight)
 
-        $width = $script:WindowDesignWidth * $fit
-        $height = $script:WindowDesignHeight * $fit
+        # Free space left between the window and each edge of the work area, when the window is clamped
+        $gap = 10
+        $maxWidth = [Math]::Max($psform.MinWidth, $areaWidth - 2 * $gap)
+        $maxHeight = [Math]::Max($psform.MinHeight, $areaHeight - 2 * $gap)
+        if ($psform.Width -le $maxWidth -and $psform.Height -le $maxHeight) { return }
+
+        $width = [Math]::Min($psform.Width, $maxWidth)
+        $height = [Math]::Min($psform.Height, $maxHeight)
         $psform.Width = $width
         $psform.Height = $height
         $psform.Left = $topLeft.X + ($areaWidth - $width) / 2
@@ -63,12 +71,12 @@ function Initialize-WindowSize {
         $height = $psform.ActualHeight - $margin.Top - $margin.Bottom
         if ($width -le 0 -or $height -le 0) { return }
 
-        $scale = [Math]::Min(1.0, [Math]::Min($width / $script:WindowDesignWidth, $height / $script:WindowDesignHeight))
+        $scale = [Math]::Min(1.0, [Math]::Min($width / $script:LayoutMinWidth, $height / $script:LayoutMinHeight))
         if ([Math]::Abs($scale - $script:WindowContentScale) -lt 0.001) { return }
         $script:WindowContentScale = $scale
 
         if ($scale -ge 1.0) {
-            # No transform at full size, so rendering stays exactly as before
+            # No transform at full size, so text stays sharp
             $wpf_MainGrid.LayoutTransform = [System.Windows.Media.Transform]::Identity
         } else {
             $wpf_MainGrid.LayoutTransform = [System.Windows.Media.ScaleTransform]::new($scale, $scale)

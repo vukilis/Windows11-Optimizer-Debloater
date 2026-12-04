@@ -37,11 +37,11 @@ function Set-TaskStatusPanel {
     }
 
     $colors = @{
-        Running    = "#a69f6c"
-        Cancelling = "#FFF4AB51"
-        Completed  = "#7CC47F"
-        Warning    = "#fac664"
-        Failed     = "#FF7070"
+        Running    = "#C8C8C8"
+        Cancelling = "#F4AB51"
+        Completed  = "#6CCB5F"
+        Warning    = "#FCE100"
+        Failed     = "#FF99A4"
     }
 
     $panel.Visibility = [System.Windows.Visibility]::Visible

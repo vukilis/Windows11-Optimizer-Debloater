@@ -121,7 +121,7 @@ function Invoke-ImportConfig {
             $DblSelectPanel.Children.Clear()
             foreach ($appName in $config.debloatedApps) {
                 if (-not [string]::IsNullOrEmpty($appName)) {
-                    AddCustomLabel -content $appName -panel $DblSelectPanel -Foreground "#a69f6c" -Margin @(15, 5, 15, 4) -FontSize 14 -FontWeight "Bold" -FontFamily "Gadugi"
+                    AddCustomLabel -content $appName -panel $DblSelectPanel
                     foreach ($child in $DblGetPanel.Children) {
                         if ($child -is [System.Windows.Controls.CheckBox] -and $child.Content -eq $appName) {
                             $child.IsChecked = $true

@@ -58,6 +58,7 @@ $xaml.SelectNodes("//*[@Name]") | ForEach-Object {
 $wpf_AppVersion.Content = "Version: $ScriptVersion"
 $wpf_Icon.Source = "https://raw.githubusercontent.com/vukilis/Windows11-Optimizer-Debloater/$branch/logo-light.png"
 $wpf_LogoAbout.Source = "https://raw.githubusercontent.com/vukilis/Windows11-Optimizer-Debloater/$branch/logo-light.png"
+$wpf_SidebarLogo.Source = "https://raw.githubusercontent.com/vukilis/Windows11-Optimizer-Debloater/$branch/logo-light.png"
 
 function Invoke-CloseButton {
     <#
@@ -211,34 +212,44 @@ $wpf_DockerPanel.Add_MouseLeftButtonDown($doubleLeftClickEvent)
 
 function Invoke-AboutButton {
     <#
-        .DESCRIPTION
-        This function show and hide about page.
-    #>
-    $AboutButton = $psform.FindName("AboutButton")
-    $aboutGrid = $psform.FindName("AboutGrid")
-    $version = $psform.FindName("CurrentScriptVersion")
-    $version.Content = "Version: $ScriptVersion"
+    .SYNOPSIS
+        Shows or hides the About page, following the state of the About button.
 
-    
-        if ($AboutButton.IsChecked) {
-            $aboutGrid.Visibility = "Visible"
-            $animation = New-Object Windows.Media.Animation.DoubleAnimation
-            $animation.From = 0
-            $animation.To = 607.663333333333
-            $animation.Duration = [Windows.Duration]::new([TimeSpan]::FromSeconds(0.5))
-            $aboutGrid.BeginAnimation([Windows.FrameworkElement]::WidthProperty, $animation)
-        } else {
-            $animation = New-Object Windows.Media.Animation.DoubleAnimation
-            $animation.From = 607.663333333333
-            $animation.To = 0
-            $animation.Duration = [Windows.Duration]::new([TimeSpan]::FromSeconds(0.5))
-            $aboutGrid.BeginAnimation([Windows.FrameworkElement]::WidthProperty, $animation)
-            # $aboutGrid.Visibility = "Collapsed"
-        }
+    .DESCRIPTION
+        The page fades in over the content area and fades out again. When it has faded out it is
+        collapsed, so it no longer catches clicks. Clicking the dimmed area around the page closes it.
+    #>
+    $wpf_CurrentScriptVersion.Content = "Version: $ScriptVersion"
+
+    $fade = New-Object Windows.Media.Animation.DoubleAnimation
+    $fade.Duration = [Windows.Duration]::new([TimeSpan]::FromMilliseconds(160))
+    if ($wpf_AboutButton.IsChecked) {
+        $wpf_AboutGrid.Visibility = "Visible"
+        $fade.To = 1
+    } else {
+        $fade.To = 0
+        $fade.Add_Completed({
+            # The button may have been checked again while the page faded out
+            if (-not $wpf_AboutButton.IsChecked) { $wpf_AboutGrid.Visibility = "Collapsed" }
+        })
+    }
+    $wpf_AboutGrid.BeginAnimation([Windows.UIElement]::OpacityProperty, $fade)
 }
 
+# A click on the dimmed area around the About page closes it (a click on the page itself does not)
+$wpf_AboutGrid.Add_MouseLeftButtonDown({
+    param($source, $e)
+    if ($e.OriginalSource -eq $wpf_AboutGrid) {
+        $wpf_AboutButton.IsChecked = $false
+        Invoke-AboutButton
+        $e.Handled = $true
+    }
+})
 
-$radioButtons = get-variable | Where-Object {$psitem.name -like "wpf_*" -and $psitem.value -ne $null -and $psitem.value.GetType().name -eq "RadioButton"}
+
+# Only the sidebar page buttons (Tab<N>BT) switch tabs. Other radio buttons, such as the package manager
+# and shortcut icon choices, would otherwise make Invoke-Tabs deselect every tab and show a blank page.
+$radioButtons = get-variable | Where-Object {$psitem.name -match '^wpf_Tab\d+BT$' -and $psitem.value -ne $null -and $psitem.value.GetType().name -eq "RadioButton"}
 foreach ($radioButton in $radioButtons){
     $radioButton.value.Add_Click({
         [System.Object]$Sender = $args[0]
@@ -537,9 +548,6 @@ function Invoke-Tabs {
     $TabNav = Get-Variable wpf_TabNav
     $x = [int]($ClickedTab -replace "wpf_Tab","" -replace "BT","") - 1
 
-    $TabSearchName = "Tab2"
-    $TabSearchItem = $psform.FindName($TabSearchName)
-
     0..($Tabs.Count -1 ) | ForEach-Object {
         
         if ($x -eq $psitem){
@@ -549,8 +557,6 @@ function Invoke-Tabs {
             $TabNav.value.Items[$psitem].IsSelected = $false
         }
     }
-
-    $isVisible = if ($TabSearchItem.isSelected) {"Visible"} else {"Collapsed"}; $wpf_CheckboxFilter.Visibility = $isVisible
 }
 Invoke-Tabs "wpf_Tab1BT"
 

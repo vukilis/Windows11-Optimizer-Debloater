@@ -16,7 +16,6 @@ if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdenti
     Write-Host "################################################################################################" -ForegroundColor Red
 
     $wpf_ElevatorStatus.Visibility = "Visible"
-    $wpf_ElevatorStatus.Background = "red"
     $wpf_ElevatorMode.Content = "Not running as administrator. Please run the script as an administrator!!!"
 } 
 
@@ -40,8 +39,11 @@ $psform.Add_Loaded({
     Invoke-SetDynamicToolTip
 })
 
-# Fit the window to the user's screen and scale the content down on small screens
+# Fit the window to the user's screen and scale the content down on very small screens
 Initialize-WindowSize
+
+# Collapse the sidebar on narrow windows and fit the number of app columns to the INSTALL tab width
+Initialize-ResponsiveLayout
 
 # Dynamically populate INSTALL tab app checkboxes from $programs
 $script:DynamicAppCheckBoxes = @{}
@@ -88,19 +90,8 @@ foreach ($program in $programs) {
     $cbox = New-Object System.Windows.Controls.CheckBox
     $cbox.Name = $program.id
     $cbox.Content = $program.content
-    $cbox.Foreground = "#a69f6c"
-    $cbox.HorizontalAlignment = "Left"
-    $cbox.Width = "auto"
-    $cbox.Cursor = [System.Windows.Input.Cursors]::Hand
-    $cbox.Margin = New-Object System.Windows.Thickness(4)
-    $cbox.FontSize = 11
-    $cbox.FontFamily = New-Object System.Windows.Media.FontFamily("Gadugi")
-    $cbox.tooltip = $program.description
-
-    $scaleTransform = New-Object System.Windows.Media.ScaleTransform
-    $scaleTransform.ScaleX = 1.5
-    $scaleTransform.ScaleY = 1.5
-    $cbox.LayoutTransform = $scaleTransform
+    $cbox.ToolTip = $program.description
+    # Look comes from the CheckBox style in MainWindow.xaml; the IsEnabled trigger greys out apps without a Chocolatey package
 
     $cbox.Add_Checked({ Update-SelectedAppsCount })
     $cbox.Add_Unchecked({ Update-SelectedAppsCount })
@@ -138,7 +129,9 @@ foreach ($cat in $categoryToggleMap.Keys) {
             $arrow.RenderTransform = [System.Windows.Media.RotateTransform]::new(0)
         }
     }.GetNewClosure()
-    
+
+    # Handle the press, or it bubbles up to the window, whose DragMove() swallows the release below
+    $header.Add_MouseLeftButtonDown({ param($source, $e) $e.Handled = $true })
     $header.Add_MouseLeftButtonUp($handler)
 }
 
@@ -235,7 +228,6 @@ $wpf_PkgMgrWinget.Add_Checked({
         $program = $program | ConvertFrom-Json
         if ($script:DynamicAppCheckBoxes.ContainsKey($program.id)) {
             $script:DynamicAppCheckBoxes[$program.id].IsEnabled = $true
-            $script:DynamicAppCheckBoxes[$program.id].Foreground = "#a69f6c"
         }
     }
 })
@@ -249,9 +241,6 @@ $wpf_PkgMgrChoco.Add_Checked({
             $script:DynamicAppCheckBoxes[$program.id].IsEnabled = $hasChoco
             if (-not $hasChoco) {
                 $script:DynamicAppCheckBoxes[$program.id].IsChecked = $false
-                $script:DynamicAppCheckBoxes[$program.id].Foreground = "#5a5a5a"
-            } else {
-                $script:DynamicAppCheckBoxes[$program.id].Foreground = "#a69f6c"
             }
         }
     }
