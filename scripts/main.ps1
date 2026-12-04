@@ -55,7 +55,7 @@ $xaml.SelectNodes("//*[@Name]") | ForEach-Object {
     }
 }
 
-$wpf_AppVersion.Content = "Version: $ScriptVersion"
+$wpf_AppVersion.Content = $ScriptVersion
 # The logos (Icon, SidebarLogo, LogoAbout) follow the Windows theme: see Set-AppTheme
 
 function Invoke-CloseButton {
@@ -217,7 +217,7 @@ function Invoke-AboutButton {
         The page fades in over the content area and fades out again. When it has faded out it is
         collapsed, so it no longer catches clicks. Clicking the dimmed area around the page closes it.
     #>
-    $wpf_CurrentScriptVersion.Content = "Version: $ScriptVersion"
+    $wpf_CurrentScriptVersion.Content = $ScriptVersion
 
     $fade = New-Object Windows.Media.Animation.DoubleAnimation
     $fade.Duration = [Windows.Duration]::new([TimeSpan]::FromMilliseconds(160))

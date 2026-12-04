@@ -4,44 +4,33 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-Versions marked `[DEV]` are development releases from the `dev` branch (`vukilis.com/win11dev`).
+Releases are named by their date, as `Release - YYYY.MM.DD`. Releases up to 5.0 used version numbers.
+
+Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis.com/win11dev`).
 
 ## [Known Issues]
 
 - **display performance tweak** - shows incorrect settings, but visually it's correct, after restart computer it shows how need to be.
 
-## [5.2] - 2026-12-04 [DEV]
+## Release 2026.12.04 [DEV]
 
 ### Added
 
 - The window follows the Windows app mode (Settings > Personalization > Colors > Choose your app mode).
+  - Dark mode has a Windows 11 style dark palette and shows the gold logo (`logo-light.png`).
   - Light mode has a white and blue palette with dark navy text, and shows the blue logo (`logo.png`). The green of the logo highlights the selected page, switches that are on, bullets, badges and the progress bar. Buttons, checkboxes and links stay blue.
-  - Dark mode keeps the dark palette and the gold logo (`logo-light.png`).
   - The theme also changes while the window is open, including when you flip the Dark Theme toggle in the title bar. When the mode changes outside the app, the toggle updates to match.
-- New theme helpers in `functions/private/helper/`:
-  - `Get-WindowsAppTheme` reads the app mode.
-  - `Set-AppTheme` swaps the palette and the logos.
-  - `Initialize-AppTheme`, called from `closure.ps1`, applies the mode and checks for changes every 2 seconds.
 - Text size: a new button in the title bar, before the Dark Theme toggle, opens a slider that makes all the text in the window larger or smaller, from 80 to 150 % in steps of 5 %. The text changes while the slider moves, and the flyout shows the size in percent. Reset returns to 100 %.
-  - `Set-FontScale` scales the text size tokens, and `Initialize-FontScale`, called from `closure.ps1`, connects the slider.
-  - Sliders have a Windows 11 style.
-
-### Changed
-
-- `MainWindow.xaml` refers to every colour through a brush token with `DynamicResource`. The colours that templates used to hardcode are tokens now: tooltips, combo box popups, checkboxes, switches, scroll bars, the About page and the status bar. The light palette is the `LightPalette` dictionary.
-- The status bar text colour follows the theme.
-- `MainWindow.xaml` refers to every text size through a token with `DynamicResource` (`FontSizeCaption`, `FontSizeBody`, `FontSizeBodyLarge`, `FontSizeSubtitle`, `FontSizeTitle`, `FontSizeDisplay` and `LineHeightBody`), instead of fixed numbers.
-- The On/Off label of the switches grows with the text instead of cutting it off.
-
-## [5.1] - 2026-12-04 [DEV]
-
-### Added
-
 - The window fits the screen it opens on. If the preferred size is larger than the work area (the screen minus the taskbar), the window shrinks to fit and is centered.
 - Responsive layout: on narrow windows the sidebar collapses to its icons, and the page names move to tooltips. The INSTALL tab and the classic tools on the CONFIG tab show as many columns as fit the width.
 - The sidebar shows the logo.
 - Clicking the dimmed area around the About page closes it.
-- New layout helpers in `functions/private/helper/`, both called from `closure.ps1` before the window opens:
+- New helpers in `functions/private/helper/`. `closure.ps1` calls the `Initialize-*` ones before the window opens:
+  - `Get-WindowsAppTheme` reads the app mode.
+  - `Set-AppTheme` swaps the palette and the logos.
+  - `Initialize-AppTheme` applies the mode and checks for changes every 2 seconds.
+  - `Set-FontScale` scales the text size tokens.
+  - `Initialize-FontScale` connects the text size slider.
   - `Initialize-WindowSize` fits the window to the work area of its monitor, sets its minimum size, and scales the content down when the window is smaller than the minimum layout size.
   - `Initialize-ResponsiveLayout` collapses the sidebar on narrow windows and sets the number of app and tool columns from the available width.
 - New contributor docs:
@@ -50,18 +39,22 @@ Versions marked `[DEV]` are development releases from the `dev` branch (`vukilis
 
 ### Changed
 
-- The window has a Windows 11 style dark theme: a new colour palette and shared styles for cards, buttons, checkboxes and labels in `MainWindow.xaml`.
+- Releases are named by their date (`Release - 2026.12.04`) instead of a version number. The About page, the title bar and the console banner show this name.
+- The window has a Windows 11 style: a new colour palette and shared styles for cards, buttons, checkboxes, labels and sliders in `MainWindow.xaml`.
+- `MainWindow.xaml` refers to every colour through a brush token with `DynamicResource`. The colours that templates used to hardcode are tokens now: tooltips, combo box popups, checkboxes, switches, scroll bars, the About page and the status bar. The light palette is the `LightPalette` dictionary.
+- `MainWindow.xaml` refers to every text size through a token with `DynamicResource` (`FontSizeCaption`, `FontSizeBody`, `FontSizeBodyLarge`, `FontSizeSubtitle`, `FontSizeTitle`, `FontSizeDisplay` and `LineHeightBody`), instead of fixed numbers.
 - Checkboxes and labels created in code (apps, AppX packages, Windows features) take their look from these styles. Before, each one hardcoded its colour and font and was scaled up 1.5x. The styling parameters of `AddCustomCheckBox` and `AddCustomLabel` are now optional and override the style only when you pass them.
 - The minimum layout size is 1000x600. The content is scaled down only when the window is smaller than that, on very small screens, and never scaled up.
 - The About page fades in and out instead of sliding open.
-- The status bar uses colours that match the new theme.
+- The status bar uses colours that match the theme, and its text colour follows the dark or light mode.
+- The On/Off label of the switches grows with the text instead of cutting it off.
 
 ### Fixed
 
 - Clicking the package manager (winget/Chocolatey) or shortcut icon (dark/light) radio buttons no longer shows a blank page. Only the sidebar page buttons switch tabs now.
 - Category headers on the INSTALL tab expand and collapse again. Dragging the window swallowed the mouse release.
 
-## [5.0] - 2026-12-03 [DEV]
+## Release 2026.12.03 [DEV]
 
 ### Added
 
