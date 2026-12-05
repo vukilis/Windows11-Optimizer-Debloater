@@ -1185,7 +1185,7 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
-                <Image Name="Icon" Width="18" Height="18" RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True"/>
+                <Image Name="Icon" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True"/>
                 <TextBlock Text="Windows 11 Optimizer &amp; Debloater" FontSize="{DynamicResource FontSizeCaption}" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}"/>
                 <Label Name="AppVersion" Content="" FontSize="{DynamicResource FontSizeCaption}" Margin="10,0,0,0" Foreground="{DynamicResource TextTertiaryBrush}"/>
             </StackPanel>
