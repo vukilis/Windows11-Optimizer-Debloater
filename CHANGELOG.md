@@ -30,6 +30,10 @@ Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis
 ### Fixed
 
 - Debloat: the Xbox preset selected the Xbox app (`Microsoft.GamingApp`) for removal. It kept the retired Xbox Console Companion (`Microsoft.XboxApp`) instead. It now keeps the Xbox app.
+- Explorer did not come back after a tweak that restarts it, such as the Dark Theme toggle, on systems where Windows does not restart Explorer by itself (Windows 10 LTSC 21H2). The desktop was left without a taskbar. The new Explorer was started while the old one was still exiting, so it handed over to the old one and quit. `Invoke-ExplorerUpdate` now waits for the old Explorer to exit and gives Windows 5 seconds to restart it, before it starts Explorer itself.
+- When the tool started Explorer itself, Explorer ran with administrator rights, so every app opened from the taskbar or Start ran elevated, and Store apps such as Settings would not open. The tool now starts Explorer as the signed-in user without elevation, through a one-time scheduled task that it deletes right away. If that fails, it starts Explorer as before.
+- Restarting Explorer stopped Explorer in every session, including those of other signed-in users. It now stops only the current session's Explorer.
+- The Enable and Disable Search Box Web Suggestions features and the Classic Right-Click Menu tweak (apply and undo) stopped Explorer without starting it again. They now restart it with `Invoke-ExplorerUpdate`.
 
 ## Release 2026.12.04 [DEV]
 

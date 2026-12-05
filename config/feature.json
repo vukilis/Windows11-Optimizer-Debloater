@@ -95,7 +95,7 @@
                     New-Item -Path 'HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer' -Force | Out-Null
             }
             New-ItemProperty -Path 'HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer' -Name 'DisableSearchBoxSuggestions' -Type DWord -Value 0 -Force
-            Stop-Process -name explorer -force
+            Invoke-ExplorerUpdate
             "
         ]
     },
@@ -111,7 +111,7 @@
                     New-Item -Path 'HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer' -Force | Out-Null
             }
             New-ItemProperty -Path 'HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer' -Name 'DisableSearchBoxSuggestions' -Type DWord -Value 1 -Force
-            Stop-Process -name explorer -force
+            Invoke-ExplorerUpdate
             "
         ]
     },
