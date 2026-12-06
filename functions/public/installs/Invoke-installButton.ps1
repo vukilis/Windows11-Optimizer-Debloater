@@ -14,6 +14,5 @@ function Invoke-installButton {
     Start-BackgroundTask -Name "Install applications" -ArgumentList @{ Packages = $packages } -ScriptBlock {
         param($Packages)
         Invoke-ManagePackages -Packages $Packages -Manage "Installing"
-        Invoke-MessageBox -msg "install"
     }
 }

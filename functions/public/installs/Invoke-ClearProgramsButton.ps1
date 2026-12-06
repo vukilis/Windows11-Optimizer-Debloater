@@ -2,26 +2,19 @@ function Invoke-ClearProgramsButton {
     <#
 
     .SYNOPSIS
-        Clear selected apps   
+        Turns off the INSTALL presets and unticks every app.
     #>
-    
-    $presets = @($wpf_ToggleLitePreset, $wpf_ToggleDevPreset, $wpf_ToggleGamingPreset)
-    $styles = @("ToggleSwitchStyleGreen", "ToggleSwitchStylePurple", "ToggleSwitchStyleBlue")
 
-    for ($i = 0; $i -lt $presets.Count; $i++) {
-        $presets[$i].IsEnabled = $true
-        $presets[$i].IsChecked = $false
-        $presets[$i].Style = $presets[$i].TryFindResource($styles[$i])
+    foreach ($presetName in $script:AppPresetNames) {
+        $preset = Get-Variable -Name "wpf_$presetName" -ValueOnly -ErrorAction SilentlyContinue
+        if (-not $preset) { continue }
+        $preset.IsChecked = $false
     }
 
-    $matchingProgram = Invoke-APPX | Where-Object { $_.IsChecked}
-
-    foreach ($program in $matchingProgram) {
-        $checkBox = $script:DynamicAppCheckBoxes[$program.Id]
-        if ($checkBox) {
+    foreach ($checkBox in $script:DynamicAppCheckBoxes.Values) {
+        if ($checkBox.IsChecked) {
             $checkBox.IsChecked = $false
         }
     }
     Write-Host "Selection cleared" -ForegroundColor Green
 }
-

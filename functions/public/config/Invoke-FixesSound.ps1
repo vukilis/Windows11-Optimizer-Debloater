@@ -12,6 +12,5 @@ function Invoke-FixesSound {
 -- Windows Audio Service restarted successfully --
 ==================================================
 " -ch DarkGreen
-    Invoke-MessageBox -msg "soundReset"
 }
 

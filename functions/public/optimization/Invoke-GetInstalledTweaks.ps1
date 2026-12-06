@@ -138,6 +138,5 @@ function Invoke-GetInstalledTweaks {
         }
 
         Write-Host "$checkedCount installed tweaks loaded, $skippedCount skipped." -ForegroundColor Cyan
-        Invoke-MessageBox -msg "tweak"
     }
 }

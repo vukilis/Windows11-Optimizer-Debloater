@@ -17,7 +17,6 @@ function Invoke-ChocoUninstall {
         # Remove the environment variable
         [Environment]::SetEnvironmentVariable($chocoEnv, $null, [System.EnvironmentVariableTarget]::Machine)
         [Environment]::SetEnvironmentVariable($chocoUpdateEnv, $null, [System.EnvironmentVariableTarget]::User)
-        Invoke-MessageBox -msg "uninstall"
     }else{
         Write-Host "Seems Chocolatey is not installed" -ForegroundColor Red
     }

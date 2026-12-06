@@ -8,10 +8,10 @@ Function Open-Link {
     param($Uri)
 
     try {
-        Start-Process $Uri
+        Start-Process $Uri -ErrorAction Stop
     }
     catch {
-        [System.Windows.MessageBox]::Show("Error opening link: $_", "Error", [Windows.MessageBoxButton]::OK, [Windows.MessageBoxImage]::Error)
+        Write-Warning "Error opening link $($Uri): $($_.Exception.Message)"
     }
 }
 

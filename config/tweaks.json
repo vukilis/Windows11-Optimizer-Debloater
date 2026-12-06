@@ -273,13 +273,6 @@
         "Type": "DWord"
       },
       {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-        "OriginalValue": "1",
-        "Name": "ShowTaskViewButton",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
         "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
         "Name": "Start_TrackProgs",
         "Value": "0",
@@ -297,13 +290,6 @@
         "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
         "OriginalValue": "1",
         "Name": "LaunchTo",
-        "Value": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
-        "OriginalValue": "0",
-        "Name": "LongPathsEnabled",
         "Value": "1",
         "Type": "DWord"
       },
@@ -333,13 +319,6 @@
         "Path": "HKCU:\\Control Panel\\Desktop",
         "OriginalValue": "1",
         "Name": "MenuShowDelay",
-        "Value": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\Control Panel\\Desktop",
-        "OriginalValue": "1",
-        "Name": "AutoEndTasks",
         "Value": "1",
         "Type": "DWord"
       },
@@ -401,32 +380,10 @@
       }
     ],
     "InvokeScript": [
-      "\n            # Disable Defender Auto Sample Submission\n            Set-MpPreference -SubmitSamplesConsent 2\n\n            # Disable (Connected User Experiences and Telemetry) Service\n            Set-Service -Name diagtrack -StartupType Disabled\n\n            # Disable (Windows Error Reporting Manager) Service\n            Set-Service -Name wermgr -StartupType Disabled\n\n            # Disable PowerShell 7 telemetry\n            [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'Machine')\n\n            Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Siuf\\Rules\" -Name PeriodInNanoSeconds\n            "
+      "\n            # Disable Defender Auto Sample Submission\n            Set-MpPreference -SubmitSamplesConsent 2\n\n            # Disable (Connected User Experiences and Telemetry) Service\n            Set-Service -Name diagtrack -StartupType Disabled\n\n            # Disable (Windows Error Reporting) Service\n            Set-Service -Name WerSvc -StartupType Disabled\n\n            # Disable PowerShell 7 telemetry\n            [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'Machine')\n\n            Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Siuf\\Rules\" -Name PeriodInNanoSeconds\n            "
     ],
     "UndoScript": [
-      "\n            # Enable Defender Auto Sample Submission\n            Set-MpPreference -SubmitSamplesConsent 1\n\n            # Enable (Connected User Experiences and Telemetry) Service\n            Set-Service -Name diagtrack -StartupType Automatic\n\n            # Enable (Windows Error Reporting Manager) Service\n            Set-Service -Name wermgr -StartupType Automatic\n\n            # Enable PowerShell 7 telemetry\n            [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '', 'Machine')\n            "
-    ]
-  },
-  "DblWifi": {
-    "Type": "CheckBox",
-    "Content": "Disable WiFi Sense",
-    "Description": "Disables automatic connection to open hotspots and Wi-Fi reporting.",
-    "DisableMessage": "Disabling Wi-Fi Sense...",
-    "registry": [
-      {
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\default\\WiFi\\AllowWiFiHotSpotReporting",
-        "Name": "Value",
-        "Value": 0,
-        "OriginalValue": 1,
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\default\\WiFi\\AllowAutoConnectToWiFiSenseHotspots",
-        "Name": "Value",
-        "Value": 0,
-        "OriginalValue": 1,
-        "Type": "DWord"
-      }
+      "\n            # Enable Defender Auto Sample Submission\n            Set-MpPreference -SubmitSamplesConsent 1\n\n            # Enable (Connected User Experiences and Telemetry) Service\n            Set-Service -Name diagtrack -StartupType Automatic\n\n            # Enable (Windows Error Reporting) Service, Manual is its Windows default\n            Set-Service -Name WerSvc -StartupType Manual\n\n            # Enable PowerShell 7 telemetry\n            [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '', 'Machine')\n            "
     ]
   },
   "DblAH": {
@@ -501,13 +458,6 @@
         "Type": "DWord",
         "Value": "0",
         "OriginalValue": "<RemoveEntry>"
-      },
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CI\\Policy",
-        "Name": "VerifiedAndReputablePolicyState",
-        "Type": "DWord",
-        "Value": "0",
-        "OriginalValue": "<RemoveEntry>"
       }
     ],
     "InvokeScript": [
@@ -554,6 +504,18 @@
       "\n            icacls \"$Env:SystemRoot\\Installer\\Razer\" /remove:d Everyone\n            "
     ]
   },
+  "DblLogitech": {
+    "Type": "CheckBox",
+    "Content": "Disable Logitech Download Assistant Auto-Install",
+    "Description": "Blocks the Logi Download Assistant that Windows Update keeps reinstalling with Logitech device drivers. Logitech hardware keeps working without it.",
+    "DisableMessage": "Disabling Logitech Download Assistant Auto-Install...",
+    "InvokeScript": [
+      "\n            Stop-Process -Name \"logi_download_assistant\" -Force -ErrorAction SilentlyContinue\n\n            $ProgramFiles64 = if ($Env:ProgramW6432) { $Env:ProgramW6432 } else { $Env:ProgramFiles }\n            $LogiPath = \"$ProgramFiles64\\LogiDownloadAssistant\"\n\n            if (Test-Path $LogiPath) {\n                Remove-Item \"$LogiPath\\*\" -Recurse -Force\n            } else {\n                New-Item -Path $LogiPath -ItemType Directory | Out-Null\n            }\n\n            icacls $LogiPath /deny \"*S-1-1-0:(W)\"\n            if ($LASTEXITCODE -ne 0) { throw \"icacls failed to deny write access on $LogiPath (exit code $LASTEXITCODE)\" }\n            "
+    ],
+    "UndoScript": [
+      "\n            $ProgramFiles64 = if ($Env:ProgramW6432) { $Env:ProgramW6432 } else { $Env:ProgramFiles }\n            $LogiPath = \"$ProgramFiles64\\LogiDownloadAssistant\"\n\n            if (Test-Path $LogiPath) {\n                icacls $LogiPath /remove:d \"*S-1-1-0\"\n                if ($LASTEXITCODE -ne 0) { throw \"icacls failed to remove the write-deny rule on $LogiPath (exit code $LASTEXITCODE)\" }\n            }\n            "
+    ]
+  },
   "DblWarningForUnsignedRdp": {
     "Type": "CheckBox",
     "Content": "Disable RDP Unsigned File Warnings",
@@ -598,7 +560,7 @@
       }
     ],
     "InvokeScript": [
-      "\n            $Appx = (Get-AppxPackage MicrosoftWindows.Client.CoreAI).PackageFullName\n            $Sid = (Get-LocalUser $Env:UserName).Sid.Value\n\n            New-Item \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Appx\\AppxAllUserStore\\EndOfLife\\$Sid\\$Appx\" -Force\n\n            Get-AppxPackage -AllUsers \"*Copilot*\" | Remove-AppxPackage -AllUsers\n            winget uninstall -e --name \"Copilot\" --silent --force --accept-source-agreements 2>$null\n            Get-AppxPackage -AllUsers Microsoft.MicrosoftOfficeHub | Remove-AppxPackage -AllUsers\n\n            if ($Appx) {\n                Remove-AppxPackage $Appx\n            }\n\n            Set-Service -Name WSAIFabricSvc -StartupType Disabled\n            Disable-WindowsOptionalFeature -FeatureName Recall -Online -NoRestart\n\n            Write-Host \"Windows AI Disabled\"\n            "
+      "\n            $Appx = (Get-AppxPackage MicrosoftWindows.Client.CoreAI).PackageFullName\n            $Sid = (Get-LocalUser $Env:UserName).Sid.Value\n\n            New-Item \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Appx\\AppxAllUserStore\\EndOfLife\\$Sid\\$Appx\" -Force | Out-Null\n\n            Get-AppxPackage -AllUsers \"*Copilot*\" | Remove-AppxPackage -AllUsers\n            # winget is missing on some systems (LTSC, fresh installs); a missing command aborts the rest of this script\n            if (Get-Command winget -ErrorAction SilentlyContinue) {\n                winget uninstall -e --name \"Copilot\" --silent --force --accept-source-agreements 2>$null\n            }\n            Get-AppxPackage -AllUsers Microsoft.MicrosoftOfficeHub | Remove-AppxPackage -AllUsers\n\n            if ($Appx) {\n                Remove-AppxPackage $Appx\n            }\n\n            # WSAIFabricSvc only exists on some Windows 11 builds\n            if (Get-Service -Name WSAIFabricSvc -ErrorAction SilentlyContinue) {\n                Set-Service -Name WSAIFabricSvc -StartupType Disabled\n            }\n\n            # Disable Recall in Windows PowerShell 5.1: in the Store/MSIX build of PowerShell 7, DISM can hang or fail COM activation.\n            # The child reports its own error as output, because a 5.1 parent drops its error records.\n            $RecallCommand = {\n                try { Disable-WindowsOptionalFeature -FeatureName Recall -Online -NoRestart -ErrorAction Stop | Out-Null }\n                catch { Write-Output $_.Exception.Message; exit 1 }\n            }\n            $RecallOutput = powershell.exe -NoProfile -NonInteractive -Command $RecallCommand 2>&1\n            if ($LASTEXITCODE -ne 0) {\n                throw \"Failed to disable Recall (exit code $LASTEXITCODE): $(($RecallOutput | Out-String).Trim())\"\n            }\n            $RecallOutput | ForEach-Object { Write-Host $_ }\n\n            Write-Host \"Windows AI Disabled\"\n            "
     ]
   },
   "DblLaptopHibernation": {
@@ -836,11 +798,14 @@
     "Content": "Disable Storage Sense",
     "Description": "Storage Sense deletes temp files automatically.",
     "DisableMessage": "Disable Storage Sense...",
-    "InvokeScript": [
-      "Set-RegistryValue -Path \"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy\" -Name \"01\" -Value 0 -Type \"Dword\""
-    ],
-    "UndoScript": [
-      "Set-RegistryValue -Path \"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy\" -Name \"01\" -Value 1 -Type \"Dword\""
+    "registry": [
+      {
+        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+        "Name": "01",
+        "Value": "0",
+        "OriginalValue": "<RemoveEntry>",
+        "Type": "DWord"
+      }
     ]
   },
   "DblHiber": {
@@ -871,49 +836,6 @@
       "powercfg.exe /hibernate on"
     ]
   },
-  "DblDVR": {
-    "Type": "CheckBox",
-    "Content": "Disable GameDVR",
-    "Description": "GameDVR is a Windows App that is a dependency for some Store Games. I've never met someone that likes it, but it's there for the XBOX crowd.",
-    "DisableMessage": "Disabling GameDVR...",
-    "registry": [
-      {
-        "Path": "HKCU:\\System\\GameConfigStore",
-        "Name": "GameDVR_FSEBehavior",
-        "Value": "2",
-        "OriginalValue": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\System\\GameConfigStore",
-        "Name": "GameDVR_Enabled",
-        "Value": "0",
-        "OriginalValue": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\System\\GameConfigStore",
-        "Name": "GameDVR_HonorUserFSEBehaviorMode",
-        "Value": "1",
-        "OriginalValue": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\System\\GameConfigStore",
-        "Name": "GameDVR_EFSEFeatureFlags",
-        "Value": "0",
-        "OriginalValue": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
-        "Name": "AllowGameDVR",
-        "Value": "0",
-        "OriginalValue": "1",
-        "Type": "DWord"
-      }
-    ]
-  },
   "DblAutoAdjustVolume": {
     "Type": "CheckBox",
     "Content": "Disable Auto Adjust Volume",
@@ -924,21 +846,51 @@
         "Path": "HKCU:\\Software\\Microsoft\\Multimedia\\Audio",
         "Name": "UserDuckingPreference",
         "Value": "3",
-        "OriginalValue": "",
+        "OriginalValue": "<RemoveEntry>",
         "Type": "DWord"
       }
     ]
   },
   "DblSearchIndexer": {
     "Type": "CheckBox",
-    "Content": "Disable Search Indexer",
+    "Content": "Disable Windows Search Indexer",
     "Description": "Disables the Windows Search Indexer, which can improve performance but may slow down file searches.",
-    "DisableMessage": "Disable Search Indexer...",
+    "DisableMessage": "Disable Windows Search Indexer...",
     "service": [
       {
         "Name": "wsearch",
         "StartupType": "Disabled",
-        "OriginalType": "Manual"
+        "OriginalType": "Automatic"
+      }
+    ]
+  },
+  "DblDeviceMetadata": {
+    "Type": "CheckBox",
+    "Content": "Prevent Device Companion Apps",
+    "Description": "Stops Windows from downloading device metadata and companion apps from the internet when you plug in a device (e.g. ads when you plug in a monitor).",
+    "DisableMessage": "Preventing Device Companion Apps...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+        "Name": "PreventDeviceMetadataFromNetwork",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "DblWPBT": {
+    "Type": "CheckBox",
+    "Content": "Disable Windows Platform Binary Table (WPBT)",
+    "Description": "Stops Windows from running programs that your PC vendor stores in the firmware (WPBT) at boot, such as anti-theft software, drivers or software installed without your consent. WPBT is a potential security risk.",
+    "DisableMessage": "Disabling Windows Platform Binary Table (WPBT)...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+        "Name": "DisableWpbtExecution",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
       }
     ]
   },
@@ -981,42 +933,6 @@
       "\n            # Define the local path of the HOSTS file\n            $localHostsPath = \"C:\\Windows\\System32\\drivers\\etc\\hosts\"\n\n            # Load the content of the HOSTS file\n            try {\n                $hostsContent = Get-Content $localHostsPath -ErrorAction Stop\n            } catch {\n                Write-Error \"Failed to load the HOSTS file. Error: $_\"\n                return\n            }\n\n            # Initialize flags and buffer for new content\n            $recording = $true\n            $newContent = @()\n\n            # Iterate over each line of the HOSTS file\n            foreach ($line in $hostsContent) {\n                if ($line -match \"#AdobeNetBlock-start\") {\n                    $recording = $false\n                }\n                if ($recording) {\n                    $newContent += $line\n                }\n                if ($line -match \"#AdobeNetBlock-end\") {\n                    $recording = $true\n                }\n            }\n\n            # Write the filtered content back to the HOSTS file\n            try {\n                $newContent | Set-Content $localHostsPath -Encoding ASCII\n                Write-Output \"Successfully removed the AdobeNetBlock section from the HOSTS file.\"\n            } catch {\n                Write-Error \"Failed to write back to the HOSTS file. Error: $_\"\n            }\n\n            # Flush the DNS resolver cache\n            try {\n                & ipconfig /flushdns\n                Write-Output \"DNS cache flushed successfully.\"\n            } catch {\n                Write-Error \"Failed to flush DNS cache. Error: $_\"\n            }\n            "
     ]
   },
-  "DblIPv6": {
-    "Type": "CheckBox",
-    "Content": "Disable IPv6",
-    "Description": "Disables IPv6 protocol on the system.",
-    "DisableMessage": "Disable IPv6...",
-    "registry": [
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
-        "Name": "DisabledComponents",
-        "Value": "255",
-        "OriginalValue": "0",
-        "Type": "DWord"
-      }
-    ],
-    "InvokeScript": [
-      "Disable-NetAdapterBinding -Name \"*\" -ComponentID ms_tcpip6"
-    ],
-    "UndoScript": [
-      "Enable-NetAdapterBinding -Name \"*\" -ComponentID ms_tcpip6"
-    ]
-  },
-  "DblIPv46": {
-    "Type": "CheckBox",
-    "Content": "Prefer IPv4 over IPv6",
-    "Description": "To set the IPv4 preference can have latency and security benefits on private networks where IPv6 is not configured.",
-    "EnableMessage": "Setting IPv4 preference over IPv6...",
-    "registry": [
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
-        "Name": "DisabledComponents",
-        "Value": "32",
-        "OriginalValue": "0",
-        "Type": "DWord"
-      }
-    ]
-  },
   "DblDisableTeredo": {
     "Type": "CheckBox",
     "Content": "Disable Teredo",
@@ -1036,6 +952,43 @@
     ],
     "UndoScript": [
       "netsh interface teredo set state default"
+    ]
+  },
+  "DblIPv46": {
+    "Type": "CheckBox",
+    "Content": "Prefer IPv4 over IPv6",
+    "Description": "To set the IPv4 preference can have latency and security benefits on private networks where IPv6 is not configured.",
+    "EnableMessage": "Setting IPv4 preference over IPv6...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+        "Name": "DisabledComponents",
+        "Value": "32",
+        "OriginalValue": "0",
+        "Type": "DWord"
+      }
+    ]
+  },
+  "DblIPv6": {
+    "Type": "CheckBox",
+    "Content": "Disable IPv6",
+    "Description": "Disables IPv6 protocol on the system.",
+    "DisableMessage": "Disable IPv6...",
+    "registry": [
+      {
+        "_Comment": "Keep this tweak after DblDisableTeredo and DblIPv46: all three write DisabledComponents, tweaks run in file order, and 255 (all of IPv6 off) must win",
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+        "Name": "DisabledComponents",
+        "Value": "255",
+        "OriginalValue": "0",
+        "Type": "DWord"
+      }
+    ],
+    "InvokeScript": [
+      "Disable-NetAdapterBinding -Name \"*\" -ComponentID ms_tcpip6"
+    ],
+    "UndoScript": [
+      "Enable-NetAdapterBinding -Name \"*\" -ComponentID ms_tcpip6"
     ]
   },
   "DblRightClickMenu": {
@@ -1201,16 +1154,132 @@
       }
     ]
   },
-  "DblOneDrive": {
+  "DblDebloatBrave": {
     "Type": "CheckBox",
-    "Content": "Remove OneDrive ⚠️",
-    "Description": "Moves OneDrive files to Default Home Folders and Uninstalls it. Recomended on fresh installs!",
-    "DisableMessage": "Removing OneDrive...",
+    "Content": "Debloat Brave Browser",
+    "Description": "Disables Brave Rewards, Leo AI, Crypto Wallet, VPN, News, Talk and Tor windows, and turns off Brave's usage statistics and telemetry.",
+    "EnableMessage": "Debloating Brave Browser...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveRewardsDisabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveWalletDisabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveVPNDisabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveAIChatEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveStatsPingEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveNewsDisabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveTalkDisabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "TorDisabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveP3AEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "UrlKeyedAnonymizedDataCollectionEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "SafeBrowsingExtendedReportingEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "MetricsReportingEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "DblReservedStorage": {
+    "Type": "CheckBox",
+    "Content": "Disable Reserved Storage",
+    "Description": "Disables Windows Reserved Storage (7-10 GB held for updates and temporary files). Recommended only on small drives. Re-enable it before major Windows feature updates to avoid installation failures.",
+    "DisableMessage": "Disabling Reserved Storage...",
     "InvokeScript": [
-      "\n                $OneDrivePath = $($env:OneDrive)\n                Write-Host \"Removing OneDrive\"\n                $regPath = \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\OneDriveSetup.exe\"\n                if (Test-Path $regPath) {\n                    $OneDriveUninstallString = Get-ItemPropertyValue \"$regPath\" -Name \"UninstallString\"\n                    $OneDriveExe, $OneDriveArgs = $OneDriveUninstallString.Split(\" \")\n                    Start-Process -FilePath $OneDriveExe -ArgumentList \"$OneDriveArgs /silent\" -NoNewWindow -Wait\n                } else {\n                    Write-Host \"Onedrive dosn't seem to be installed anymore\" -ForegroundColor Red\n                    return\n                }\n                # Check if OneDrive got Uninstalled\n                if (-not (Test-Path $regPath)) {\n                Write-Host \"Copy downloaded Files from the OneDrive Folder to Root UserProfile\"\n                Start-Process -FilePath powershell -ArgumentList \"robocopy '$($OneDrivePath)' '$($env:USERPROFILE.TrimEnd())\\' /mov /e /xj\" -NoNewWindow -Wait\n\n                Write-Host \"Removing OneDrive leftovers\"\n                Remove-Item -Recurse -Force -ErrorAction SilentlyContinue \"$env:localappdata\\Microsoft\\OneDrive\"\n                Remove-Item -Recurse -Force -ErrorAction SilentlyContinue \"$env:localappdata\\OneDrive\"\n                Remove-Item -Recurse -Force -ErrorAction SilentlyContinue \"$env:programdata\\Microsoft OneDrive\"\n                Remove-Item -Recurse -Force -ErrorAction SilentlyContinue \"$env:systemdrive\\OneDriveTemp\"\n                reg delete \"HKEY_CURRENT_USER\\Software\\Microsoft\\OneDrive\" -f\n                # check if directory is empty before removing:\n                If ((Get-ChildItem \"$OneDrivePath\" -Recurse | Measure-Object).Count -eq 0) {\n                    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue \"$OneDrivePath\"\n                }\n\n                Write-Host \"Remove Onedrive from explorer sidebar\"\n                Set-ItemProperty -Path \"HKCR:\\CLSID\\{018D5C66-4533-4307-9B53-224DE2ED1FE6}\" -Name \"System.IsPinnedToNameSpaceTree\" -Value 0\n                Set-ItemProperty -Path \"HKCR:\\Wow6432Node\\CLSID\\{018D5C66-4533-4307-9B53-224DE2ED1FE6}\" -Name \"System.IsPinnedToNameSpaceTree\" -Value 0\n\n                Write-Host \"Removing run hook for new users\"\n                reg load \"hku\\Default\" \"C:\\Users\\Default\\NTUSER.DAT\"\n                reg delete \"HKEY_USERS\\Default\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"OneDriveSetup\" /f\n                reg unload \"hku\\Default\"\n\n                Write-Host \"Removing startmenu entry\"\n                Remove-Item -Force -ErrorAction SilentlyContinue \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\OneDrive.lnk\"\n\n                Write-Host \"Removing scheduled task\"\n                Get-ScheduledTask -TaskPath '\\' -TaskName 'OneDrive*' -ea SilentlyContinue | Unregister-ScheduledTask -Confirm:$false\n\n                # Add Shell folders restoring default locations\n                Write-Host \"Shell Fixing\"\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"AppData\" -Value \"$env:userprofile\\AppData\\Roaming\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Cache\" -Value \"$env:userprofile\\AppData\\Local\\Microsoft\\Windows\\INetCache\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Cookies\" -Value \"$env:userprofile\\AppData\\Local\\Microsoft\\Windows\\INetCookies\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Favorites\" -Value \"$env:userprofile\\Favorites\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"History\" -Value \"$env:userprofile\\AppData\\Local\\Microsoft\\Windows\\History\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Local AppData\" -Value \"$env:userprofile\\AppData\\Local\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"My Music\" -Value \"$env:userprofile\\Music\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"My Video\" -Value \"$env:userprofile\\Videos\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"NetHood\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Network Shortcuts\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"PrintHood\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Printer Shortcuts\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Programs\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Recent\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Recent\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"SendTo\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\SendTo\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Start Menu\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Startup\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Templates\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Templates\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"{374DE290-123F-4565-9164-39C4925E467B}\" -Value \"$env:userprofile\\Downloads\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Desktop\" -Value \"$env:userprofile\\Desktop\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"My Pictures\" -Value \"$env:userprofile\\Pictures\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Personal\" -Value \"$env:userprofile\\Documents\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"{F42EE2D3-909F-4907-8871-4C22FC0BF756}\" -Value \"$env:userprofile\\Documents\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"{0DDD015D-B06C-45D5-8C4C-F59713854639}\" -Value \"$env:userprofile\\Pictures\" -Type ExpandString\n                Write-Host \"Restarting explorer\"\n                taskkill.exe /F /IM \"explorer.exe\"\n                Start-Process \"explorer.exe\"\n\n                Write-Host \"Waiting for explorer to complete loading\"\n                Write-Host \"Please Note - The OneDrive folder at $OneDrivePath may still have items in it. You must manually delete it, but all the files should already be copied to the base user folder.\"\n                Write-Host \"If there are Files missing afterwards, please Login to Onedrive.com and Download them manually\" -ForegroundColor Yellow\n                Start-Sleep 5\n                } else {\n                Write-Host \"Something went Wrong during the Unistallation of OneDrive\" -ForegroundColor Red\n                }\n            "
+      "DISM /Online /Set-ReservedStorageState /State:Disabled"
     ],
     "UndoScript": [
-      "\n                Write-Host \"Install OneDrive\"\n                Start-Process -FilePath winget -ArgumentList \"install -e --accept-source-agreements --accept-package-agreements --silent Microsoft.OneDrive \" -NoNewWindow -Wait\n            "
+      "DISM /Online /Set-ReservedStorageState /State:Enabled"
+    ]
+  },
+  "DblSvcHostSplit": {
+    "Type": "CheckBox",
+    "Content": "Disable svchost.exe Splitting",
+    "Description": "Disables service-host splitting to reduce the number of svchost.exe processes and modestly lower memory overhead. Recommended for low-performance systems with 12 GB of RAM or less. Can interfere with Xbox services. Restart Windows after changing this setting.",
+    "DisableMessage": "Disabling svchost.exe Splitting...",
+    "InvokeScript": [
+      "\n            # A threshold at or above the installed memory turns svchost service splitting off\n            $Memory = [int]((Get-CimInstance Win32_PhysicalMemory | Measure-Object Capacity -Sum).Sum / 1KB)\n            if ($Memory -gt 0) {\n                Set-RegistryValue -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name \"SvcHostSplitThresholdInKB\" -Value $Memory -Type \"DWord\"\n            } else {\n                Write-Warning \"Could not read the installed memory, svchost.exe splitting was not changed.\"\n            }\n            "
+    ],
+    "UndoScript": [
+      "\n            # Windows client default (0x380000, 3.5 GB): splitting back on\n            Set-RegistryValue -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name \"SvcHostSplitThresholdInKB\" -Value 3670016 -Type \"DWord\"\n            "
+    ]
+  },
+  "DblOneDrive": {
+    "Type": "CheckBox",
+    "Content": "Remove OneDrive",
+    "Description": "Denies permission to remove OneDrive user files, then uses its own uninstaller to remove it and restores the original permission afterward.",
+    "DisableMessage": "Removing OneDrive...",
+    "InvokeScript": [
+      "\n            $OneDrivePath = $Env:OneDrive\n            $OneDriveFolderExists = -not [string]::IsNullOrWhiteSpace($OneDrivePath) -and (Test-Path -LiteralPath $OneDrivePath -PathType Container -ErrorAction Stop)\n\n            if ($OneDriveFolderExists) {\n                $OneDriveAcl = Get-Acl -LiteralPath $OneDrivePath -ErrorAction Stop\n            } else {\n                Write-Host \"OneDrive folder is already absent; skipping folder permissions and cleanup.\"\n            }\n\n            # OneDrive's own uninstaller: the system copy, or else the per-user one that OneDrive registers\n            # (not every Windows 11 build keeps the system copy)\n            $OneDriveSetup = Join-Path $Env:SystemRoot \"System32\\OneDriveSetup.exe\"\n            $OneDriveSetupArgs = '/uninstall'\n            if (-not (Test-Path -LiteralPath $OneDriveSetup)) {\n                $OneDriveSetup = $null\n                $UninstallKey = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\OneDriveSetup.exe'\n                if (Test-Path -LiteralPath $UninstallKey) {\n                    $UninstallString = Get-ItemPropertyValue -LiteralPath $UninstallKey -Name UninstallString -ErrorAction Stop\n                    if ($UninstallString -match '^\"?(.+?\\.exe)\"?\\s*(.*)$') {\n                        $OneDriveSetup = $Matches[1]\n                        $OneDriveSetupArgs = $Matches[2]\n                    }\n                }\n            }\n\n            try {\n                if ($OneDriveFolderExists) {\n                    # Protect user files while the uninstaller runs.\n                    icacls $OneDrivePath /deny \"*S-1-5-32-544:(D,DC)\"\n                    if ($LASTEXITCODE -ne 0) { throw \"Unable to protect the OneDrive folder (icacls exit code $LASTEXITCODE).\" }\n                }\n\n                if ($OneDriveSetup) {\n                    Write-Host \"Uninstalling OneDrive...\"\n                    Start-Process -FilePath $OneDriveSetup -ArgumentList $OneDriveSetupArgs -Wait -ErrorAction Stop\n                } else {\n                    Write-Host \"OneDrive's uninstaller was not found; OneDrive seems to be removed already.\"\n                }\n\n                # Some of OneDrive files use explorer, and OneDrive uses FileCoAuth\n                Write-Host \"Removing leftover OneDrive Files...\"\n\n                # Only this session: as administrator, Get-Process also lists the processes of other signed-in users\n                $SessionId = (Get-Process -Id $PID -ErrorAction Stop).SessionId\n                Get-Process -ErrorAction Stop | Where-Object { $_.ProcessName -eq 'FileCoAuth' -and $_.SessionId -eq $SessionId } | Stop-Process -ErrorAction Stop\n\n                # Restart Explorer (this session only, unelevated), so it lets go of the OneDrive shell extension\n                Invoke-ExplorerUpdate\n\n                $OneDriveLeftovers = @(\"$Env:LocalAppData\\Microsoft\\OneDrive\", \"$Env:ProgramData\\Microsoft OneDrive\")\n                foreach ($LeftoverPath in $OneDriveLeftovers) {\n                    if (Test-Path -LiteralPath $LeftoverPath -ErrorAction Stop) {\n                        Remove-Item -LiteralPath $LeftoverPath -Recurse -Force -ErrorAction Stop\n                    }\n                }\n            } finally {\n                if ($OneDriveFolderExists) {\n                    # Restore access even when uninstall or leftover cleanup fails.\n                    Set-Acl -LiteralPath $OneDrivePath -AclObject $OneDriveAcl -ErrorAction Stop\n                }\n            }\n\n            if ($OneDriveFolderExists -and -not (Get-ChildItem -LiteralPath $OneDrivePath -Force -ErrorAction Stop)) {\n                # Refuse to delete if files appeared after the emptiness check.\n                [System.IO.Directory]::Delete($OneDrivePath, $false)\n                [Environment]::SetEnvironmentVariable('OneDrive', $null, 'User')\n            }\n\n            # OneSyncSvc is a per-user template; Get-Service only exposes user instances.\n            # Skip the operation if this Windows installation has no template.\n            if (Test-Path -LiteralPath 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\OneSyncSvc') {\n                Set-Service -Name OneSyncSvc -StartupType Disabled\n            }\n            "
+    ],
+    "UndoScript": [
+      "\n            Write-Host \"Installing OneDrive\"\n            # winget is missing on some systems (LTSC, fresh installs)\n            if (Get-Command winget -ErrorAction SilentlyContinue) {\n                winget install -e --id Microsoft.OneDrive --source winget --accept-source-agreements --accept-package-agreements --silent\n            } else {\n                Write-Warning \"winget is not available. Install OneDrive from https://www.microsoft.com/microsoft-365/onedrive/download\"\n            }\n\n            # Enable OneSyncSvc when the per-user service template exists\n            if (Test-Path -LiteralPath 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\OneSyncSvc') {\n                Set-Service -Name OneSyncSvc -StartupType Automatic\n            }\n            "
     ]
   },
   "DblPower": {
@@ -1237,7 +1306,7 @@
   },
   "DblDisplay": {
     "Type": "CheckBox",
-    "Content": "Set Display for Performance",
+    "Content": "Visual Effects - Set to Best Performance",
     "Description": "Turns off animations, fades and shadows, like 'Adjust for best performance' in Performance Options, but keeps smooth screen fonts and thumbnails. Also hides the Chat and Task View buttons on the taskbar.",
     "EnableMessage": "Adjusting visual effects for best performance...",
     "registry": [
@@ -1345,7 +1414,7 @@
         "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
         "Name": "ConsentPromptBehaviorAdmin",
         "Value": 0,
-        "OriginalValue": 1,
+        "OriginalValue": 5,
         "Type": "DWord"
       }
     ]
@@ -1367,7 +1436,7 @@
   },
   "DblDisableNotifications": {
     "Type": "CheckBox",
-    "Content": "Disable Notifications & Calendar",
+    "Content": "Disable System Tray Notifications and Calendar",
     "Description": "Disables all Notifications INCLUDING Calendar",
     "DisableMessage": "Disabling Notifications Tray/Calendar...",
     "registry": [
@@ -1390,30 +1459,15 @@
   "DblClassicAltTab": {
     "Type": "CheckBox",
     "Content": "Classic Alt+Tab",
-    "Description": "Reverts the Alt-Tab behavior to the classic style, showing only open windows without thumbnails.",
+    "Description": "Reverts Alt+Tab to the classic behavior: it shows only open windows, without Microsoft Edge tabs.",
     "EnableMessage": "Enabling Classic Alt+Tab...",
     "registry": [
       {
         "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
         "Name": "MultiTaskingAltTabFilter",
         "Value": "3",
-        "OriginalValue": "0",
+        "OriginalValue": "<RemoveEntry>",
         "Type": "DWord"
-      }
-    ]
-  },
-  "DblGameMode": {
-    "Type": "CheckBox",
-    "Content": "Enable Game Mode",
-    "Description": "Enables Game Mode, which optimizes system resources for gaming.",
-    "EnableMessage": "Enabling Game Mode...",
-    "registry": [
-      {
-        "Path": "HKCU:\\Software\\Microsoft\\GameBar",
-        "Name": "AllowAutoGameMode",
-        "Type": "DWord",
-        "Value": 3,
-        "OriginalValue": 0
       }
     ]
   },
@@ -2207,20 +2261,42 @@
       }
     ]
   },
-  "ToggleMultiplaneOverlay": {
-    "Type": "Toggle",
-    "Content": "Disable Multiplane Overlay",
-    "Description": "Disable the Multiplane Overlay which can sometimes cause issues with Graphics Cards.",
-    "EnableMessage": "Disable Multiplane Overlay...",
-    "DisableMessage": "Enable Multiplane Overlay...",
+  "ComboMultiplaneOverlay": {
+    "Type": "ComboBox",
+    "Content": "Multiplane Overlay",
+    "Description": "Multiplane Overlay (MPO) composes multiple image layers, which can sometimes cause issues with graphics cards. Your choice applies as soon as you pick it; restart Windows for it to take effect.",
+    "ComboItems": [
+      "Enabled",
+      "Disabled (Compatibility)",
+      "Fully Disabled"
+    ],
+    "ComboDescriptions": {
+      "Enabled": "Uses Windows' default overlay behavior.",
+      "Disabled (Compatibility)": "Disables MPO using OverlayTestMode=5, the less aggressive compatibility method.",
+      "Fully Disabled": "Disables MPO using OverlayTestMode=5 and DisableOverlays=1, the more aggressive method."
+    },
     "registry": [
       {
         "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Dwm",
         "Name": "OverlayTestMode",
-        "Value": "5",
-        "OriginalValue": "<RemoveEntry>",
         "Type": "DWord",
-        "DefaultState": "false"
+        "DefaultValue": "0",
+        "Values": {
+          "Enabled": "<RemoveEntry>",
+          "Disabled (Compatibility)": "5",
+          "Fully Disabled": "5"
+        }
+      },
+      {
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+        "Name": "DisableOverlays",
+        "Type": "DWord",
+        "DefaultValue": "0",
+        "Values": {
+          "Enabled": "<RemoveEntry>",
+          "Disabled (Compatibility)": "<RemoveEntry>",
+          "Fully Disabled": "1"
+        }
       }
     ]
   },
@@ -2401,6 +2477,64 @@
       }
     ]
   },
+  "ToggleLongPaths": {
+    "Type": "Toggle",
+    "Content": "Enable Long Paths",
+    "Description": "Lets apps that support it use file paths longer than 260 characters. File Explorer and older apps still keep the 260-character limit.",
+    "EnableMessage": "Enable Long Paths...",
+    "DisableMessage": "Disable Long Paths...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "Name": "LongPathsEnabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "0",
+        "DefaultState": "false"
+      }
+    ]
+  },
+  "ToggleGameMode": {
+    "Type": "Toggle",
+    "Content": "Game Mode",
+    "Description": "Turns Game Mode on or off. Game Mode optimizes system resources for gaming. Windows turns it on by default.",
+    "EnableMessage": "Enable Game Mode...",
+    "DisableMessage": "Disable Game Mode...",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\GameBar",
+        "Name": "AutoGameModeEnabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "0",
+        "DefaultState": "true"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\GameBar",
+        "Name": "AllowAutoGameMode",
+        "Value": "3",
+        "Type": "DWord",
+        "OriginalValue": "0"
+      }
+    ]
+  },
+  "ToggleLockScreen": {
+    "Type": "Toggle",
+    "Content": "Disable Lock Screen",
+    "Description": "Skips the lock screen entirely and goes directly to the sign-in screen on boot and wake.",
+    "EnableMessage": "Disable Lock Screen...",
+    "DisableMessage": "Enable Lock Screen...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+        "Name": "NoLockScreen",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>",
+        "DefaultState": "false"
+      }
+    ]
+  },
   "DblServicesSmart": {
     "Type": "CheckBox",
     "Content": "Services - Smart Startup",
@@ -2467,11 +2601,6 @@
         "Name": "diagnosticshub.standardcollector.service",
         "StartupType": "Manual",
         "OriginalType": "Manual"
-      },
-      {
-        "Name": "DiagTrack",
-        "StartupType": "Automatic",
-        "OriginalType": "Automatic"
       },
       {
         "Name": "dmwappushservice",
@@ -2704,11 +2833,6 @@
         "OriginalType": "Manual"
       },
       {
-        "Name": "WerSvc",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
-      },
-      {
         "Name": "wisvc",
         "StartupType": "Manual",
         "OriginalType": "Manual"
@@ -2730,11 +2854,6 @@
       },
       {
         "Name": "WpnService",
-        "StartupType": "Automatic",
-        "OriginalType": "Automatic"
-      },
-      {
-        "Name": "WSearch",
         "StartupType": "Automatic",
         "OriginalType": "Automatic"
       },

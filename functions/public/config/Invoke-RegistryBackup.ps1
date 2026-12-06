@@ -46,8 +46,6 @@ function Invoke-RegistryBackup {
 == Location: $FilePath ==
 ==========================================
 " -ch DarkGreen
-
-            Invoke-MessageBox -msg "backup"
         }
     } else {
         Art -artN "

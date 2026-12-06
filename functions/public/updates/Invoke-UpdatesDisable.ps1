@@ -101,6 +101,4 @@ function Invoke-UpdatesDisable {
 " -ch DarkRed
 
     Write-Host "Note: You must restart your system for all changes to take effect." -ForegroundColor Yellow
-
-    Invoke-MessageBox -msg "updateDisabled"
 }

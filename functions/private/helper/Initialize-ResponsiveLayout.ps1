@@ -17,7 +17,7 @@ function Initialize-ResponsiveLayout {
     #>
 
     $script:CompactSidebarWidth = 1180
-    $script:AppColumnMinWidth = 220
+    $script:AppColumnMinWidth = 240    # an app card: checkbox, icon and a name of about 23 characters before it is trimmed
     $script:ToolColumnMinWidth = 190
     $script:AppCatalogPanels = @(
         $wpf_CategoryDevelopmentPanel, $wpf_CategoryMicrosoftToolsPanel, $wpf_CategoryBrowsersPanel,

@@ -21,8 +21,292 @@ Set-StrictMode -Version Latest
 ###                                                                                                          ###
 ################################################################################################################
 
-$programs = @('{"description":".NET Desktop Runtime 6 is a runtime environment required for running applications developed with .NET 6.","choco":"dotnet-6.0-runtime","category":"Microsoft Tools","winget":"Microsoft.DotNet.DesktopRuntime.6","content":".NET Desktop Runtime 6","id":"DblInstallDotnet6"}','{"description":".NET Desktop Runtime 7 is a runtime environment required for running applications developed with .NET 7.","choco":"dotnet-7.0-runtime","category":"Microsoft Tools","winget":"Microsoft.DotNet.DesktopRuntime.7","content":".NET 7 Desktop Runtime","id":"DblInstallDotnet7"}','{"description":".NET Desktop Runtime 8 is a runtime environment required for running applications developed with .NET 8.","choco":"dotnet-8.0-runtime","category":"Microsoft Tools","winget":"Microsoft.DotNet.DesktopRuntime.8","content":".NET 8 Desktop Runtime","id":"DblInstallDotnet8"}','{"description":".NET Desktop Runtime 9 is a runtime environment required for running applications developed with .NET 9.","choco":"dotnet-9.0-runtime","category":"Microsoft Tools","winget":"Microsoft.DotNet.DesktopRuntime.9","content":".NET 9 Desktop Runtime","id":"DblInstallDotnet9"}','{"description":".NET Desktop Runtime 10 is a runtime environment required for running applications developed with .NET 10.","choco":"dotnet-10.0-runtime","category":"Microsoft Tools","winget":"Microsoft.DotNet.DesktopRuntime.10","content":".NET 10 Desktop Runtime","id":"DblInstallDotnet10"}','{"description":"1Password is a password manager that allows you to store and manage your passwords securely.","choco":"1password","category":"Utilities","winget":"AgileBits.1Password","content":"1Password","id":"DblInstall1Password"}','{"description":"7-Zip is a free and open-source file archiver utility. It supports several compression formats and provides a high compression ratio, making it a popular choice for file compression.","choco":"7zip","category":"Utilities","winget":"7zip.7zip","content":"7-zip","id":"DblInstall7zip"}','{"description":"Adobe Acrobat Reader is a free PDF viewer with essential features for viewing, printing, and annotating PDF documents.","choco":"adobereader","category":"Document","winget":"Adobe.Acrobat.Reader.64-bit","content":"Adobe","id":"DblInstallAdobe"}','{"description":"Advanced IP Scanner is a fast and easy-to-use network scanner. It is designed to analyze LAN networks and provides information about connected devices.","choco":"advanced-ip-scanner","category":"Pro Tools","winget":"Famatech.AdvancedIPScanner","content":"Advanced IP Scanner","id":"DblInstallAdvancedipscanner"}','{"description":"MSI Afterburner is a graphics card overclocking utility with advanced features.","choco":"msiafterburner","category":"Utilities","winget":"Guru3D.Afterburner","content":"Afterburner","id":"DblInstallMsiafterburner"}','{"description":"AIMP is a feature-rich music player with support for various audio formats, playlists, and customizable user interface.","choco":"aimp","category":"Multimedia Tools","winget":"AIMP.AIMP","content":"AIMP (Music Player)","id":"DblInstallAimpmusicplayer"}','{"description":"Alacritty is a fast, cross-platform, GPU-accelerated terminal emulator.","choco":"alacritty","category":"Utilities","winget":"Alacritty.Alacritty","content":"Alacritty","id":"DblInstallAlacritty"}','{"description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","choco":"corretto21jdk","category":"Development","winget":"Amazon.Corretto.21.JDK","content":"Amazon Corretto 21 (LTS)","id":"DblInstallAmazoncorretto21lts"}','{"description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","choco":"corretto25jdk","category":"Development","winget":"Amazon.Corretto.25.JDK","content":"Amazon Corretto 25 (LTS)","id":"DblInstallAmazoncorretto25lts"}','{"description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","choco":"corretto8jdk","category":"Development","winget":"Amazon.Corretto.8.JDK","content":"Amazon Corretto 8 (LTS)","id":"DblInstallAmazoncorretto8lts"}','{"description":"Android Debug Bridge (ADB) is a versatile command-line tool that lets you communicate with a device.","choco":"googleplatformtools","category":"Utilities","winget":"Google.PlatformTools","content":"Android Debug Bridge","id":"DblInstallADB"}','{"description":"Angry IP Scanner is an open-source and cross-platform network scanner. It is used to scan IP addresses and ports, providing information about network connectivity.","choco":"angryip","category":"Pro Tools","winget":"angryziber.AngryIPScanner","content":"Angry IP Scanner","id":"DblInstallAngryipscanner"}','{"description":"Anki is a spaced repetition flashcard program that makes memorization more efficient.","choco":"anki","category":"Document","winget":"Anki.Anki","content":"Anki","id":"DblInstallAnki"}','{"description":"AnyDesk is a remote desktop software that enables users to access and control computers remotely. It is known for its fast connection and low latency.","choco":"anydesk","category":"Utilities","winget":"AnyDesk.AnyDesk","content":"AnyDesk","id":"DblInstallAnydesk"}','{"description":"Any.do is a task management and to-do list application that helps users organize their tasks, set reminders, and collaborate with others.","choco":"anydo","category":"Utilities","winget":"Anydo.Anydo","content":"Anydo","id":"DblInstallAnydo"}','{"description":"Audacity is a free and open-source audio editing software known for its powerful recording and editing capabilities.","choco":"Audacity","category":"Multimedia Tools","winget":"Audacity.Audacity","content":"Audacity","id":"DblInstallAudacity"}','{"description":"AutoHotkey is a scripting language for Windows that allows users to create custom automation scripts and macros. It is often used for automating repetitive tasks and customizing keyboard shortcuts.","choco":"autohotkey","category":"Utilities","winget":"autohotkey","content":"AutoHotkey","id":"DblInstallAutohotkey"}','{"description":"This utility shows you what programs are configured to run during system bootup or login.","choco":"autoruns","category":"Microsoft Tools","winget":"Microsoft.Sysinternals.Autoruns","content":"Autoruns","id":"DblInstallAutoruns"}','{"description":"AV1 Video Extension provides support for the AV1 video codec in Windows.","choco":null,"category":"Multimedia Tools","winget":"9MVZQVXJBQ9V","content":"AV1 Video Extension","id":"DblInstallAV1"}','{"description":"Battle.net is a launcher for games created and developed by Activision Blizzard","choco":null,"category":"Games","winget":"Blizzard.BattleNet","content":"Battle.net","id":"DblInstallBattlenet"}','{"description":"Betterbird is a fork of Mozilla Thunderbird with additional features and bugfixes.","choco":"betterbird","category":"Communications","winget":"Betterbird.Betterbird","content":"Betterbird","id":"DblInstallBetterbird"}','{"description":"Bitwarden is an open-source password management solution. It allows users to store and manage their passwords in a secure and encrypted vault, accessible across multiple devices.","choco":"bitwarden","category":"Utilities","winget":"Bitwarden.Bitwarden","content":"Bitwarden","id":"DblInstallBitwarden"}','{"description":"Blender is a powerful open-source 3D creation suite, offering modeling, sculpting, animation, and rendering tools.","choco":"blender","category":"Multimedia Tools","winget":"BlenderFoundation.Blender","content":"Blender","id":"DblInstallBlender"}','{"description":"BlueStacks is an Android emulator that lets you run Android apps and games on Windows.","choco":"bluestacks","category":"Gaming Launchers","winget":"BlueStack.BlueStacks","content":"Bluestacks","id":"DblInstallBluestacks"}','{"description":"An Auto-clicker with a few advanced features and generally better performance than popular alternatives.","choco":null,"category":"Utilities","winget":"Blur009.BlurAutoClicker","content":"BlurAutoClicker","id":"DblInstallBlurautoclicker"}','{"description":"Brave is a privacy-focused web browser that blocks ads and trackers, offering a faster and safer browsing experience.","choco":"brave","category":"Browsers","winget":"Brave.Brave","content":"Brave","id":"DblInstallBrave"}','{"description":"Bruno is a local-first API client that stores collections as plain text files for version control and collaboration.","choco":"bruno","category":"Development","winget":"Bruno.Bruno","content":"Bruno","id":"DblInstallBruno"}','{"description":"Bulk Crap Uninstaller is a free and open-source uninstaller utility for Windows. It helps users remove unwanted programs and clean up their system by uninstalling multiple applications at once.","choco":"bulk-crap-uninstaller","category":"Utilities","winget":"Klocman.BulkCrapUninstaller","content":"Bulk Crap Uninstaller","id":"DblInstallBulkcrapuninstaller"}','{"description":"Calibre is a powerful and easy-to-use e-book manager, viewer, and converter.","choco":"calibre","category":"Multimedia Tools","winget":"calibre.calibre","content":"Calibre","id":"DblInstallCalibre"}','{"description":"Cemu is a highly experimental software to emulate Wii U applications on PC.","choco":"cemu","category":"Gaming Launchers","winget":"Cemu.Cemu","content":"Cemu","id":"DblInstallCemu"}','{"description":"The official ChatGPT desktop app for Windows, distributed through the Microsoft Store.","choco":null,"category":"Development","winget":"msstore:9NT1R1C2HH7J","content":"ChatGPT Desktop","id":"DblInstallChatgptdesktop"}','{"description":"Chatterino is a chat client for Twitch chat that offers a clean and customizable interface for a better streaming experience.","choco":"chatterino","category":"Utilities","winget":"ChatterinoTeam.Chatterino","content":"Chatterino","id":"DblInstallChatterino"}','{"description":"Chromium is the open-source project that serves as the foundation for various web browsers, including Chrome.","choco":"chromium","category":"Browsers","winget":"eloston.ungoogled-chromium","content":"Chromium","id":"DblInstallChromium"}','{"description":"Cider is an open-source Apple Music client for Windows.","choco":null,"category":"Multimedia Tools","winget":"CiderCollective.Cider","content":"Cider","id":"DblInstallCider"}','{"description":"Cinebench R23 is a benchmark tool for comparing CPU rendering performance across systems.","choco":null,"category":"Pro Tools","winget":"Maxon.CinebenchR23","content":"Cinebench R23","id":"DblInstallCinebenchr23"}','{"description":"Classic Volume Mixer provides quick access to the classic volume mixer in Windows.","choco":null,"category":"Utilities","winget":"PopeenCom.ClassicVolumeMixer","content":"ClassicVolumeMixer","id":"DblInstallClasicMixer"}','{"description":"Anthropics agentic coding tool for terminal and IDE development workflows.","choco":"claude-code","category":"Development","winget":"Anthropic.ClaudeCode","content":"Claude Code","id":"DblInstallClaudecode"}','{"description":"Anthropics Claude desktop application for focused AI-assisted work and chat.","choco":"claude","category":"Development","winget":"Anthropic.Claude","content":"Claude Desktop","id":"DblInstallClaudedesktop"}','{"description":"WARP is a freemium VPN service provided by Cloudflare. Includes usage of Cloudflares DNS","choco":"warp","category":"Utilities","winget":"Cloudflare.Warp","content":"Cloudflare WARP","id":"DblInstallCloudflarewarp"}','{"description":"CMake is an open-source, cross-platform family of tools designed to build, test and package software.","choco":"cmake","category":"Development","winget":"Kitware.CMake","content":"CMake","id":"DblInstallCmake"}','{"description":"Codex CLI is an OpenAI coding agent that runs locally in your terminal.","choco":"codex","category":"Development","winget":"OpenAI.Codex","content":"Codex","id":"DblInstallCodex"}','{"description":"CPU-Z is a system monitoring and diagnostic tool for Windows. It provides detailed information about the computers hardware components, including the CPU, memory, and motherboard.","choco":"cpu-z","category":"Pro Tools","winget":"CPUID.CPU-Z","content":"CPU-Z","id":"DblInstallCpuz"}','{"description":"Cryptomator is a free and open-source tool for encrypting cloud storage files.","choco":"cryptomator","category":"Utilities","winget":"Cryptomator.Cryptomator","content":"Cryptomator","id":"DblInstallCryptomator"}','{"description":"Crystal Disk Info is a disk health monitoring tool that provides information about the status and performance of hard drives. It helps users anticipate potential issues and monitor drive health.","choco":"crystaldiskinfo","category":"Utilities","winget":"CrystalDewWorld.CrystalDiskInfo","content":"Crystal Disk Info","id":"DblInstallCrystaldiskinfo"}','{"description":"Crystal Disk Mark is a disk benchmarking tool that measures the read and write speeds of storage devices. It helps users assess the performance of their hard drives and SSDs.","choco":"crystaldiskmark","category":"Utilities","winget":"CrystalDewWorld.CrystalDiskMark","content":"Crystal Disk Mark","id":"DblInstallCrystaldiskmark"}','{"description":"AI-powered code editor (VS Code-based) with agentic coding features and integrated AI assistance for development workflows.","choco":"cursoride","category":"Development","winget":"Anysphere.Cursor","content":"Cursor","id":"DblInstallCursor"}','{"description":"Deskflow is a free and open-source software KVM that lets you share a single keyboard and mouse across multiple computers.","choco":"deskflow","category":"Utilities","winget":"Deskflow.Deskflow","content":"Deskflow","id":"DblInstallDeskflow"}','{"description":"Discord is a popular communication platform with voice, video, and text chat, designed for gamers but used by a wide range of communities.","choco":"discord","category":"Communications","winget":"Discord.Discord","content":"Discord","id":"DblInstallDiscord"}','{"description":"DISMTools is a fast, customizable GUI for the DISM utility, supporting Windows images from Windows 7 onward. It handles installations on any drive, offers project support, and lets users tweak settings like color modes, language, and DISM versions; powered by both native DISM and a managed DISM API.","choco":"dismtools","category":"Microsoft Tools","winget":"CodingWondersSoftware.DISMTools.Stable","content":"DISMTools","id":"DblInstallDismtools"}','{"description":"Display Driver Uninstaller (DDU) is a tool for completely uninstalling graphics drivers from NVIDIA, AMD, and Intel. It is useful for troubleshooting graphics driver-related issues.","choco":"ddu","category":"Pro Tools","winget":"Wagnardsoft.DisplayDriverUninstaller","content":"Display Driver Uninstaller","id":"DblInstallDdu"}','{"description":"Docker Desktop provides a local environment for building, running, and testing containerized applications on Windows.","choco":"docker-desktop","category":"Development","winget":"Docker.DockerDesktop","content":"Docker Desktop","id":"DblInstallDockerdesktop"}','{"description":"Tiny alternative Discord client with a smaller footprint, snappier startup, themes, plugins and more!","choco":"dorion","category":"Communications","winget":"SpikeHD.Dorion","content":"Dorion","id":"DblInstallDorion"}','{"description":"draw.io is a free online diagramming tool for creating flowcharts, mind maps, and more.","choco":"drawio","category":"Utilities","winget":"JGraph.Draw","content":"Draw.io","id":"DblInstallDrawio"}','{"description":"Dropbox is a cloud storage client for syncing files, sharing content, and keeping documents available across devices.","choco":"dropbox","category":"Utilities","winget":"Dropbox.Dropbox","content":"Dropbox","id":"DblInstallDropbox"}','{"description":"EA App is a platform for accessing and playing Electronic Arts games.","choco":"ea-app","category":"Gaming Launchers","winget":"ElectronicArts.EADesktop","content":"EA Desktop App","id":"DblInstallEaapp"}','{"description":"EarTrumpet is an audio control app for Windows, providing a simple and intuitive interface for managing sound settings.","choco":"eartrumpet","category":"Multimedia Tools","winget":"File-New-Project.EarTrumpet","content":"EarTrumpet (Audio)","id":"DblInstallEartrumpetaudio"}','{"description":"Microsoft Edge is a modern web browser built on Chromium, offering performance, security, and integration with Microsoft services.","choco":"microsoft-edge","category":"Browsers","winget":"Microsoft.Edge","content":"Edge","id":"DblInstallEdge"}','{"description":"Element is a client for Matrix; an open network for secure, decentralized communication.","choco":"element-desktop","category":"Communications","winget":"Element.Element","content":"Element (Matrix)","id":"DblInstallMatrix"}','{"description":"EmulationStation Desktop Edition is a frontend for browsing and launching games from your multi-platform game collection.","choco":null,"category":"Gaming Launchers","winget":"ES-DE.EmulationStation-DE","content":"EmulationStation Desktop Edition","id":"DblInstallEmulationstation"}','{"description":"Ente Auth is a free, cross-platform, end-to-end encrypted authenticator app.","choco":"ente-auth","category":"Utilities","winget":"ente-io.auth-desktop","content":"Ente Auth","id":"DblInstallEnteauth"}','{"description":"Epic Games Launcher is the client for accessing and playing games from the Epic Games Store.","choco":"epicgameslauncher","category":"Gaming Launchers","winget":"EpicGames.EpicGamesLauncher","content":"Epic Games Store","id":"DblInstallEpicgames"}','{"description":"Everything is a search engine that locates files and folders by filename instantly for Windows. Unlike Windows search Everything initially displays every file and folder on your computer (hence the name Everything). You type in a search filter to limit what files and folders are displayed.","choco":"everything","category":"Utilities","winget":"oidtools.Everything","content":"Everything","id":"DblInstallEsearch"}','{"description":"f.lux adjusts the color temperature of your screen to reduce eye strain during nighttime use.","choco":"flux","category":"Utilities","winget":"flux.flux","content":"F.lux","id":"DblInstallFlux"}','{"description":"Fast Node Manager (fnm) is a fast, cross-platform tool for installing and switching between Node.js versions.","choco":"fnm","category":"Development","winget":"Schniz.fnm","content":"Fast Node Manager","id":"DblInstallFastnodemanager"}','{"description":"FFmpeg is a complete, cross-platform solution for recording, converting, and streaming audio and video.","choco":"ffmpeg","category":"Multimedia Tools","winget":"Gyan.FFmpeg","content":"FFmpeg","id":"DblInstallFFmpeg"}','{"description":"Figma is a web-based vector graphics editor and prototyping tool for collaborative design.","choco":"figma","category":"Multimedia Tools","winget":"Figma.Figma","content":"Figma","id":"DblInstallFigma"}','{"description":"Alternative file explorer.","choco":"files","category":"Utilities","winget":"FilesCommunity.Files","content":"Files","id":"DblInstallFiles"}','{"description":"Mozilla Firefox is an open-source web browser known for its customization options, privacy features, and extensions. Firefox ESR (Extended Support Release) receives major updates every 42 weeks with minor updates such as crash fixes, security fixes and policy updates as needed, but at least every four weeks.","choco":"FirefoxESR","category":"Browsers","winget":"Mozilla.Firefox.ESR","content":"Firefox ESR","id":"DblInstallFirefoxesr"}','{"description":"Floorp is an open-source web browser project that aims to provide a simple and fast browsing experience.","choco":"floorp","category":"Browsers","winget":"Ablaze.Floorp","content":"Floorp","id":"DblInstallFloorp"}','{"description":"foobar2000 is a highly customizable and extensible music player for Windows, known for its modular design and advanced features.","choco":"foobar2000","category":"Multimedia Tools","winget":"PeterPawlowski.foobar2000","content":"foobar2000 (Music Player)","id":"DblInstallFoobar2000musicplayer"}','{"description":"Foxit PDF Reader is a free PDF viewer with a familiar ribbon-style interface.","choco":"foxitreader","category":"Document","winget":"Foxit.FoxitReader","content":"Foxit PDF Reader","id":"DblInstallFoxitpdfreader"}','{"description":"GIMP is a versatile open-source raster graphics editor used for tasks such as photo retouching, image editing, and image composition.","choco":"gimp","category":"Multimedia Tools","winget":"GIMP.GIMP.3","content":"GIMP (Image Editor)","id":"DblInstallGimpimageeditor"}','{"description":"Git is a distributed version control system widely used for tracking changes in source code during software development.","choco":"git","category":"Development","winget":"Git.Git","content":"Git","id":"DblInstallGit"}','{"description":"Git Extensions is a graphical Git client for Windows with repository, history, and commit management tools.","choco":"gitextensions","category":"Development","winget":"GitExtensionsTeam.GitExtensions","content":"Git Extensions","id":"DblInstallGitextensions"}','{"description":"GitHub CLI brings pull requests, issues, releases, and other GitHub workflows to the terminal.","choco":"gh","category":"Development","winget":"GitHub.cli","content":"GitHub CLI","id":"DblInstallGithubcli"}','{"description":"GitHub Desktop is a visual Git client that simplifies collaboration on GitHub repositories with an easy-to-use interface.","choco":"git;github-desktop","category":"Development","winget":"GitHub.GitHubDesktop","content":"GitHub Desktop","id":"DblInstallGithubdesktop"}','{"description":"GlazeWM is a tiling window manager for Windows inspired by i3 and Polybar.","choco":"glazewm","category":"Utilities","winget":"glzr-io.glazewm","content":"GlazeWM","id":"DblInstallGlazewm"}','{"description":"Go (or Golang) is a statically typed, compiled programming language designed for simplicity, reliability, and efficiency.","choco":"golang","category":"Development","winget":"GoLang.Go","content":"Go Programming Language","id":"DblInstallGolang"}','{"description":"Godot Engine is a free and open-source game engine for 2D and 3D game development.","choco":"godot --pre","category":"Development","winget":"GodotEngine.GodotEngine","content":"Godot Engine","id":"DblInstallGodotEngine"}','{"description":"GOG Galaxy is a gaming client that offers DRM-free games, additional content, and more.","choco":"goggalaxy","category":"Gaming Launchers","winget":"GOG.Galaxy","content":"GOG Galaxy","id":"DblInstallGog"}','{"description":"Google Chrome is a widely used web browser known for its speed, simplicity, and seamless integration with Google services.","choco":"googlechrome","category":"Browsers","winget":"Google.Chrome","content":"Google Chrome","id":"DblInstallChrome"}','{"description":"File syncing across devices all tied to your Google account.","choco":"googledrive","category":"Utilities","winget":"Google.GoogleDrive","content":"Google Drive","id":"DblInstallGoogleDrive"}','{"description":"GPU-Z provides detailed information about your graphics card and GPU.","choco":"gpu-z","category":"Pro Tools","winget":"TechPowerUp.GPU-Z","content":"GPU-Z","id":"DblInstallGpuz"}','{"description":"Greenshot is a free and open-source screenshot tool for Windows.","choco":"greenshot","category":"Multimedia Tools","winget":"Greenshot.Greenshot","content":"Greenshot","id":"DblInstallGreenshot"}','{"description":"gsudo is a sudo equivalent for Windows. It allows you to run commands with elevated administrative privileges directly within the current console window.","choco":"gsudo","category":"Pro Tools","winget":"gerardog.gsudo","content":"gsudo","id":"DblInstallGsudo"}','{"description":"HandBrake is an open-source video transcoder, allowing you to convert video from nearly any format to a selection of widely supported codecs.","choco":"handbrake","category":"Multimedia Tools","winget":"HandBrake.HandBrake","content":"Handbrake","id":"DblInstallHandbrake"}','{"description":"HeidiSQL is a free and open-source database management tool for MySQL, MariaDB, and more.","choco":"heidisql","category":"Development","winget":"HeidiSQL.HeidiSQL","content":"HeidiSQL","id":"DblInstallHeidisql"}','{"description":"Private, fast, and honest web browser.","choco":"helium","category":"Browsers","winget":"ImputNet.Helium","content":"Helium","id":"DblInstallHelium"}','{"description":"Heroic Games Launcher is an open-source alternative game launcher for Epic Games Store.","choco":"heroic-games-launcher","category":"Gaming Launchers","winget":"HeroicGamesLauncher.HeroicGamesLauncher","content":"Heroic Games Launcher","id":"DblInstallHeroic"}','{"description":"The worlds fastest framework for building websites.","choco":"hugo-extended","category":"Utilities","winget":"Hugo.Hugo.Extended","content":"Hugo","id":"DblInstallHugo"}','{"description":"HWiNFO provides comprehensive hardware information and diagnostics for Windows.","choco":"hwinfo","category":"Pro Tools","winget":"REALiX.HWiNFO","content":"HWiNFO","id":"DblInstallHwinfo"}','{"description":"HWMonitor is a hardware monitoring program that reads PC systems main health sensors.","choco":"hwmonitor","category":"Pro Tools","winget":"CPUID.HWMonitor","content":"HWMonitor","id":"DblInstallHwmonitor"}','{"description":"HxD is a free hex editor that allows you to edit, view, search, and analyze binary files.","choco":"HxD","category":"Microsoft Tools","winget":"MHNexus.HxD","content":"HxD Hex Editor","id":"DblInstallHxD"}','{"description":"HyperX NGENUITY is a configuration software for HyperX peripherals.","choco":null,"category":"Utilities","winget":"9P1TBXR6QDCX","content":"HyperX NGENUITY","id":"DblInstallNGENUITY"}','{"description":"ImageGlass is a versatile image viewer with support for various image formats and a focus on simplicity and speed.","choco":"imageglass","category":"Multimedia Tools","winget":"DuongDieuPhap.ImageGlass","content":"ImageGlass","id":"DblInstallImageglass"}','{"description":"Internet Download Manager is a download manager for accelerating, resuming, and scheduling file downloads.","choco":"internet-download-manager","category":"Utilities","winget":"Tonec.InternetDownloadManager","content":"Internet Download Manager","id":"DblInstallInternetdownloadmanager"}','{"description":"IrfanView is a lightweight, fast, and free image viewer and editor. Supports multiple formats, batch processing, and powerful plugins.","choco":"irfanview","category":"Multimedia Tools","winget":"IrfanSkiljan.IrfanView","content":"IrfanView","id":"DblInstallIrfanview"}','{"description":"Itch.io is a digital distribution platform for indie games and creative projects.","choco":"itch","category":"Gaming Launchers","winget":"ItchIo.Itch","content":"itch.io","id":"DblInstallItch"}','{"description":"iTunes is a media player, media library, and online radio broadcaster application developed by Apple Inc.","choco":"itunes","category":"Multimedia Tools","winget":"Apple.iTunes","content":"iTunes","id":"DblInstallItunes"}','{"description":"Java 11 is a long-term support release of the Java Development Kit.","choco":null,"category":"Development","winget":"EclipseAdoptium.Temurin.11.JRE","content":"Java 11","id":"DblInstallJava11"}','{"description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","choco":"corretto8jdk","category":"Development","winget":"Amazon.Corretto.8.JDK","content":"Amazon Corretto 8 (LTS)","id":"DblInstallJava8"}','{"description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","choco":"corretto21jdk","category":"Development","winget":"Amazon.Corretto.21.JDK","content":"Amazon Corretto 21 (LTS)","id":"DblInstallJava21"}','{"description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","choco":"corretto25jdk","category":"Development","winget":"Amazon.Corretto.25.JDK","content":"Amazon Corretto 25 (LTS)","id":"DblInstallJava25"}','{"description":"JDownloader is a free, open-source download manager that simplifies downloading files from hosting sites.","choco":"jdownloader","category":"Utilities","winget":"AppWork.JDownloader","content":"JDownloader","id":"DblInstallJdownloader"}','{"description":"Jellyfin Media Player is a client application for the Jellyfin media server, providing access to your media library.","choco":"jellyfin-media-player","category":"Selfhosted Tools","winget":"Jellyfin.JellyfinMediaPlayer","content":"Jellyfin Media Player","id":"DblInstallJellyfinmediaplayer"}','{"description":"Jellyfin Server is an open-source media server software, allowing you to organize and stream your media library.","choco":"jellyfin","category":"Selfhosted Tools","winget":"Jellyfin.Server","content":"Jellyfin Server","id":"DblInstallJellyfinserver"}','{"description":"Jetbrains Toolbox is a platform for easy installation and management of JetBrains developer tools.","choco":"jetbrainstoolbox","category":"Development","winget":"JetBrains.Toolbox","content":"Jetbrains Toolbox","id":"DblInstallJetbrainstoolbox"}','{"description":"Joplin is an open-source note-taking and to-do application with synchronization capabilities.","choco":"joplin","category":"Document","winget":"Joplin.Joplin","content":"Joplin","id":"DblInstallJoplin"}','{"description":"JPEGView is a lean, fast and highly configurable viewer/editor for JPEG, BMP, PNG, WEBP, TGA, GIF, JXL, HEIC, HEIF, AVIF, and TIFF images with a minimal GUI.","choco":"jpegview","category":"Utilities","winget":"sylikc.JPEGView","content":"JPEG View","id":"DblInstallJpegview"}','{"description":"K-Lite Codec Pack Standard is a collection of audio and video codecs and related tools, providing essential components for media playback.","choco":"k-litecodecpackstandard","category":"Multimedia Tools","winget":"CodecGuide.K-LiteCodecPack.Standard","content":"K-Lite Codec Pack","id":"DblInstallKlite"}','{"description":"KDE Connect is a tool that enables communication between your Linux desktop and Android device.","choco":"kdeconnect","category":"Utilities","winget":"KDE.KDEConnect","content":"KDE Connect","id":"DblInstallKDEConnect"}','{"description":"KeePassXC is a modern, secure, and open-source password manager that stores and manages your most sensitive information. You can run KeePassXC on Windows, macOS, and Linux systems. KeePassXC is for people with extremely high demands of secure personal data management. It saves many different types of information, such as usernames, passwords, URLs, attachments, and notes in an offline, encrypted file that can be stored in any location, including private and public cloud solutions. For easy identification and management, user-defined titles and icons can be specified for entries. In addition, entries are sorted into customizable groups. An integrated search function allows you to use advanced patterns to easily find any entry in your database. A customizable, fast, and easy-to-use password generator utility allows you to create passwords with any combination of characters or easy to remember passphrases.","choco":"keepassxc","category":"Utilities","winget":"KeePassXCTeam.KeePassXC","content":"KeePassXC","id":"DblInstallKeepass"}','{"description":"Kodi is an open-source media center application that allows you to play and view most videos, music, podcasts, and other digital media files.","choco":"kodi","category":"Selfhosted Tools","winget":"XBMCFoundation.Kodi","content":"Kodi","id":"DblInstallKodi"}','{"description":"Simple terminal UI for git commands.","choco":"lazygit","category":"Development","winget":"JesseDuffield.lazygit","content":"Lazygit","id":"DblInstallLazygit"}','{"description":"LibreOffice is a powerful and free office suite, compatible with other major office suites.","choco":"libreoffice-fresh","category":"Document","winget":"TheDocumentFoundation.LibreOffice","content":"LibreOffice","id":"DblInstallLibreoffice"}','{"description":"LibreWolf is a privacy-focused web browser based on Firefox, with additional privacy and security enhancements.","choco":"librewolf","category":"Browsers","winget":"Librewolf.Librewolf","content":"Librewolf","id":"DblInstallLibrewolf"}','{"description":"An open-source cross-platform alternative to AirDrop.","choco":"localsend.install","category":"Selfhosted Tools","winget":"LocalSend.LocalSend","content":"LocalSend","id":"DblInstallLocalsend"}','{"description":"A batteries included environment for the Lua scripting language on Windows.","choco":"lua","category":"Development","winget":"rjpcomputing.luaforwindows","content":"Lua","id":"DblInstallLua"}','{"description":"Medal is a screen recording and sharing app for gamers.","choco":null,"category":"Gaming Launchers","winget":"MedalB.V.Medal","content":"Medal","id":"DblInstallMedal"}','{"description":"Media Player Classic - Home Cinema (MPC-HC) is a free and open-source video and audio player for Windows. MPC-HC is based on the original Guliverkli project and contains many additional features and bug fixes.","choco":"mpc-hc-clsid2","category":"Multimedia Tools","winget":"clsid2.mpc-hc","content":"Media Player Classic - Home Cinema","id":"DblInstallMediaplayerclassichomecinema"}','{"description":"MediaInfo is a tool that provides detailed information about video and audio files.","choco":"mediainfo","category":"Multimedia Tools","winget":"MediaArea.MediaInfo.GUI","content":"MediaInfo","id":"DblInstallMediaInfo"}','{"description":"Microsoft Teams is a collaboration platform that integrates with Office 365 and offers chat, video conferencing, file sharing, and more.","choco":"teams","category":"Communications","winget":"Microsoft.Teams","content":"Microsoft Teams","id":"DblInstallTeams"}','{"description":"Comprehensive free partition manager that performs advanced operations Windows natively cannot, such as merging partitions, converting file systems, and organizing disk capacity.","choco":"minitoolpartitionwizard","category":"Utilities","winget":"MiniTool.PartitionWizard.Free","content":"MiniTool Partition Wizard","id":"DblInstallMinitoolpartitionwizard"}','{"description":"MKVToolNix is a set of tools for creating, altering, and inspecting Matroska (MKV) files.","choco":"mkvtoolnix","category":"Multimedia Tools","winget":"MoritzBunkus.MKVToolNix","content":"MKVToolNix","id":"DblInstallMKVToolNix"}','{"description":"Modrinth App is a desktop application for managing Minecraft mods and modpacks.","choco":"modrinth-app","category":"Games","winget":"Modrinth.ModrinthApp","content":"Modrinth App","id":"DblInstallModrinthapp"}','{"description":"Moonlight/GameStream Client allows you to stream PC games to other devices over your local network.","choco":"moonlight-qt","category":"Selfhosted Tools","winget":"MoonlightGameStreamingProject.Moonlight","content":"Moonlight Stream Client","id":"DblInstallMoonlight"}','{"description":"Mozilla Firefox is an open-source web browser known for its customization options, privacy features, and extensions.","choco":"firefox","category":"Browsers","winget":"Mozilla.Firefox","content":"Mozilla Firefox","id":"DblInstallFirefox"}','{"description":"Media Player Classic Qute Theater","choco":"mediainfo","category":"Multimedia Tools","winget":"mpc-qt.mpc-qt","content":"mpc-qt","id":"DblInstallMpcqt"}','{"description":"mpv is a free, open source, and cross-platform media player supporting a wide variety of media formats, codecs, and subtitle types.","choco":"mpvio","category":"Multimedia Tools","winget":"shinchiro.mpv","content":"mpv","id":"DblInstallMpv"}','{"description":"A Tool to Redirect News, Search, Widgets, Weather, and More to your default browser.","choco":"msedgeredirect","category":"Utilities","winget":"rcmaehl.MSEdgeRedirect","content":"MSEdgeRedirect","id":"DblInstallMsedgeredirect"}','{"description":"Mullvad Browser is a privacy-focused web browser, developed in partnership with the Tor Project.","choco":"null","category":"Browsers","winget":"MullvadVPN.MullvadBrowser","content":"Mullvad Browser","id":"DblInstallMullvad"}','{"description":"This is the VPN client software for the Mullvad VPN service.","choco":"mullvad-app","category":"Pro Tools","winget":"MullvadVPN.MullvadVPN","content":"Mullvad VPN","id":"DblInstallMullvadvpn"}','{"description":"MySQL is a popular open-source relational database management system.","choco":"mysql","category":"Development","winget":"Oracle.MySQL","content":"MySQL","id":"DblInstallMySQL"}','{"description":"NanaZip is a fast and efficient file compression and decompression tool.","choco":"nanazip","category":"Utilities","winget":"M2Team.NanaZip","content":"NanaZip","id":"DblInstallNanazip"}','{"description":"NAPS2 is a document scanning application that simplifies the process of creating electronic documents.","choco":"naps2","category":"Document","winget":"Cyanfish.NAPS2","content":"NAPS2 (Scanner)","id":"DblInstallNaps2scanner"}','{"description":"Neovim is a highly extensible text editor and an improvement over the original Vim editor.","choco":"neovim","category":"Document","winget":"Neovim.Neovim","content":"Neovim","id":"DblInstallNeovim"}','{"description":"Neovim Nightly is the bleeding-edge build of the Neovim text editor.","choco":"neovim","category":"Document","winget":"Neovim.Neovim","content":"Neovim","id":"DblInstallNeovim"}','{"description":"NetBird is an open-source alternative comparable to TailScale that can be connected to a self-hosted server.","choco":"netbird","category":"Selfhosted Tools","winget":"Netbird.Netbird","content":"NetBird","id":"DblInstallNetbird"}','{"description":"Nextcloud Desktop is the official desktop client for the Nextcloud file synchronization and sharing platform.","choco":"nextcloud-client","category":"Selfhosted Tools","winget":"Nextcloud.NextcloudDesktop","content":"Nextcloud Desktop","id":"DblInstallNextclouddesktop"}','{"description":"Shell is an expanded context menu tool that adds extra functionality and customization options to the Windows context menu.","choco":"nilesoft-shell","category":"Utilities","winget":"Nilesoft.Shell","content":"Nilesoft Shell","id":"DblInstallNilesoftshell"}','{"description":"Nmap (Network Mapper) is an open-source tool for network exploration and security auditing. It discovers devices on a network and provides information about their ports and services.","choco":"nmap","category":"Pro Tools","winget":"Insecure.Nmap","content":"Nmap","id":"DblInstallNmap"}','{"description":"Node Version Manager (NVM) allows you to install and switch between multiple Node.js versions.","choco":"nvm.install","category":"Development","winget":"CoreyButler.NVMforWindows","content":"Node Version Manager (NVM)","id":"DblInstallNodemanager"}','{"description":"NodeJS is a JavaScript runtime built on Chromes V8 JavaScript engine for building server-side and networking applications.","choco":"nodejs","category":"Development","winget":"OpenJS.NodeJS","content":"Node.js","id":"DblInstallNodejs"}','{"description":"NodeJS LTS provides Long-Term Support releases for stable and reliable server-side JavaScript development.","choco":"nodejs-lts","category":"Development","winget":"OpenJS.NodeJS.LTS","content":"Node.js LTS","id":"DblInstallNodejslts"}','{"description":"nomacs is a free, open-source image viewer, which supports multiple platforms. You can use it for viewing all common image formats, including RAW and .psd images.","choco":"nomacs","category":"Multimedia Tools","winget":"nomacs.nomacs","content":"nomacs","id":"DblInstallNomacs"}','{"description":"Notepad++ is a free, open-source code editor and Notepad replacement with support for multiple languages.","choco":"notepadplusplus","category":"Document","winget":"Notepad++.Notepad++","content":"Notepad","id":"DblInstallNotepadplus"}','{"description":"Notepads is a modern, lightweight text editor for Windows.","choco":null,"category":"Document","winget":"JackieLiu.NotepadsApp","content":"Notepads","id":"DblInstallNotepadsApp"}','{"description":"Notion is an all-in-one workspace for notes, tasks, wikis, and databases.","choco":"notion","category":"Document","winget":"Notion.Notion","content":"Notion","id":"DblInstallNotion"}','{"description":"Integrate updates, drivers, automate Windows and application setup, speedup Windows deployment process and have it all set for the next time.","choco":"ntlite-free","category":"Microsoft Tools","winget":"Nlitesoft.NTLite","content":"NTLite","id":"DblInstallNtlite"}','{"description":"NTop is a network monitoring tool that provides real-time traffic analysis.","choco":"ntop","category":"Utilities","winget":"gsass1.NTop","content":"NTop","id":"DblInstallNTop"}','{"description":"NuGet is a package manager for the .NET framework, enabling developers to manage and share libraries in their .NET applications.","choco":"nuget.commandline","category":"Microsoft Tools","winget":"Microsoft.NuGet","content":"NuGet","id":"DblInstallNuget"}','{"description":"NVCleanstall is a tool designed to customize NVIDIA driver installations, allowing advanced users to control more aspects of the installation process.","choco":null,"category":"Utilities","winget":"TechPowerUp.NVCleanstall","content":"NVCleanstall","id":"DblInstallNvclean"}','{"description":"GeForce NOW is a cloud gaming service that allows you to play high-quality PC games on your device.","choco":"nvidia-geforce-now","category":"Gaming Launchers","winget":"Nvidia.GeforceNOW","content":"NVIDIA GeForce NOW","id":"DblInstallGeforcenow"}','{"description":"OBS Studio is a free and open-source software for video recording and live streaming. It supports real-time video/audio capturing and mixing, making it popular among content creators.","choco":"obs-studio","category":"Multimedia Tools","winget":"OBSProject.OBSStudio","content":"OBS Studio","id":"DblInstallObs"}','{"description":"Obsidian is a powerful note-taking and knowledge management application.","choco":"obsidian","category":"Document","winget":"Obsidian.Obsidian","content":"Obsidian","id":"DblInstallObsidian"}','{"description":"GUI Tool to remove ads from various places around Windows 11","choco":"ofgb","category":"Utilities","winget":"xM4ddy.OFGB","content":"OFGB (Oh Frick Go Back)","id":"DblInstallOfgbohfrickgoback"}','{"description":"Oh My Posh is a cross-platform prompt theme engine for any shell.","choco":"oh-my-posh","category":"Development","winget":"JanDeDobbeleer.OhMyPosh","content":"Oh My Posh (Prompt)","id":"DblInstallOhmyposh"}','{"description":"Okular is a versatile document viewer with advanced features.","choco":"okular","category":"Document","winget":"KDE.Okular","content":"Okular","id":"DblInstallOkular"}','{"description":"OneDrive is a cloud storage service provided by Microsoft, allowing users to store and share files securely across devices.","choco":"onedrive","category":"Microsoft Tools","winget":"Microsoft.OneDrive","content":"OneDrive","id":"DblInstallOnedrive"}','{"description":"ONLYOFFICE Desktop is a comprehensive office suite for document editing and collaboration.","choco":"onlyoffice","category":"Document","winget":"ONLYOFFICE.DesktopEditors","content":"OnlyOffice Desktop","id":"DblInstallOnlyoffice"}','{"description":"A full-fledged autoclicker with two modes of autoclicking, at your dynamic cursor location or at a prespecified location.","choco":"autoclicker","category":"Utilities","winget":"OPAutoClicker.OPAutoClicker","content":"OPAutoClicker","id":"DblInstallOpautoclicker"}','{"description":"OpenRGB is an open-source RGB lighting control software designed to manage and control RGB lighting for various components and peripherals.","choco":"openrgb","category":"Utilities","winget":"CalcProgrammer1.OpenRGB","content":"OpenRGB","id":"DblInstallOpenrgb"}','{"description":"OpenVPN Connect is a VPN client that allows you to connect securely to a VPN server. It provides a secure and encrypted connection for protecting your online privacy.","choco":"openvpn-connect","category":"Pro Tools","winget":"OpenVPNTechnologies.OpenVPNConnect","content":"OpenVPN Connect","id":"DblInstallOpenvpnconnect"}','{"description":"Popular platform for game overlays and companion apps (mod managers, trackers, etc.), widely used by gamers.","choco":"overwolf","category":"Games","winget":"Overwolf.CurseForge","content":"Overwolf","id":"DblInstallOverwolf"}','{"description":"Paint.NET is a free image and photo editing software for Windows. It features an intuitive user interface and supports a wide range of powerful editing tools.","choco":"paint.net","category":"Multimedia Tools","winget":"dotPDN.PaintDotNet","content":"Paint.NET","id":"DblInstallPaintnet"}','{"description":"Parsec is a low-latency, high-quality remote desktop sharing application for collaborating and gaming across devices.","choco":"parsec","category":"Utilities","winget":"Parsec.Parsec","content":"Parsec","id":"DblInstallParsec"}','{"description":"A comprehensive Windows-based software suite and editor for creating, viewing, editing, annotating, and signing PDF files.","choco":"pdfxchangeeditor","category":"Document","winget":"TrackerSoftware.PDF-XChangeEditor","content":"PDF-XChange Editor","id":"DblInstallPdfxchangeeditor"}','{"description":"Free and easy-to-use online/desktop PDF tools that make you more productive","choco":"pdf24","category":"Document","winget":"geeksoftwareGmbH.PDF24Creator","content":"PDF24 Creator","id":"DblInstallPdf24creator"}','{"description":"PDFgear is a piece of full-featured PDF management software for Windows, macOS, and mobile, and its completely free to use.","choco":"pdfgear","category":"Document","winget":"PDFgear.PDFgear","content":"PDFgear","id":"DblInstallPdfgear"}','{"description":"PDFsam Basic is a free and open-source tool for splitting, merging, and rotating PDF files.","choco":"pdfsam","category":"Document","winget":"PDFsam.PDFsam","content":"PDFsam Basic","id":"DblInstallPdfsambasic"}','{"description":"PeaZip is a free, open-source file archiver utility that supports multiple archive formats and provides encryption features.","choco":"peazip","category":"Utilities","winget":"Giorgiotani.Peazip","content":"PeaZip","id":"DblInstallPeazip"}','{"description":"Playnite is an open-source video game library manager with one simple goal: To provide a unified interface for all of your games.","choco":"playnite","category":"Gaming Launchers","winget":"Playnite.Playnite","content":"Playnite","id":"DblInstallPlaynite"}','{"description":"Plex Desktop for Windows is the front end for Plex Media Server.","choco":"plex","category":"Selfhosted Tools","winget":"Plex.Plex","content":"Plex Desktop","id":"DblInstallPlex"}','{"description":"Plex Media Server is a media server software that allows you to organize and stream your media library. It supports various media formats and offers a wide range of features.","choco":"plexmediaserver","category":"Selfhosted Tools","winget":"Plex.PlexMediaServer","content":"Plex Media Server","id":"DblInstallPlexServer"}','{"description":"pnpm is a fast and disk space efficient package manager for JavaScript and Node.js applications.","choco":"pnpm","category":"Development","winget":"pnpm.pnpm","content":"pnpm","id":"DblInstallPnpm"}','{"description":"Podman is a daemonless container engine for developing, managing, and running containers.","choco":null,"category":"Development","winget":"RedHat.Podman","content":"Podman","id":"DblInstallPodman"}','{"description":"Local Group Policy Editor plus more, for all Windows editions.","choco":null,"category":"Utilities","winget":"Fleex255.PolicyPlus","content":"Policy Plus","id":"DblInstallPolicyplus"}','{"description":"Postbox is a powerful email client for professionals and enthusiasts.","choco":null,"category":"Utilities","winget":"Postbox.Postbox","content":"Postbox","id":"DblInstallPostbox"}','{"description":"Postman is an API platform and desktop client for designing, testing, documenting, and collaborating on APIs.","choco":"postman","category":"Development","winget":"Postman.Postman","content":"Postman","id":"DblInstallPostman"}','{"description":"PowerShell is a task automation framework and scripting language designed for system administrators, offering powerful command-line capabilities.","choco":"powershell-core","category":"Microsoft Tools","winget":"Microsoft.PowerShell","content":"PowerShell","id":"DblInstallPowershell"}','{"description":"PowerToys is a set of utilities for power users to enhance productivity, featuring tools like FancyZones, PowerRename, and more.","choco":"powertoys","category":"Microsoft Tools","winget":"Microsoft.PowerToys","content":"PowerToys","id":"DblInstallPowertoys"}','{"description":"Prism Launcher is an open-source Minecraft launcher with the ability to manage multiple instances, accounts, and mods.","choco":"prismlauncher","category":"Gaming Launchers","winget":"PrismLauncher.PrismLauncher","content":"Prism Launcher","id":"DblInstallPrism"}','{"description":"Process Explorer is a task manager and system monitor.","choco":"procexp","category":"Microsoft Tools","winget":"Microsoft.Sysinternals.ProcessExplorer","content":"Process Explorer","id":"DblInstallProcessExplorer"}','{"description":"Process Lasso is a system optimization and automation tool that improves system responsiveness and stability by adjusting process priorities and CPU affinities.","choco":"processlasso","category":"Utilities","winget":"BitSum.ProcessLasso","content":"Process Lasso","id":"DblInstallProcesslasso"}','{"description":"SysInternals Process Monitor is an advanced monitoring tool that shows real-time file system, registry, and process/thread activity.","choco":"procexp","category":"Microsoft Tools","winget":"Microsoft.Sysinternals.ProcessMonitor","content":"Process Monitor","id":"DblInstallProcessmonitor"}','{"description":"2FA app from Proton to securely sync and backup 2FA codes.","choco":"protonauth","category":"Utilities","winget":"Proton.ProtonAuthenticator","content":"Proton Authenticator","id":"DblInstallProtonauthenticator"}','{"description":"Proton Drive is an end-to-end encrypted Swiss vault for your files that protects your data.","choco":"protondrive","category":"Utilities","winget":"Proton.ProtonDrive","content":"Proton Drive","id":"DblInstallProtondrive"}','{"description":"Proton Mail is an end-to-end encrypted email service by Proton, protecting your privacy with zero-access encryption.","choco":"protonmail","category":"Communications","winget":"Proton.ProtonMail","content":"Proton Mail","id":"DblInstallProtonmail"}','{"description":"Proton Pass is a cloud-based password manager with end-to-end encryption and unique email aliases.","choco":"protonpass","category":"Utilities","winget":"Proton.ProtonPass","content":"Proton Pass","id":"DblInstallProtonpass"}','{"description":"Proton VPN is a no-logs VPN service that protects your privacy online with features like Secure Core and Tor over VPN.","choco":"protonvpn","category":"Pro Tools","winget":"Proton.ProtonVPN","content":"Proton VPN","id":"DblInstallProtonvpn"}','{"description":"Proxyman is a native, high-performance macOS proxy server app for capturing and inspecting HTTP/HTTPS traffic.","choco":"proxyman","category":"Utilities","winget":"ProxymanLLC.Proxyman","content":"Proxyman","id":"DblInstallProxyman"}','{"description":"PuTTY is a free and open-source terminal emulator, serial console, and network file transfer application. It supports various network protocols such as SSH, Telnet, and SCP.","choco":"putty","category":"Pro Tools","winget":"PuTTY.PuTTY","content":"PuTTY","id":"DblInstallPutty"}','{"description":"Python is a versatile programming language used for web development, data analysis, artificial intelligence, and more.","choco":"python","category":"Development","winget":"Python.Python.3.14","content":"Python3","id":"DblInstallPython3"}','{"description":"qBittorrent is a free and open-source BitTorrent client that aims to provide a feature-rich and lightweight alternative to other torrent clients.","choco":"qbittorrent","category":"Utilities","winget":"qBittorrent.qBittorrent","content":"qBittorrent","id":"DblInstallQbittorrent"}','{"description":"QOwnNotes is a free open-source note-taking app with Nextcloud/ownCloud integration.","choco":"qownnotes","category":"Document","winget":"pbek.QOwnNotes","content":"QOwnNotes","id":"DblInstallQownnotes"}','{"description":"QTox is a free and open-source messaging app that prioritizes user privacy and security in its design.","choco":"qtox","category":"Communications","winget":"Tox.qTox","content":"QTox","id":"DblInstallQtox"}','{"description":"Rclone is a command-line program to manage files on cloud storage.","choco":"rclone","category":"Utilities","winget":"Rclone.Rclone","content":"Rclone","id":"DblInstallRclone"}','{"description":"RDCMan manages multiple remote desktop connections. It is useful for managing server labs where you need regular access to each machine such as automated checkin systems and data centers.","choco":"rdcman","category":"Microsoft Tools","winget":"Microsoft.Sysinternals.RDCMan","content":"RDCMan","id":"DblInstallRdcman"}','{"description":"Revo Uninstaller is an advanced uninstaller tool that helps you remove unwanted software and clean up your system.","choco":"revo-uninstaller","category":"Utilities","winget":"RevoUninstaller.RevoUninstaller","content":"Revo Uninstaller","id":"DblInstallRevo"}','{"description":"Roblox is a platform and game creation system that allows users to create and play games developed by the community.","choco":null,"category":"Games","winget":"Roblox.Roblox","content":"Roblox","id":"DblInstallRoblox"}','{"description":"A Ruby language execution environment with a MSYS2 installation.","choco":"ruby","category":"Development","winget":"RubyInstallerTeam.Ruby.4.0","content":"Ruby","id":"DblInstallRuby"}','{"description":"Rufus is a utility that helps format and create bootable USB drives, such as USB keys or pen drives.","choco":"rufus","category":"Utilities","winget":"Rufus.Rufus","content":"Rufus","id":"DblInstallRufus"}','{"description":"Rust is a programming language designed for safety and performance, particularly focused on systems programming.","choco":"rust","category":"Development","winget":"Rustlang.Rust.MSVC","content":"Rust","id":"DblInstallRust"}','{"description":"ShareX is a free and open-source screen capture and file sharing tool. It supports various capture methods and offers advanced features for editing and sharing screenshots.","choco":"sharex","category":"Multimedia Tools","winget":"ShareX.ShareX","content":"ShareX (Screenshots)","id":"DblInstallSharex"}','{"description":"SideQuest is a platform for discovering and managing VR apps for standalone headsets.","choco":null,"category":"Gaming Launchers","winget":"SideQuestVR.SideQuest","content":"SideQuestVR","id":"DblInstallSideQuest"}','{"description":"Signal is a privacy-focused messaging app that offers end-to-end encryption for secure and private communication.","choco":"signal","category":"Communications","winget":"OpenWhisperSystems.Signal","content":"Signal","id":"DblInstallSignal"}','{"description":"SignalRGB lets you control and sync your favorite RGB devices with one free application.","choco":null,"category":"Utilities","winget":"WhirlwindFX.SignalRgb","content":"SignalRGB","id":"DblInstallSignalrgb"}','{"description":"Simplenote is an easy way to keep notes, lists, ideas and more.","choco":"simplenote","category":"Document","winget":"Automattic.Simplenote","content":"Simplenote","id":"DblInstallSimplenote"}','{"description":"Simplewall is a free and open-source firewall application for Windows. It allows users to control and manage the inbound and outbound network traffic of applications.","choco":"simplewall","category":"Pro Tools","winget":"Henry++.simplewall","content":"Simplewall","id":"DblInstallSimplewall"}','{"description":"Slack is a collaboration hub that connects teams and facilitates communication through channels, messaging, and file sharing.","choco":"slack","category":"Communications","winget":"SlackTechnologies.Slack","content":"Slack","id":"DblInstallSlack"}','{"description":"Snappy Driver Installer Origin is a free and open-source driver updater with a vast driver database for Windows.","choco":"sdio","category":"Utilities","winget":"GlennDelahoy.SnappyDriverInstallerOrigin","content":"Snappy Driver Installer Origin","id":"DblInstallSnappydriverinstallerorigin"}','{"description":"Speedtest by Ookla is a tool for measuring internet connection speed.","choco":null,"category":"Utilities","winget":"Ookla.Speedtest.Desktop","content":"Speedtest by Ookla","id":"DblInstallSpeedtest"}','{"description":"Spotify is a digital music service that gives you access to millions of songs.","choco":"spotify","category":"Multimedia Tools","winget":"9NCBCSZSJRSB","content":"Spotify","id":"DblInstallSpotify"}','{"description":"SQL Server 2022 Developer is a free edition of Microsoft SQL Server for development.","choco":null,"category":"Development","winget":"Microsoft.SQLServer.2022.Developer","content":"SQL Server 2022 Developer","id":"DblInstallSQLServer2022"}','{"description":"SQLite is a lightweight, file-based SQL database engine.","choco":null,"category":"Development","winget":"DBBrowserForSQLite.DBBrowserForSQLite","content":"SQLite","id":"DblInstallSQLite"}','{"description":"Starship is a fast, customizable, cross-platform prompt for PowerShell and other shells.","choco":"starship","category":"Development","winget":"Starship.Starship","content":"Starship (Shell Prompt)","id":"DblInstallStarshipshellprompt"}','{"description":"StartAllBack restores and improves Windows taskbar, Start menu, File Explorer, and shell UI behavior.","choco":"StartAllBack","category":"Utilities","winget":"StartIsBack.StartAllBack","content":"StartAllBack","id":"DblInstallStartallback"}','{"description":"Steam is a digital distribution platform for purchasing and playing video games, offering multiplayer gaming, video streaming, and more.","choco":"steam","category":"Gaming Launchers","winget":"Valve.Steam","content":"Steam","id":"DblInstallSteam"}','{"description":"Sublime Text is a sophisticated text editor for code, markup, and prose.","choco":"sublimetext4","category":"Development","winget":"SublimeHQ.SublimeText.4","content":"Sublime Text","id":"DblInstallSublimetext"}','{"description":"Sumatra PDF is a lightweight and fast PDF viewer with minimalistic design.","choco":"sumatrapdf","category":"Document","winget":"SumatraPDF.SumatraPDF","content":"Sumatra PDF","id":"DblInstallSumatra"}','{"description":"Sunshine is a GameStream server that allows you to remotely play PC games on Android devices, offering low-latency streaming.","choco":"sunshine","category":"Selfhosted Tools","winget":"LizardByte.Sunshine","content":"Sunshine Stream Server","id":"DblInstallSunshine"}','{"description":"A free, powerful, multi-purpose tool that helps you monitor system resources, debug software and detect malware.","choco":"systeminformer","category":"Development","winget":"WinsiderSS.SystemInformer","content":"System Informer","id":"DblInstallSysteminformer"}','{"description":"The Tailscale client allows you to connect all your devices using WireGuard??, without the hassle. Tailscale makes it as easy as installing an app and signing in.","choco":"tailscale","category":"Utilities","winget":"Tailscale.Tailscale","content":"Tailscale","id":"DblInstallTailscale"}','{"description":"SysInternals TCPView is a network monitoring tool that displays a detailed list of all TCP and UDP endpoints on your system.","choco":"tcpview","category":"Microsoft Tools","winget":"Microsoft.Sysinternals.TCPView","content":"TCPView","id":"DblInstallTcpview"}','{"description":"TEAMSPEAK. YOUR TEAM. YOUR RULES. Use crystal clear sound to communicate with your teammates cross-platform with military-grade security, lag-free performance & unparalleled reliability and uptime.","choco":"teamspeak","category":"Communications","winget":"TeamSpeakSystems.TeamSpeakClient","content":"TeamSpeak 3","id":"DblInstallTeamspeak3"}','{"description":"TEAMSPEAK. YOUR TEAM. YOUR RULES. Use crystal clear sound to communicate with your teammates cross-platform with military-grade security, lag-free performance & unparalleled reliability and uptime.","choco":null,"category":"Communications","winget":"TeamSpeakSystems.TeamSpeakClient.Beta.6","content":"TeamSpeak 6","id":"DblInstallTeamspeak6"}','{"description":"TeamViewer is a popular remote access and support software that allows you to connect to and control remote devices.","choco":"teamviewer9","category":"Utilities","winget":"TeamViewer.TeamViewer","content":"TeamViewer","id":"DblInstallTeamviewer"}','{"description":"Telegram is a cloud-based instant messaging app known for its security features, speed, and simplicity.","choco":"telegram","category":"Communications","winget":"Telegram.TelegramDesktop","content":"Telegram","id":"DblInstallTelegram"}','{"description":"Thorium is a privacy-focused browser based on Chromium.","choco":"thorium","category":"Browsers","winget":"Alex313031.Thorium","content":"Thorium","id":"DblInstallThorium"}','{"description":"Thorium AVX2 is a performance-optimized build of the Thorium browser.","choco":null,"category":"Browsers","winget":"Alex313031.Thorium.AVX2","content":"Thorium AVX2","id":"DblInstallThoriumAVX"}','{"description":"Mozilla Thunderbird is a free and open-source email client, news client, and chat client with advanced features.","choco":"thunderbird","category":"Utilities","winget":"Mozilla.Thunderbird","content":"Thunderbird","id":"DblInstallThunderbird"}','{"description":"TightVNC is a free and open-source remote desktop software that lets you access and control a computer over the network. With its intuitive interface, you can interact with the remote screen as if you were sitting in front of it. You can open files, launch applications, and perform other actions on the remote desktop almost as if you were physically there.","choco":"TightVNC","category":"Utilities","winget":"GlavSoft.TightVNC","content":"TightVNC","id":"DblInstallTightvnc"}','{"description":"Tor Browser is designed for anonymous web browsing, utilizing the Tor network to protect user privacy and security.","choco":"tor-browser","category":"Browsers","winget":"TorProject.TorBrowser","content":"Tor Browser","id":"DblInstallTor"}','{"description":"Total Commander is a file manager for Windows that provides a powerful and intuitive interface for file management.","choco":"TotalCommander","category":"Utilities","winget":"Ghisler.TotalCommander","content":"Total Commander","id":"DblInstallTotalcommander"}','{"description":"TranslucentTB is a tool that allows you to customize the transparency of the Windows Taskbar.","choco":"translucenttb","category":"Utilities","winget":"CharlesMilette.TranslucentTB","content":"TranslucentTB","id":"DblInstallTranslucenttb"}','{"description":"TreeSize Free is a disk space manager that helps you analyze and visualize the space usage on your drives.","choco":"treesizefree","category":"Utilities","winget":"JAMSoftware.TreeSize.Free","content":"TreeSize Free","id":"DblInstallTreesizefree"}','{"description":"TranslucentTB allows you to customize the transparency and appearance of the Windows taskbar.","choco":"translucent-taskbar","category":"Utilities","winget":"9PF4KZ2VN4W9","content":"Ttaskbar","id":"DblInstallTtaskbar"}','{"description":"Ubisoft Connect is Ubisofts digital distribution and online gaming service, providing access to Ubisofts games and services.","choco":null,"category":"Gaming Launchers","winget":"Ubisoft.Connect","content":"Ubisoft Connect","id":"DblInstallUbisoft"}','{"description":"Ungoogled Chromium is a version of Chromium without Googles integration for enhanced privacy and control.","choco":"ungoogled-chromium","category":"Browsers","winget":"eloston.ungoogled-chromium","content":"Ungoogled Chromium","id":"DblInstallUngoogled"}','{"description":"UniGetUI is a GUI for WinGet, Chocolatey, and other Windows CLI package managers.","choco":"wingetui","category":"Utilities","winget":"Devolutions.UniGetUI","content":"UniGetUI","id":"DblInstallUnigetui"}','{"description":"Unity is a powerful game development platform for creating 2D, 3D, augmented reality, and virtual reality games.","choco":"unityhub","category":"Development","winget":"Unity.UnityHub","content":"Unity Game Engine","id":"DblInstallUnity"}','{"description":"uv is a fast Python package and project manager written in Rust.","choco":"uv","category":"Development","winget":"astral-sh.uv","content":"uv","id":"DblInstallUv"}','{"description":"Vagrant builds and manages reproducible virtual machine development environments from declarative configuration.","choco":"vagrant","category":"Development","winget":"Hashicorp.Vagrant","content":"Vagrant","id":"DblInstallVagrant"}','{"description":"Ventoy is an open-source tool for creating bootable USB drives. It supports multiple ISO files on a single USB drive, making it a versatile solution for installing operating systems.","choco":"ventoy","category":"Pro Tools","winget":"Ventoy.Ventoy","content":"Ventoy","id":"DblInstallVentoy"}','{"description":"A cross-platform electron-based desktop app aiming to give you a snappier Discord experience with Vencord pre-installed.","choco":null,"category":"Communications","winget":"Vencord.Vesktop","content":"Vesktop","id":"DblInstallVesktop"}','{"description":"Viber is a free messaging and calling app with features like group chats, video calls, and more.","choco":"viber","category":"Communications","winget":"Viber.Viber","content":"Viber","id":"DblInstallViber"}','{"description":"Virtual Desktop Streamer is a tool that allows you to stream your desktop screen to VR devices.","choco":null,"category":"Games","winget":"VirtualDesktop.Streamer","content":"Virtual Desktop Streamer","id":"DblInstallVirtualdesktopstreamer"}','{"description":"Oracle VirtualBox is a powerful and free open-source virtualization tool for x86 and AMD64/Intel64 architectures.","choco":"virtualbox","category":"Utilities","winget":"Oracle.VirtualBox","content":"VirtualBox","id":"DblInstallOVirtualBox"}','{"description":"Visual C++ 2015-2022 32-bit redistributable package installs runtime components of Visual C++ libraries required to run 32-bit applications.","choco":"vcredist2015","category":"Microsoft Tools","winget":"Microsoft.VCRedist.2015+.x86","content":"Visual C++ 2015-2022 32-bit","id":"DblInstallvc2015_32"}','{"description":"Visual C++ 2015-2022 64-bit redistributable package installs runtime components of Visual C++ libraries required to run 64-bit applications.","choco":"vcredist2015","category":"Microsoft Tools","winget":"Microsoft.VCRedist.2015+.x64","content":"Visual C++ 2015-2022 64-bit","id":"DblInstallvc2015_64"}','{"description":"Visual Studio 2022 is an integrated development environment (IDE) for building, debugging, and deploying applications.","choco":"visualstudio2022community","category":"Development","winget":"Microsoft.VisualStudio.2022.Community","content":"Visual Studio 2022","id":"DblInstallVisualstudio2022"}','{"description":"Visual Studio 2026 is an integrated development environment (IDE) for building, debugging, and deploying applications.","choco":"visualstudio2026community","category":"Development","winget":"Microsoft.VisualStudio.Community","content":"Visual Studio 2026","id":"DblInstallVisualstudio2026"}','{"description":"Visual Studio Code is a free, open-source code editor with support for multiple programming languages.","choco":"vscode","category":"Development","winget":"Microsoft.VisualStudioCode","content":"VS Code","id":"DblInstallCode"}','{"description":"Vivaldi is a highly customizable web browser with a focus on user personalization and productivity features.","choco":"vivaldi","category":"Browsers","winget":"VivaldiTechnologies.Vivaldi","content":"Vivaldi","id":"DblInstallVivaldi"}','{"description":"VLC Media Player is a free and open-source multimedia player that supports a wide range of audio and video formats. It is known for its versatility and cross-platform compatibility.","choco":"vlc","category":"Multimedia Tools","winget":"VideoLAN.VLC","content":"VLC Media Player","id":"DblInstallVlc"}','{"description":"VP9 Video Extensions provides support for the VP9 video codec in Windows.","choco":null,"category":"Multimedia Tools","winget":"9N4D0MSMP0PT","content":"VP9 Video Extensions","id":"DblInstallVP9"}','{"description":"VSCodium is a community-driven, freely-licensed binary distribution of Microsofts VS Code.","choco":"vscodium","category":"Development","winget":"VSCodium.VSCodium","content":"VS Codium","id":"DblInstallVscodium"}','{"description":"Wargaming Game Center is a launcher for Wargaming.net games.","choco":null,"category":"Gaming Launchers","winget":"Wargaming.GameCenter","content":"Wargaming Game Center","id":"DblInstallWargaming"}','{"description":"Waterfox is a fast, privacy-focused web browser based on Firefox, designed to preserve user choice and privacy.","choco":"waterfox","category":"Browsers","winget":"Waterfox.Waterfox","content":"Waterfox","id":"DblInstallWaterfox"}','{"description":"WhatsApp Desktop is the official Windows desktop messaging app from Meta, distributed through the Microsoft Store.","choco":null,"category":"Communications","winget":"msstore:9NKSQGP7F2NH","content":"WhatsApp Desktop","id":"DblInstallWhatsappdesktop"}','{"description":"Windows Terminal is a modern, fast, and efficient terminal application for command-line users, supporting multiple tabs, panes, and more.","choco":"microsoft-windows-terminal","category":"Microsoft Tools","winget":"Microsoft.WindowsTerminal","content":"Windows Terminal","id":"DblInstallTerminal"}','{"description":"WingetUI is a GUI for managing packages with WinGet, Chocolatey, and other package managers.","choco":"wingetui","category":"Utilities","winget":"Devolutions.UniGetUI","content":"UniGetUI","id":"DblInstallWingetUI"}','{"description":"WinMerge is a free and open-source file comparison and merging tool.","choco":"winmerge","category":"Document","winget":"WinMerge.WinMerge","content":"WinMerge","id":"DblInstallWinmerge"}','{"description":"WinRAR is a powerful archive manager that allows you to create, manage, and extract compressed files.","choco":"winrar","category":"Utilities","winget":"RARLab.WinRAR","content":"WinRAR","id":"DblInstallWinrar"}','{"description":"WinSCP is a popular open-source SFTP, FTP, and SCP client for Windows. It allows secure file transfers between a local and a remote computer.","choco":"winscp","category":"Pro Tools","winget":"WinSCP.WinSCP","content":"WinSCP","id":"DblInstallWinscp"}','{"description":"WireGuard is a fast and modern VPN (Virtual Private Network) protocol. It aims to be simpler and more efficient than other VPN protocols, providing secure and reliable connections.","choco":"wireguard","category":"Pro Tools","winget":"WireGuard.WireGuard","content":"WireGuard","id":"DblInstallWireguard"}','{"description":"Wireshark is a widely-used open-source network protocol analyzer. It allows users to capture and analyze network traffic in real-time, providing detailed insights into network activities.","choco":"wireshark","category":"Pro Tools","winget":"WiresharkFoundation.Wireshark","content":"Wireshark","id":"DblInstallWireshark"}','{"description":"Wise Program Uninstaller is the perfect solution for uninstalling Windows programs, allowing you to uninstall applications quickly and completely using its simple and user-friendly interface.","choco":null,"category":"Utilities","winget":"WiseCleaner.WiseProgramUninstaller","content":"WiseCleaner Uninstaller","id":"DblInstallWiseprogramuninstallerwisecleaner"}','{"description":"WizTree is a fast disk space analyzer that helps you quickly find the files and folders consuming the most space on your hard drive.","choco":"wiztree","category":"Utilities","winget":"AntibodySoftware.WizTree","content":"WizTree","id":"DblInstallWiztree"}','{"description":"WPS Office is a free office suite with word processing, spreadsheets, and presentations.","choco":null,"category":"Document","winget":"Kingsoft.WPSOffice","content":"WPS Office","id":"DblInstallWPS"}','{"description":"XEMU is an open-source emulator for the original Microsoft Xbox console.","choco":null,"category":"Gaming Launchers","winget":"xemu-project.xemu","content":"XEMU","id":"DblInstallXemu"}','{"description":"Xournal++ is an open-source handwriting notetaking software with PDF annotation capabilities.","choco":"xournalplusplus","category":"Document","winget":"Xournal++.Xournal++","content":"Xournal++","id":"DblInstallXournal"}','{"description":"Yarn is a fast, reliable, and secure dependency management tool for JavaScript projects.","choco":"yarn","category":"Development","winget":"Yarn.Yarn","content":"Yarn","id":"DblInstallYarn"}','{"description":"yt-dlp is a command-line program for downloading videos from YouTube and other sites.","choco":"yt-dlp","category":"Multimedia Tools","winget":"yt-dlp.yt-dlp","content":"yt-dlp","id":"DblInstallYtdlp"}','{"description":"Zed is a modern, high-performance code editor designed from the ground up for speed and collaboration.","choco":"zed","category":"Development","winget":"ZedIndustries.Zed","content":"Zed","id":"DblInstallZed"}','{"description":"The modern, privacy-focused, performance-driven browser built on Firefox.","choco":"zen-browser","category":"Browsers","winget":"Zen-Team.Zen-Browser","content":"Zen Browser","id":"DblInstallZenbrowser"}','{"description":"Zoom is a popular video conferencing and web conferencing service for online meetings, webinars, and collaborative projects.","choco":"zoom","category":"Communications","winget":"Zoom.Zoom","content":"Zoom","id":"DblInstallZoom"}','{"description":"Zotero is a free, easy-to-use tool to help you collect, organize, cite, and share your research materials.","choco":"zotero","category":"Document","winget":"DigitalScholar.Zotero","content":"Zotero","id":"DblInstallZotero"}')
+$programs = @('{"winget":"Microsoft.DotNet.DesktopRuntime.6","content":".NET Desktop Runtime 6","id":"DblInstallDotnet6","link":"https://dotnet.microsoft.com/","description":".NET Desktop Runtime 6 is a runtime environment required for running applications developed with .NET 6.","category":"Microsoft Tools","choco":"dotnet-6.0-runtime"}','{"winget":"Microsoft.DotNet.DesktopRuntime.7","content":".NET 7 Desktop Runtime","id":"DblInstallDotnet7","link":"https://dotnet.microsoft.com/","description":".NET Desktop Runtime 7 is a runtime environment required for running applications developed with .NET 7.","category":"Microsoft Tools","choco":"dotnet-7.0-runtime"}','{"winget":"Microsoft.DotNet.DesktopRuntime.8","content":".NET 8 Desktop Runtime","id":"DblInstallDotnet8","link":"https://dotnet.microsoft.com/","description":".NET Desktop Runtime 8 is a runtime environment required for running applications developed with .NET 8.","category":"Microsoft Tools","choco":"dotnet-8.0-runtime"}','{"winget":"Microsoft.DotNet.DesktopRuntime.9","content":".NET 9 Desktop Runtime","id":"DblInstallDotnet9","link":"https://dotnet.microsoft.com/","description":".NET Desktop Runtime 9 is a runtime environment required for running applications developed with .NET 9.","category":"Microsoft Tools","choco":"dotnet-9.0-runtime"}','{"winget":"Microsoft.DotNet.DesktopRuntime.10","content":".NET 10 Desktop Runtime","id":"DblInstallDotnet10","link":"https://dotnet.microsoft.com/","description":".NET Desktop Runtime 10 is a runtime environment required for running applications developed with .NET 10.","category":"Microsoft Tools","choco":"dotnet-10.0-runtime"}','{"winget":"AgileBits.1Password","content":"1Password","id":"DblInstall1Password","link":"https://1password.com/","description":"1Password is a password manager that allows you to store and manage your passwords securely.","category":"Utilities","choco":"1password"}','{"winget":"7zip.7zip","content":"7-zip","id":"DblInstall7zip","link":"https://7-zip.org/","description":"7-Zip is a free and open-source file archiver utility. It supports several compression formats and provides a high compression ratio, making it a popular choice for file compression.","category":"Utilities","choco":"7zip"}','{"winget":"Adobe.Acrobat.Reader.64-bit","content":"Adobe","id":"DblInstallAdobe","link":"https://www.adobe.com/acrobat/pdf-reader.html","description":"Adobe Acrobat Reader is a free PDF viewer with essential features for viewing, printing, and annotating PDF documents.","category":"Document","choco":"adobereader"}','{"winget":"Famatech.AdvancedIPScanner","content":"Advanced IP Scanner","id":"DblInstallAdvancedipscanner","link":"https://www.advanced-ip-scanner.com/","description":"Advanced IP Scanner is a fast and easy-to-use network scanner. It is designed to analyze LAN networks and provides information about connected devices.","category":"Pro Tools","choco":"advanced-ip-scanner"}','{"winget":"Guru3D.Afterburner","content":"Afterburner","id":"DblInstallMsiafterburner","link":"https://www.msi.com/Landing/afterburner/graphics-cards","description":"MSI Afterburner is a graphics card overclocking utility with advanced features.","category":"Utilities","choco":"msiafterburner"}','{"winget":"AIMP.AIMP","content":"AIMP (Music Player)","id":"DblInstallAimpmusicplayer","link":"https://www.aimp.ru/","description":"AIMP is a feature-rich music player with support for various audio formats, playlists, and customizable user interface.","category":"Multimedia Tools","choco":"aimp"}','{"winget":"Alacritty.Alacritty","content":"Alacritty","id":"DblInstallAlacritty","link":"https://alacritty.org/","description":"Alacritty is a fast, cross-platform, GPU-accelerated terminal emulator.","category":"Utilities","choco":"alacritty"}','{"winget":"Amazon.Corretto.21.JDK","content":"Amazon Corretto 21 (LTS)","id":"DblInstallAmazoncorretto21lts","link":"https://aws.amazon.com/corretto/","description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","category":"Development","choco":"corretto21jdk"}','{"winget":"Amazon.Corretto.25.JDK","content":"Amazon Corretto 25 (LTS)","id":"DblInstallAmazoncorretto25lts","link":"https://aws.amazon.com/corretto/","description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","category":"Development","choco":"corretto25jdk"}','{"winget":"Amazon.Corretto.8.JDK","content":"Amazon Corretto 8 (LTS)","id":"DblInstallAmazoncorretto8lts","link":"https://aws.amazon.com/corretto/","description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","category":"Development","choco":"corretto8jdk"}','{"winget":"Google.PlatformTools","content":"Android Debug Bridge","id":"DblInstallADB","link":"https://developer.android.com/tools/releases/platform-tools","description":"Android Debug Bridge (ADB) is a versatile command-line tool that lets you communicate with a device.","category":"Utilities","choco":"googleplatformtools"}','{"winget":"angryziber.AngryIPScanner","content":"Angry IP Scanner","id":"DblInstallAngryipscanner","link":"https://angryip.org/","description":"Angry IP Scanner is an open-source and cross-platform network scanner. It is used to scan IP addresses and ports, providing information about network connectivity.","category":"Pro Tools","choco":"angryip"}','{"winget":"Anki.Anki","content":"Anki","id":"DblInstallAnki","link":"https://apps.ankiweb.net/","description":"Anki is a spaced repetition flashcard program that makes memorization more efficient.","category":"Document","choco":"anki"}','{"winget":"AnyDesk.AnyDesk","content":"AnyDesk","id":"DblInstallAnydesk","link":"https://anydesk.com/","description":"AnyDesk is a remote desktop software that enables users to access and control computers remotely. It is known for its fast connection and low latency.","category":"Utilities","choco":"anydesk"}','{"winget":"Anydo.Anydo","content":"Anydo","id":"DblInstallAnydo","link":"https://www.any.do/","description":"Any.do is a task management and to-do list application that helps users organize their tasks, set reminders, and collaborate with others.","category":"Utilities","choco":"anydo"}','{"winget":"Audacity.Audacity","content":"Audacity","id":"DblInstallAudacity","link":"https://www.audacityteam.org/","description":"Audacity is a free and open-source audio editing software known for its powerful recording and editing capabilities.","category":"Multimedia Tools","choco":"Audacity"}','{"winget":"autohotkey","content":"AutoHotkey","id":"DblInstallAutohotkey","link":"https://www.autohotkey.com/","description":"AutoHotkey is a scripting language for Windows that allows users to create custom automation scripts and macros. It is often used for automating repetitive tasks and customizing keyboard shortcuts.","category":"Utilities","choco":"autohotkey"}','{"winget":"Microsoft.Sysinternals.Autoruns","content":"Autoruns","id":"DblInstallAutoruns","link":"https://learn.microsoft.com/sysinternals/downloads/autoruns","description":"This utility shows you what programs are configured to run during system bootup or login.","category":"Microsoft Tools","choco":"autoruns"}','{"winget":"9MVZQVXJBQ9V","content":"AV1 Video Extension","id":"DblInstallAV1","link":"https://apps.microsoft.com/detail/9mvzqvxjbq9v","description":"AV1 Video Extension provides support for the AV1 video codec in Windows.","category":"Multimedia Tools","choco":null}','{"winget":"Blizzard.BattleNet","content":"Battle.net","id":"DblInstallBattlenet","link":"https://download.battle.net/en-us/desktop","description":"Battle.net is a launcher for games created and developed by Activision Blizzard","category":"Games","choco":null}','{"winget":"Betterbird.Betterbird","content":"Betterbird","id":"DblInstallBetterbird","link":"https://www.betterbird.eu/","description":"Betterbird is a fork of Mozilla Thunderbird with additional features and bugfixes.","category":"Communications","choco":"betterbird"}','{"winget":"Bitwarden.Bitwarden","content":"Bitwarden","id":"DblInstallBitwarden","link":"https://bitwarden.com/","description":"Bitwarden is an open-source password management solution. It allows users to store and manage their passwords in a secure and encrypted vault, accessible across multiple devices.","category":"Utilities","choco":"bitwarden"}','{"winget":"BlenderFoundation.Blender","content":"Blender","id":"DblInstallBlender","link":"https://www.blender.org/","description":"Blender is a powerful open-source 3D creation suite, offering modeling, sculpting, animation, and rendering tools.","category":"Multimedia Tools","choco":"blender"}','{"winget":"BlueStack.BlueStacks","content":"Bluestacks","id":"DblInstallBluestacks","link":"https://www.bluestacks.com/","description":"BlueStacks is an Android emulator that lets you run Android apps and games on Windows.","category":"Gaming Launchers","choco":"bluestacks"}','{"winget":"Blur009.BlurAutoClicker","content":"BlurAutoClicker","id":"DblInstallBlurautoclicker","link":"https://github.com/Blur009/Blur-AutoClicker","description":"An Auto-clicker with a few advanced features and generally better performance than popular alternatives.","category":"Utilities","choco":null}','{"winget":"Brave.Brave","content":"Brave","id":"DblInstallBrave","link":"https://brave.com/","description":"Brave is a privacy-focused web browser that blocks ads and trackers, offering a faster and safer browsing experience.","category":"Browsers","choco":"brave"}','{"winget":"Bruno.Bruno","content":"Bruno","id":"DblInstallBruno","link":"https://www.usebruno.com/","description":"Bruno is a local-first API client that stores collections as plain text files for version control and collaboration.","category":"Development","choco":"bruno"}','{"winget":"Klocman.BulkCrapUninstaller","content":"Bulk Crap Uninstaller","id":"DblInstallBulkcrapuninstaller","link":"https://www.bcuninstaller.com/","description":"Bulk Crap Uninstaller is a free and open-source uninstaller utility for Windows. It helps users remove unwanted programs and clean up their system by uninstalling multiple applications at once.","category":"Utilities","choco":"bulk-crap-uninstaller"}','{"winget":"calibre.calibre","content":"Calibre","id":"DblInstallCalibre","link":"https://calibre-ebook.com/","description":"Calibre is a powerful and easy-to-use e-book manager, viewer, and converter.","category":"Multimedia Tools","choco":"calibre"}','{"winget":"Cemu.Cemu","content":"Cemu","id":"DblInstallCemu","link":"https://cemu.info/","description":"Cemu is a highly experimental software to emulate Wii U applications on PC.","category":"Gaming Launchers","choco":"cemu"}','{"winget":"msstore:9NT1R1C2HH7J","content":"ChatGPT Desktop","id":"DblInstallChatgptdesktop","link":"https://chatgpt.com/","description":"The official ChatGPT desktop app for Windows, distributed through the Microsoft Store.","category":"Development","choco":null}','{"winget":"ChatterinoTeam.Chatterino","content":"Chatterino","id":"DblInstallChatterino","link":"https://chatterino.com/","description":"Chatterino is a chat client for Twitch chat that offers a clean and customizable interface for a better streaming experience.","category":"Utilities","choco":"chatterino"}','{"winget":"eloston.ungoogled-chromium","content":"Chromium","id":"DblInstallChromium","link":"https://github.com/ungoogled-software/ungoogled-chromium","description":"Chromium is the open-source project that serves as the foundation for various web browsers, including Chrome.","category":"Browsers","choco":"chromium"}','{"winget":"CiderCollective.Cider","content":"Cider","id":"DblInstallCider","link":"https://cider.sh/","description":"Cider is an open-source Apple Music client for Windows.","category":"Multimedia Tools","choco":null}','{"winget":"Maxon.CinebenchR23","content":"Cinebench R23","id":"DblInstallCinebenchr23","link":"https://www.maxon.net/en/cinebench","description":"Cinebench R23 is a benchmark tool for comparing CPU rendering performance across systems.","category":"Pro Tools","choco":null}','{"winget":"PopeenCom.ClassicVolumeMixer","content":"ClassicVolumeMixer","id":"DblInstallClasicMixer","link":"https://github.com/popeen/Classic-Volume-Mixer","description":"Classic Volume Mixer provides quick access to the classic volume mixer in Windows.","category":"Utilities","choco":null}','{"winget":"Anthropic.ClaudeCode","content":"Claude Code","id":"DblInstallClaudecode","link":"https://claude.com/product/claude-code","description":"Anthropics agentic coding tool for terminal and IDE development workflows.","category":"Development","choco":"claude-code"}','{"winget":"Anthropic.Claude","content":"Claude Desktop","id":"DblInstallClaudedesktop","link":"https://claude.ai/download","description":"Anthropics Claude desktop application for focused AI-assisted work and chat.","category":"Development","choco":"claude"}','{"winget":"Cloudflare.Warp","content":"Cloudflare WARP","id":"DblInstallCloudflarewarp","link":"https://one.one.one.one/","description":"WARP is a freemium VPN service provided by Cloudflare. Includes usage of Cloudflares DNS","category":"Utilities","choco":"warp"}','{"winget":"Kitware.CMake","content":"CMake","id":"DblInstallCmake","link":"https://cmake.org/","description":"CMake is an open-source, cross-platform family of tools designed to build, test and package software.","category":"Development","choco":"cmake"}','{"winget":"OpenAI.Codex","content":"Codex","id":"DblInstallCodex","link":"https://openai.com/codex/","description":"Codex CLI is an OpenAI coding agent that runs locally in your terminal.","category":"Development","choco":"codex"}','{"winget":"CPUID.CPU-Z","content":"CPU-Z","id":"DblInstallCpuz","link":"https://www.cpuid.com/softwares/cpu-z.html","description":"CPU-Z is a system monitoring and diagnostic tool for Windows. It provides detailed information about the computers hardware components, including the CPU, memory, and motherboard.","category":"Pro Tools","choco":"cpu-z"}','{"winget":"Cryptomator.Cryptomator","content":"Cryptomator","id":"DblInstallCryptomator","link":"https://cryptomator.org/","description":"Cryptomator is a free and open-source tool for encrypting cloud storage files.","category":"Utilities","choco":"cryptomator"}','{"winget":"CrystalDewWorld.CrystalDiskInfo","content":"Crystal Disk Info","id":"DblInstallCrystaldiskinfo","link":"https://crystalmark.info/en/software/crystaldiskinfo/","description":"Crystal Disk Info is a disk health monitoring tool that provides information about the status and performance of hard drives. It helps users anticipate potential issues and monitor drive health.","category":"Utilities","choco":"crystaldiskinfo"}','{"winget":"CrystalDewWorld.CrystalDiskMark","content":"Crystal Disk Mark","id":"DblInstallCrystaldiskmark","link":"https://crystalmark.info/en/software/crystaldiskmark/","description":"Crystal Disk Mark is a disk benchmarking tool that measures the read and write speeds of storage devices. It helps users assess the performance of their hard drives and SSDs.","category":"Utilities","choco":"crystaldiskmark"}','{"winget":"Anysphere.Cursor","content":"Cursor","id":"DblInstallCursor","link":"https://cursor.com/","description":"AI-powered code editor (VS Code-based) with agentic coding features and integrated AI assistance for development workflows.","category":"Development","choco":"cursoride"}','{"winget":"Deskflow.Deskflow","content":"Deskflow","id":"DblInstallDeskflow","link":"https://github.com/deskflow/deskflow","description":"Deskflow is a free and open-source software KVM that lets you share a single keyboard and mouse across multiple computers.","category":"Utilities","choco":"deskflow"}','{"winget":"Discord.Discord","content":"Discord","id":"DblInstallDiscord","link":"https://discord.com/","description":"Discord is a popular communication platform with voice, video, and text chat, designed for gamers but used by a wide range of communities.","category":"Communications","choco":"discord"}','{"winget":"CodingWondersSoftware.DISMTools.Stable","content":"DISMTools","id":"DblInstallDismtools","link":"https://github.com/CodingWonders/DISMTools","description":"DISMTools is a fast, customizable GUI for the DISM utility, supporting Windows images from Windows 7 onward. It handles installations on any drive, offers project support, and lets users tweak settings like color modes, language, and DISM versions; powered by both native DISM and a managed DISM API.","category":"Microsoft Tools","choco":"dismtools"}','{"winget":"Wagnardsoft.DisplayDriverUninstaller","content":"Display Driver Uninstaller","id":"DblInstallDdu","link":"https://www.wagnardsoft.com/display-driver-uninstaller-ddu","description":"Display Driver Uninstaller (DDU) is a tool for completely uninstalling graphics drivers from NVIDIA, AMD, and Intel. It is useful for troubleshooting graphics driver-related issues.","category":"Pro Tools","choco":"ddu"}','{"winget":"Docker.DockerDesktop","content":"Docker Desktop","id":"DblInstallDockerdesktop","link":"https://www.docker.com/products/docker-desktop/","description":"Docker Desktop provides a local environment for building, running, and testing containerized applications on Windows.","category":"Development","choco":"docker-desktop"}','{"winget":"SpikeHD.Dorion","content":"Dorion","id":"DblInstallDorion","link":"https://github.com/SpikeHD/Dorion","description":"Tiny alternative Discord client with a smaller footprint, snappier startup, themes, plugins and more!","category":"Communications","choco":"dorion"}','{"winget":"JGraph.Draw","content":"Draw.io","id":"DblInstallDrawio","link":"https://www.drawio.com/","description":"draw.io is a free online diagramming tool for creating flowcharts, mind maps, and more.","category":"Utilities","choco":"drawio"}','{"winget":"Dropbox.Dropbox","content":"Dropbox","id":"DblInstallDropbox","link":"https://www.dropbox.com/","description":"Dropbox is a cloud storage client for syncing files, sharing content, and keeping documents available across devices.","category":"Utilities","choco":"dropbox"}','{"winget":"ElectronicArts.EADesktop","content":"EA Desktop App","id":"DblInstallEaapp","link":"https://www.ea.com/ea-app","description":"EA App is a platform for accessing and playing Electronic Arts games.","category":"Gaming Launchers","choco":"ea-app"}','{"winget":"File-New-Project.EarTrumpet","content":"EarTrumpet (Audio)","id":"DblInstallEartrumpetaudio","link":"https://eartrumpet.app/","description":"EarTrumpet is an audio control app for Windows, providing a simple and intuitive interface for managing sound settings.","category":"Multimedia Tools","choco":"eartrumpet"}','{"winget":"Microsoft.Edge","content":"Edge","id":"DblInstallEdge","link":"https://www.microsoft.com/edge","description":"Microsoft Edge is a modern web browser built on Chromium, offering performance, security, and integration with Microsoft services.","category":"Browsers","choco":"microsoft-edge"}','{"winget":"Element.Element","content":"Element (Matrix)","id":"DblInstallMatrix","link":"https://element.io/","description":"Element is a client for Matrix; an open network for secure, decentralized communication.","category":"Communications","choco":"element-desktop"}','{"winget":"ES-DE.EmulationStation-DE","content":"EmulationStation Desktop Edition","id":"DblInstallEmulationstation","link":"https://es-de.org/","description":"EmulationStation Desktop Edition is a frontend for browsing and launching games from your multi-platform game collection.","category":"Gaming Launchers","choco":null}','{"winget":"ente-io.auth-desktop","content":"Ente Auth","id":"DblInstallEnteauth","link":"https://ente.io/auth/","description":"Ente Auth is a free, cross-platform, end-to-end encrypted authenticator app.","category":"Utilities","choco":"ente-auth"}','{"winget":"EpicGames.EpicGamesLauncher","content":"Epic Games Store","id":"DblInstallEpicgames","link":"https://store.epicgames.com/","description":"Epic Games Launcher is the client for accessing and playing games from the Epic Games Store.","category":"Gaming Launchers","choco":"epicgameslauncher"}','{"winget":"oidtools.Everything","content":"Everything","id":"DblInstallEsearch","link":"https://www.voidtools.com/","description":"Everything is a search engine that locates files and folders by filename instantly for Windows. Unlike Windows search Everything initially displays every file and folder on your computer (hence the name Everything). You type in a search filter to limit what files and folders are displayed.","category":"Utilities","choco":"everything"}','{"winget":"flux.flux","content":"F.lux","id":"DblInstallFlux","link":"https://justgetflux.com/","description":"f.lux adjusts the color temperature of your screen to reduce eye strain during nighttime use.","category":"Utilities","choco":"flux"}','{"winget":"Schniz.fnm","content":"Fast Node Manager","id":"DblInstallFastnodemanager","link":"https://github.com/Schniz/fnm","description":"Fast Node Manager (fnm) is a fast, cross-platform tool for installing and switching between Node.js versions.","category":"Development","choco":"fnm"}','{"winget":"Gyan.FFmpeg","content":"FFmpeg","id":"DblInstallFFmpeg","link":"https://ffmpeg.org/","description":"FFmpeg is a complete, cross-platform solution for recording, converting, and streaming audio and video.","category":"Multimedia Tools","choco":"ffmpeg"}','{"winget":"Figma.Figma","content":"Figma","id":"DblInstallFigma","link":"https://www.figma.com/","description":"Figma is a web-based vector graphics editor and prototyping tool for collaborative design.","category":"Multimedia Tools","choco":"figma"}','{"winget":"FilesCommunity.Files","content":"Files","id":"DblInstallFiles","link":"https://files.community/","description":"Alternative file explorer.","category":"Utilities","choco":"files"}','{"winget":"Mozilla.Firefox.ESR","content":"Firefox ESR","id":"DblInstallFirefoxesr","link":"https://www.mozilla.org/firefox/enterprise/","description":"Mozilla Firefox is an open-source web browser known for its customization options, privacy features, and extensions. Firefox ESR (Extended Support Release) receives major updates every 42 weeks with minor updates such as crash fixes, security fixes and policy updates as needed, but at least every four weeks.","category":"Browsers","choco":"FirefoxESR"}','{"winget":"Ablaze.Floorp","content":"Floorp","id":"DblInstallFloorp","link":"https://floorp.app/","description":"Floorp is an open-source web browser project that aims to provide a simple and fast browsing experience.","category":"Browsers","choco":"floorp"}','{"winget":"PeterPawlowski.foobar2000","content":"foobar2000 (Music Player)","id":"DblInstallFoobar2000musicplayer","link":"https://www.foobar2000.org/","description":"foobar2000 is a highly customizable and extensible music player for Windows, known for its modular design and advanced features.","category":"Multimedia Tools","choco":"foobar2000"}','{"winget":"Foxit.FoxitReader","content":"Foxit PDF Reader","id":"DblInstallFoxitpdfreader","link":"https://www.foxit.com/pdf-reader/","description":"Foxit PDF Reader is a free PDF viewer with a familiar ribbon-style interface.","category":"Document","choco":"foxitreader"}','{"winget":"GIMP.GIMP.3","content":"GIMP (Image Editor)","id":"DblInstallGimpimageeditor","link":"https://www.gimp.org/","description":"GIMP is a versatile open-source raster graphics editor used for tasks such as photo retouching, image editing, and image composition.","category":"Multimedia Tools","choco":"gimp"}','{"winget":"Git.Git","content":"Git","id":"DblInstallGit","link":"https://git-scm.com/","description":"Git is a distributed version control system widely used for tracking changes in source code during software development.","category":"Development","choco":"git"}','{"winget":"GitExtensionsTeam.GitExtensions","content":"Git Extensions","id":"DblInstallGitextensions","link":"https://gitextensions.github.io/","description":"Git Extensions is a graphical Git client for Windows with repository, history, and commit management tools.","category":"Development","choco":"gitextensions"}','{"winget":"GitHub.cli","content":"GitHub CLI","id":"DblInstallGithubcli","link":"https://cli.github.com/","description":"GitHub CLI brings pull requests, issues, releases, and other GitHub workflows to the terminal.","category":"Development","choco":"gh"}','{"winget":"GitHub.GitHubDesktop","content":"GitHub Desktop","id":"DblInstallGithubdesktop","link":"https://desktop.github.com/","description":"GitHub Desktop is a visual Git client that simplifies collaboration on GitHub repositories with an easy-to-use interface.","category":"Development","choco":"git;github-desktop"}','{"winget":"glzr-io.glazewm","content":"GlazeWM","id":"DblInstallGlazewm","link":"https://github.com/glzr-io/glazewm","description":"GlazeWM is a tiling window manager for Windows inspired by i3 and Polybar.","category":"Utilities","choco":"glazewm"}','{"winget":"GoLang.Go","content":"Go Programming Language","id":"DblInstallGolang","link":"https://go.dev/","description":"Go (or Golang) is a statically typed, compiled programming language designed for simplicity, reliability, and efficiency.","category":"Development","choco":"golang"}','{"winget":"GodotEngine.GodotEngine","content":"Godot Engine","id":"DblInstallGodotEngine","link":"https://godotengine.org/","description":"Godot Engine is a free and open-source game engine for 2D and 3D game development.","category":"Development","choco":"godot --pre"}','{"winget":"GOG.Galaxy","content":"GOG Galaxy","id":"DblInstallGog","link":"https://www.gog.com/galaxy","description":"GOG Galaxy is a gaming client that offers DRM-free games, additional content, and more.","category":"Gaming Launchers","choco":"goggalaxy"}','{"winget":"Google.Chrome","content":"Google Chrome","id":"DblInstallChrome","link":"https://www.google.com/chrome/","description":"Google Chrome is a widely used web browser known for its speed, simplicity, and seamless integration with Google services.","category":"Browsers","choco":"googlechrome"}','{"winget":"Google.GoogleDrive","content":"Google Drive","id":"DblInstallGoogleDrive","link":"https://www.google.com/drive/","description":"File syncing across devices all tied to your Google account.","category":"Utilities","choco":"googledrive"}','{"winget":"TechPowerUp.GPU-Z","content":"GPU-Z","id":"DblInstallGpuz","link":"https://www.techpowerup.com/gpuz/","description":"GPU-Z provides detailed information about your graphics card and GPU.","category":"Pro Tools","choco":"gpu-z"}','{"winget":"Greenshot.Greenshot","content":"Greenshot","id":"DblInstallGreenshot","link":"https://getgreenshot.org/","description":"Greenshot is a free and open-source screenshot tool for Windows.","category":"Multimedia Tools","choco":"greenshot"}','{"winget":"gerardog.gsudo","content":"gsudo","id":"DblInstallGsudo","link":"https://gerardog.github.io/gsudo/","description":"gsudo is a sudo equivalent for Windows. It allows you to run commands with elevated administrative privileges directly within the current console window.","category":"Pro Tools","choco":"gsudo"}','{"winget":"HandBrake.HandBrake","content":"Handbrake","id":"DblInstallHandbrake","link":"https://handbrake.fr/","description":"HandBrake is an open-source video transcoder, allowing you to convert video from nearly any format to a selection of widely supported codecs.","category":"Multimedia Tools","choco":"handbrake"}','{"winget":"HeidiSQL.HeidiSQL","content":"HeidiSQL","id":"DblInstallHeidisql","link":"https://www.heidisql.com/","description":"HeidiSQL is a free and open-source database management tool for MySQL, MariaDB, and more.","category":"Development","choco":"heidisql"}','{"winget":"ImputNet.Helium","content":"Helium","id":"DblInstallHelium","link":"https://helium.computer/","description":"Private, fast, and honest web browser.","category":"Browsers","choco":"helium"}','{"winget":"HeroicGamesLauncher.HeroicGamesLauncher","content":"Heroic Games Launcher","id":"DblInstallHeroic","link":"https://heroicgameslauncher.com/","description":"Heroic Games Launcher is an open-source alternative game launcher for Epic Games Store.","category":"Gaming Launchers","choco":"heroic-games-launcher"}','{"winget":"Hugo.Hugo.Extended","content":"Hugo","id":"DblInstallHugo","link":"https://gohugo.io/","description":"The worlds fastest framework for building websites.","category":"Utilities","choco":"hugo-extended"}','{"winget":"REALiX.HWiNFO","content":"HWiNFO","id":"DblInstallHwinfo","link":"https://www.hwinfo.com/","description":"HWiNFO provides comprehensive hardware information and diagnostics for Windows.","category":"Pro Tools","choco":"hwinfo"}','{"winget":"CPUID.HWMonitor","content":"HWMonitor","id":"DblInstallHwmonitor","link":"https://www.cpuid.com/softwares/hwmonitor.html","description":"HWMonitor is a hardware monitoring program that reads PC systems main health sensors.","category":"Pro Tools","choco":"hwmonitor"}','{"winget":"MHNexus.HxD","content":"HxD Hex Editor","id":"DblInstallHxD","link":"https://mh-nexus.de/en/hxd/","description":"HxD is a free hex editor that allows you to edit, view, search, and analyze binary files.","category":"Microsoft Tools","choco":"HxD"}','{"winget":"9P1TBXR6QDCX","content":"HyperX NGENUITY","id":"DblInstallNGENUITY","link":"https://hyperx.com/pages/ngenuity","description":"HyperX NGENUITY is a configuration software for HyperX peripherals.","category":"Utilities","choco":null}','{"winget":"DuongDieuPhap.ImageGlass","content":"ImageGlass","id":"DblInstallImageglass","link":"https://imageglass.org/","description":"ImageGlass is a versatile image viewer with support for various image formats and a focus on simplicity and speed.","category":"Multimedia Tools","choco":"imageglass"}','{"winget":"Tonec.InternetDownloadManager","content":"Internet Download Manager","id":"DblInstallInternetdownloadmanager","link":"https://www.internetdownloadmanager.com/","description":"Internet Download Manager is a download manager for accelerating, resuming, and scheduling file downloads.","category":"Utilities","choco":"internet-download-manager"}','{"winget":"IrfanSkiljan.IrfanView","content":"IrfanView","id":"DblInstallIrfanview","link":"https://www.irfanview.com/","description":"IrfanView is a lightweight, fast, and free image viewer and editor. Supports multiple formats, batch processing, and powerful plugins.","category":"Multimedia Tools","choco":"irfanview"}','{"winget":"ItchIo.Itch","content":"itch.io","id":"DblInstallItch","link":"https://itch.io/app","description":"Itch.io is a digital distribution platform for indie games and creative projects.","category":"Gaming Launchers","choco":"itch"}','{"winget":"Apple.iTunes","content":"iTunes","id":"DblInstallItunes","link":"https://www.apple.com/itunes/","description":"iTunes is a media player, media library, and online radio broadcaster application developed by Apple Inc.","category":"Multimedia Tools","choco":"itunes"}','{"winget":"EclipseAdoptium.Temurin.11.JRE","content":"Java 11","id":"DblInstallJava11","link":"https://adoptium.net/","description":"Java 11 is a long-term support release of the Java Development Kit.","category":"Development","choco":null}','{"winget":"Amazon.Corretto.8.JDK","content":"Amazon Corretto 8 (LTS)","id":"DblInstallJava8","link":"https://aws.amazon.com/corretto/","description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","category":"Development","choco":"corretto8jdk"}','{"winget":"Amazon.Corretto.21.JDK","content":"Amazon Corretto 21 (LTS)","id":"DblInstallJava21","link":"https://aws.amazon.com/corretto/","description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","category":"Development","choco":"corretto21jdk"}','{"winget":"Amazon.Corretto.25.JDK","content":"Amazon Corretto 25 (LTS)","id":"DblInstallJava25","link":"https://aws.amazon.com/corretto/","description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","category":"Development","choco":"corretto25jdk"}','{"winget":"AppWork.JDownloader","content":"JDownloader","id":"DblInstallJdownloader","link":"https://jdownloader.org/","description":"JDownloader is a free, open-source download manager that simplifies downloading files from hosting sites.","category":"Utilities","choco":"jdownloader"}','{"winget":"Jellyfin.JellyfinMediaPlayer","content":"Jellyfin Media Player","id":"DblInstallJellyfinmediaplayer","link":"https://jellyfin.org/","description":"Jellyfin Media Player is a client application for the Jellyfin media server, providing access to your media library.","category":"Selfhosted Tools","choco":"jellyfin-media-player"}','{"winget":"Jellyfin.Server","content":"Jellyfin Server","id":"DblInstallJellyfinserver","link":"https://jellyfin.org/","description":"Jellyfin Server is an open-source media server software, allowing you to organize and stream your media library.","category":"Selfhosted Tools","choco":"jellyfin"}','{"winget":"JetBrains.Toolbox","content":"Jetbrains Toolbox","id":"DblInstallJetbrainstoolbox","link":"https://www.jetbrains.com/toolbox-app/","description":"Jetbrains Toolbox is a platform for easy installation and management of JetBrains developer tools.","category":"Development","choco":"jetbrainstoolbox"}','{"winget":"Joplin.Joplin","content":"Joplin","id":"DblInstallJoplin","link":"https://joplinapp.org/","description":"Joplin is an open-source note-taking and to-do application with synchronization capabilities.","category":"Document","choco":"joplin"}','{"winget":"sylikc.JPEGView","content":"JPEG View","id":"DblInstallJpegview","link":"https://github.com/sylikc/jpegview","description":"JPEGView is a lean, fast and highly configurable viewer/editor for JPEG, BMP, PNG, WEBP, TGA, GIF, JXL, HEIC, HEIF, AVIF, and TIFF images with a minimal GUI.","category":"Utilities","choco":"jpegview"}','{"winget":"CodecGuide.K-LiteCodecPack.Standard","content":"K-Lite Codec Pack","id":"DblInstallKlite","link":"https://codecguide.com/","description":"K-Lite Codec Pack Standard is a collection of audio and video codecs and related tools, providing essential components for media playback.","category":"Multimedia Tools","choco":"k-litecodecpackstandard"}','{"winget":"KDE.KDEConnect","content":"KDE Connect","id":"DblInstallKDEConnect","link":"https://kdeconnect.kde.org/","description":"KDE Connect is a tool that enables communication between your Linux desktop and Android device.","category":"Utilities","choco":"kdeconnect"}','{"winget":"KeePassXCTeam.KeePassXC","content":"KeePassXC","id":"DblInstallKeepass","link":"https://keepassxc.org/","description":"KeePassXC is a modern, secure, and open-source password manager that stores and manages your most sensitive information. You can run KeePassXC on Windows, macOS, and Linux systems. KeePassXC is for people with extremely high demands of secure personal data management. It saves many different types of information, such as usernames, passwords, URLs, attachments, and notes in an offline, encrypted file that can be stored in any location, including private and public cloud solutions. For easy identification and management, user-defined titles and icons can be specified for entries. In addition, entries are sorted into customizable groups. An integrated search function allows you to use advanced patterns to easily find any entry in your database. A customizable, fast, and easy-to-use password generator utility allows you to create passwords with any combination of characters or easy to remember passphrases.","category":"Utilities","choco":"keepassxc"}','{"winget":"XBMCFoundation.Kodi","content":"Kodi","id":"DblInstallKodi","link":"https://kodi.tv/","description":"Kodi is an open-source media center application that allows you to play and view most videos, music, podcasts, and other digital media files.","category":"Selfhosted Tools","choco":"kodi"}','{"winget":"JesseDuffield.lazygit","content":"Lazygit","id":"DblInstallLazygit","link":"https://github.com/jesseduffield/lazygit","description":"Simple terminal UI for git commands.","category":"Development","choco":"lazygit"}','{"winget":"TheDocumentFoundation.LibreOffice","content":"LibreOffice","id":"DblInstallLibreoffice","link":"https://www.libreoffice.org/","description":"LibreOffice is a powerful and free office suite, compatible with other major office suites.","category":"Document","choco":"libreoffice-fresh"}','{"winget":"Librewolf.Librewolf","content":"Librewolf","id":"DblInstallLibrewolf","link":"https://librewolf.net/","description":"LibreWolf is a privacy-focused web browser based on Firefox, with additional privacy and security enhancements.","category":"Browsers","choco":"librewolf"}','{"winget":"LocalSend.LocalSend","content":"LocalSend","id":"DblInstallLocalsend","link":"https://localsend.org/","description":"An open-source cross-platform alternative to AirDrop.","category":"Selfhosted Tools","choco":"localsend.install"}','{"winget":"rjpcomputing.luaforwindows","content":"Lua","id":"DblInstallLua","link":"https://github.com/rjpcomputing/luaforwindows","description":"A batteries included environment for the Lua scripting language on Windows.","category":"Development","choco":"lua"}','{"winget":"MedalB.V.Medal","content":"Medal","id":"DblInstallMedal","link":"https://medal.tv/","description":"Medal is a screen recording and sharing app for gamers.","category":"Gaming Launchers","choco":null}','{"winget":"clsid2.mpc-hc","content":"Media Player Classic - Home Cinema","id":"DblInstallMediaplayerclassichomecinema","link":"https://github.com/clsid2/mpc-hc","description":"Media Player Classic - Home Cinema (MPC-HC) is a free and open-source video and audio player for Windows. MPC-HC is based on the original Guliverkli project and contains many additional features and bug fixes.","category":"Multimedia Tools","choco":"mpc-hc-clsid2"}','{"winget":"MediaArea.MediaInfo.GUI","content":"MediaInfo","id":"DblInstallMediaInfo","link":"https://mediaarea.net/MediaInfo","description":"MediaInfo is a tool that provides detailed information about video and audio files.","category":"Multimedia Tools","choco":"mediainfo"}','{"winget":"Microsoft.Teams","content":"Microsoft Teams","id":"DblInstallTeams","link":"https://www.microsoft.com/microsoft-teams/","description":"Microsoft Teams is a collaboration platform that integrates with Office 365 and offers chat, video conferencing, file sharing, and more.","category":"Communications","choco":"teams"}','{"winget":"MiniTool.PartitionWizard.Free","content":"MiniTool Partition Wizard","id":"DblInstallMinitoolpartitionwizard","link":"https://www.partitionwizard.com/","description":"Comprehensive free partition manager that performs advanced operations Windows natively cannot, such as merging partitions, converting file systems, and organizing disk capacity.","category":"Utilities","choco":"minitoolpartitionwizard"}','{"winget":"MoritzBunkus.MKVToolNix","content":"MKVToolNix","id":"DblInstallMKVToolNix","link":"https://mkvtoolnix.download/","description":"MKVToolNix is a set of tools for creating, altering, and inspecting Matroska (MKV) files.","category":"Multimedia Tools","choco":"mkvtoolnix"}','{"winget":"Modrinth.ModrinthApp","content":"Modrinth App","id":"DblInstallModrinthapp","link":"https://modrinth.com/app","description":"Modrinth App is a desktop application for managing Minecraft mods and modpacks.","category":"Games","choco":"modrinth-app"}','{"winget":"MoonlightGameStreamingProject.Moonlight","content":"Moonlight Stream Client","id":"DblInstallMoonlight","link":"https://moonlight-stream.org/","description":"Moonlight/GameStream Client allows you to stream PC games to other devices over your local network.","category":"Selfhosted Tools","choco":"moonlight-qt"}','{"winget":"Mozilla.Firefox","content":"Mozilla Firefox","id":"DblInstallFirefox","link":"https://www.mozilla.org/firefox/","description":"Mozilla Firefox is an open-source web browser known for its customization options, privacy features, and extensions.","category":"Browsers","choco":"firefox"}','{"winget":"mpc-qt.mpc-qt","content":"mpc-qt","id":"DblInstallMpcqt","link":"https://github.com/mpc-qt/mpc-qt","description":"Media Player Classic Qute Theater","category":"Multimedia Tools","choco":"mediainfo"}','{"winget":"shinchiro.mpv","content":"mpv","id":"DblInstallMpv","link":"https://mpv.io/","description":"mpv is a free, open source, and cross-platform media player supporting a wide variety of media formats, codecs, and subtitle types.","category":"Multimedia Tools","choco":"mpvio"}','{"winget":"rcmaehl.MSEdgeRedirect","content":"MSEdgeRedirect","id":"DblInstallMsedgeredirect","link":"https://github.com/rcmaehl/MSEdgeRedirect","description":"A Tool to Redirect News, Search, Widgets, Weather, and More to your default browser.","category":"Utilities","choco":"msedgeredirect"}','{"winget":"MullvadVPN.MullvadBrowser","content":"Mullvad Browser","id":"DblInstallMullvad","link":"https://mullvad.net/browser","description":"Mullvad Browser is a privacy-focused web browser, developed in partnership with the Tor Project.","category":"Browsers","choco":"null"}','{"winget":"MullvadVPN.MullvadVPN","content":"Mullvad VPN","id":"DblInstallMullvadvpn","link":"https://mullvad.net/","description":"This is the VPN client software for the Mullvad VPN service.","category":"Pro Tools","choco":"mullvad-app"}','{"winget":"Oracle.MySQL","content":"MySQL","id":"DblInstallMySQL","link":"https://www.mysql.com/","description":"MySQL is a popular open-source relational database management system.","category":"Development","choco":"mysql"}','{"winget":"M2Team.NanaZip","content":"NanaZip","id":"DblInstallNanazip","link":"https://github.com/M2Team/NanaZip","description":"NanaZip is a fast and efficient file compression and decompression tool.","category":"Utilities","choco":"nanazip"}','{"winget":"Cyanfish.NAPS2","content":"NAPS2 (Scanner)","id":"DblInstallNaps2scanner","link":"https://www.naps2.com/","description":"NAPS2 is a document scanning application that simplifies the process of creating electronic documents.","category":"Document","choco":"naps2"}','{"winget":"Neovim.Neovim","content":"Neovim","id":"DblInstallNeovim","link":"https://neovim.io/","description":"Neovim is a highly extensible text editor and an improvement over the original Vim editor.","category":"Document","choco":"neovim"}','{"winget":"Neovim.Neovim","content":"Neovim","id":"DblInstallNeovim","link":"https://neovim.io/","description":"Neovim Nightly is the bleeding-edge build of the Neovim text editor.","category":"Document","choco":"neovim"}','{"winget":"Netbird.Netbird","content":"NetBird","id":"DblInstallNetbird","link":"https://netbird.io/","description":"NetBird is an open-source alternative comparable to TailScale that can be connected to a self-hosted server.","category":"Selfhosted Tools","choco":"netbird"}','{"winget":"Nextcloud.NextcloudDesktop","content":"Nextcloud Desktop","id":"DblInstallNextclouddesktop","link":"https://nextcloud.com/","description":"Nextcloud Desktop is the official desktop client for the Nextcloud file synchronization and sharing platform.","category":"Selfhosted Tools","choco":"nextcloud-client"}','{"winget":"Nilesoft.Shell","content":"Nilesoft Shell","id":"DblInstallNilesoftshell","link":"https://nilesoft.org/","description":"Shell is an expanded context menu tool that adds extra functionality and customization options to the Windows context menu.","category":"Utilities","choco":"nilesoft-shell"}','{"winget":"Insecure.Nmap","content":"Nmap","id":"DblInstallNmap","link":"https://nmap.org","description":"Nmap (Network Mapper) is an open-source tool for network exploration and security auditing. It discovers devices on a network and provides information about their ports and services.","category":"Pro Tools","choco":"nmap"}','{"winget":"CoreyButler.NVMforWindows","content":"Node Version Manager (NVM)","id":"DblInstallNodemanager","link":"https://github.com/coreybutler/nvm-windows","description":"Node Version Manager (NVM) allows you to install and switch between multiple Node.js versions.","category":"Development","choco":"nvm.install"}','{"winget":"OpenJS.NodeJS","content":"Node.js","id":"DblInstallNodejs","link":"https://nodejs.org/","description":"NodeJS is a JavaScript runtime built on Chromes V8 JavaScript engine for building server-side and networking applications.","category":"Development","choco":"nodejs"}','{"winget":"OpenJS.NodeJS.LTS","content":"Node.js LTS","id":"DblInstallNodejslts","link":"https://nodejs.org/","description":"NodeJS LTS provides Long-Term Support releases for stable and reliable server-side JavaScript development.","category":"Development","choco":"nodejs-lts"}','{"winget":"nomacs.nomacs","content":"nomacs","id":"DblInstallNomacs","link":"https://nomacs.org/","description":"nomacs is a free, open-source image viewer, which supports multiple platforms. You can use it for viewing all common image formats, including RAW and .psd images.","category":"Multimedia Tools","choco":"nomacs"}','{"winget":"Notepad++.Notepad++","content":"Notepad","id":"DblInstallNotepadplus","link":"https://notepad-plus-plus.org/","description":"Notepad++ is a free, open-source code editor and Notepad replacement with support for multiple languages.","category":"Document","choco":"notepadplusplus"}','{"winget":"JackieLiu.NotepadsApp","content":"Notepads","id":"DblInstallNotepadsApp","link":"https://www.notepadsapp.com/","description":"Notepads is a modern, lightweight text editor for Windows.","category":"Document","choco":null}','{"winget":"Notion.Notion","content":"Notion","id":"DblInstallNotion","link":"https://www.notion.com/","description":"Notion is an all-in-one workspace for notes, tasks, wikis, and databases.","category":"Document","choco":"notion"}','{"winget":"Nlitesoft.NTLite","content":"NTLite","id":"DblInstallNtlite","link":"https://www.ntlite.com/","description":"Integrate updates, drivers, automate Windows and application setup, speedup Windows deployment process and have it all set for the next time.","category":"Microsoft Tools","choco":"ntlite-free"}','{"winget":"gsass1.NTop","content":"NTop","id":"DblInstallNTop","link":"https://github.com/gsass1/NTop","description":"NTop is a network monitoring tool that provides real-time traffic analysis.","category":"Utilities","choco":"ntop"}','{"winget":"Microsoft.NuGet","content":"NuGet","id":"DblInstallNuget","link":"https://www.nuget.org/","description":"NuGet is a package manager for the .NET framework, enabling developers to manage and share libraries in their .NET applications.","category":"Microsoft Tools","choco":"nuget.commandline"}','{"winget":"TechPowerUp.NVCleanstall","content":"NVCleanstall","id":"DblInstallNvclean","link":"https://www.techpowerup.com/nvcleanstall/","description":"NVCleanstall is a tool designed to customize NVIDIA driver installations, allowing advanced users to control more aspects of the installation process.","category":"Utilities","choco":null}','{"winget":"Nvidia.GeforceNOW","content":"NVIDIA GeForce NOW","id":"DblInstallGeforcenow","link":"https://www.nvidia.com/geforce-now/","description":"GeForce NOW is a cloud gaming service that allows you to play high-quality PC games on your device.","category":"Gaming Launchers","choco":"nvidia-geforce-now"}','{"winget":"OBSProject.OBSStudio","content":"OBS Studio","id":"DblInstallObs","link":"https://obsproject.com/","description":"OBS Studio is a free and open-source software for video recording and live streaming. It supports real-time video/audio capturing and mixing, making it popular among content creators.","category":"Multimedia Tools","choco":"obs-studio"}','{"winget":"Obsidian.Obsidian","content":"Obsidian","id":"DblInstallObsidian","link":"https://obsidian.md/","description":"Obsidian is a powerful note-taking and knowledge management application.","category":"Document","choco":"obsidian"}','{"winget":"xM4ddy.OFGB","content":"OFGB (Oh Frick Go Back)","id":"DblInstallOfgbohfrickgoback","link":"https://github.com/xM4ddy/OFGB","description":"GUI Tool to remove ads from various places around Windows 11","category":"Utilities","choco":"ofgb"}','{"winget":"JanDeDobbeleer.OhMyPosh","content":"Oh My Posh (Prompt)","id":"DblInstallOhmyposh","link":"https://ohmyposh.dev/","description":"Oh My Posh is a cross-platform prompt theme engine for any shell.","category":"Development","choco":"oh-my-posh"}','{"winget":"KDE.Okular","content":"Okular","id":"DblInstallOkular","link":"https://okular.kde.org/","description":"Okular is a versatile document viewer with advanced features.","category":"Document","choco":"okular"}','{"winget":"Microsoft.OneDrive","content":"OneDrive","id":"DblInstallOnedrive","link":"https://www.microsoft.com/microsoft-365/onedrive/","description":"OneDrive is a cloud storage service provided by Microsoft, allowing users to store and share files securely across devices.","category":"Microsoft Tools","choco":"onedrive"}','{"winget":"ONLYOFFICE.DesktopEditors","content":"OnlyOffice Desktop","id":"DblInstallOnlyoffice","link":"https://www.onlyoffice.com/desktop.aspx","description":"ONLYOFFICE Desktop is a comprehensive office suite for document editing and collaboration.","category":"Document","choco":"onlyoffice"}','{"winget":"OPAutoClicker.OPAutoClicker","content":"OPAutoClicker","id":"DblInstallOpautoclicker","link":"https://www.opautoclicker.com/","description":"A full-fledged autoclicker with two modes of autoclicking, at your dynamic cursor location or at a prespecified location.","category":"Utilities","choco":"autoclicker"}','{"winget":"CalcProgrammer1.OpenRGB","content":"OpenRGB","id":"DblInstallOpenrgb","link":"https://openrgb.org/","description":"OpenRGB is an open-source RGB lighting control software designed to manage and control RGB lighting for various components and peripherals.","category":"Utilities","choco":"openrgb"}','{"winget":"OpenVPNTechnologies.OpenVPNConnect","content":"OpenVPN Connect","id":"DblInstallOpenvpnconnect","link":"https://openvpn.net/client/","description":"OpenVPN Connect is a VPN client that allows you to connect securely to a VPN server. It provides a secure and encrypted connection for protecting your online privacy.","category":"Pro Tools","choco":"openvpn-connect"}','{"winget":"Overwolf.CurseForge","content":"Overwolf","id":"DblInstallOverwolf","link":"https://www.curseforge.com/","description":"Popular platform for game overlays and companion apps (mod managers, trackers, etc.), widely used by gamers.","category":"Games","choco":"overwolf"}','{"winget":"dotPDN.PaintDotNet","content":"Paint.NET","id":"DblInstallPaintnet","link":"https://www.getpaint.net/","description":"Paint.NET is a free image and photo editing software for Windows. It features an intuitive user interface and supports a wide range of powerful editing tools.","category":"Multimedia Tools","choco":"paint.net"}','{"winget":"Parsec.Parsec","content":"Parsec","id":"DblInstallParsec","link":"https://parsec.app/","description":"Parsec is a low-latency, high-quality remote desktop sharing application for collaborating and gaming across devices.","category":"Utilities","choco":"parsec"}','{"winget":"TrackerSoftware.PDF-XChangeEditor","content":"PDF-XChange Editor","id":"DblInstallPdfxchangeeditor","link":"https://www.pdf-xchange.com/product/pdf-xchange-editor","description":"A comprehensive Windows-based software suite and editor for creating, viewing, editing, annotating, and signing PDF files.","category":"Document","choco":"pdfxchangeeditor"}','{"winget":"geeksoftwareGmbH.PDF24Creator","content":"PDF24 Creator","id":"DblInstallPdf24creator","link":"https://www.pdf24.org/","description":"Free and easy-to-use online/desktop PDF tools that make you more productive","category":"Document","choco":"pdf24"}','{"winget":"PDFgear.PDFgear","content":"PDFgear","id":"DblInstallPdfgear","link":"https://www.pdfgear.com/","description":"PDFgear is a piece of full-featured PDF management software for Windows, macOS, and mobile, and its completely free to use.","category":"Document","choco":"pdfgear"}','{"winget":"PDFsam.PDFsam","content":"PDFsam Basic","id":"DblInstallPdfsambasic","link":"https://pdfsam.org/","description":"PDFsam Basic is a free and open-source tool for splitting, merging, and rotating PDF files.","category":"Document","choco":"pdfsam"}','{"winget":"Giorgiotani.Peazip","content":"PeaZip","id":"DblInstallPeazip","link":"https://peazip.github.io/","description":"PeaZip is a free, open-source file archiver utility that supports multiple archive formats and provides encryption features.","category":"Utilities","choco":"peazip"}','{"winget":"Playnite.Playnite","content":"Playnite","id":"DblInstallPlaynite","link":"https://playnite.link/","description":"Playnite is an open-source video game library manager with one simple goal: To provide a unified interface for all of your games.","category":"Gaming Launchers","choco":"playnite"}','{"winget":"Plex.Plex","content":"Plex Desktop","id":"DblInstallPlex","link":"https://www.plex.tv/","description":"Plex Desktop for Windows is the front end for Plex Media Server.","category":"Selfhosted Tools","choco":"plex"}','{"winget":"Plex.PlexMediaServer","content":"Plex Media Server","id":"DblInstallPlexServer","link":"https://www.plex.tv/","description":"Plex Media Server is a media server software that allows you to organize and stream your media library. It supports various media formats and offers a wide range of features.","category":"Selfhosted Tools","choco":"plexmediaserver"}','{"winget":"pnpm.pnpm","content":"pnpm","id":"DblInstallPnpm","link":"https://pnpm.io/","description":"pnpm is a fast and disk space efficient package manager for JavaScript and Node.js applications.","category":"Development","choco":"pnpm"}','{"winget":"RedHat.Podman","content":"Podman","id":"DblInstallPodman","link":"https://podman.io/","description":"Podman is a daemonless container engine for developing, managing, and running containers.","category":"Development","choco":null}','{"winget":"Fleex255.PolicyPlus","content":"Policy Plus","id":"DblInstallPolicyplus","link":"https://github.com/Fleex255/PolicyPlus","description":"Local Group Policy Editor plus more, for all Windows editions.","category":"Utilities","choco":null}','{"winget":"Postbox.Postbox","content":"Postbox","id":"DblInstallPostbox","link":"https://www.postbox-inc.com/","description":"Postbox is a powerful email client for professionals and enthusiasts.","category":"Utilities","choco":null}','{"winget":"Postman.Postman","content":"Postman","id":"DblInstallPostman","link":"https://www.postman.com/","description":"Postman is an API platform and desktop client for designing, testing, documenting, and collaborating on APIs.","category":"Development","choco":"postman"}','{"winget":"Microsoft.PowerShell","content":"PowerShell","id":"DblInstallPowershell","link":"https://github.com/PowerShell/PowerShell","description":"PowerShell is a task automation framework and scripting language designed for system administrators, offering powerful command-line capabilities.","category":"Microsoft Tools","choco":"powershell-core"}','{"winget":"Microsoft.PowerToys","content":"PowerToys","id":"DblInstallPowertoys","link":"https://github.com/microsoft/PowerToys","description":"PowerToys is a set of utilities for power users to enhance productivity, featuring tools like FancyZones, PowerRename, and more.","category":"Microsoft Tools","choco":"powertoys"}','{"winget":"PrismLauncher.PrismLauncher","content":"Prism Launcher","id":"DblInstallPrism","link":"https://prismlauncher.org/","description":"Prism Launcher is an open-source Minecraft launcher with the ability to manage multiple instances, accounts, and mods.","category":"Gaming Launchers","choco":"prismlauncher"}','{"winget":"Microsoft.Sysinternals.ProcessExplorer","content":"Process Explorer","id":"DblInstallProcessExplorer","link":"https://learn.microsoft.com/sysinternals/downloads/process-explorer","description":"Process Explorer is a task manager and system monitor.","category":"Microsoft Tools","choco":"procexp"}','{"winget":"BitSum.ProcessLasso","content":"Process Lasso","id":"DblInstallProcesslasso","link":"https://bitsum.com/","description":"Process Lasso is a system optimization and automation tool that improves system responsiveness and stability by adjusting process priorities and CPU affinities.","category":"Utilities","choco":"processlasso"}','{"winget":"Microsoft.Sysinternals.ProcessMonitor","content":"Process Monitor","id":"DblInstallProcessmonitor","link":"https://learn.microsoft.com/sysinternals/downloads/procmon","description":"SysInternals Process Monitor is an advanced monitoring tool that shows real-time file system, registry, and process/thread activity.","category":"Microsoft Tools","choco":"procexp"}','{"winget":"Proton.ProtonAuthenticator","content":"Proton Authenticator","id":"DblInstallProtonauthenticator","link":"https://proton.me/authenticator","description":"2FA app from Proton to securely sync and backup 2FA codes.","category":"Utilities","choco":"protonauth"}','{"winget":"Proton.ProtonDrive","content":"Proton Drive","id":"DblInstallProtondrive","link":"https://proton.me/drive","description":"Proton Drive is an end-to-end encrypted Swiss vault for your files that protects your data.","category":"Utilities","choco":"protondrive"}','{"winget":"Proton.ProtonMail","content":"Proton Mail","id":"DblInstallProtonmail","link":"https://proton.me/mail","description":"Proton Mail is an end-to-end encrypted email service by Proton, protecting your privacy with zero-access encryption.","category":"Communications","choco":"protonmail"}','{"winget":"Proton.ProtonPass","content":"Proton Pass","id":"DblInstallProtonpass","link":"https://proton.me/pass","description":"Proton Pass is a cloud-based password manager with end-to-end encryption and unique email aliases.","category":"Utilities","choco":"protonpass"}','{"winget":"Proton.ProtonVPN","content":"Proton VPN","id":"DblInstallProtonvpn","link":"https://protonvpn.com/","description":"Proton VPN is a no-logs VPN service that protects your privacy online with features like Secure Core and Tor over VPN.","category":"Pro Tools","choco":"protonvpn"}','{"winget":"ProxymanLLC.Proxyman","content":"Proxyman","id":"DblInstallProxyman","link":"https://proxyman.com/","description":"Proxyman is a native, high-performance macOS proxy server app for capturing and inspecting HTTP/HTTPS traffic.","category":"Utilities","choco":"proxyman"}','{"winget":"PuTTY.PuTTY","content":"PuTTY","id":"DblInstallPutty","link":"https://www.chiark.greenend.org.uk/~sgtatham/putty/","description":"PuTTY is a free and open-source terminal emulator, serial console, and network file transfer application. It supports various network protocols such as SSH, Telnet, and SCP.","category":"Pro Tools","choco":"putty"}','{"winget":"Python.Python.3.14","content":"Python3","id":"DblInstallPython3","link":"https://www.python.org/","description":"Python is a versatile programming language used for web development, data analysis, artificial intelligence, and more.","category":"Development","choco":"python"}','{"winget":"qBittorrent.qBittorrent","content":"qBittorrent","id":"DblInstallQbittorrent","link":"https://www.qbittorrent.org/","description":"qBittorrent is a free and open-source BitTorrent client that aims to provide a feature-rich and lightweight alternative to other torrent clients.","category":"Utilities","choco":"qbittorrent"}','{"winget":"pbek.QOwnNotes","content":"QOwnNotes","id":"DblInstallQownnotes","link":"https://www.qownnotes.org/","description":"QOwnNotes is a free open-source note-taking app with Nextcloud/ownCloud integration.","category":"Document","choco":"qownnotes"}','{"winget":"Tox.qTox","content":"QTox","id":"DblInstallQtox","link":"https://github.com/TokTok/qTox","description":"QTox is a free and open-source messaging app that prioritizes user privacy and security in its design.","category":"Communications","choco":"qtox"}','{"winget":"Rclone.Rclone","content":"Rclone","id":"DblInstallRclone","link":"https://rclone.org/","description":"Rclone is a command-line program to manage files on cloud storage.","category":"Utilities","choco":"rclone"}','{"winget":"Microsoft.Sysinternals.RDCMan","content":"RDCMan","id":"DblInstallRdcman","link":"https://learn.microsoft.com/sysinternals/downloads/rdcman","description":"RDCMan manages multiple remote desktop connections. It is useful for managing server labs where you need regular access to each machine such as automated checkin systems and data centers.","category":"Microsoft Tools","choco":"rdcman"}','{"winget":"RevoUninstaller.RevoUninstaller","content":"Revo Uninstaller","id":"DblInstallRevo","link":"https://www.revouninstaller.com/","description":"Revo Uninstaller is an advanced uninstaller tool that helps you remove unwanted software and clean up your system.","category":"Utilities","choco":"revo-uninstaller"}','{"winget":"Roblox.Roblox","content":"Roblox","id":"DblInstallRoblox","link":"https://www.roblox.com/","description":"Roblox is a platform and game creation system that allows users to create and play games developed by the community.","category":"Games","choco":null}','{"winget":"RubyInstallerTeam.Ruby.4.0","content":"Ruby","id":"DblInstallRuby","link":"https://rubyinstaller.org/","description":"A Ruby language execution environment with a MSYS2 installation.","category":"Development","choco":"ruby"}','{"winget":"Rufus.Rufus","content":"Rufus","id":"DblInstallRufus","link":"https://rufus.ie/","description":"Rufus is a utility that helps format and create bootable USB drives, such as USB keys or pen drives.","category":"Utilities","choco":"rufus"}','{"winget":"Rustlang.Rust.MSVC","content":"Rust","id":"DblInstallRust","link":"https://www.rust-lang.org/","description":"Rust is a programming language designed for safety and performance, particularly focused on systems programming.","category":"Development","choco":"rust"}','{"winget":"ShareX.ShareX","content":"ShareX (Screenshots)","id":"DblInstallSharex","link":"https://getsharex.com/","description":"ShareX is a free and open-source screen capture and file sharing tool. It supports various capture methods and offers advanced features for editing and sharing screenshots.","category":"Multimedia Tools","choco":"sharex"}','{"winget":"SideQuestVR.SideQuest","content":"SideQuestVR","id":"DblInstallSideQuest","link":"https://sidequestvr.com/","description":"SideQuest is a platform for discovering and managing VR apps for standalone headsets.","category":"Gaming Launchers","choco":null}','{"winget":"OpenWhisperSystems.Signal","content":"Signal","id":"DblInstallSignal","link":"https://signal.org/","description":"Signal is a privacy-focused messaging app that offers end-to-end encryption for secure and private communication.","category":"Communications","choco":"signal"}','{"winget":"WhirlwindFX.SignalRgb","content":"SignalRGB","id":"DblInstallSignalrgb","link":"https://www.signalrgb.com/","description":"SignalRGB lets you control and sync your favorite RGB devices with one free application.","category":"Utilities","choco":null}','{"winget":"Automattic.Simplenote","content":"Simplenote","id":"DblInstallSimplenote","link":"https://simplenote.com/","description":"Simplenote is an easy way to keep notes, lists, ideas and more.","category":"Document","choco":"simplenote"}','{"winget":"Henry++.simplewall","content":"Simplewall","id":"DblInstallSimplewall","link":"https://github.com/henrypp/simplewall","description":"Simplewall is a free and open-source firewall application for Windows. It allows users to control and manage the inbound and outbound network traffic of applications.","category":"Pro Tools","choco":"simplewall"}','{"winget":"SlackTechnologies.Slack","content":"Slack","id":"DblInstallSlack","link":"https://slack.com/","description":"Slack is a collaboration hub that connects teams and facilitates communication through channels, messaging, and file sharing.","category":"Communications","choco":"slack"}','{"winget":"GlennDelahoy.SnappyDriverInstallerOrigin","content":"Snappy Driver Installer Origin","id":"DblInstallSnappydriverinstallerorigin","link":"https://www.glenn.delahoy.com/snappy-driver-installer-origin/","description":"Snappy Driver Installer Origin is a free and open-source driver updater with a vast driver database for Windows.","category":"Utilities","choco":"sdio"}','{"winget":"Ookla.Speedtest.Desktop","content":"Speedtest by Ookla","id":"DblInstallSpeedtest","link":"https://www.speedtest.net/apps/windows","description":"Speedtest by Ookla is a tool for measuring internet connection speed.","category":"Utilities","choco":null}','{"winget":"9NCBCSZSJRSB","content":"Spotify","id":"DblInstallSpotify","link":"https://www.spotify.com/","description":"Spotify is a digital music service that gives you access to millions of songs.","category":"Multimedia Tools","choco":"spotify"}','{"winget":"Microsoft.SQLServer.2022.Developer","content":"SQL Server 2022 Developer","id":"DblInstallSQLServer2022","link":"https://www.microsoft.com/sql-server/","description":"SQL Server 2022 Developer is a free edition of Microsoft SQL Server for development.","category":"Development","choco":null}','{"winget":"DBBrowserForSQLite.DBBrowserForSQLite","content":"SQLite","id":"DblInstallSQLite","link":"https://sqlitebrowser.org/","description":"SQLite is a lightweight, file-based SQL database engine.","category":"Development","choco":null}','{"winget":"Starship.Starship","content":"Starship (Shell Prompt)","id":"DblInstallStarshipshellprompt","link":"https://starship.rs/","description":"Starship is a fast, customizable, cross-platform prompt for PowerShell and other shells.","category":"Development","choco":"starship"}','{"winget":"StartIsBack.StartAllBack","content":"StartAllBack","id":"DblInstallStartallback","link":"https://www.startallback.com/","description":"StartAllBack restores and improves Windows taskbar, Start menu, File Explorer, and shell UI behavior.","category":"Utilities","choco":"StartAllBack"}','{"winget":"Valve.Steam","content":"Steam","id":"DblInstallSteam","link":"https://store.steampowered.com/","description":"Steam is a digital distribution platform for purchasing and playing video games, offering multiplayer gaming, video streaming, and more.","category":"Gaming Launchers","choco":"steam"}','{"winget":"SublimeHQ.SublimeText.4","content":"Sublime Text","id":"DblInstallSublimetext","link":"https://www.sublimetext.com/","description":"Sublime Text is a sophisticated text editor for code, markup, and prose.","category":"Development","choco":"sublimetext4"}','{"winget":"SumatraPDF.SumatraPDF","content":"Sumatra PDF","id":"DblInstallSumatra","link":"https://www.sumatrapdfreader.org/","description":"Sumatra PDF is a lightweight and fast PDF viewer with minimalistic design.","category":"Document","choco":"sumatrapdf"}','{"winget":"LizardByte.Sunshine","content":"Sunshine Stream Server","id":"DblInstallSunshine","link":"https://github.com/LizardByte/Sunshine","description":"Sunshine is a GameStream server that allows you to remotely play PC games on Android devices, offering low-latency streaming.","category":"Selfhosted Tools","choco":"sunshine"}','{"winget":"WinsiderSS.SystemInformer","content":"System Informer","id":"DblInstallSysteminformer","link":"https://system-informer.com/","description":"A free, powerful, multi-purpose tool that helps you monitor system resources, debug software and detect malware.","category":"Development","choco":"systeminformer"}','{"winget":"Tailscale.Tailscale","content":"Tailscale","id":"DblInstallTailscale","link":"https://tailscale.com/","description":"The Tailscale client allows you to connect all your devices using WireGuard??, without the hassle. Tailscale makes it as easy as installing an app and signing in.","category":"Utilities","choco":"tailscale"}','{"winget":"Microsoft.Sysinternals.TCPView","content":"TCPView","id":"DblInstallTcpview","link":"https://learn.microsoft.com/sysinternals/downloads/tcpview","description":"SysInternals TCPView is a network monitoring tool that displays a detailed list of all TCP and UDP endpoints on your system.","category":"Microsoft Tools","choco":"tcpview"}','{"winget":"TeamSpeakSystems.TeamSpeakClient","content":"TeamSpeak 3","id":"DblInstallTeamspeak3","link":"https://www.teamspeak.com/","description":"TEAMSPEAK. YOUR TEAM. YOUR RULES. Use crystal clear sound to communicate with your teammates cross-platform with military-grade security, lag-free performance & unparalleled reliability and uptime.","category":"Communications","choco":"teamspeak"}','{"winget":"TeamSpeakSystems.TeamSpeakClient.Beta.6","content":"TeamSpeak 6","id":"DblInstallTeamspeak6","link":"https://www.teamspeak.com/","description":"TEAMSPEAK. YOUR TEAM. YOUR RULES. Use crystal clear sound to communicate with your teammates cross-platform with military-grade security, lag-free performance & unparalleled reliability and uptime.","category":"Communications","choco":null}','{"winget":"TeamViewer.TeamViewer","content":"TeamViewer","id":"DblInstallTeamviewer","link":"https://www.teamviewer.com/","description":"TeamViewer is a popular remote access and support software that allows you to connect to and control remote devices.","category":"Utilities","choco":"teamviewer9"}','{"winget":"Telegram.TelegramDesktop","content":"Telegram","id":"DblInstallTelegram","link":"https://desktop.telegram.org/","description":"Telegram is a cloud-based instant messaging app known for its security features, speed, and simplicity.","category":"Communications","choco":"telegram"}','{"winget":"Alex313031.Thorium","content":"Thorium","id":"DblInstallThorium","link":"https://thorium.rocks/","description":"Thorium is a privacy-focused browser based on Chromium.","category":"Browsers","choco":"thorium"}','{"winget":"Alex313031.Thorium.AVX2","content":"Thorium AVX2","id":"DblInstallThoriumAVX","link":"https://thorium.rocks/","description":"Thorium AVX2 is a performance-optimized build of the Thorium browser.","category":"Browsers","choco":null}','{"winget":"Mozilla.Thunderbird","content":"Thunderbird","id":"DblInstallThunderbird","link":"https://www.thunderbird.net/","description":"Mozilla Thunderbird is a free and open-source email client, news client, and chat client with advanced features.","category":"Utilities","choco":"thunderbird"}','{"winget":"GlavSoft.TightVNC","content":"TightVNC","id":"DblInstallTightvnc","link":"https://www.tightvnc.com/","description":"TightVNC is a free and open-source remote desktop software that lets you access and control a computer over the network. With its intuitive interface, you can interact with the remote screen as if you were sitting in front of it. You can open files, launch applications, and perform other actions on the remote desktop almost as if you were physically there.","category":"Utilities","choco":"TightVNC"}','{"winget":"TorProject.TorBrowser","content":"Tor Browser","id":"DblInstallTor","link":"https://www.torproject.org/","description":"Tor Browser is designed for anonymous web browsing, utilizing the Tor network to protect user privacy and security.","category":"Browsers","choco":"tor-browser"}','{"winget":"Ghisler.TotalCommander","content":"Total Commander","id":"DblInstallTotalcommander","link":"https://www.ghisler.com/","description":"Total Commander is a file manager for Windows that provides a powerful and intuitive interface for file management.","category":"Utilities","choco":"TotalCommander"}','{"winget":"CharlesMilette.TranslucentTB","content":"TranslucentTB","id":"DblInstallTranslucenttb","link":"https://github.com/TranslucentTB/TranslucentTB","description":"TranslucentTB is a tool that allows you to customize the transparency of the Windows Taskbar.","category":"Utilities","choco":"translucenttb"}','{"winget":"JAMSoftware.TreeSize.Free","content":"TreeSize Free","id":"DblInstallTreesizefree","link":"https://www.jam-software.com/treesize_free","description":"TreeSize Free is a disk space manager that helps you analyze and visualize the space usage on your drives.","category":"Utilities","choco":"treesizefree"}','{"winget":"9PF4KZ2VN4W9","content":"Ttaskbar","id":"DblInstallTtaskbar","link":"https://github.com/TranslucentTB/TranslucentTB","description":"TranslucentTB allows you to customize the transparency and appearance of the Windows taskbar.","category":"Utilities","choco":"translucent-taskbar"}','{"winget":"Ubisoft.Connect","content":"Ubisoft Connect","id":"DblInstallUbisoft","link":"https://ubisoftconnect.com/","description":"Ubisoft Connect is Ubisofts digital distribution and online gaming service, providing access to Ubisofts games and services.","category":"Gaming Launchers","choco":null}','{"winget":"eloston.ungoogled-chromium","content":"Ungoogled Chromium","id":"DblInstallUngoogled","link":"https://github.com/ungoogled-software/ungoogled-chromium","description":"Ungoogled Chromium is a version of Chromium without Googles integration for enhanced privacy and control.","category":"Browsers","choco":"ungoogled-chromium"}','{"winget":"Devolutions.UniGetUI","content":"UniGetUI","id":"DblInstallUnigetui","link":"https://devolutions.net/unigetui/","description":"UniGetUI is a GUI for WinGet, Chocolatey, and other Windows CLI package managers.","category":"Utilities","choco":"wingetui"}','{"winget":"Unity.UnityHub","content":"Unity Game Engine","id":"DblInstallUnity","link":"https://unity.com/unity-hub","description":"Unity is a powerful game development platform for creating 2D, 3D, augmented reality, and virtual reality games.","category":"Development","choco":"unityhub"}','{"winget":"astral-sh.uv","content":"uv","id":"DblInstallUv","link":"https://docs.astral.sh/uv/","description":"uv is a fast Python package and project manager written in Rust.","category":"Development","choco":"uv"}','{"winget":"Hashicorp.Vagrant","content":"Vagrant","id":"DblInstallVagrant","link":"https://developer.hashicorp.com/vagrant","description":"Vagrant builds and manages reproducible virtual machine development environments from declarative configuration.","category":"Development","choco":"vagrant"}','{"winget":"Ventoy.Ventoy","content":"Ventoy","id":"DblInstallVentoy","link":"https://www.ventoy.net/","description":"Ventoy is an open-source tool for creating bootable USB drives. It supports multiple ISO files on a single USB drive, making it a versatile solution for installing operating systems.","category":"Pro Tools","choco":"ventoy"}','{"winget":"Vencord.Vesktop","content":"Vesktop","id":"DblInstallVesktop","link":"https://github.com/Vencord/Vesktop","description":"A cross-platform electron-based desktop app aiming to give you a snappier Discord experience with Vencord pre-installed.","category":"Communications","choco":null}','{"winget":"Viber.Viber","content":"Viber","id":"DblInstallViber","link":"https://www.viber.com/","description":"Viber is a free messaging and calling app with features like group chats, video calls, and more.","category":"Communications","choco":"viber"}','{"winget":"VirtualDesktop.Streamer","content":"Virtual Desktop Streamer","id":"DblInstallVirtualdesktopstreamer","link":"https://www.vrdesktop.net/","description":"Virtual Desktop Streamer is a tool that allows you to stream your desktop screen to VR devices.","category":"Games","choco":null}','{"winget":"Oracle.VirtualBox","content":"VirtualBox","id":"DblInstallOVirtualBox","link":"https://www.virtualbox.org/","description":"Oracle VirtualBox is a powerful and free open-source virtualization tool for x86 and AMD64/Intel64 architectures.","category":"Utilities","choco":"virtualbox"}','{"winget":"Microsoft.VCRedist.2015+.x86","content":"Visual C++ 2015-2022 32-bit","id":"DblInstallvc2015_32","link":"https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist","description":"Visual C++ 2015-2022 32-bit redistributable package installs runtime components of Visual C++ libraries required to run 32-bit applications.","category":"Microsoft Tools","choco":"vcredist2015"}','{"winget":"Microsoft.VCRedist.2015+.x64","content":"Visual C++ 2015-2022 64-bit","id":"DblInstallvc2015_64","link":"https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist","description":"Visual C++ 2015-2022 64-bit redistributable package installs runtime components of Visual C++ libraries required to run 64-bit applications.","category":"Microsoft Tools","choco":"vcredist2015"}','{"winget":"Microsoft.VisualStudio.2022.Community","content":"Visual Studio 2022","id":"DblInstallVisualstudio2022","link":"https://visualstudio.microsoft.com/","description":"Visual Studio 2022 is an integrated development environment (IDE) for building, debugging, and deploying applications.","category":"Development","choco":"visualstudio2022community"}','{"winget":"Microsoft.VisualStudio.Community","content":"Visual Studio 2026","id":"DblInstallVisualstudio2026","link":"https://visualstudio.microsoft.com/","description":"Visual Studio 2026 is an integrated development environment (IDE) for building, debugging, and deploying applications.","category":"Development","choco":"visualstudio2026community"}','{"winget":"Microsoft.VisualStudioCode","content":"VS Code","id":"DblInstallCode","link":"https://code.visualstudio.com/","description":"Visual Studio Code is a free, open-source code editor with support for multiple programming languages.","category":"Development","choco":"vscode"}','{"winget":"VivaldiTechnologies.Vivaldi","content":"Vivaldi","id":"DblInstallVivaldi","link":"https://vivaldi.com/","description":"Vivaldi is a highly customizable web browser with a focus on user personalization and productivity features.","category":"Browsers","choco":"vivaldi"}','{"winget":"VideoLAN.VLC","content":"VLC Media Player","id":"DblInstallVlc","link":"https://www.videolan.org/vlc/","description":"VLC Media Player is a free and open-source multimedia player that supports a wide range of audio and video formats. It is known for its versatility and cross-platform compatibility.","category":"Multimedia Tools","choco":"vlc"}','{"winget":"9N4D0MSMP0PT","content":"VP9 Video Extensions","id":"DblInstallVP9","link":"https://apps.microsoft.com/detail/9n4d0msmp0pt","description":"VP9 Video Extensions provides support for the VP9 video codec in Windows.","category":"Multimedia Tools","choco":null}','{"winget":"VSCodium.VSCodium","content":"VS Codium","id":"DblInstallVscodium","link":"https://vscodium.com/","description":"VSCodium is a community-driven, freely-licensed binary distribution of Microsofts VS Code.","category":"Development","choco":"vscodium"}','{"winget":"Wargaming.GameCenter","content":"Wargaming Game Center","id":"DblInstallWargaming","link":"https://wargaming.net/wgc","description":"Wargaming Game Center is a launcher for Wargaming.net games.","category":"Gaming Launchers","choco":null}','{"winget":"Waterfox.Waterfox","content":"Waterfox","id":"DblInstallWaterfox","link":"https://www.waterfox.net/","description":"Waterfox is a fast, privacy-focused web browser based on Firefox, designed to preserve user choice and privacy.","category":"Browsers","choco":"waterfox"}','{"winget":"msstore:9NKSQGP7F2NH","content":"WhatsApp Desktop","id":"DblInstallWhatsappdesktop","link":"https://www.whatsapp.com/","description":"WhatsApp Desktop is the official Windows desktop messaging app from Meta, distributed through the Microsoft Store.","category":"Communications","choco":null}','{"winget":"Microsoft.WindowsTerminal","content":"Windows Terminal","id":"DblInstallTerminal","link":"https://learn.microsoft.com/windows/terminal/","description":"Windows Terminal is a modern, fast, and efficient terminal application for command-line users, supporting multiple tabs, panes, and more.","category":"Microsoft Tools","choco":"microsoft-windows-terminal"}','{"winget":"Devolutions.UniGetUI","content":"UniGetUI","id":"DblInstallWingetUI","link":"https://devolutions.net/unigetui/","description":"WingetUI is a GUI for managing packages with WinGet, Chocolatey, and other package managers.","category":"Utilities","choco":"wingetui"}','{"winget":"WinMerge.WinMerge","content":"WinMerge","id":"DblInstallWinmerge","link":"https://winmerge.org/","description":"WinMerge is a free and open-source file comparison and merging tool.","category":"Document","choco":"winmerge"}','{"winget":"RARLab.WinRAR","content":"WinRAR","id":"DblInstallWinrar","link":"https://www.win-rar.com/","description":"WinRAR is a powerful archive manager that allows you to create, manage, and extract compressed files.","category":"Utilities","choco":"winrar"}','{"winget":"WinSCP.WinSCP","content":"WinSCP","id":"DblInstallWinscp","link":"https://winscp.net/","description":"WinSCP is a popular open-source SFTP, FTP, and SCP client for Windows. It allows secure file transfers between a local and a remote computer.","category":"Pro Tools","choco":"winscp"}','{"winget":"WireGuard.WireGuard","content":"WireGuard","id":"DblInstallWireguard","link":"https://www.wireguard.com/","description":"WireGuard is a fast and modern VPN (Virtual Private Network) protocol. It aims to be simpler and more efficient than other VPN protocols, providing secure and reliable connections.","category":"Pro Tools","choco":"wireguard"}','{"winget":"WiresharkFoundation.Wireshark","content":"Wireshark","id":"DblInstallWireshark","link":"https://www.wireshark.org/","description":"Wireshark is a widely-used open-source network protocol analyzer. It allows users to capture and analyze network traffic in real-time, providing detailed insights into network activities.","category":"Pro Tools","choco":"wireshark"}','{"winget":"WiseCleaner.WiseProgramUninstaller","content":"WiseCleaner Uninstaller","id":"DblInstallWiseprogramuninstallerwisecleaner","link":"https://www.wisecleaner.com/wise-program-uninstaller.html","description":"Wise Program Uninstaller is the perfect solution for uninstalling Windows programs, allowing you to uninstall applications quickly and completely using its simple and user-friendly interface.","category":"Utilities","choco":null}','{"winget":"AntibodySoftware.WizTree","content":"WizTree","id":"DblInstallWiztree","link":"https://diskanalyzer.com/","description":"WizTree is a fast disk space analyzer that helps you quickly find the files and folders consuming the most space on your hard drive.","category":"Utilities","choco":"wiztree"}','{"winget":"Kingsoft.WPSOffice","content":"WPS Office","id":"DblInstallWPS","link":"https://www.wps.com/","description":"WPS Office is a free office suite with word processing, spreadsheets, and presentations.","category":"Document","choco":null}','{"winget":"xemu-project.xemu","content":"XEMU","id":"DblInstallXemu","link":"https://xemu.app/","description":"XEMU is an open-source emulator for the original Microsoft Xbox console.","category":"Gaming Launchers","choco":null}','{"winget":"Xournal++.Xournal++","content":"Xournal++","id":"DblInstallXournal","link":"https://xournalpp.github.io/","description":"Xournal++ is an open-source handwriting notetaking software with PDF annotation capabilities.","category":"Document","choco":"xournalplusplus"}','{"winget":"Yarn.Yarn","content":"Yarn","id":"DblInstallYarn","link":"https://yarnpkg.com/","description":"Yarn is a fast, reliable, and secure dependency management tool for JavaScript projects.","category":"Development","choco":"yarn"}','{"winget":"yt-dlp.yt-dlp","content":"yt-dlp","id":"DblInstallYtdlp","link":"https://github.com/yt-dlp/yt-dlp","description":"yt-dlp is a command-line program for downloading videos from YouTube and other sites.","category":"Multimedia Tools","choco":"yt-dlp"}','{"winget":"ZedIndustries.Zed","content":"Zed","id":"DblInstallZed","link":"https://zed.dev/","description":"Zed is a modern, high-performance code editor designed from the ground up for speed and collaboration.","category":"Development","choco":"zed"}','{"winget":"Zen-Team.Zen-Browser","content":"Zen Browser","id":"DblInstallZenbrowser","link":"https://zen-browser.app/","description":"The modern, privacy-focused, performance-driven browser built on Firefox.","category":"Browsers","choco":"zen-browser"}','{"winget":"Zoom.Zoom","content":"Zoom","id":"DblInstallZoom","link":"https://zoom.us/","description":"Zoom is a popular video conferencing and web conferencing service for online meetings, webinars, and collaborative projects.","category":"Communications","choco":"zoom"}','{"winget":"DigitalScholar.Zotero","content":"Zotero","id":"DblInstallZotero","link":"https://www.zotero.org/","description":"Zotero is a free, easy-to-use tool to help you collect, organize, cite, and share your research materials.","category":"Document","choco":"zotero"}')
 $appx = @('{"id":"ClipchampClipchamp","name":"Clipchamp.Clipchamp"}','{"id":"MicrosoftBingNews","name":"Microsoft.BingNews"}','{"id":"MicrosoftBingSearch","name":"Microsoft.BingSearch"}','{"id":"MicrosoftBingWeather","name":"Microsoft.BingWeather"}','{"id":"MicrosoftCopilot","name":"Microsoft.Copilot"}','{"id":"MicrosoftGamingApp","name":"Microsoft.GamingApp"}','{"id":"MicrosoftGetHelp","name":"Microsoft.GetHelp"}','{"id":"MicrosoftMicrosoftOfficeHub","name":"Microsoft.MicrosoftOfficeHub"}','{"id":"MicrosoftMicrosoftSolitaireCollection","name":"Microsoft.MicrosoftSolitaireCollection"}','{"id":"MicrosoftMicrosoftStickyNotes","name":"Microsoft.MicrosoftStickyNotes"}','{"id":"MicrosoftOutlookForWindows","name":"Microsoft.OutlookForWindows"}','{"id":"MicrosoftPaint","name":"Microsoft.Paint"}','{"id":"MicrosoftPowerAutomateDesktop","name":"Microsoft.PowerAutomateDesktop"}','{"id":"MicrosoftScreenSketch","name":"Microsoft.ScreenSketch"}','{"id":"MicrosoftTodos","name":"Microsoft.Todos"}','{"id":"MicrosoftWindowsPhotos","name":"Microsoft.Windows.Photos"}','{"id":"MicrosoftWindowsAlarms","name":"Microsoft.WindowsAlarms"}','{"id":"MicrosoftWindowsCalculator","name":"Microsoft.WindowsCalculator"}','{"id":"MicrosoftWindowsCamera","name":"Microsoft.WindowsCamera"}','{"id":"MicrosoftWindowsFeedbackHub","name":"Microsoft.WindowsFeedbackHub"}','{"id":"MicrosoftWindowsNotepad","name":"Microsoft.WindowsNotepad"}','{"id":"MicrosoftWindowsSoundRecorder","name":"Microsoft.WindowsSoundRecorder"}','{"id":"MicrosoftWindowsTerminal","name":"Microsoft.WindowsTerminal"}','{"id":"MicrosoftXboxTCUI","name":"Microsoft.Xbox.TCUI"}','{"id":"MicrosoftXboxGamingOverlay","name":"Microsoft.XboxGamingOverlay"}','{"id":"MicrosoftXboxIdentityProvider","name":"Microsoft.XboxIdentityProvider"}','{"id":"MicrosoftXboxSpeechToTextOverlay","name":"Microsoft.XboxSpeechToTextOverlay"}','{"id":"MicrosoftYourPhone","name":"Microsoft.YourPhone"}','{"id":"MicrosoftZuneMusic","name":"Microsoft.ZuneMusic"}','{"id":"MicrosoftCorporationIIQuickAssist","name":"MicrosoftCorporationII.QuickAssist"}','{"id":"MicrosoftWindowsClientWebExperience","name":"MicrosoftWindows.Client.WebExperience"}','{"id":"MicrosoftWindowsCrossDevice","name":"MicrosoftWindows.CrossDevice"}')
+$appIcons = @'
+{
+  "DblInstall1Password": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD8/f4Uif8AAAAxmP8EKEiQx//i4uJYWFhyuf9Pp/////+t1v/T6f8sSmYqKioXFxfp7O95eXkQMlEEBAQlJSXNzc08PDyAgIBmZmYYGBgAGTzd3d3Ozs6NjY0gj/8gPVpVVVW5ubnMzMy3t7dYb4VTZX1iYmKElKVISEg2UWsfkP+QkJBneo/J0NdAWXO9xs8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABqFFAOAAAAQHRSTlMB/v8v////12X//wL///8PEu9y/0RQuQh5BUz/3MCI//8GoQWf//9p/wf//4v/////AAAAAAAAAAAAAAAAAAAAqM+XgAAAAdFJREFUeNq9Vud6gzAMNIhhRsImJJC9V9v3f7oar0ACDe7Xr/crsXXWnTASCP0/vO0EISBAKNh6b8PPIQnOcEyAM0IKzz+GTxGkeDevIo0gquY7nAJZ7BUTQrqwtRbsRQphj7AJQPEUTikFwKQrPoAs1zqRZxB0xWNxvO+4BoHr+CIJfmWEcKROtZFj6BKGM6KL0RHCZ/2YxVtLvQ2LMXDbhwczqidy9Re49CR7Bl7LAPU7MoQSi0BoM6isvGljCgVNzCJc4VXzWUKD/omh8QSZILchmsNiRzBRMnwNN7nJ8p8O+/3h9FBJD7nBWpQ0teUWK+OqNM1yxcpcry7rZTvlpfUQrneceofLH5tJYo65kXrdqX9h5PGaboRjVxMEAk6g1qjvDa9sAHNxkN9FkDtzUdms4ooMUZx7mTwINHetqcq4acwSG0wpxcVMHgRHvzKxmMVDLI6Rj+Bj1SRYInkMfYTPliRJKHoJxHRSXpQIiZl89UkSpq8P0zVBJngx3VFWKuneV1blB6d8NZQvn7jey6HXe+gLtJAvkPIrOqwJFM0moNpmZCPThjYy5Vap3ozV2736QCEDVHFkqQ9FOXZzMXbzN2OX3iu1wf6LT4e/xzeZeyX7EIJLlQAAAABJRU5ErkJggg==",
+  "DblInstall7zip": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAABAQH9/f3Y2NhlZWUYGBjn5+dVVVUAAABFRUV/f39GRkZ4eHgmJiZtbW04ODj////JycnHx8e0tLRXV1elpaWWlpaHh4dpaWnS0tK/v79nZ2c/Pz8AAABzc3OqqqpgYGC9vb1ISEg/Pz+UlJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACRNM0/AAAAQHRSTlMA/v73+f7+A8MwA/7//sL/BML8//7+//+vwwSdBLzDAyWyB5V6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAnx6ZwwAAAU5JREFUeNrtldtuwyAMQIPBdCth2SA02bW7/f83zg6QW4mqSn2Z1PMQAeHY5hKlqm78V3b7E45XjV/9PKz5+KXhbe7EGuyrt4sE8Xqp0O++dyX2oxC0TGiJnKE6k8HBBAn9fZnPkqBJaLWTJb6qlyR4HUmCgjJPo4CWaSQNKuqqnAHAOXqkNgmPi13yNBa4UTuOgIgeGqwBDMZwK6Gj+bxHLIwhGsHC0FEroYFUEJdU110rhNVZMEEJuxIOND9FHhbdDjUmoQUQqJ/nAuo4KQuHWOMoBMq3ENpxBYNAu2tgEiyFMsuSuhg1C0qgnAlMWAp+qogEz+9nAhoTVudA8XSTBW153kww6aQngdcs84nUXmB3IPS2YKdNJSGInHY7Q/C+mzJgxEGLioVGQ+EujSjInxNoybU6CWeEret9oRBP+v1UsKpMX+1vf4ob1+IPEgMV8dl2RtAAAAAASUVORK5CYII=",
+  "DblInstallADB": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD///////82tkhxwnZQplJOqVpIolFQrVlHoFJHoVJSr1lOrlRXtV5MqVQAAAABAAABAAECAAIDAAMFAwUFBAUDBwQFBwYLCAoNCg0OEA4PEQ8ZGhgaHRoXJhkRKxMdKR4WMBkbOR4lNCYjNiYjNyYkOCchRiQsQC4tTTAyXTY5XDs2ZTkycjgyczszdTk7f0M9i0c/ikc8kUhDjkdAkElEj0lDkEtEkUtDkk1OrFJPsFNTsVpRs1VcumJcumPdxd+eAAAAD3RSTlMAAQIFBRMgLmd2rL3g8fffrZtzAAABtElEQVR42u2V2XLbMAxFacuWSIoC0zTd96ZZmq6puxECqf//q4CUlNgS48l7cscPGOIeAoLgkRAPunda70mtMmfa6FuQtYJMSoEDlQcUgpunlHMAZc5fAmw2c6BkgLQQC9ZyUIyF0OjcZZUpzABVYhF9/QmTHFbAQK7ZtUEMdZHi5aosV8sUFnUAt8mOQwL6IEUpVW2SaiUrIcmjk9lhFJowGN2ELTXaEJIucn7u1hCFLgTiHyV/13UcAj/ZIuNnYLiX2EUDwBeYKqVnftl0IeZp1DXRyAwhVMp2N/5IdL1CZqy6m/mva7D07P6Jv50WmdSQY21qt5SIIUM776Jq0uH/724HiEhwP11KNlvrVNTpyB3bV7/9LuH/vnx87tKs6mLSEHx6Y+2XKXBmD16fYOzppqnCJODS2mdPvk6Bz48OrU0lyIwlZP9kf47si1M3BX69f26fQgJQjksXKA304t3HfxM/Ez8+vP0Wh8uGYQkroLRuvuX9bmfyCD6+QSKEaugI+3fV+ow/nvp0I+LQk+LQE7V7xAC1CKjGfxqS36+4MojQVyiUuaPUONf1HfXwOblPugKVKZZ3Eb5o0gAAAABJRU5ErkJggg==",
+  "DblInstallAdobe": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADtEAD/AADpDgDnDgB5AgCyAQCRCADODADYDgDJDQDSDQDSAADnDgDbDgDuEADKDQDiDgA3AABVAQCqCwDxEACxCgB7CQCVEQC1CwCeCQDhEADoEADdEADcEACgEgDmDgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfqHS9AAAAQHRSTlMA/QLG9QcFLm+zUpQFh8rPMq0LC0uKLyITYxq8fr99G30AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACVprbgAAAaVJREFUeNrNVcl2gzAMlOUtQGIStiTd//8riyFF8gLk0tfOzViyNKOxAfgDGDw+gPgb5yMM/ddpwltfPpPROEHQu+EaO6F+wpU4AO52dGEFhNxLMDiIACUcdwpUYcJluwSCkWGCOIPZTCiJ8nO0XVRAqHZTU5vEi/tGiUjTXWVNWsCjQ/OspjNOayUQXkjTgsRSa8p6TZegoaASq8qiW4Zw4QORTT5cW4op8SZJ2Q51tiPqoh5Xpx1DtWC5H47AJbaZDIQPoqz9Wm4qi6ApoPIfxqtHLX5CzMJwWcrpwJZd1TLTE1F2N7/t576kuJS0jQeFcN6gzW2kLLSxzqIIEzRSw4vqCAdW4hp4lu0pYR9z1djUK4bSeCMbOTOuETGyuzRMWe7T8aisEpGyBafMSjtOm1G4svfUFR7vRePboml6bjTl3NUcDaj5HRwNs+ika5E+L95wCD0zlEbI6E0YwBjoVKIsYvOaCZ8NF5j8tcHUMwwOPb178DDPTVXhA7yUuE782IdqZmDFCqqppyry7Ei5llnU/bR9pu16/5eXf5BWkW7Df8Q3xEQOhEVjh/sAAAAASUVORK5CYII=",
+  "DblInstallAdvancedipscanner": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUsMUH9/f0jKDgpLkAoMEAAAACxs7nm5uYzN0XX19dCRVAdIjRRVFytrbOSk5nf3uArMD4nKzoqL0A3Pz8AVVUsMUFzdHp6e4LJysuGiIxlaG8uNEQqM0R/f38AAH8qMz8TJzorL0AvLz9VVVUpLz9eYWnGx8lXW2S8vsG4ubylpqqcnqR1dn1bXGSSk5csMD59gIZ9f4Tf4OFeYGc/QU0/Q06/wMJGSVXf4N9OUl4AAAAAAAAAAAAAAAAAAAAAAABNVMF7AAAAQHRSTlP9/fv7PgDn8trv3PXc5ufr+NeRCgOM1Nfm2tF+HgICPA07EAOB19rT6tzc5uHi3dzX7Ovj2uDh4ezhAAAAAAAAqP0jSAAAAfBJREFUeNqdltd2gzAMhhVRvAgpZBCge2V2777/i1UmgTqNwZD/IufE6DuSbFky+KWujhp0VZmB/jnzr09uoVG3J9dkVgL+KAZAr0EIEI9KDyN/AhB5zR68CGBCpgSMx0NoqeF4rD1cQmtdkoebUwHYzhxBnN6AvxsQ2hWVQflwPtmxv2fhnhgbiG0Qk3O4AGN/cNWzS4pIO/HI/MgAUEiLuCZeChcemZsAgNjLVAhICBlYAJ1csCe9OLUCwXvfphgBFbcA+MgtyfKeVIgfFgDva/anl8ZWD8jqAC46AsdOgE3n83wt2wJMFcUTPD3zVsAg3tYfYF+2AAYBGa4+ZywhsM+dgHwCzDahLOiaTJ3AFDGpcqf78u0AuKJ6rXYrwSB0ACli/ncAIRYxNQFsY7LVEvHOcdLMSKH4lzsAWXwrlWHw6NqlOWJYFZ3COHUBIS3LapOKFJoB/kDrKx1VmlNxLN2lQXF4+JUn/UgbKFkl/VBXfPxtU3teUX96C14JkFkAtfchvBPUGlU2W9Iq+ZDUesrGV3Pj5IIV3UtqgnMBFF8Eba5oSus/M/HX6Uxgbe0YNMjMaaCBbTM2j9hsGQrN6aGbcdnuUa3ZnsJFtjtsqN1XA8U6SIJ/w2l4yMjqOhQPGLtdB3v3p8Mhj5MOz59fIiUmWYX1OhQAAAAASUVORK5CYII=",
+  "DblInstallAimpmusicplayer": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEViZGdcXmFbWlmXZhyXmqBmTR9lZmrYnB0jJSewiSFSOx47Ozs8PkL/4B+JjpE+QEE4OTttb5O9vdDR0dk/Pz/hnEF/goY8QD58goJ9fYMAAP8AAAAHBwgnKCgWFhf6qCo2NTX6thjumSn5qRh+fn70lhdHR0glFwr6sirnjBb3q0j7xRhVVVX5slKsZw7GdQuSWQ/ZhRb///8rIRX+5Bl4SAv52BtIJwFWVlVwVS/vxSJUNQsZHCTWjCrYkyenp6gnEzFIAAAAQHRSTlNeotr/Hf8f//b//wT//07/lxINC2n/TNsxcgEA/v3+//3///8C//v+/////wX//////wH+//////j///////8Ltt1DgwAABAxJREFUeNqFlomWmzoMhm0IkGSW3mnvDjbY7GHKErJOtvd/q0oyTDJt2uocCEn06Zds2Yb5dyx5RUvu/eWzH5w/fkt+A7hwXV4Z45wz5k7wl+QXAPz3yri1y7IILMsyzoB5/Rmw9P0HxtFZRMJY9GnKko9pstvwzKLQVxNSin/Y0n+4AyS+ywd3MZVoR5CQMggEd280RuDVd014IQOZbw+HwzafBgGCgczYVYO9x99RdBls1/Xpr8VioU92uyUkCCL2rjEquBaFD7b2afF1tMW5PiBySzAzPS+WCU/uEH4BN0JObR6gRf8OWRnA5zCUkcxrjc5FEYansCiKr8Bpe0uENTGzblJig3+4WIQhuCsdzRQ8ALIIGyIku6aUuBbM0TGA+CFYHMfKnjqxCmOQCYHoKSl3BBIUECJoR39VnaF+u4rjAvUWuqakODUJKkxQINh26F4UCsyCDOexUoSEYblGQLxQN+AURBIEam38CxIgCWRj+FU3uanCNQoce+BQAhAD8FapnUBAeBVqXCX+WJqUvliSKtCUv3p7mplOFfuqMhLaVCEmWC+0EWR0zButcXiUqoo5uDtwHWeVqgzQ4dAKBmUzHCMp5LZLtfGv7KOYRtX+KI5zRRJxmpZzLOJPTAkYAcC8TFMDeKIXcvbk5VMh7acRsKkIA3AE1gQAUTmyl4fNZuUEveyNRJqmrZkJAB4AyEcA/GfYz95qs6p6eHCqQaGWCCwHYFBIASiiANxWG5CwsbG9Cv3TspWjAqWUDwpFBV6BRIHVatPD80HdAFRDgkXnx0MHQKjOEgXeyFYzzHtWELCWQ8PCBZ2Ry0NDKTnUyWC5hJHCbzmV0M0hPTEASQYOooacChq80fqNhx+tAqCJAIho4mAD4wBM15CT7m+BwNmQYJeWZYsbzvRiWgOLkMG8KdM6fzeJN0/1cF+DgDOF4mhBoMokw0ZpIZJXQmIaqvE8D0dBxZ2G38o2MiUkpoYLxyFw6hIbNlRkb2YxFNh5IIA5WJNhiV78vwVKOI1HBHZIrMblprVunAiHhb0vUdhlcFqiPbQ4ErTy4pBWJ/q3GQhIIzBsM1RF8GijxoCEg/sZ/WFFfhr2vnG3iYjY153W7ww+dbVN/oIPeyUBy2TJBe09Vmuf9NW6pt1ntGCtS3IDAPzFAgKGLtu3ddOdzufzqWvqdr8zhxEUsPxuu58QAYORWXvbruvatvf77BG9e/S/fLfdA8EfTd/ByZaRPZroMrIm1yPo5sha/rczInReATjYjn++c2TRoTjhGZ5Y6DXNh+iZ9ez7Lz892J/5jmZJGoFsx5/NgXwf+B8qm5iTHWxnwbkOo5P86tUhwWCfXYbmXpY/vHvcezlJPrzW/P5tZqCS5P7bj/8NfPkP/2Q2dVgAAAAASUVORK5CYII=",
+  "DblInstallAlacritty": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD8/Pf+/v79/Pb+/v37/f32+/fa8vzw+PTq+Pz1/f3sLQbtOgfpRAPzRwXyVAHyVwvwWQYKn/zoWxz0YwEdpfbzdQHxeQnxeCP7fAL7fgs8tvxHtPDwg0z1kQjylQH6lQHzmR79mAr7oxv2mGf6ojtxx/PysC3wpnXqslD7rGiAz/31tY72xGD6wZOq3PSm4Pv71rLA5vzz28D3273V6vL86Mr97Nzm9vb28uT9+/P8/Pf5/f79/v7//vz///8K/d0JAAAAC3RSTlMA7O73/Pz9/f3+/tOcLNgAAAOySURBVHjavZbrlppADIDr9jjiqFxUEFYXXWVxvSwVj4JMkuH936oBddtqj9tfzVHESb5kMpfMfPv2H6Tx9Kc0Gu3zi9G4U9XAU3kr6pDlWXZQd4qnvwMi6nQ7/IkE/RuQs3kl3fwfI7xXxhW0/RJACYKKQecSYlCQAIlfADLtdrq9OkY3lV8AQIiSU+71utW3E0lE0o8AQMoHbGyyMDTICAEeAkTbrsn2veprdrdE6hEgDBJ+t7avia4vyBAPAFKYnp1H0TlMiooedUlixD2xTDtNbf4xzQjFwxxkZpu2bZkvAC+mZds9O5OPAE1b07Fsq5cgJj1+ccwtPZzpwmcj2/ILosK3bIb94u8TR1RqjTKxB87Qsd6lUvLdcob2wE4kal3pbwHNAEWWw8DgIAHkoWIdKyIG9B3A/tlN5lf+nYhHCxGiIcdw/Jxq5Q2g67atM6wklXg6YTut/zjbq/ZPgLhTuV+bvCiJrRZK9XL+m9fKG4C7QJB63tAbDRNSbRZFyXDEDV7Ki5jwFgAFMhoOnz3PL0psCdFqloXvMT+MJCtvAY2AOetZ1hpEC6AlQK/rBj9HHsAbACRh4nlVgJTIOCG2DaLDqG5KkORd0kjFG2sD710hHgWROEqElRc8j7y3AvEuaUVpEATPwShFaO0Eoti1ANNRMOJWXuR3SSuxZv+1N9htTgLbm51CjjpiL2txB2jKXiv/QSJLI46PAo9xbGiZVBGC1+xuHjjlMAjD4DUnbUzGu1P7x3hiaMxfg5D9JHejROoteGZgLYWm2N0cjxt3Q1yl1uzmOXi761KZhrVkqJp678a7XezuNSjMzu3pTQQqV8F8Gs5WkqCpTuPxZjMeGwo0ydUsnM6DVW10BhqlIJEtwnA6Cw9IXPx07E4m7qbaBRrTcDqdh4sMS1E2LgCXr2Q6m01ny0Lyu9Q7l+WH5q0DsljOmJgmJcEvQBfLKTfPEpJEINXJ7ffdk2Kal0xSaabLAq7AE0dI53P2ssi5R6R4Q8f9fsy7FEg3MV+waj5P2ewKIHzM5ox8AKrqI9Wu398pKRWv+iZ8sPl8xsrrKGnIVovlYrHklBU7FQL2ffeoeM8RKMJDpVuueLavo0Qqq47N4lJ2Jem26xpsei5ioqjVXGQvSZPkVFmHVwA0TiYAcClhkkE2YKvPpIE3GTab5yrK3ZA6jrW8ngxATT7LNI/SuUvf69XKZ8lvJbPc7/lxOazqCazfvn9eHapLwudFocHSalfPzyvDRdv4H1eZn5E6PzhIuS73AAAAAElFTkSuQmCC",
+  "DblInstallAmazoncorretto21lts": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX4ohlcXl5WWmBMUVlJTlj5+fbqsVEkLDiZnJanpGUzOEXdr1zw8vI5Qk3//3T/+gQuKzH0s288QU3MrGmsmm76xlsHB27t5KKh2Ps1PEfHt5BocZo8QUnqw3KeY1q6s5H/AADPx5o6YmItnfR5fIP/f39ckaQAAP/UlDY1PUSatuWipaz/tLRrXTVjEgCsrDkmXaXi05R/7/8A//9LluGqVQC5vsKZzJn/vz/RuoPXym/wyoIAAAAxN0V8fnwlLDouzmYiAAAAQHRSTlP7GGCf4wPd/BsS16P+4wIBCgilYlnvBCAJqF8XdKsRSwFTEhD8AhUDq2QQ+gMHBAQPpQYBEQP6BQS6TsMA+gT8ZYqZ6AAAAqZJREFUeNrtVddy2zAQRCVB0uwiZVX3EveSngPw/3+VO6hmLMfJWzLjmxEoAdjbvT2AYvCXwd4B/xLAcRx6GnjlYPMAHuZgNWwxfLq7fT1tWVXlLwxONHma5sIBl0qA0yCUrIB+So4DLTZ8DZiAshTeSs5Tq5CdW5/jCDK2nKs4LCtwSwDOS8G5kN4KkDbl5yBsjN/hRnlJIFzlQqwBAAY/F2DydEpbkVtaZT9gKouwxsrXbFWxBNQkQI9iaUdYibckK+XDpV9rAOqRQiBAY/IGuSwCOX03yInFCb7FgJnS2FsfewIITCjyRo/ssVHIdmyk8tamcs2AbuSxut77fE0lkm7+IZ9i9qmhEo4Dv4294nAXAA5VxnsUQZLGtCPcKOxIWDV32vVkS7CQLxkar1YAXBNe5XaCTIoYg5CKw31qp1AFQIXsgeE09vk8aKJab3N8ctIj0HUtiMEtJaH3+emp8ip0y6EDlFn6OP+CYpRNm2ZksQa3cUl571NhFFrRg1SK5AqlUKE2IhwMKyebPvTIy7lGerM464smcb444gZVVbjsDhcAXetFT3pHbH90gZI3L9oDnycJ8TMNw/YCCvebzSXUGaPoEijZEB677Iimk1fkHOrqW8Quo4ixASQMdNV2LBs84VKR7CAq53WZTE7OT44IcBZqOEBw1A4/ksWlcxum8qwu6Km/Z11rGDtHSUhZgAkao+zg4SVDb9qMEo5blumlS5hluCiLddlgYMx+iCuTDLJZFHLNruCya6Fe2loU8DyI2CqiVawmZgfPMO6ifTRzdUWxE/04YzsiimZjXHfjxyHo7TtNpS7kbu/O2qMTFOx2vgQScuQp4eMfJAeraQfhwBXhIGh98/JlfFa8bEOh33p7l0mN8bW+T3b18f0/7j8F/ATmLp+LXXc+NwAAAABJRU5ErkJggg==",
+  "DblInstallAmazoncorretto25lts": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX4ohlcXl5WWmBMUVlJTlj5+fbqsVEkLDiZnJanpGUzOEXdr1zw8vI5Qk3//3T/+gQuKzH0s288QU3MrGmsmm76xlsHB27t5KKh2Ps1PEfHt5BocZo8QUnqw3KeY1q6s5H/AADPx5o6YmItnfR5fIP/f39ckaQAAP/UlDY1PUSatuWipaz/tLRrXTVjEgCsrDkmXaXi05R/7/8A//9LluGqVQC5vsKZzJn/vz/RuoPXym/wyoIAAAAxN0V8fnwlLDouzmYiAAAAQHRSTlP7GGCf4wPd/BsS16P+4wIBCgilYlnvBCAJqF8XdKsRSwFTEhD8AhUDq2QQ+gMHBAQPpQYBEQP6BQS6TsMA+gT8ZYqZ6AAAAqZJREFUeNrtVddy2zAQRCVB0uwiZVX3EveSngPw/3+VO6hmLMfJWzLjmxEoAdjbvT2AYvCXwd4B/xLAcRx6GnjlYPMAHuZgNWwxfLq7fT1tWVXlLwxONHma5sIBl0qA0yCUrIB+So4DLTZ8DZiAshTeSs5Tq5CdW5/jCDK2nKs4LCtwSwDOS8G5kN4KkDbl5yBsjN/hRnlJIFzlQqwBAAY/F2DydEpbkVtaZT9gKouwxsrXbFWxBNQkQI9iaUdYibckK+XDpV9rAOqRQiBAY/IGuSwCOX03yInFCb7FgJnS2FsfewIITCjyRo/ssVHIdmyk8tamcs2AbuSxut77fE0lkm7+IZ9i9qmhEo4Dv4294nAXAA5VxnsUQZLGtCPcKOxIWDV32vVkS7CQLxkar1YAXBNe5XaCTIoYg5CKw31qp1AFQIXsgeE09vk8aKJab3N8ctIj0HUtiMEtJaH3+emp8ip0y6EDlFn6OP+CYpRNm2ZksQa3cUl571NhFFrRg1SK5AqlUKE2IhwMKyebPvTIy7lGerM464smcb444gZVVbjsDhcAXetFT3pHbH90gZI3L9oDnycJ8TMNw/YCCvebzSXUGaPoEijZEB677Iimk1fkHOrqW8Quo4ixASQMdNV2LBs84VKR7CAq53WZTE7OT44IcBZqOEBw1A4/ksWlcxum8qwu6Km/Z11rGDtHSUhZgAkao+zg4SVDb9qMEo5blumlS5hluCiLddlgYMx+iCuTDLJZFHLNruCya6Fe2loU8DyI2CqiVawmZgfPMO6ifTRzdUWxE/04YzsiimZjXHfjxyHo7TtNpS7kbu/O2qMTFOx2vgQScuQp4eMfJAeraQfhwBXhIGh98/JlfFa8bEOh33p7l0mN8bW+T3b18f0/7j8F/ATmLp+LXXc+NwAAAABJRU5ErkJggg==",
+  "DblInstallAmazoncorretto8lts": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX4ohlcXl5WWmBMUVlJTlj5+fbqsVEkLDiZnJanpGUzOEXdr1zw8vI5Qk3//3T/+gQuKzH0s288QU3MrGmsmm76xlsHB27t5KKh2Ps1PEfHt5BocZo8QUnqw3KeY1q6s5H/AADPx5o6YmItnfR5fIP/f39ckaQAAP/UlDY1PUSatuWipaz/tLRrXTVjEgCsrDkmXaXi05R/7/8A//9LluGqVQC5vsKZzJn/vz/RuoPXym/wyoIAAAAxN0V8fnwlLDouzmYiAAAAQHRSTlP7GGCf4wPd/BsS16P+4wIBCgilYlnvBCAJqF8XdKsRSwFTEhD8AhUDq2QQ+gMHBAQPpQYBEQP6BQS6TsMA+gT8ZYqZ6AAAAqZJREFUeNrtVddy2zAQRCVB0uwiZVX3EveSngPw/3+VO6hmLMfJWzLjmxEoAdjbvT2AYvCXwd4B/xLAcRx6GnjlYPMAHuZgNWwxfLq7fT1tWVXlLwxONHma5sIBl0qA0yCUrIB+So4DLTZ8DZiAshTeSs5Tq5CdW5/jCDK2nKs4LCtwSwDOS8G5kN4KkDbl5yBsjN/hRnlJIFzlQqwBAAY/F2DydEpbkVtaZT9gKouwxsrXbFWxBNQkQI9iaUdYibckK+XDpV9rAOqRQiBAY/IGuSwCOX03yInFCb7FgJnS2FsfewIITCjyRo/ssVHIdmyk8tamcs2AbuSxut77fE0lkm7+IZ9i9qmhEo4Dv4294nAXAA5VxnsUQZLGtCPcKOxIWDV32vVkS7CQLxkar1YAXBNe5XaCTIoYg5CKw31qp1AFQIXsgeE09vk8aKJab3N8ctIj0HUtiMEtJaH3+emp8ip0y6EDlFn6OP+CYpRNm2ZksQa3cUl571NhFFrRg1SK5AqlUKE2IhwMKyebPvTIy7lGerM464smcb444gZVVbjsDhcAXetFT3pHbH90gZI3L9oDnycJ8TMNw/YCCvebzSXUGaPoEijZEB677Iimk1fkHOrqW8Quo4ixASQMdNV2LBs84VKR7CAq53WZTE7OT44IcBZqOEBw1A4/ksWlcxum8qwu6Km/Z11rGDtHSUhZgAkao+zg4SVDb9qMEo5blumlS5hluCiLddlgYMx+iCuTDLJZFHLNruCya6Fe2loU8DyI2CqiVawmZgfPMO6ifTRzdUWxE/04YzsiimZjXHfjxyHo7TtNpS7kbu/O2qMTFOx2vgQScuQp4eMfJAeraQfhwBXhIGh98/JlfFa8bEOh33p7l0mN8bW+T3b18f0/7j8F/ATmLp+LXXc+NwAAAABJRU5ErkJggg==",
+  "DblInstallAngryipscanner": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUX4FDW8dqio6KV7eACDCBcn+0eoFUDFBdtZWsKpZwFCBokX9kNZDYukN1z2esAABoI9zmUtOJVVf8DFesma+AOkDd5k4FgYWAIE1u+wL4JdfdnZ2f///8wd0YMHK3FvsRNTU1H+l9HeN0WWtvJxrkZmTNPaJkbZJiCgoJel1+DjnsNRbMAf38USbc/luL//wAA/wAzmf9//wCAbXcABE5Vqv+qqqpKnS0LP5lBeN2q//8Ox4EA//8ARRcAAACw9tu3IC/rAAAAQHRSTlP+/v3+8Pz9G/f+Y5L9/P6Y/v4DEvD+/pkG/wIDAf4e/2r/91v/Bf//tv/+NQJToQEDBQL/fAMD//+0A/8BCwD/RJmpLQAAAmJJREFUeNqVlumWojAQhQNJCKAEGaDR1rYd7Z7eZ9+X8P5vNVUkYAJo6z1HfyT3o6pCUoGoMeVvXK3zboqoMzUG/FVPk56e1OXRCL88V9v16ggg8nXm+nneBRgCc/hNDvtHIoj4K3f82c7yDwCRMvaT2n66U78PrhLay8AJQAsYPgTEjAWERE7JBWPiwHv4l7IpASV2RgkhUxaPAh9TfDwhTkYch5AQQ8D4SUR7fniGFYPs89eTxArAIz1kZ9UCQudPZlBy3flnpCOEA8xhPc1UQutaE1n7fJOUsCOINiEouW7k0WgGGoQgbcV2gMZfRKigkVU3MQGuDMBrI0pplmVcqwjINP3gACajiLZAbW+/CEPYNeCaYuAuIwvDaogFLNXGvw/DC9TjO173AfBvLx5gMgzvK2EAHfjau+b9AFg9z3AKHf4GU1qpyvf8xWKR3WSFlLTPcBiH2YXv+16llgAsK883alfFKp3zG79TAyxV7PdUyP3zt/aE0CkNgH0E6fhDs6xhT7BWhqBF+MUMPiIgNCAE7L3AqHz4ccfxPaM/CUoYukKxqqo2I5vvLSihjeo6Idbmc8/D5273Na9bA9Z5ILD35t+XIwcI9IcP/f0DZB9REskGkKP+kSbQZpTscyzHmoC6bYnE+K2C49FGJnQjC/gx/7BVzqAESfcFl4dbpWnGuGNbfzllLBZH7ziRQgnyrgRNwd23D4C5yiEj6NioNBa3bq8fAp/UTspijvvrtGt3pd7LJG8uOv33CvCs1pyvVX7yxX6pdsmL+nbGl0A+mdhX5gnAC5Rx9rfGWcDza8B/igtCSJVWf28AAAAASUVORK5CYII=",
+  "DblInstallAnki": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD+/v7+/v71+fz7/f7+/v75/P74/P33+/31+v3z+fzx+Pzt9vvr9fvm8vre7vn+/v78/v7b7Pj9/v75/P7+/v54uOR6ueR7ueR9uuWDvuaKwuiSxumYyeuczOyj0O6q0++w1/G02fG62/LD4PTL5fXT6fjb7fnk8frr9fvs9//s+P/z+f31+v72+v73+v73+/73/P74/P75/P76/P75/f76/f77/f77/f/9/f/8/v78/v/9/v/8///9///////ie3L0AAAAFnRSTlMA3d7t7e3t7u7u7u7u7u7u7u7u7u70hyLwFAAAAqNJREFUeNq9lul22jAQhZO26b7QJSONFm+SLZvaLU2adIGi93+rjjAhBsuBX5lz4Bisz5Jm7lz57OwR4vxiL54/fXYxEec9cOkHsa7yrKjWPhqXPTAb/NVmDAB46qLAbARc54AcOAdZrk8CnGAotOQIolwNRi7XE4BFLmzrUkQm7HK7SmdNXtgmBiwzAE1P7jIgogw5qAstBAeGykWAbyljWbjoss0cdZkKBnyTB9DzMdAmjOebq65A5CiRMWSAKlH0ABsHiv5yURDAOae1FFWzcIpB+iDgr0zImMrLZrPYBI4B/k+Vm6r91f+oJYP8CLAXId/VGOj0BDBXjOl2BCydZNzEAMMw3NgHVi4XiFhGxtcSuKoPAJdLThpSzXj834JumH1p1EYC40ykdXQCBmo+BJYlbQoBk7KNjF8Z4P1K74B/BmlTqMuFn0pR0g2BimrKtW3jfekbwXnSDoA3KSDmjZ+KaxI72gHwQTEsVn46Qnmozjvgk2TR7N/vmoTBBnV4r0nD1UNTXIUOzK7vgC8mNGRqXbOcIhoSGd430FxD6BSpt+KPbwPk113hmkwwRu0FIIs6CqxJfsx+3knjtsoVNS+nj45P0iqA7NVAfL/nLldBrWDjiyoAkncH/XDlComQ7kzyprK2rFzTdrc3TUou8HbkfD+o15M7RS0KAYBCKp1mmRYI+YsRsCbr23WE4YzSECI4GdmtG3urN8BkPRCEkvTkPlQZMWNvgQu3rRUlzTZ1ZU2WaJ2aOubevhKwMWH/ndQApIbeTdp2Fbf70O5oeiNCkPXRA8X/DJZ4G2ZibKPoY4AvgvS7iiZC408BnCCXT+gL0u4kYJFtj8Wk8ScBPmiAypQ106fo5YGSqywt3EMH+5PZQbx8/XEWjSeP8SZz9h/DiF1zYUu7QAAAAABJRU5ErkJggg==",
+  "DblInstallAnydesk": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADwRDuTKST0RTz/AACwMiv/VQB/AADZPTX/VVX/f3+8PTqmLSj/fwCqAADUPDSoLiieLCWrMSl/f3///wD/S0KqVVXANi82EhJ/ISEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD6S+MLAAAAQHRSTlMA/C3cASwDAqMDAgkqAgOcQUNIAgH/A0UOLgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA5e2hcgAAASJJREFUeNrtlduWgyAMRRMMtS0qtZe5/P+PThCpVhOUrnnseYqYrGwDHAE+ekdUT3FNO/IB7im+D495HcD04GLsoDe8kFULDtHAV+xlEB0vZXQCWyGiDVkE3xxWlhdzPCEfsRmo/CNUZKjO0MT8QNUR/RxDWDX8QuF55oceLY83VZwUHpzJgqOxAkWqc+LHierZw6ypxvm89qAuVaxmteCJugyzEqlWPFG9RiXwpB5UC1QiT9RVolJ4Uo+Op+vnVDeNR6K68R3ReRIV8cXwI1VdXlCMtPHRcSv861ZsjtUvN7t041Sqi35gRaqrfvi0403q8S6/QDPL2HlFF1R22wTKbabcyGZWedhnlYIZN3kzDj1+i+x++IO0Uz+g//9lfSToD7VhC+k6A97kAAAAAElFTkSuQmCC",
+  "DblInstallAnydo": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAulBMVEUAAAB///8A2/9Vqv9/qv8IhP8Hhv5iq/5cpf8vlP4Bg/5hqv9lq/4Fhf5fqf5Wpf4Mh/4hkP5jqv4Ag/4ulf4/m/5hqv4MiP4wlv5Nov4rkvoslP4PiP5Nof4Pif4ulf4wlv4WifpQo/5cp/5AnP5bqP4Jh/8XjP8mkv8qlP8tlf8vlv84mv9Gn/9In/9Nov9UpP9Zpv9WqP9fqf9jqv9mrv9rsf9ztPSayPXE3/rl8fzr9f/3+v3////FUvQ/AAAAJnRSTlMAAgIDBiMxMVBaYGZtq7m5y+nq6uzt7/T5/P7+/v7+/v7+/v7+/uL5aPAAAAHMSURBVHjavZbbcoIwEIZrqzOUGqrQwwhWQYWEg6JQFKu+/2s1ZDdqrWCmF/1gdjbL/w3hKtzd/RMdrWuYDRhdrXMWf9CMt+IGb4bWkvn2k1l83qQwn9qQb2lmkStQmPiOjpHnUwXy3IDv0Kb+1FeAxzQhdH1/pYTvd4XwnGXL1WrJgVLbZtkzCktFUDCziSKZKYTBRJkBCunHR8ovrPUtCq/pQpH09Y/CYq7IAoW5MlKYKSKFmTJSSBJ+Y2lsUUiUAeHlT4KbHCu27pXpCwruNZL49wgFN475zQvUqjjjdZmyy6mLQhyNx1EEBarjrL8O27nzczqOUYjCnzhhyPOH/YZdPIhQgBWj8jljIl/OLoUQhD5PcGbrhCFV/lDa7JKwDwLky13pwLwQ+YT+EthJoHZZbYJvi1HI2x5rFLzNHoym/FGglHr2ZieMHPP0ClIQC8+rjN22IU/puYDGQeSHVEGQxr4+j0JPLoeVsS+92jztgTCScOOrtINRLSCQKsrhNfCWPM/boRgcC7YjIoTHdxhWBEGAzfA0k83o/RGOLBIoQuDIaumWWt7S8eBtqxmW3pYH9b1+e1cW0e/Pfx10QnpWLT1C9M5//cZ8A7JSIE5JGdSwAAAAAElFTkSuQmCC",
+  "DblInstallAudacity": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXl2xSloAzd0hB3bwkYCbPl2QyyqhLFvBQNDRnt6hg6RaoAAL1hYXYAAFrKuw9AP62qVQAAAJUAAAAAAM8AAM/z5xYAAP/+AwH11xMAAHoAALT1yBH//wD3uA76pgr7dwUAAOL6lwgAAK/78xgAAMX9JwL9aAP8hwQAAIkAAOL8VgT+FwEAAJQ4Oaz8NwUAAMcAALcAAFMAAJIAAMUAALYAALvTyhP9RgM7BKYAAM7n2RQAADMAAHMtJ6qqqgCvpw/cE8jUAAAAQHRSTlOlGmIW3BldYhPU/zwGJiL/A2MA/ND6Av79CAT9Av7+/8X+U/64/v7/Mv/+/k3+/5VxBAx7m6uL//8F1A0p8QMpxgkj3QAAA49JREFUeNqtlgt3ojoQx6NV297dvY8hAwmBIG9F67Nqt/bx/b/VTgIoure9d8/ZHEUI82P+M5mMMPjFwX4LIP3vPn3k/wOk67anriv/C5DW+Nt8td2u5t8sJD8DfIDN/JFzxw7Od3NpJz8CXJArMp5Oa8D88pUE9wOA5hPzbL7cJpOXl0myXdrLBLoI69o/2vubTkjJgKZ2XYKd7f3MmB/plJK6XlNiyWxtnHIf5M+A3DlOJi/TYpImMzPvu1eACyuaP16lxCbuSMQKrgF4Ic9r+JfFlbAmVZMrSa4JeNKJLehmb2ICd7sAaeXT5fonPUGjajnlxya2BoC54yTQJPQmCII/O9gGEseZQxegkKf8zl23jw2A9cyxP6xr8Min20ZTA0hy2lTNG9z2gndkMAxucNhUGAl2u8B32BrAPp/M9sBQ9OGtn/aaMK48UB64w2G5Ip2kBtXoXon7HrB0BH+T3CXQ7SaHrA2ZAM5hQ7pTpTANVfq8F2r/1vPNvKnCOmxmJE6cGsjgK+wRwxBRK8RUhAyCr5DVAK2TbwF3w53WA9ymAkONGCsMUWg0yWoBvqHAGSlLnBaggFGhjhFLIWIUJeL9bSvJrJRrPexOAAVMD9alBUpUpUCB/daDs3OtJOm0QBagUaIjFJFQEaqI9CG+toBDUbM6RQ3AUo1axBYIC/MhYfjXuAUoUcy3G9MC44cUY8pPUQhVhLpQhiFtDyfgEXwCsjNAYQqtDlWoqjg6RFGldazUHycgA5e57YUBhD6oMl7kUZxHuXdY5FVxqOIzwAnoehjoIo9n+cyrKm/htaN67XjwL2J4KmZebmwWZ3PPmz1dxNDJ0viJHk4Gi9ybdQDvDPxDWeqsw/jJIwdFVUSzGbla5AuvKvLFbHACXigG6lWDswcvKnSpRRVR4FEZHVQca31K68AW37mWxg860jqMQyx0FakopMWOqaJOQF1LUkreAqFWodJhWoZliZESBFBptAAn03o/fDmtQ6gUfdNYUcXGwq57eqqlL81+aEQR8IrCDjRukHaFFqHAYVPeid2j7Z7OTPEt+ynSoJomN2g2qlA4gp0Bss6etu1/kkByB30kxFBK0OHZnPUCoFsTuGhk0DSdN3jfPyMbMmOZjm7ooh8EXYtz9/Z9ExLd7NE2fn9O2c3IdM1e3cl8/6P/6aA+vPfvbJO9aOOfvDoEtgX+yrtG8IH573o5+Wz8ALuYzKcwMW6FAAAAAElFTkSuQmCC",
+  "DblInstallAutohotkey": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD5+/kOWg5xt3EreCtNl00AVQAYZRg5hjmT1pMFSAWIyYiq46pGikZlqmVbpFt8wnxplmnW5tYFRgUibSIAfwCt2K0KVgoHUwee4J4ASgDk7eQA/wCIuYgDNwOoyagDKAMKNQrJ2skKRAoTWBNIfkjZ8tl1p3WcxJz/AP8VYBV/f38/AD8URBQjViM/kD8ALQAuci4IIAgZGRkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsH8DkAAAAQHRSTlMA//j+/v4D/v7+gP7+/v7+/v//d/4C/tKy/v//Af5O/yw2/1ST///XzQHeAgQlXv9D2x8KAAAAAAAAAAAAAAAA01H18AAAApxJREFUeNqdlul26iAQgAkOEhMhShKDtmrtdvf9/d/tAhk2E9tzOv4y5/tgMhkWQpJY3ggyEz15J/rJ338Pp7Zqq0mYh6eHa6Mnl0oPA70Rw6D1hdynxtPAQS7qFUZtYrPZLMaQjAGnbTr+M4XjOsQ+tbzDqfZz9OSJ/tlN4UAbXsoGaDW+R09+0K+fr0bPhne8bDg94RwV/7R+awLLm2Bcfx9z0qXH9+sZvkGewWDL+438pNJP8Fq8rvN8dkrVjXQ8+2Vy6smSPPMa+cKEynhlntwhz5gp7dL8WroaE3LC3VauAn+0TwpZjrwwdbJChcLKCcULxPxr92TLGQptIuz3KAi+8IJEgQonlMkMe1vPKPh6ZoJIBVfNIPh+aI4olJa/LUhMKBMMPxF2mSAzwfKJ4DqiDgIm1LBFEMoyE1bXgqHN8qiVF+z4JeRC7QXaLOqzaYnCx5bClVA7fjMK53NEg2BxSAXXPrtiPj4mwFRYTASlggCZsHETZIJ6PB+3INRNwW4qu4BKAfRgQtyh4KJLBNee5zGBzrKUdwaRqdDxIJh+jt0vDgYtS9ugQhZR6DIhWS6CMjYuSVEmM3ScJ8ImF3BFRqGz408EGWcY+Shw4DwKLc3WFwqun+eFCoXGC8LzoUq8m5lBpoIY25N5weHUCT05mX52C1La76o6I4y8+bzuW74EwW4zhPweGG64R6UetwduFiTywB6V2lKKPAp/B8ANmjWiM984jA/AQcDBCe7ourjN+4vmLGzQnHe4gMf+AUsiz4dwAEETNlwhMh7A52+EdjxQelNY8DyL+QM2ROB1PBY1B+Z5cYs3x0k8eTV1Cr5umWaD+VP9kJ3UT/rmse7qo9vJZeIye3Hwl4fJbeP+vcvJDLB8IyL1Hx3iQW6TJPE0AAAAAElFTkSuQmCC",
+  "DblInstallAutoruns": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUCAgJgX1/cWzP6sTp3mEmJrFBQUlCJotV4jcn8xTj5y1AzMzP1rE7///9fX1+cmm7qyGPNW0nWp2LSOCqYmJKmqXFhbJj/AACeo+R2kVuta212hrimpqaWm59wiFrn5+epZl2gw2EAAP8UJGMaYnN1h7x1cRY4ODj98HwPAKeQkJCyV0zZzqV0h67/uHH/f39md63uzXrJZVaMqGXfn2z//wDv5Z5qm6x0H3RLS0vlx4VmmWYZ//+ar9O5TkstSzzwCy+iAAAAQHRSTlMBGP39+f1b+/v98F7zAZogouqa/RtjGAELnw6g525m/2H4AQ8O2wSQDQmbm/VzAwKRaaaicwEaHwfhWQUDu80RTfVXGQAAApVJREFUeNqtlod22kAQRWdAGvCqrRQJEKLZFBfAvcV24v//q8yogGyvYnJOHvJBwLs7ZZcxAAb1+304WFh5r64O8wO8oejt0AjD2e8wbLXC9Sw4ZH1vGP4oxMwMHrAW2VgtrMVaKlw8w1mAqxVKsJPPqefqhXt/6za9q9I6D9LAEOUZZq2aIsu20oRtmKSWFcPXoi7htuYPN7Zl2fyXK52bapiHO3u75W72drBSU0d3GbVFG7BFJTKBVwNyW/ldvjZ2HUBjZ9did122t91oYtcIGzxDRnHYCsPo/j5ixr2/O64BqaFHfRiuIeidn/P9WaSg9BcEwcq41dtlRzQevMfJB8BUgPeasbebE51fmBzXUxqYDjZ2WZ1SCMHdPsTEUHMPrutAovQjVzOZTIhobCpgAMvunsiioyOl9c3Ny8uN1u7iawSuqg5s1RFLlYpOTBlRARTEOAdytdtKw5kho223uyMg2tsZSAzbBl7WhR2S6Q+A8WhLk5YVQKru1/Bo2IUYsm0PcJx1mEhU5ZZzmPA5+6wFV13qKetc6zqgAmiYhIPeAuUM9Oa6MstXwx00TKVykDw9wIlWO6CtIsO5+NQwCGS7ZHnXVSo27MLXaIFWYtZRgIdM2HxyL3AO3+bCl0wuhGHAJ9S7vORBDk01IDh8gUPFS+eATBwgH04BfOIbBy+IeA1yMG6a3sBfFh8ch+h0NHX86chxfCHjhqRQYvxkACoATolf+43/T9ApUudKOZJkxkHlHQ/+k7iF0sV8QfQQY0QPireMdmr4iJoAX/aMc+f8iXDEXSXKS6DGpTAPQ3mxowveA36MGUcjgPK5XMQNFojvgS6mPq/S+DOA8p7K3CzEz2NsLrtxqX9qdYzf/Dj5u/4Afuws1WHWNfQAAAAASUVORK5CYII=",
+  "DblInstallAV1": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAf38TOk4gQGkYTYQfv/9U4fYLVZ0s1fwcquwKWKMgPWYXTIMozf4jvP4UTIgJVZ8iPGQNfsUszvwTVJIhPWYmxvwVUIwOtfshPWYKa7cTUpEKXqldXlAFm+MKNHENNXALNnMUOW4fPWgTRYAfSm8sRmcaS4AjTHwVUYkQVpgKYK1eVFl3Sk4Kbbg1a1YGfsy4UjiLaENXizbpTiOceS3+UBb/UBVyrhF+pxfKoBa8rBCOygDomRH6xAP/wwC1vqM5AAAAH3RSTlMAAgYVGiAhJS01P1RffICBiJaam66xzdLo6PX3+vr76MVvCgAAAnlJREFUeNrNlVuTmjAUgFfXrpaCd0UFrApJCHIR7+Pstv//X/XkgkIIfetMvwcHkvOdE08IvL39x7RarW86YLxB+OhZVl/FsnofDQbET+Z1JszQC9p4buiX1LPYpAokmTQJMGd9V4Esc0tZUqfbNYA+TPUNlf58IUe7nbYUDXM4HAOLxWI8LDMAxuv1ejxlN6bRaQvBHE9XwAGmDiv3ic2BYRh0HNuemoYUhqtVChwYqWQvcPcwnqZuFEWOPTTehTBepSr7KkyInKmpCOUISVQChI4QpisRzSKK4FIcpRR+4couC0XhalbHYeGAAw7VCE4oYUHykghFL4RxwonByE6cLCOBMEqCK/9CFCf5GcjByE53zqkQqEagcX6+3a63a86FT8Y9Q0FQF0RzQLjegGuegPCpCKQquG5R4aarQKqCbH5jBUK0QlQV7hWB1ISIC2dOXu6SFIgisI2lOElyIElwiLJM7sNTmJUF/iTQEOOYgUNCECgAQoWAXkIkC7AHQJiUIIxZPMa4UWDx4hil+4hg78jxYiGEYUlwRIGAuuyYspO6J97lwbl4eLsNEKoLDgj7wxreBAsQQu/xm/M4CgFVBF6AvIS1TvBnxRGtC2qFHQhIEWhzhc125/uqAEcRmqGvsNn6dYE9vgGJii65yLt8/QK+mAAFwNAIsKZiH1B8vHCOHt5xAfuVLkE8CITKjQ58jD1OjP2CcgVWgBlIZNNTEqgQCHrN7nbbn4zNM8Ny9kMKA9shEtbupyF4xi9HhWAObPJCvL4Qp7Se5XL2fN13zZGtCtIQCuYLen1Q2sxYyhUpiVlqDsS/t4uPHBiD0eyvjMzia/Lv+QOs6+e1ZkEmswAAAABJRU5ErkJggg==",
+  "DblInstallBattlenet": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAATi/gUk/4A//8RhOoAAP8QedkQddIOZrgAf/8NY7QLW6cKSIgAf38ObMMFKVMAqv8AFy4KUpQIOWwLVpsPc8wRfOIAVaoAAH8KRHsLXKkGK1YShO0AVf8IRXcRfeEDNFEJOmsJS40GGxsGMlYEHEgObcULXKkTkPkPbssAmf8ABzEQetwAVVUAf78KTYoTgOYTgt8NYrIAPwAJL2cAZswPbcYAZv8WoP8Av/8A/wAAAAAAAAAAAAAAAAAAAABwvamxAAAAQHRSTlMA9v4BzwGskWkCUk4xAnQUAxEzFUVzyAMCKjEitgMVshQkGwkjEYNm1FIFDMoDBEiRoDkEGwWmBf8EAQAAAAAAIhVruQAAAutJREFUeNqtVody4kAM1fZ1b+AEEnrKpV6v//9hJ8kGjGHiMHc7w4DXeivp6UkLwD8upfATnI9L3ns+RM66NAYw77RPhcQlbAXvCSuAUEiBS0pdInpoGVhqtieIGA0jFPj2fEmIEmb7d19PQxwDtNVoL/W3jo9ldsq+sGgnfPa0CjE2aZd7wGR1KoUbMnP8ECNW+K0LA6P4mGgDMYUeq+/JyytkTlIaQUufHx3X8tIQQG8J2ESpdpeqfbqLegBDR00QcA1XuDrUBYb4ttPDkIjA29KJ3fqgr50P4yW9zH+qh3rSi2f+YHemuESjEGTYT5nvenOQ7Sa0z4tPY485R7x1E43dQjcltBHcCKdMx35y78OKftZShPnvLftXkdPkSGorQ3jce6g+lhxqQIXzcIFnJLOcYZlfUNGlcNWu7AbmT02jsTQcAZoXijdDTk7qEInvRNWwPZZIa36oeIQ08nU7hNm3GxWup+pHGLG9lDbryUNBoX/po6Fwq8U98YdqzII/PcRnapyLfpNYAM9h+aOmwpjGB0mQImWEdqReqYvexFiDRnl3TklUVtNOjnxQImnnZaLmSJ2jU3abRtHGFQSBSqkZkcP9MMnxnSVGOt2vKHYPASrbcvd2AAGUqINsXmMSqjt2bJGjkWuq1+k7nGFS6Aw50atWaDnZo03bsEIc5kdOLai1RvKCJv6I1Rt7x+NNSld0NMvt5vFUdLFGDWAxUhohEJJiSejadyduAqEkwtFugbhXRWFLzKcdnlqn616RHQMSDETWGYXNtBd319bd+dGKbboFpRSQVjXLK3KRchOAedkfeTA1LlF3kucprhIjoECasipe5ujCKXhw63A6nfLp2KxvjW/TlrKd3gx9e9wH7ahvrNHB/cAVxDLeXibSRhornAzdJjy80IP2BUxJJrMBHziGcNSlEY6oC5jUthq+tG4rvmiQRDzcPX8ZvESbr6R9GP8oz/sTAfN4tTkHgU6qM/+owP9YfwG2+R8K4PSS/AAAAABJRU5ErkJggg==",
+  "DblInstallBetterbird": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXpnV3YqpOooaHaZVDb2Nzszamjl5acn6DeHBhxW1W2ZWXZ1Nfvji/qWi+flJWKcWa4xMXwuLTaz8laEhLAvsHGt66EdnbRxL6RJCR///9yb2//f3+klHt2TgDMzMz//3//AAC8vML/v/8AAAD3AwDv5uj+JgHQycj+GAD9NwPX1Nbm2tb7RgX////8VwT8ZQT7dgV/f3/69ff7hgeutbWqqqrv4tn5mAnNODjMubTYw7zw6+7weCmytrbrmFC/v79dLlb2AAAAQHRSTlPs7u3s6O5TlO4a7qDq7xQW/QpcCqNFSZMHAlcCHwYFAgGLBAD+/f38/v38/PoB+/z6Avz5+QP79ur3/M7w0uwE0hXogQAAA3RJREFUeNqFVoli2jgQHVmyDZgjkKTt9ti2K4TxfWADtjn+/686kmzDAiUvyEhv3tNIiqMJ8HtEWfRfhMiiB0G4FUfRk+G94V9sP6aW4ziN41jTHy31N0OGbeGIPMePeghn0dKPDDL7osm3pmluBUJ18mahI/cGJN+b3AQwhcilAR9ylDeWCt4aIj5z8gB2plZr5MLcwTZ3hhcH9PrvOP1uF4gbBLsdJvneO6CfvxHwQK8cIJpZ54BWP2/EGOcS21v9Fle1G2+beesAfT5TJsabDWj9tpO2X7DZjAWb6rPSBv45R3YTCFySXFWAkFrpQRJDkH/mPztDxC0hpzlpYUBOqNicSKCdgTjJ5MJSi9IGZhJIUyLjAuVpCwj0FAS7xGS81IaIL8T4hAbGgoC5hMBJycendGNKB2NoOI3FQqYAeaLMTIAkB18tgLnQJhinSWriJIF/SAgkJpvxX2iY83cBSQqdwR8nPVJNogHSBMQ7iuUe3gKMnTCmALEWHwAOSRIThtwBw0kS/NZ7+OKTOIkPyUTKGVH6mFZyVEMM0jBJDigh/hc0RHzIIJZIXAy5iepTv8WEMLcjATcRQcYt31XjkPiuT0LVr3wX7dhILUnFxa5v8QxKbtcEwhh/AGNU9TDmtpCuNkxqm5dw5k4dkkmIkLI47HpXUOSEhLXDzzDnrA5DKikPGAk1qiuDD56kUFIzPscMaEDGQ4Qu8dS3R68MtY6hSGU487fKa7GipOuSi2Oy6sjqDQ24adfrqFXYdXpH1etXnis3jcfq0vXqHpRUbkWo1xNr6spjxV+ci457y3rlDbxVz69R7+Ltga/GsKgKMniQZL2+zLMekKI6DvUfkF2tKFXhv0MqKlu9fCW+G3S5XH+A5ZLim1GqDMMjWSLxHOslkSuShjO3XibLDzF5sVCqMpT8aHxsMI7dJcC/YQr6kZ5igm/dRfYPt1/2z/X7Fxtll6tyZhSDZ/pBYcyurkosStOj8cQxMI7TtnJBV92Gx+JqVQP16ddT4Ilm/y8opXSMesVeN42R1Je3JSvjr3ZhtKKRzNDa90Zhv14qKVzX3E9GYVDUjpRWPgcUqU/Xlfe67CJrYXw0MvYDxF72CgNraBY9KeyWjaIWhWFbTwq7xBTb6/CrbduGbX8dvrbUs39OyujJ8IFBL63Mzmd8PIr9AQi1PAIZg0WuAAAAAElFTkSuQmCC",
+  "DblInstallBitwarden": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUVXNv9/f4AAAAYYugAf/8WXNwqat7n7vvD1fYcYNxAeeJwm+kAAP8VWdIA//9ViOUOOYsTUMCrxPKUtO8BTNgAf38XYeSEqewSVcahvvEAVf8TTrAAP782c+Da5fm+0vV6ousxb+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHuhqAAAAQHRSTlP+/wD+A8L///////8BswH/NZT///8C1/8b/wMaBP//////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZd/unAAAAT1JREFUeNrtlsuWgyAMhjMRUYoUb621rW3n/V9yIugcHdDCYnb9F0qO+U6CxgRAo+LK3uhaWE8YLycM0mkGGGJZqXRXqiqN4wgc8aaSAKkbuRLAjpdzAgFKzpcjI6BAFeRPhCJnKLCEYJVYwB2rJNQ/qfAODNNwIEW2AGS+KekDePa1LR4JZP8BvOSkLhCA1m60/Q4EOAgjOAQDkz7AB4gGHn5Ak/HwAZD7AAENGbm3CTTeCHw0Gg9gC98F6tE40GM3gn22AkT7Gte1vy/B4ACtNOvBDwiQ618UoDNLaRNyI6z2TRGEzbHZapXrbfBW2w9Twx4A/QwMU7Qe9oEpbaoGe+vgHQB6UVOZdtv934EigP+m1fP5/SwGijOyyEWbsso1rP3tyPIPRf186o2hGD92owd7/NEh/nASdfz5ATDXGBJZ7HGmAAAAAElFTkSuQmCC",
+  "DblInstallBlender": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVzIADwiynebwBqjK2asMc4JQCcTQBHcZnjbQD3zKDdcACEPQC1WwB/VQDAXgDAz9wAAADrdgD9/fwmV4fobQCqVQD/fwDodQD/AADQaQD//wCVSgD/qgDjcgB/fwDQaAAUSXx4PAD5gATMZwD65c+sVgCoVQDvmUnztXi2xtY5ZZHSaAD/VQD41LHq7O3bbgD2xJVQJgD1vYjQ2uXcbgAeUYIZTYDMZgD53sLxo1eaTgCHorzicgC/fwDa4uqNRgBmRXRZAAAAQHRSTlMR+Nz//xAc/yn/pRmDBk7/APz///8EAtQBiwE3A7QCb/8M/1D/Siz/////MAP//7H/D///zP//Bf//Qv+UBP8ZuHo1twAAAm1JREFUeNrVVud64jAQFCEk5OrKluWCC5hieugkBC7v/1ZRsWQ5YI78zH5Us2PNzq5GIPhioO8DCNjD+wIggEYTwLkZ4MEfF/sXERcBDgwwi2gAoXcTgELL5QjcBYhvpJQjzmlVFE3hZyQQ0TtQrwLgOUbsAfkC4fYhiC8C6Nky3ZqAJKXfUEEbWmYcDn30C0taDaMQpDuVyDIvhWvoi9T9H/C1SAQFAxBD/yqA6zstU1r6ktId3qgkgnHKXom83pKFGLL+7vB4gNadTK8NZz1r3ltkuhCvBAiUmPn9V5aKWU0ssllS9LnTe4Afef4LTx3dj/7x94zIOsJPgBAGZv79eLvb2XUOkWtMWAeROT+aDhmypHrb5tG215bVy6UKDMAJwFf6pCz/Tebb9u6RfXsVS3QMSiE4kdbz1bLmY1tFe8QKF4A+xLpx0C1GgzNa2wXgreB0QvntITHaSlYVgAgoknv4QdJJXV/XPN4qwG6kAK4EBNDP6bjvk5QDMi6qKrrNi16QYoVA03nuKGF7QlaxRntcNMIHB7F8Py1mWA4Sl4mt8Whv7XF9zj4+yQk8MJU8PdjMU2gAshiyEFO0Hv3l6XkFsg8UXDWMU97t5Gz2WBP0pmCdDiUjRn8vZzavn2QveXpvqOSeMD0RG/LjJkpEL0pbj+BsuJg9rTJM9D5V07osWZjSgO01Ip5KQ8SdAMk+U9PpNaJsHZ1iT8emGbJzxL+Qzz2zylsDcxALn4mv2T33EEUsxa6PtO+jCvNm4358Fl3fHJOGceBVHYrCgwaTZnPCsnMP+8+xewpVSXt04zntUWc6pfG3/etQGR84hKo3rvS7TgAAAABJRU5ErkJggg==",
+  "DblInstallBluestacks": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAACi8dUsBITXZulxQPUHx8upxgDjskCjcpjuQoBmdMbeWXL0xkGgX3jAR3WZioCABwJAyIDCxkDKR4fHTXfAB7hAh3kBxnPDyshU5vrFBIVgByvMDQGgFQDdbrJL3sUoR8boRsEi8keoxYAldArpxEth701m0gAndhnd5/eWRRIsQ7rQqFnuQdwtDt1vwWfjpriiCrXlAyDwgPua7d3xUbdgq6hyAGsyAGu0Ua02nn20AH10gD40wD41gC72KEasYzxAAAAEHRSTlMAIj8/T1ZjdcnX3ODm5ur3Lq/K8AAAAs9JREFUeNrdlVtzolAQhBERZItKQRZBLMsQBVfkZkQUuf7/f7Uz54Jo1k2e0w8+pPrr6TkciCD8TI1EWVVlUfyuX1RDVBwC9J14OWSKQeqXkOj7YThA0jRVZWn0PN4PfRTaExQwWZapqiQ+iUdzkoPKsiMq8zjNUKokfYrf+Jsw77oDqARdr1f47cqUEJdLpt5VEzegpOu2qD+gnEJIkBGAqMP4d/CH1O6Yv03j9dVMroTpck5kt/h3F4Ec7YGpG4ah66apmwkC5fURGMmui4CPAxwD/YYedKauGwn4+wkZW1t0XQps8mAboF8HKxmkm+VgB00c+ClwdhySDm6dFDPL7kpPKbvUrUYAtwf8cxSh1Th0Du1lHPA5EKCom7Z6AJJTBFoa+isOAJmHktyONL1oVVUxQL4BZwSiN9MgMoNDzv11U1VNy5aWY75DFzG9gaLzNabXLysa8LfNkS4ttY0Wb1x3g+d64kh06nJyw+OYxNdttbcmBAC0abTUJ2vnh/MJdQY79acF+tv2uJhZLwQAFvvVmf8Ot88ndzXP2RsUZzXUIfEzDkhtWyPS1EUIM/jrgEAYFxWPB79NKwnSEf5EkKqI/cErh/Gk/Qf6bWtJr/fkxd4jUtMpccgR2h7rkPh5sFMI8ALtZoseabTszt5+0DrL7W736wYAsq/6ZbSiqHFZvi3UCbydx4CJZX1CULf2NN7bsUrCZG7bHDlShAgOB9tTvwf+KXt9HMdZcsRCpK1BcHB7m29L/CxfcIiWFkPwyGqcs1/M6GGy+LFwBwAyZwg0Ay1mLN6j8bdPjEL9q9UAYWLt4XiU4RepJ1ZO0O9/Fz99+LiOxgwAhCyDF80G+7/i+ZQpBUDBcg5Pxpovtx7avemTb/d4yoD1ehuAwL5eP4nniNIjYCU/T+MfkPWa2v8Xz/dXwL1ifmX0rf+hypRWuj3aL5GxAhoJP1Z/Abszxea7kz03AAAAAElFTkSuQmCC",
+  "DblInstallBlurautoclicker": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUrMEAqL0AoMEAmKzsAAAD6+vrn6OlmaXNDSFWnqa4vNUPW19ksMUGFiJA8QU4AVVU3Pz8qL0AqMD6Qk5p3eoPExslGSVZWWmYdIzTU1tgpLz8TJzpuc3x/f39VVVUvLz+xs7gqLz8qMz8AAH8uNEQqM0QrL0C6vcDHyc2YmqKeoae1t7vn6Oh+gYpOUl7d3eFVWGTf4eOoq7CSl56LjJR1eYNrcXxiZnG+wcRfZG49QlAUGSsAAAAAAAAAAAAAAABLKfQgAAAAQHRSTlP++z76APXq1uXT1dmM1ecDCpH20dXb2tj46oEN2AIDENjQPAJ+HjvY5tvX5dnd2d3r3ubg4+Hm6fDQ2/EAAAAAIP91XwAAAZ5JREFUeNrtlnlTgzAQxZc+XrgKbaFcWm09W+/7/v7fy6VjdUaxEmf8zzcDJJP9sbsJZCPuSoe9NTp8N5PmtuVO9zdkrTb2p2q2AtzhjgicNYLIznDlYej2RVJnvQcnFemrqQKDwUg6ajQYNB42pbM21cP2QSjoZg4JD7bFHYmFRq7s9W2A/p7sitPd3lHznh3Q+wcsASz11uoAoJx4nleoLfzxOTp4iNgoUCDmWfUjgIRmcnln6AGPLBXDMjhH3iP9BPjMK7wEHAM1C/jzOEUyywReXt5GBb4AE40mHHMuEhoTalgBUDIHTpifRslX4JimNssUSi6ArHEV8waSM2jNIeAszhZGU7jnEbRbAteakU5GiDYgZ1Ih5IVUsb5cavpSnfBcc6vR4gHCK50Pj0Yw55N2o7QqyGc8cNYKFDRxFlCjkQudJCGP44i1YMysFfCM0WWLznQwirSfkQvvdNZkP2kPyU+SpHmm4jdD8C+BppX436z0x4KuvsCP6/8X/XPAejO23u6tC4p9ybItir8ou7aF3f7o8JvDicXx5xV9hBqXObabkAAAAABJRU5ErkJggg==",
+  "DblInstallBrave": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWZIxThTyiuMh32XRxhGQvqVS3bTSWtUBLJNiH5sJ38491xcQDkMRr/f3/MNCz//3+4RCL2kXp/AH8AAAD+/f3yVSzkPCbuRindOiXuZ0//AADqNhj1p5f85+TvRxz2t6v/PT3619H/fwDeMRrSNyPyhnDlKhDzmYneKxPRNiP//wD4wrjvemjrWUb4y8TnSif0q6F/AADTSybORyTzdVjUOCS/Pz9yJBHPSSXINSL/VVXhOyb///8yBAS/PwDpRSdwrS6fAAAAQHRSTlMaplgIGdtgDWr//wLZAiECWv8CAP/9/v75/wH//////wT/Av+t/////5UB/////7b/Aoxp/9AEFk9YA7EBCgTGqZPRiAAAAxpJREFUeNqVVmljojAQxWvttd1jICEERBHxAmtbj3q0/f//aicHCSruducDIryXmTczmeDAue37FWtdvHbgP+2MEAA0noR9fj4cDmk6/QchaEHDQ6PaCJ1CP6gnBAleEolXWGk+MmbiRVDn4R3gxa6vGWSqQMEF4a3x+SLxJwS06dRf785Ceg7U2toUXHN8eZ8iyBJEbjS010N0j9OioJwTwifDoS9MMAJDmDnl+uHtaOV5q3DguoOQUcrycFmqdwwhAEfBe6GLFt252qJIXJcTxWhLF0pDuyPxI7fWRhOK2UrvrYYE3kT8zL1ibEh9egOJ1QCvgoCBL27DMB6UwMFyjH/xFz0gYWbT+l4KGIw8zikbC/i4IJMJyedShk98W4dn+FkJKEYOFWppRlgclUH5pGlEb0QVVIZUJEySGV2YRyG6SOHDeGiih0qKxrlMTuVJfuIBYCs0jG1W5O3SsysMsRDbSi/9bniVoOZ8LiPLygfhUNQBqnV4lYW71Q6okkr1b4zx+LRZqcMevqnWiJUDnTD2EBq8Tx+hVelW3UxUMKJVL1/OF3HOC1HCuS/30Xpb6Vb4Uba3J6sc9jJCskxKj6ivt+r3iuiWjkkT3MGKEKZuI6p26g30KwRHx2T7NWenveq3DVTaETpWtViXFeWuWIgakAcdUUnoKxFlKSLGuY7OjSdEVmFzQmiL7kDryMzPvczzMqLcFdJDU88AO2aUCLq6c+eMs2UUxSwrYvQ1lJqdi0HW7SiGh3CtZMEyjyr8+uOcYAcTjW2TLghXSW2q7VYh7OW2lvYrsl1aTtgdtM4ICXRLQs/TG2dQZHq++s7lbD2a7sBJqZqOcj0sManHC9G2O5DBsY1CTswEv4HHC8JzoKaZmsU8H1XwawhqzofEyBbDHoeNwWOO7uuOrPsyqJMDxadrU+XzE2gD7cYZAZdP3+Hj2qGIm/bVnIiSQMnOnlZ1p+geWk9VD6lTtvW1g71vnIjlm6D32V++BJIjOE8Kj8vPgi98OnTRiWDsat/WfWt0Z7A9HNo1y1/9OEnM5ctfM5vNlRd/ACdiyYNPwO9UAAAAAElFTkSuQmCC",
+  "DblInstallBruno": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX//3EmIBNvXy9cQBmuRTVTMS3bVULepT//qlXMZjPupkK2kUjtsUe/fz///6p1dU4zMjBpSx11WSb/qqqwg0RIJAAAAADxqEH+tEUFAwHooj7Xljqqdy4XEQnoWkaTZihROBUnGQo0JA0AAAEJBwYAAAHGizVpSRwBAQIEBAW5gjJ5VCAYFA/hnTxEKxIoGhYODAv8Y00pIxWEWyP///9IGxUWFgpGREQnKCjRUT6ONSoUEg0lDAs0Kip5LSRzUB6K2fjYAAAAQHRSTlMCJwj+/f379AMFaweVBAMN/bxQA/0HAPz8+vz7+/38/Pz9/K9S0Pz9kXD8/Sz6/Rg1/Bn8Af4X/f35/EX9Cfv+NFRFwAAAAtpJREFUeNq1VtmW2yAMzazd9zYgMDGL99jOns7e//+rCrA9diaTyZzT6iHYRJcrriTwaPxKG/0rwHr9CkAZZSaOTR4tjwGMcgOgdF1rgDiLXgJ8uI1BrxJG0HiQCjAnhwBlBqADQilxhmOoIJ+XzwB+ZCBkSBrvBsNSAMjKfYB7AymjA3dCGKFJMBUQPQWcGgh2vNvAaCUhfwLI0J+RvYY0Em53ABGEz/k7GgmzAWAJkpJDVolsAMhEddCf0RDKHqDEgMgLpk0PYFQ/XrLz4iZoAPMOMG8I3K6Tog8IMNSEe4qsA2SOgIYaEYmAouOgU6gJVdrx+F1YwAms3IxWbrq3H1oDcJqCo+Au3xaQ+4kKUkwFl5L3IqqnNnpXA1SatQN8jl0OaLJHKuqXtn9YZT1D2SwQ9IIfJg2mHigiB8gFb3RL9gMY/KGdTqNWoyGAWXsEeAZqc2cZFCPDkHgNAm3aALhXsWOIvEi0aBsC1bf+0DLyRo12D9v2vatwDb/RLtpIgk4Vr9La+NJmIvUOCYgr8VVcgW4LlTd5aBLXxERcCeBjZRv/yh0ghHFCU8GGmV7GqV9BMFqIxHKEwc8wZBS3o5qFEBcv2+LztYHUSSsVLSRmGZs5BUJ8qNwfBA6wdMVhi6yRitEVJL6XkcEWJaMynj02UGTdmOtrpW3a3EZxSDDJ+BxYiaJ+TxtV4TxmEH9TPIoSBWc4cG2DlbhSpczgEJiBfKNjW98YWB1gU9Sgi1D4tWMIm4D655KAMnKH2QpFvTtf3OCgsF2ZMl/wBoh2T74om48/GdQJtwfnl5PJ5HojMGH4Vo638+3++2EWi4KiMgv0nyAHAiREhy6UmYEzJu8mzh6AB3rH/8mV9TaPiyk4/8WFIiq+ffFSnL3/BtcOofTH78ddu3BjN3H5eCkcBpyOzR1SLB5gPvp1HMM8hs1mA9nxXwLbHG/2/P41nw6jd+v//HHyrP0F0gHkrbCp9VUAAAAASUVORK5CYII=",
+  "DblInstallBulkcrapuninstaller": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX+/v4AAABCQkI2NjZ4eHg/Pz9LS0ulpaU6OjpnZ2dVVVWJiYnm5uZERERWVlZ/f3/IyMhMTEwrKyuUlJTX19e4uLj///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlrP/YAAAAQHRSTlP/AP39/wTC/1D/A///Wf8C/2X/////AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUlw1ewAAAZVJREFUeNqdllmigyAMRQPBIo4U9e1/qQ8QmVTE5qdFcppbQxKAJDY3J5tTD0j9yYX93QMd+X5O9tWPb4CGtEhPhq3euAQ60pr9zPSjNo4BsR7jzjIzyBgRkOpBDpnxPUaTA07Pyd8TXQpYPZf+O4HjEQOKei5UQVlPQnhA68GSf6IKrB7/+4tI3mm/Dbkq0Ecl0iNUnjeeqYLZ6MFDD8vPBqrlINComqEhn0g/MzBSdygsjTLE+JDGAsgA4gh7GHQfLOzdAv2gTU77QtQAdrHti6kaWLFekl0sdqF4BSA454v9jireuwOoLzaky1ADhLyJFV5FMDU7VPwHOmlzmVOiNnHDRu3xULz2te5H1Ke6ApBJqiuA3v2jZ4CtUsqtx9oIFKP36uNFQFJAoSCoS/aaFNBDieqtzZcoNSWq67rUBHCSwb/1bca3pX4SkbGFr+c2YxrZSJ8bmWv6P7XK983YEGOx3YchVDNQ0OvJRha9HlmYDFKIhu74aigWx+6rwU5vB7tVdb46tPdXh/wecmnweP3JgH+QZhbblItYIgAAAABJRU5ErkJggg==",
+  "DblInstallCalibre": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVgYVwgHx9hke2pj2JtMSANCgmPVCuMdF44WaA2SFLSrmlIddBuTzBOb6cgHSeJOigfGhlSRjj///+fk4gYJWRlW1F1jZIgMlhFKR9WXKgdMmCHeGYAdnZgTSo7acM0UpMrPVKWgmBqampOSCZEZaw2YptlXFUpRXg3VJl///+KbjgAAP9DY6tVVf///3+Fbz6Cd2yqqlUmRHkAVQDfwXlANBt/AAAAAABVJBgLCAhFHRRRaGzLqWpzZ1wCAgM2Fw+/V0FpAAAAQHRSTlP18/3z/Vn8/PX6/frt+BP9l6MB/SKs/Z6rA1acAmr/mfamAiicF1yRWQKlAW4DAn5zA2kD/1MCAf36/v799zD9GYDxxAAAAu9JREFUeNrd1nl3ojAQAPCBAIFwCOJRtWoP2+127zMIAb//t9qZBCjaun39t/Ok2prfm5kcUJBvDHjfILWs9C2gOTg8OgfSNL3ASJvuzzc344QJwZIz4FA4zmjkFK40I8b04ooJV/59EViFM/K8UQ8kvieRYmotb88CDAJjDLlisAIE7FH+eCWDiVXO8xwYU0x+fQk0+7LALpxD6qYU7jSvGTNAngMOgb0VBFCBBXnNGXClVCN/ycsvL5eEPeytapbPYgSAwBNC/UkWZ3ogURKYIcg0iJQSa/x28rD98Ax4nHMCUFVQWRc5b8Fqudv5th0nJ6B8AhBXVso4cIiEEBxH+6EdLuXlMYg8z3N64OIc8TpiSjDfDkNEO7k4ycCYBkEHal4DU4oFdmhjhLRdhj0MMkAPuFAC9Hg7nMibowxOCwIDrlldA3iqB/ZneXdSEm9B1YEau9bAJ7Bra+rXIWozUE1Ws8oBALtmIqLhMb4mZp5OZykA2hrNitVQIxDKC0xJ9p2Zpw7gUrdgRuA7AQCa13kLHkxNLTj0GSoN7rkG1HUam5q2x+tQOB2INaAWgM6QcHXPuH7J82k96KYJ3LZAMLHe6nWw7eUp0OfhCpsOrCbBrQQGPC5jPR5rWgyB40QmAwACqUHtUNdNbDL48uOgaacoPJOh6sC0ri/o3iRxtxIwW7wDumkCAQGXQAaQeUKx5kNshxsEP2l39CDyigKBBQZMeZ3h3tBdT/ww3OCZ2FJNPcAuDIAe4McMb2bfpL8JN4j8RH7q7hqHQ1mUJYGgA4AZCLBrGfiYAQFtpx4cyrK0CGAguNc9YNdMXculH/txHPpLPBN9SRSDDGsEU6hTfTObEPB9fz6YpbIFOEm0cBKXmoDLfgt2m1z5Oq6GoGwzYA4LM7icTzPO0wzPlSvnBsyfbpV7PbR9s/YIMAN2naX6t3kQzOfDzde4x9E0DV6uvvAHfk/PpkXy32dc0l5dLCavP3bH/afLyXv61+EfuaVK4JVDIJMAAAAASUVORK5CYII=",
+  "DblInstallCemu": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWe0ueiqq8fKi5ekKcnIR4hU2QAZWkDKGgXLjNnx+8scZEqns8kJiZMe5Dh5OWcu8lVVVVTtd3////Iwb/Dvr1/fwAA//88lrwAVaoAAAAAqOcBmNEvJiQBod34+fgCiLoAjcLW19jq6OcBs/YVJy0tNjkoJSMWaYgAf/8hYXcfO0QlMjUaMDrh3NoIeaUkKSvW4+ksO0EzptUste1Pqc4rR1EYYnzKzc9ntNR/f38Mcpgxh6xQuOMXWXDI2uGwxM4UZ5CzAAAAQHRSTlP//2H/4P0EBxX///+n////A/8B//8CAf8DAP7++v7//v7///4y/sb8Av//aC7//ZL//v////z8//8C/P//+v//iK1xGgAAAqJJREFUeNqlloly2jAQhn1whSNt09OsjGThI22DbQwEAgHe/62yli35QJ5JJv8wzEj7f9pdYSQbzgdlvMs10AAPjjMc+VoNMTy6zeBbIenQ1HKclxYwSghZ9/t/NervAhJarQx+SHbUnS+1msNzQJIG4JMgQve8Q8sl7CSBwMsD+uNOd4G4O2KJPnLAScix6V9uNpvWjLsmfr69hihoV49t7oz7BSo17uoExaK+FkBCaLXcxlhUSuvIDlMIYBDWEtwtmjKqFEdiFYBP+ipBuTxfeR5vEUsIEglEy8b63LRPlJ7sVIxeJQHB9BGBofNfARvh2I9ZYZiIfKkrgXX4R2SoAGHwxnOZcCJyHCrgsQkUCWyotuwguoAuQHRgsvpvkne+7wSMIkEdOGD/Yw1QzOQV81PjiQBW8RC0gInIzzofwBvgFddfXN8J4F7D64LzxRfosLstwHUV4Or1SQAQ+MYLALR+uAUyBPi1aQeUCzoAlaUI7EGYpNwsk2P3BoALAt6k7scy04uxvQGeC8DIa9o2ADFll4Mb4MB5ik3UdeEXvqcS6CmgrNPjHr+vpzjw1ONmCTCZwSLPKo5/5VoXmXfvpasZSKDXBuCKxMqTObboxwRxOaQVcJbAb7Tjx9hmWbY18gH/EYECypLwmJFzzN6jyVupL/59zGQwJuUxMwwDqoiTmfukVuZYheAsDzI8KiMo1mHAYtv0CmblmbOIAVMVyaMyvx0osEIYiGe2mcueRdgvk4GzOox/Yoo+MCojjMbxMYqOMa3sFDtQx/1gMApxoxhVYmWB1QzEAXYwrF1ZpB/jclQrnI/wKm1fiuR81PtpHK1JeWHV7umE9Eiw/qdRgJGpr7vYpxjRqBcmlubVAXfsF747PLXlP40GH385+QzwBlYNBD+HsdhXAAAAAElFTkSuQmCC",
+  "DblInstallChatgptdesktop": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVyqJoAAAD6/Pt6s6R/v7+Jt6twppja6OR6rqC308xzqZqixr2qy8LG3Nbi7erQ4t1qm46bwrh/f3////9rnZBah3p///9Vqqp//39XgHVXf3Q/f39hno9EXVlwp5l5tKSqqqqq/6pEZl1gi4Gq//8/v3//AAA9ZFw9YFc7XVUAPz8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAp0OeAAAAQHRSTlP+AP/+BP+8//7/w///////p/8DAYg2AgMCaGQE/x6RwwMDHjUDBAEhHR4EAAAAAAAAAAAAAAAAAAAAAAAAAAAA7esaIQAAAmdJREFUeNqVlut62yAMhgGHIIqND0maNuvWHdqd7v8CJwmwjY3rTD+SPI5e6ZMAYSFHG4bDhg3D5CXi95PcsacceJPy8607blh3+y7ltzlwkj86IapNE6K7xBwM/JRngQ8/skqcpwwnedxxZ+SIjgx8kuc7/JE4oysCj/ICi79073pdQC7oTJK6PEHtFVm7QqouSPqTRzfo7OlD2VWK3whc5fNcEaBjjbFBN0oZY1o7SwQ3eRVDrghDR49aRbNzTYM4zHv6oskfMGVPhTTOWYxgYOrsIQPAedVwIS1FDn4O698AWIRDzlL0oAwhzFoXgYYVoyJUY9i9rhmxypcADGu5hBSxT6BOjcgATe2oAmDiepgozZDQJdCQm05AZTl6KF60sYgM4HIT4KiaoAuzeFXIEHSmGjAspvB67J0uAdUE0MYjOdxbaFRBUpbBjNskrF4TU2Q1eF4yDAowATasJP0qd4n2AXqNAJAcoMe+tA60jXhbjICeS12uNHaj4WqaqegEVCVAj73XPrRVfZzB8QqZftq3kyT8TxQktbQBSQ7tI1vNajDhmCwzmFAA7TkeGRGoKM56HZJOiu6TrpDBpnO9OEAeH0M6NgGE0IogaAVwRBEOMkuzEFYyndDVmW7TNgY7Tr5GeQdiAwA6ZNY5ik5lACvSLyIDskFm0/CKIvQ0YkYgH5Xatjgf6SDQfKH1gyWAl9tq5nIiQ7PPaLEGluM+TT4spF5dQge+UAp3R/FOiRne/953ZU2S8FLU/wWg7V67C+AkL52Aas/0w5gBb+Bfz93Djr1+kV/Ty8mjvNPEPa8/o12l/AcuAByYNOqOhAAAAABJRU5ErkJggg==",
+  "DblInstallChatterino": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVZXGBwcHGczumay+dfepYaISZro6+Iutyoq66Ptc+enp6Dscxvk6lvpMaVlZVsbW6Tsd95tt2GnKh9laN0rdlyb25NFwt9sc0zZpk2UWRpjZ5/wOOGf3uZzP95foFqdYCBgH4AAP8uOUWhyNUAAACYmJiJzf2R0/7///9/f395eHelpaWJiYil2/yHh4ew5f2VlZV2s9h///9nZ2d7hYqqqqpYWFiGhoat//85OjoA//9VVVV/f/+Ko7Ob5P+GiIhoeKBbAAAAQHRSTlMhXdyaHg8WoRJr3v5YYKqfHZdF/hrNCMwFHIKK/wX/W/8BFk8A/f79AQL9/f37j/7RlgJP/wMwbwMKAQYC/f+skojIhAAAAqBJREFUeNqNlueaqjAQhkMT+zZ3T++TAlFEUbCt3v9dnRQiAVl1Hn9o8r2ZZNojgjbbRZ3NpPN42F1uoYuViNV+suV1QMm7/rAXel449H2JdK4AawD/XzhTRqWFownA5iNAeEeeO58rLZEfQo/E66idFkBs9FytloAxSp++AGsBNtA5y0nNKBm1eGDQm81b1NrJQsSjDgi9Op60mFgUBNvZgNG3Agpa6HeUwB6eZ1f1gvimYqWBA/juDT2hTxbAPntzW98WqYUVJQbP8gFnNSED19Vf7CdYb9i6c7NLyeBltYofnF/Dr5+qQ4xeAQyG8/IKlLyv4vjVeVObb6hE5H12YAGezgClAyGPH7ayrpZLeeSQ6iQcoirTDP666gWUvMRSL6NcFvsGRlIfsMgqjY2oCVWdRB4fv5oiKBP6dKzuYzzImAr9T6mP8/P5uqEmo0Dk6QLQ50+n0wdgcM2Q2A9cCbwoPXbsC+my/1MHDtCRnTXQeowugKaHJTzKnK5iKcdpcCcw0Pp7AFmplAoHWFl+E9hBEB7JaloCBXQbEtYcZAzC4+B3qcen/a2wwg/wju/fsbFMTrMqcdBNaqkXgC/q5X16BtItbO3JOe4nDQ87Bq4F8DE6P0P4SjjniWmGsrw3EFoA5qluQ6nZjjkXK4KIaoPMtwHMcZKrdVT0+1wtJc3Jd8J142mSJCnn3CwkdouKwCLcJLiltolyzECCb1liXyliQXqTOKl0ILjbRWEDEWQ35Fzr7wdMUd4LOKZoDcCuAbxfjRJkikalzslSzC/0qQNVBaNSn8nsig0oxjWE87QAu751piOR6X5RDoyuUxVK33muyY2HwMn3W72hY5fnWZY5OZKd0Y0++OtgKnht9yhbs9Y/J1GzkVkkrK2n/wNJqUfmTTPvawAAAABJRU5ErkJggg==",
+  "DblInstallChrome": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAYoF79zkPcUEROjfTy8e7VSTztrTj7xT08gvUGcSP7AwNVnV+auvCqyeMUpF0LcGG2RzmeZzAYk1f//wZqIhrftDjQUke7rzj///+mUlHzdQ7NpzXGPDLlzZ/boproYVwYi1MA///esTl2dgCnPTn//3R/f3+jtEvETUX/qlURZzvVsVmeVjWMYESoiy0A/wBvb0qqqlXnxT0A/3+7OitxwZtis4vDSDuMyK4Yf00GdkS3qz2wSUCxQzeSPzjKSS0tAAAAQHRSTlMA/f78//78+fn/CwH///8TE/8ZowEOm6YRAQsEbP7+/hRrASICGAIC/msDTv5S/1IB/wO4Av///4b/cpWlcotEQbuK5wAAAnpJREFUeNqNVotyqjAUPCHyEK0iDxUURa22am2rbW/b+/z/v7onwZAEQdwZYRx2s+eVAEAFoiRbr7MkghvQSWL1b5h0rvMn7LI+/BkhDv+4xTVFB1fPtlTBNgOI6yQdfLAd0RJG2/zJJR4AkjKbWhZefP7wkh9drC4kXxFkZX4CfiWfa+hojQS98hDRWj4zifRq3UNG6TWFRSd5yXPEp4Q2CCzL38mWduAvtZoEXzIoFzzu2qBYF4oHIMdUFXC1uEiI2vZhQchAeuB9bprmbP5k65jCKld4ASHdVCgsahZQJI7tDH1Of4c+QTxbucJiq9+1EHfMRnVwVrBBwZJFhBYDFhXnczpDjykMBxdnsI0phNyDcDynXIH8thC00cRgihyGfa5qLiAD5mGavYKPCvRwDAbHYHefN2F/FhzTQYoGLQ1okSu46AWHyIOfRFhYH3OZgLCYFQIDk9hgFwIh6KYfs5JBuyVi4hjCGEMqBJh3OSIeU72ADG4Q9FXBcd4ckpI0Yq5VlXdCTzpUysrzbi6rbBzHZeOUFIx8+oDoFqXRUCKy2fpi+AR+oEerjRr8IV/N4Dx85/FWFXK8P9WAjHy8YekGmqLbE/unR7oq/82P5RbV8PmNmt53lxDNQGwHbAWpwaNk43zDSR4z1XwtIGMsz75XCCoFT4Y2R2Fx8i315lUaOOON8vbzSqXNoSaAJZ2ox7db4fGoru/rfFZbN6g1wA7ArvwK8qCUuWIwjMrrnxXeRcYOTxeq+Fjcd4BFoBjwuXub4vdAWPOmfl1iMgvFwJ7ieR2HTd8b7n7/6/dw+HLg+2XVwO4v1X/xLrzlk8b1+uPx7nRf9ew/y68xihIfEdIAAAAASUVORK5CYII=",
+  "DblInstallChromium": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWVreRejduNqtpYb6gYI2w7XqtjoOc6Z6ZKbLGDnchgick2YckdNTsxS3VZoqna5PSqqqpEbshPesNei+Nxh7Ou0v9Rds5UfdBLY39AZrQ6Xb8Af/+Wo+Sq//9V//9/AH8A/wAAAABlm/Wjw/lMivJDctg6a9T8+/aYt/FwpPlCbNA+cNhak/SNquf///9/f/9qhc4Af388gfTM2fAAAP+ewPdGeOTk6vVVVaoA//9/f39///97ldc7Z8g2VpI8ceL1aZV8AAAAQHRSTlP3qKQmCmUTEmBoX+wFEgv/A65t5Fv/2SYSgv8CGgMDAgEA/v7+/v7//f7+/v3+AQL8Av/+Afz//wMBAgL+rzD/kNrj5QAAAvhJREFUeNqNlodyqzAQRQUY23GJ0/srK4GEMMYFXOPy/3/1VqIJmyTvzsQzhD3c3dUKQaBB6XyDmqdN98j5P6bTr68agE6MP8OO676+um5niBdx5xsgbQM43Vu/1MF1ANrpF0A6B8Do1cr3x+NwzDkfn1b84AK8p00Ahh8xvHr8WDF8NT4c9c1zQD3eDM8A7cNdgyiAKbRua+GFg9Lp0IJpHWhB6+ks3gD4qY8BJjAH5yLeBJDowLYCtp3B7Sr8DlBZtf+WwBxcP/we4CcX3gsAEwqV/EvEZI66DAV8guVxk+CNOuhOEdXRnqQhL004n01YkjAy8/3Z06zU/gEcDcQDS0rvLcwJfs9EroTM9ihCyAQV2INYAW1oS0qln1vwvRBrJiWVbC0E2WfBGgjacIOAzohKilmqeCIEizytCK2IjszErrBcTCm18HFo8YYEvxci8AotAkUEJWBvdQ0dDFcWoQKYYF6lBRNJUAHBCwJbcFQ8El4/5DOxjgzAi9aC6eAlU3IgJjvoZgBFiz6pGeQWLNeSPcCObOAuB6TH+0zIOiDFqAQYVr0h12AVDtLvJ4LWAI9ijyvZcFMDKP8PoEpJWTSltKyAHqaERdMSiIKGopf1ordwpJXkWVs9bKsh1Va1cIYSwRY1g5ERrxcuG41CkcTRWJijUYUv89HIhq8kVIy3QAb/mBnPgsds+NrwbOakCBxvmo33JDBLyMZbbyCTkEm5gSitognLN5DKidY8Ityho1HCcEnM5+NgTMuXgDxDIvzBqmsJ2RBXrxnaJI/WDK7jP8WLbGqMhxFvGgRZQjkQfwysCyIyDZaPdutXXL2MY3i+lxcGxMiHtHUF5uv+nPAmxhqTYXGkVAfKsJ5VrWJ7iK28PLLuakBQrJdaANg1H4oW7rrIMFgqysah3jUeu9i2OyuSWYsCpjbOY2D3MN/0q4P9N8Bzz0IPT+rm21cf2MLtj58OR7dr2Q9d50V13Pnp4+TTvIo/f/ya0antNtc317tt071/8bo4/dUtHFgAAAAASUVORK5CYII=",
+  "DblInstallCider": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD////09PTx8fHy8vL09PTz8/P09PT09PTy8vLy8vLz8/P19fX09PT19fX09PT09PTz8/P09PT09PTz8/P09PT09PTz8/P09PQCDgcWDhEuDxlRDiZ/EjqaBUeeB0icEUGpDEqvC0uwDErDEU7DE03GEk6jJ1WxIlfTF1DLG1PZGU/bGFLpHFTrHlTwIFTbKl2lQ2vvIVrGNGb7LWDOR3HoRXDtdZTmfprRoLLmorTxrb7r0tnx2+D08vL09PRkQ9zuAAAAGXRSTlMACBglKDBASGBoeICHj5+nr7e/x8/X3+fvABwC5AAAAulJREFUeNqVlgtTozAUhdHRte5Drbu6LRAgUKjY0JqKBfqg//9f7bkJIqHdsZ7pTG7uPR8JhCZYltL54O7+cf9fPd4Pr8+tjgaj/acafW/t57f7k/T7ovE/7k/U6FIBd/uT9eeM5r//gn5iQgf3u1uXxQoqyvXugLi0rs1EvSlWeZ4vSHm+KjZ1f4ih0d+sGnMjMBvD8GA9dC9f5ov5fGEqL7uDjKzOLeyKfK6lrU0nL7q3Yhn+TLuzOAhYEGeISMvV7hhQF0uB6nwRM2es5LC4IYr6CFAuqTYXjKwuRBgTc1xFLMtDYLsU0DyGzeU0VDbjLtA4o/xy0wfqVTabzTL4nShTHgEqcoigwqruARtKixSGZ4oaZak7dlJB0aYHvIk0TTOUEwpaicQZuxkFbyawfZkhGdnjwPAjF4ztCLnZy9YA1uQT7tjVfvGBvSfF2gAKymH4ZgDGRXeIBDVRGMBbmiQpSjFaRLbNEhUhjjFPxO830QCvVGJ4Itrl0DKnuoMnxyh6NYDnJI4BuGlMAmADCRLq4MkypJPnHjCZEIAGagHVIQCNCTyhlmBKGpioKSUtzaj6ZACSSvTINWDbbpRMdIcWh1ppAOUkiqjE0EIMlkhrwugyaEsDqFQNa6R9rb2TrMxXg1MuaIf48GOAgAJuvhq1jMIwjPDycQpaRRwv34QCWZtva8VDjp+jCN5I+R1VCav+H0iSLcSkHIYLKnsY4t9tB6og+3+gfeVz3/dDTy2BDzf3aTNwvBBp7leHm4DkXJVcLLKNXcCh1vWVn8sju8ZOEoAic22bdhmsHgt1Tu6ObmTS9z3I5x5jrsuYx3Xfl92NbHRIeDQOTbDpyG13q+yeVzvpaVNHvieNU8K6N3bzatoHppV5AFs/egdKJdmHO5BV70C5sS4OTqVtJeU0YFMpq+1B8cqyfn3lUBziFD17ON0/Ut8Pl6cDA/0pcPX3xOsP2o+Nm5Pm3/2e+XbzyffM6PZKW/8BZ02u0S6GT+MAAAAASUVORK5CYII=",
+  "DblInstallCinebenchr23": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADRHib/AADbICirAADjISnNHSXFHCPOHSV9AAG1GiG2GiGvGR6/AD+wGCCoFx2JExmaFhq/Pz90EhZKCQqvGCD/VVWqGB3/Pz9rFBTDGyP/AH//f3/bICj/AD9YCQ/hICn/AP/MMzMsAwPaICiQFRlmDhWaFRxOExPUACqZAAD///+vGR8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD56mVRAAAAQHRSTlMA+wH+A/e0ktIDb49vBFRJMUUEKxU0AysEFnUCArcEIMkBBQ/cHiRrDQYFAYEAAAAAAAAAAAAAAAAAAAAAAAAAgOmPMAAAAj5JREFUeNqVVYty4jAMlOz4ESfkcVAoFCg92t5d2///vkpxahJiB84zGYLt1a5keQMQH7mA/xk5PSK/f/8jQNsA/L4//JtBNDm83EMiSPwOT3V1wp3/Nx99DVC/ouP3Hdqa5M1CMoAHrcyZkAuArVZ6QyxpNQBng4fGK+GnPaCBFCR7AnASq44nRKjQ0sw6j6qprHIw2N+9no2yD6PJn9IsNZrna3q/IKcLANFAPUvtqYfZVvhKUvd5KrlSUXKBYw1GpovhF1YGy8B/BIttFtUTVK3+YBE2LEBLyae6iMc/cgHlAPCLACilbmM9zRejpnWUVwBEhXo76enHrt68jBMABUG39bfn0ulNgf0Y59BPKusu5eIfR8R+yAhDR2Jb3ztcfs4V5wEM0XzkXafLwXwkBxkg5p3Em8FENAdp7WVHWYTo/bycAFS5DUFliK6w+ChVAkA6NI4GqVsCfCUADv5xKw8KIzn/IzgVzYEAInuh0v9AJN/OJ+oNl2QQ/rQMn5ayO394NwBdM2/Y+d76LhFQzgMgp45rLt6aBpThzomhe/cAnAOMTDXGYPEaMLrR1wzUS+o2QBUDS8wdnamq11EbEHsCKHR/R+HIRtis4kZWKDSriSO2upsVE0t616ib6bdlwU7NJJ/5KDods61S1Gyw9dju6y6IyFJfN3JqvewPTnC3S/184xtETs0+m/WEmxkH7XRxe7NTe4cpU44+cepD057mHX2c/YZ6Rd9SMzDIPekp45/CtK771Awgqejfw/4XSG8WjxMAAAAASUVORK5CYII=",
+  "DblInstallClaudecode": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWvaVgqHwxQIxvyeCyhWyveeVJVVQDZd1aaVUD/tH+NTTj/mZmqqlWqXEPLb1EAAADYdlbjfFvXdlb/f3+qVlPGbE/qgF3zhWG2Y0jRclPSc1T/AAC3ZEjFa06ISjf///+4ZUm/fz/JblB6RjDFa06TUzvDak5/f3+3ZUp8RTGnW0T/qlX//3//mGZ/AACsXEPOZ2eGSTb//wC/Pz8XFQZmOCd/fwCRVDT/qqqZUTz/VVVnOCjPcVKmW0PQcVLifFuBZgdbAAAAQHRSTlMKFxQDGRYDX0kFZwUDgeAA+v3PAgWs/v5usJABVXAwAYwExxSSL1ICNC8rAwIFAlEFGQEEDhcCFANMAyg2ZHvQeNF0HQAAA6RJREFUeNqNVod24joQNSTZ9sqM5CL3Cqa3QMKm//9fvRnJgA1hX3ROTmRrrudOu8KC9nosnAj+vKz2Q9fYhuh/AA7cuvkEsq96iKCSQsgKlpodjGVu2X8CZOArRBWDbQhJTzT7KwAbfA8RS/1QwBOiV8OzOfn9GeAZxoIA4ikiTjeQ0P6O4jrLRzfoASFEwDzW8E77oaE0CMJzD86iABjBHnlNYQsLCAWWO/ryHAIllH+IxmqFQC58dhES5Z8EoM18uYaQIhMSZi1ABsMwZvt7KIV28XdmAAtDE4UPtydABBv0MNjBjQ0xHXsDQoIrMKZkrTRLrNoxRJCymRxCMWc7xJSSQr5eAFJtTgUZdYLeS+aOFNlsyucuwOZf4g2WbAjZnSyRC8k1E5w9zXkMYwo0g0AY/PaycKF2LadQGZPvAgeQa3tZXbYGMYyR0ydqSBQn6lVg+ip0BGm7o44eZjA1/kOH/it/7OE/2ATAJYicgovbKhw9xYJjLyk/oiQ2+vvUKbP7UTFrGrrdS6MMXgJNC9vroTmexOHKeHhcrIutM1pG3Joxds2JUN+avLlSct7fwOnM9HxxBw9B14Pvlw03ep9CRIA0SeIf6cvuAKtlx4Wx9rAM31OmVICrPH4peQVu/tbLu6zIgevX494xrU7wIc23PKWX1zKWH4GfGt4/HeeU1v4kfVrFCa0w/C5bHn71zoSLAfMzYXBFm05Dluj6p0ovHx1nW9yurQVsEjxlVpRPgURPCZMl96ErArZOEVU4OPqgMsAkCUvUeVE5zFoA0p6hjj5+6RSO17jOCeS+wv0RQFo01h8Oqs2HJ38ZYvSXw18LNuht0na3Ep2EjoWMwSFW8URJbr+S9u4OCtvOGqujh1RP6WBPI4c8OioE4ie5U4K+EcDo5MHW4iAkt2NMZpUdqDAjBVHhtwG9d85m2oYh98yAFfJVjxhI8tCnSRIr8Alxa1T5KAKZ5aK74pF4IB6UmJ5U75Q0ztOGh1dODnJstVzNliRLPGJr+IEioVek/yw5U6lkSoJ+cT/MIRFIanQHiUeyt9UyQyIGu4Ei6Ridy70FNWqJ/80CnIJjG1JTJ4Mkry7uh0eY0GkNVsT9J/v0RZtdeqR72ae36JoqnVDKv3HSpC6+TUGha/TiErBHL2G1eYZah2JuVlTu1Yt9b66ojO8VeRiTalhdBQDfC7xyBty031wBRM3lWAuRX16gn3k4VCT2v/Tj5CvrCsB2rgH+A5T3rK8T+aaOAAAAAElFTkSuQmCC",
+  "DblInstallClaudedesktop": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVWKBqfVzwbCgjUcFZ2bgjqdS2sbGT/qqqSUTjjfFuqqlXZeFb/zJlVVVW+aEqTUDoAVQD/v38AAADYdlbjfFvXdVb/f3/qgF63ZEn/AADRclPGbE/Sc1OqVlL0hWK2ZEj////Fa0+JSjW/fz/FbE6VUjt6Qy+4ZUl/f3///3/JblCpXET/qlXEa06rXUSLSTVvPDL/l2d6QzDOZ2f//wB/AACoW0NuOS23ZUnNclK2aUyWUzu/Pz8rFg//VVXQcVJQdSmiAAAAQHRSTlMUFxQeBAQGA1HQA2AFA6GCAwQA+v3QAv5uAbOtkAb+VAFxMASWMhWLAgLFLANSUBkQBS4FAQJtJzc2CUYEEgN6op+pCAAAA65JREFUeNqNVmdj4koMNJDkcnevSrte9wqYGlooaZf//6/eaA3BELiX/YSxZjVqIzvUPI9l7NPvj9N8ODV2yf8fwIB6QbWk7KsefJpppXSf1pYd7UbVs/s7QEaeYU5ScmtC2pj97ysA1wJY24dXumc2U/pVv/l2CRBTRwGgXnxwuiUPPzv4k2xQ/qWgY+oCoQLhsaJ3/O7VlPIgOvcQL0rJUovljEFoQZHi0RtuHlJkVOIdonEaIcCFh2tNF5T/BUBFlK1XsLeRTRqAjHrRg9g/klbWxY+sBixiym1gno1mD/Cpz4YDROpSWrt4JAoUe1TSg2XJ/WYMPhVipntUDimUCwuf2iPFW6LCmqsUATZjaAkTudGdjOV9SFJ1VCTWe0LuSZbgQktkqosHSS3vaMdKZ8LL4stPhWtH1rUeIx5r8lNxSJXYs559bg0wTBE4KzWlPJFEPSkunqw9F4cMndRhQuPAOoli8Ei8neHNIQBL6M9SitsoHJ48JbGPkB81Aht7Pzpl4g8mk31DN3tpkNE2tLS4eeb719tUiiuAm86qnMeDtZQakZyag5DTX25CrSXvG3Kb3ZoNFxOaB6ceci/cc8P/BfkAbPM8fVkekVN94qK2Nqyj90IolRQm9k8tJ+huNu3qlBUchN60UzeRxBAHWtd3mcQe07T+Hni9Z+v5j878I61vzvLlIfXyPH+Pop+64eHv9plwCWB4JgyhatKpuYJt4B2b72YQx6/l7ep5QX2Pj5lVo/tAszGqzlLonIqAC48p+KjgwwcGgYo8GrHFJH/R5ESXIJVye7rVzcLJ2U0rjR5+okenEc/YjkLQn303+r4mhoRX5C7EYD4rmt2K63OYKJ3SHVily0RL+420jAWVrpvtrT48FHZKuy2MHHOXqiQiENPSKYFTD4R/9AC1YJEBaUfIhO5nQRJlUJAkcrpwG5/NtEs9YRu9QSGf7IiRhgcnMKweILJKt2pV/qhD9hxyiOsHwzl4IDFtAdQaM5Ph1cVBjg8x/APywzVkSUZsRS+scroT/RfJGesEiNvP+2EouqjfqEPvhlN6tTIjtWt3E2ymwbnc39nQIfHfRIB7FEtsOC3wz6v+p/1wQ0u8ndoOQW84uNGl3LCB7mUXt+hdqMD8B5BIGnRyLTRDlsodV2sTcMMmF7X5RVO1X3XYrJyEVxf7rGdnI5O9og9j0i/mVwGyne2pBHB74evg/NPB3y/HqYKQxxc/KJxLnwfY2N6XPk6+cq4A3Pga4D/t8sQwxPu2pgAAAABJRU5ErkJggg==",
+  "DblInstallCloudflarewarp": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD2giDvfR7/fwDrex7xfiDacxzLaxrygB///wD/AAC7ZBiaUhOnVxV/fwDrex7HaBr/fz+tVgXkdxzMbBqqWhXygSD/VQDcdB3Raxj/qgDLaxnUdB1/AADXchxoOQqUTAiRTRWWVRi5YhbwgiD0gR9IJAnpfiCZZgDmeyC/fwCUTROqqgDkdh6fPwCRJAD/qlX/lCV2PhL/Pz/Wchz/f38kAAAfFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB5xs+6AAAAQHRSTlMA/vgDt/yPdfcBAUwwNgLLUgQEmYRH0QOoEAM3KgJwCBQwEGK8zg6uBZ8ETwM6CAcD/ykEWQIVGAAAAAAAAAAAfroEsAAAAXdJREFUeNrtlOeSgjAUhe8NpAChSrOsXbf39v5vtgmgYEHdmd1/fI4zxMm55+SEEaCj41+xjbvQiOxLtxv100UaC2C6yE0zlpOm+ATDHEv84LzCsoAjUqK/FHHpnlMYwBBJ5UApphJaz+FlA89Q8/XkDQRXfevqeJNVfhSN/VrB4KXFIWFsEd1u81SpkI4gOvSwrfl1MZDgjoG2GOsuooPuTSSC7k6vBBxm37DXrw2zMgql+wKKQwf9FV/DoCG4CRM8Mr0wMMEvnhzwmu/OfTM7rSH4MVUqHTaAz03+NV+mWkCPWMQwF6UVjsqje+CKTdytBdGolyPl6oBcl6cUeZVHYnm5AgkPgsDRJK5CyrdiIHzJJIiVQhYFPfvVeSkSs6dgJTHn3Jno/ZJz1lO1q3iZWrf1U2D2oc/qlcrzDjmK3ehCkC34+OQXPwu9yYdQfVI8AXH5a90FU5f3AGPfbCVlwBpLt7673xCFRithBlljaXV/wB1/xw8rhBHfJaY2xgAAAABJRU5ErkJggg==",
+  "DblInstallCmake": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVZYtnlWlKpqKnKJxUHnAMoN8YQBwZvbF8gK6rbRDlmGhVhYJ6nHA3Mzs2OkuCmWVr/AAB3AAAh6x6Ji69Wn2MAAP9X1ljHm5m6uv9WVi1VVaqtVDp2dv9rbyiPjWx2dZqFbI+Ji6rGxb1saaBahiP/f3+HMzX/fwA7RJO6wcGioMJF8T5+g/ETSQ5qlZl/gaVQdn1qPU4AAAAA2QDuV1BOV9kBtwAAFAAA4wDVOCw5RdD0Ylz7aWZvduX///8ByAER84zoAAAAQHRSTlP7/f/+/P4yDv3+ovz4/+78AQL+hvwB/v8DEgP6Avwgi/96/37+Ap4C/v+C//80/4j+rwD//v79Ov/+/v7+/gH/RGPItgAAAmFJREFUeNqtlmt3mkAURe+AwCAojY9YqzY2TdL03fKwCKL//1917lxGBpis6Fo5a/kpZ3OYLRohvjLwRoAXx++uAT7Ed38RuhTwjt44cq9YOMbfxtEw/nIpsJ574yoK3fjmQuAYfxpDZA+N5zYB8+W4qrZ26F54S+/jqQACOxya7gkMinCgCvahcQIMJ5hKwA9D0ynAqIgA2yQKjIoQWNmhSRQYFGG/El5x4lVgHU9/QAWAgEhfFPSfIqBIoC8Keu9BlWmA3XuioKcI9IW+KOgqUgOw3SOw74rqAMtxhhH9LPCxv++KgvYHbVpBRggCe0xnAjqKsnMCJoGuKGgrgqIL4MTRDKznH+Vp63sKGPX9tijQFX2GQhHACfB9n7UmdMCDQoQQbo0Y9X3WEgWaot+ZU8hkheiPFlQX0UWBpgioXkDxLPoEYD9dufGyBwhF9QA4AfZHi7ouop1CAZ5Q5BDAg/uRBJhf93HipgOgIsdBBPuWZS2+LlLV1yegUeTI8O29VSdV9bSMzqLg/HWdUX9mnVM2QDmMH3XAUwP8dpJMFHNgql4emDoFqO8i4KL+LPp5npwIafqCUKcA+n8jFHGHB7d5kicJvgYzBZQERPUE0MBdJvp/vud4/Tq7WcTU5TH1BC14Aed8Nsnzpp8kp91glaaHGmCMRAEpKlT/DJwwu8GGMXn9Az5RjwSgIs7lcdv9HWbwsCqxLiJPAfIpckx9AgQiZiTyhKcAVBRIPfrtNwMiOBMJRIoCfIp+Tej+mwl9od55YIcnOoM7m+zaf3shm41LwM9/r8d18fWGP05ezn8O4HDAy8CxWAAAAABJRU5ErkJggg==",
+  "DblInstallCode": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUebaIdbqMbcasYU28gic8onexx//9Jn9cGHnMIoN4PesIRYN1VqqpZwf9DlMxVVaoLIzcddK4AqqoqgLlCk8gcgL8ugLk/isJ/f/8AAAAUhdEypfIxg7oojM5FrfJNsvUnfLYXdLImnewGfcwqkdcAf38/v/8tmuQAVao2qPM/f/8A//8Af/8Aqv8AAP9FpeYQWowNOVUuicg8ouZDrvMOR28NWYwWgcoperACGS4SbawSaqYKbK7///8JfMpVqv8zXKH4AAAAQHRSTlNbJJsapP8CmQoTmAQD//8DFdADrTdtzG0CAP3+/f3+/vz8/fz9AgSvA9EEAQIDAa8xE9Gw0i9L0tIP9sxtAdADsUXuXwAAAnRJREFUeNqVlot2ojAQhhPErXdtu7dBIheh0gUsuqtWa9v3f6tOgoEEWmRHjh48/5f5MxMSCFyL6Wit3pIr8lB8f2sNTFFxQ5EYtQOm0NlOJs7Nd0TiFkACdDuxmTNe8Cy5sSaAArGZbQeO44ydJ0Rem4FOrscMeXBjTUCIehESQARzfAWsf0t9ASyc8S8YfQGs38FgdjWD8wQPRNaj2q5Cb7NFkUICWOLXUJuuokdAhgRiXkEIlfE396W+DkSwMZnZg/Sij6DzzFwVcDQgxvb7gb/NIA7zdu1UPftJ/+kA17MAP0TYCnF8W+rx19iADlC4R32ARGACDFMgru3KsG0c5VgCfxHAhgZMZGD+Fsuj6tkzhXcAHcA5EBxfBNoibhnMOMID1AC+PiTB/KC044oKcmAx1wD8lzBJMGZLO3tu51MA81KFYLmdGQwvjXlczPMoAByKbnXCUNbX47wGYPXpQSV2Rd9VoLtSgM4ts8rIIF03ASlkt66nANanlgoggczjoQBdcwb9KjBfwZ+8rHvPqxEHIudRBRIgnlcnLEs2rgLEit4jRE2CS6NfA8LCj+e97HDxqTkOlNvSAQqG1GNlolQnrDMu7+ocNi/e6XRCO5cHKDto9d3U54CEsJP0+BSHsHvTbVUzRDAzTjhQVG4CGmHNq33ARbDTt5me2W0COBH39I1s0Aiow8vbQR3wFaC2GadgWNbSWuJl+S0AWCdwRiIHRMzx+gF3TQfKeSniAmAek6+jpiNuv7QkgI5Mcv1QFIQl/Kyo2OavHbvZm5i0b9L8WLh2sEdIIGD2Wx7snDieBxnK7/7v5SRp/zaDSSLt9ecDBaH3lSGIeIIAAAAASUVORK5CYII=",
+  "DblInstallCodex": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALOy8QAAAAQHRSTlMB+Sxwr1DGigAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/GsiAAAAQJJREFUeNrFVlsOwzAI20yA+9946rLmBaSjmjS++gBsiAt9PP5iYFIlxnfOVJ7NCl0F8eD9ieFdduP+DglRqDrIyQMk9Qn5/jW9TvmgFcTzF+veQyTwdwtkN+LgI0F1EMuKfNgRfqocB+rmjMz7EvEf6yjzre4loFPKA+BKYyMEBgDmDQSGFqFdUlw3dUYykEPY2tLp0ZCnxNLsTvC7sXJCa+r0WMI+8YJ13mkUQI3FopsoQO8FpCmli47aimq2rcHBnSNHeD04Xxrc55KRhis+tAAy4vPlDarGVt7pDyj/iaaHQH7MpAdZflTmh3F+3OcXSn5l5Zdifu3eWOw3fh1+bi8LVwVRZO90IwAAAABJRU5ErkJggg==",
+  "DblInstallCpuz": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUyEm79/P0oBmwAAAA6FIY/AH8yEXGLd7E5E4VrVZcqEF4qD1yYh7gjBlyypcsZAFhDKHjr6PLPyN18Z6ZTN4lzWaNjSpVHJoaCbazb1eY9I3Gpm8VMM3zDudZaRosaAGQsD2TUzOK9stGilrx1YpxVAKo0DYBBGoygjcHi3Ouei8FVAFUrEF47EocqDVx/cKdrTKEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADSPOL8AAAAQHRSTlP+//8A/gTD/8P//ML//////////////////////////8P/////A///////A86Vlf//AAAAAAAAAAAAAAAAAAAA37lY8gAAAyxJREFUeNqVlomSozgMhiVBD+1uHxjMDbnT1xy77/90K2OgCT07lfkLonLsL9IvmxQQRdeHu3WNIoj+UnCNfj7erZ/RFR6ix9f4Tr0+Rg8eiO/WV+CF4phoE/4AvLg8filKqvLXECoqCvoDQB2Wr3ikDyxifCeJOaD9kuFbDKwYPHDCosIGOqwrtIwnMdqKZyCs+bYCWET0r6xI5lS+VZTU5D6cD0TTgg1AhUySerxCkNNI5r8DYirxf8XGtwDnLbBJgvLhWNd8T8Mj5qGsNeBKKFHvadQ+0Xt/TyOJBZTuBqAEMd+hDu64uyciOYTRK72hyBETWgNF04hyBqi0KCrLlYchA6JpijXgLbCHGeB8ssBl+Ib5fjQxA/zdrtNuyQDQ6Qr04CbgA4XTnR99AnLtgagaBdNQoqhHDysgFUUrPOBrc5kdxWX7Srikoi1Eugb4tyoS2O2p1CUN835ZSLUkw22lkO4zQ2irPQ1+VbbscNohHgc7t3UFFMdG7PCYJA1ma8D3Kx98W4/itiQulUsyexBAC2ArKl0oCei2JCc7Nx4Nwe1bZUj5rDMgXCe/tPUf9jDw2vfPkmyqEQfdoPCl3bb1knNbs0vdoF57kGhlnaFI88u2rW3wkLKH87w+A8hHD4LaTVtrbt0ubBx/L7U+nbTWbhz7nb6gzW9Kyq0NANCejEkdUeqMGXEPCPu+bSuZcDRcXecJ53OWd6De8Sol8WLoS1vPvT+tJOwwnBreV4F+430hDIj+LPslw2F1WmlIDCnQOoXulCqTH4OHqa2HBUiTJOUMijJhwuM0HlRVNmNJws8vwOjBKO/BmGEsd5YRR/44o+DpGw9eiqvOMnzP1uKzmGWWTYc1i4ex3Wnzm78w6z8ap8IGHdYZeCv7Pm3Tnq8xtHPoWwXrDDMAxD7OKZwTI3RPMjFl1yspSc3/DVuAfZy4Idg8nfHSolVnTACxXdavPEzihuwAM3/cABuT4EXxI6uW+cMWUHxYlejHUO5UGwJsgGd4mgXKKODLB7WEz+nnLfAEMN5TeJrCBvgBd+sHA9fo1+H5Th1+8avDX7+cRNH3+19/vkfRf+D9Rn7VwFacAAAAAElFTkSuQmCC",
+  "DblInstallCryptomator": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAABKTlHW1NZWXl9ucnRXYGTV09RWXF9+g4VTWl3R0dGLjpDR0NFWXWBGTE5PiFR3e36nv6fO0M44PT45PT46Pj87P0A9QkNAREVDSEpESEpES01HTE46Vj46WT5HUE9KUVNLUVNLUVQ7Xj5LUlRMUlVLU1Y7YD9NU1VSVVY8ZUA9a0BLbVM/d0JMbVVNbVVObVdKcVNNcVZfZmlPcldLeVJJf05ChkRNglNQhlVMjFBHq0hIr0lJsUp3rXmeraERGXquAAAAE3RSTlMACw4kKSo2YH6IiLjZ3+vz+Pv9bUm01gAAAlpJREFUeNrtlVub0jAQhpt2m5CS8KSJrq6Kjyue6hENK9q0zf//V84kbVmkHPR65wJCmTcz3xwgSR7sPy2lRVFQml7qXhRCg4mCXuRPC61LD4bIBUFSoUtlbVVZBch5Ii10Cd7RFBBnEwL/u3qDEX7X35QW9GwA9bNp3aayNbytvS7I2QC/6rq+AwDsB4RIzwAecrfrYCjD69M5QUbo9vnrerP+Dod36rRskOCV90pBYeEFTv5UZSmNLUbDvkWDhtMjtwtw76KV0O3xJKY7jhOhSxet6bqmP8LDyf7BSCDQHFgApoob0h+AFqw/lUHIdEoARLd2u3y57Y9B+URKRCov+gitWxqzdG2MIIRX8mBA6NxWjA5AbYy5jkBTipRVdk4Ph05dDUDjVsZ8HEWnV0r93T+KkinVXTPktOoDIEBR9l6IbIaP0jFC2yxXu7KmWHI9y3b+ubQer0jFALhRAohOMQFvZb4rkORczQgqaV0sqzF1AFyHK0RminM5liq3PEmkzML+ROCTMV/6IuFCZFImCbdDiLziGIUQNhO6C8R29X7bBxAsR4AkvBoAwhmoYIRL/J2IhHO9P2yUZAkDBYyP3YO7JSfMws8REo3DYUIg+FsrM7iMkfvdJiBAIvDchoECxOHclfYVPLUMZJDDYULgxsDe6w6nFa73lblFgE9tXNYD5ukcVwOXQD025vVRIEZ4BmPHYbfBCraADx+OAkGDfWHMDcd/CIrVuzamwmumAaySfWueLMYRgBCPENgNxX5OHIk3979li+p4RiCboe3dlodH5OFf/B/tD2d6e7OjNC3CAAAAAElFTkSuQmCC",
+  "DblInstallCrystaldiskinfo": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEViaZ6gq+FjZW5bbdeTm6XP1fsRFCO8yeg8Q/N/f/////95hqorMVc5Pz89Va99kcsyOfkBAQK////AvcVxhWo/P39/f39Ceh8nQxQAAAAtN3Lk6O6Vp/BOV+4IChfHx8qJmPKWlpfV1dgAAD+2trenqKpEWbHR2eu2yPBaY+5sd/QyQ6k2RJKnuu5DS/BLWNKIiIktPag9QXv09fd5hvUcJVYjLWt/f79ibPEtO4+Mo9glK1jd5Oy/v/9CRYKdsvRxQYOPAAAAQHRSTlPp8f/k/crM9f0EBPr7BP7/+5UE//8EBP//AP7//v7D//7//wT+/v7///7+/v7+/v7//v7//v7+BP79////BP3+qDahfwAAA0BJREFUeNqdlut2ojAURhOM0hkcnV7mAmhj0kRsxTaKUkEH3/+t5pwAgkw7t/3H5cq3zwXiWhLf919/vMXNzc3HDq8QJv4/AsI169MzLtB/D+8ahK8+mTwC+/3+Cdlut3SGTCYTurIsKqLV0P9CPvi958/I1dXV8/MUQLk0t7UJnE6nFR34n1CYlmGbruPnTk38L4XG+LPQngiMyWpcCzb+htBuAbSEdr410u+F6aVglUvhdBYu8o+Q3z/RWZ5PZrML4+RVwuM5Xwr7pxllTDAgv2jRCNNpI+wfn6jwGIVXS3PG6Lh5tL8KVZ6wRVSyyBnp1WxJLbyUQL4HHzkZ2zDeQ3dB2fylV5734oH/gML+peZquVz3PLKw4erKUW/Us11IR4Dser1cjxjJF638YqHno7mlLdj0egkfxPMmkIJbDZfHXm2XdIWXdcnSCmSc5znNz0xWLC6FuRVefTJf1/UB4kH4tDpDaS2M3hXGK/tUcTD81a5YNuoIGQpxjPmMeDmNwlC6Lj+Gx2MU9ftsM4eT0WjUCHFJlmVzpo/HMAmBY2iJ+oK5jJF53BFs2k2khmQClPHwGEmjOOdSkmXWCJj2qA1qmVS1IQ0z9ZUDggwTHWf3tQCTU4lVZZRwVU8D8TCKpOMoCUtJFQeVQAjWDq0AzQWvDFyZS+NABcmV0o2gFYBt0ZMKjWp8KYXDIU61UCZoBKiLJYTQiksltZaRVSQ3Nq8EHDnDs4DVbSLiYHFlHGObauMIKbmtZJxdcCHICJUk4RTyFUZzGzdCOMNdkLUEGLYcgituhMaY0RKWcG0cyqdBS9A4km0gdQTnsJEW2k4jTFU+aAmFbWF30CGspyS/ZTgQ7Ar5sjwKad0hcIhQ+FR1iPvBy6DsbuAw3SqPgOBbIYMvDkgs4sZO4lL2beBA/aY8sjsLRRGDT2Ro4OLg275l3wd3TLfLt4WgiOMiJjwx8HagE74E4eCzPxyCd4QiKFQiNNkFaTqE+QzTmlzG045AcOHdBoDDw2G46ZRP07QlQKqAfQ/BpsJW7ORbQhlxIB+8TZpeCEVJsIHlmw6/KOUOD/7g0D0cAoeGXc3gvvzrcP/XXP/fnxPff/gdHeEnsYQalajpgJEAAAAASUVORK5CYII=",
+  "DblInstallCrystaldiskmark": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUjVx6h5Jlga2Nfmlxi3WESIw+WqZ5WkVUzkCw06DpGozqxusM85UEEVQRayVyCsnk+e0AKFQpVVQCbs5fAvMS71cUA/wDa4N4ECwRV/1V6goKC1H3///9vdYWEeo8EBgRVVVXAwL+Fon+QnJBxrnVHeE1DfB8AAAA2dTTP1tjl6OwuailL5k1N1073+Pk0mS3HycyxtreVl5fb4+WmqKl//3+Z6I1u6WpVqlUFDQWOtI2HiYrY3OE0pSy6x8omTCWA8y+RAAAAQHRSTlPu7fvy64n7hufj6P/lB4fy4mQDX/76Af38A/7nAf//NwP/LCw/jv8A5f7/5ubm/uX+/v7//gLl5QNtXf7/5v71FzatdAAAAxVJREFUeNqVlg1X2yAUhgl0LGvqqrO1zo+5bwLVFALTbWD8//9q90JMSbXbfM/xHFOe594L5PSUCCEufvxnLgAmQpyIl4QA/+X49970S8cxn8WFICfiazHZSbEvB+KEvBdvr9/0mV0/5i7mvCjY+W0K8vNX4t2jMNvCPX13NylUR1kx8Ch8fE4YjEJzysYdemE24gfhrrjsGyQjjvRzn4B7Ny1l51slF3J+csYmsAEptXG8bVvsAvVz4XrEsw9swm2oOHccFO7Z/FZ/YHBkg3AzDmNcVbySNnRKyoq31HjKt8LNbITDzXXKVZVslJXW2qqDrVA8pX3CzbLhlVIW+M4GCek8nefCDl80BnilpLIaRrJSBkMpNAbhYFeAT8uV4h0KVsEebIAeOBSbTjZJeA1FJ5GdlvcQ1phOWhUVDX/QoZMFpYxNeyG+oQnGFIrbJnXAuWKC9COB3W+zKYJRfQOsjXiwFmcqe4Hdb7a53yxlFWzEdcelRsMG6zIh5yFLaTobq3N+yQ0GLJMJ0xyfbgrdxZ3KJbxNeHPQrWncPmFT8v66cHzEmxjcQ/1EKDcMptaV7fkw8IrS6SCwMsJlCTSuwcwwdWqQeGk19fNNJiS6rxZ3mfNNYz1d6BIEkQSgixUWj47krkMhDDxs2etiOgisUE1cU7ABGZRpXSWrrm8gkafOmCl5FNJZawnHl94F7nl6n0KsAnzbOl4PgtMQYxx8auLNyvbMOx3AxjPwlHpYomQQFnEQSNDJ+qSdp2fwDzxSGvmWknokyLCKN6pUkhwofbxHnKy3QpwjtogJUlfOtQa/ZsAF3ANf12MhhAGXuKPW+fjFhDx9gPK5EA2VCwsOkzgNtX0sH/mtUFPGjU7KKmCDirNTCk2y8iOhXq8pnbcGTxKFruLfQWjz8nW26foQn1FiIGEWnMQOWH6NS5i8Q19jTQhKDi6gjTyU34Y8EXoHLc+dYw85jgujkXYlQsf8X4Qk7YaQZ0faQ/dNk/CNHdJDTP1cnghCHD3Eh4enITs5PYqCuDpK+fWvXKUfJ+KFP05emD/I6j6uTy1zzQAAAABJRU5ErkJggg==",
+  "DblInstallCursor": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAlJB0oJyAjIhw+Pj4jIhsqKioaGhQgIBckIxwiIRodHRYeHhggHhgWFAw/PwB/fwBVVQBVVVUTDg4iHRgfHhghHxoAKgBISCQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANmEwWAAAAQHRSTlMA/P6OBK4GL1rSdU5mbxMEAgMDIjiMiAYHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGJ2DWAAAAW1JREFUeNq1ltmWgyAMhkOQIot27Dbz/k86CbXiwuZF/3N6U/MZ8hOCAGld4ZvqAJzyAD/NhFaIQunmeClQCPrJez2WVuENh4uA2DrxWMIDYlxl8e/VrJFSKeOwD2cCZW5bnDmGv0sZAKaUlSInNH3CyrLU1mJPebEiO8ZOsKisrEjh8wNcQKKq75BQEbBUr9TQXbqc/n5lsHfJwE4U+0DTK7cAifugywBk+hEotHRPT49AaOlU+AQmA3Apw+Goke8iC3Aph3WNogggW7zRC4sAI6+dpRWAnvarilUL4GPFvTiXgS09BQx4Elj+agKusJzcxgxanMpwG+NoWAM2m8HhuQywGRxxa4Y0MG3ehMNuzCQy6HV7+d0gQ9wDt5WlibOo1Q7oYgJUrjaMw5IMxtWkb1W7lMKAxzjuc7p/LhRq73E2U1cv0ADYebq5+qUYSsFezxOkRVQK+ifNgrH5Ypds5ePcp4Pjnfumsp8//zZSC7Izlq76AAAAAElFTkSuQmCC",
+  "DblInstallDdu": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUCAgIAAAD6+vrExcZ1dXb///9oaGgpKSk2NjZHR0i3uLkXFxdXV1iFhYb5+fmWlpemp6jn5+iqqqrW1tf7+/vo6eq/wMHl5ebX2Ni+vsDS0tW8vL5+foDl5eaenqDW1tdeXmDd3uDf3+B/gIGJiYfHyMnMzNC+wMAfICDe3t7d3eF/f3/m5uYgIB+cnJzAv8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcgrbcAAAAQHRSTlP+AP7+/gP+/v79/v7+/jv+/v8D/sM7/sPD/jwJ/rr/vP3/w/8xyTzP/x88Ah//Mf8AAAAAAAAAAAAAAAAAAAAAwj0jdAAAAyZJREFUeNqdlomS2zYMhi0RBsEDJriM5HivbJImTe/3f7uChy1nmmnt/pI1BMnPkEQQ0G66U7tp2u8fbtP+tw7coQcF9tNhWQ6Hw/gtvz5+XZavy6MevWNZHkfz8DQ14DgLwKsXYD29fMwiRQ+TkIVRUsqGnyEx+p9/mvYVKI4oOGsdOT2LcVZcdImcDTFSIIEQdCBSeRlANOaPiBipnjlFmyQkH2cOtZMdIiWMMZYP01P3EGOIjoKlCFbnWzR29QRU/5hkh7xT3xTL++EBXERG9SFGajM9e1gNavP1BOgxvbo3FA+mA++y90bVLubk/zKltUZHb/pVh8q7Dsw3awD5ZP5Fqx5mPa2r8XkAcRd2N4k78J52NyreC+AZcIBDygaM+j6rolVLg6BNJnQb4C+voeDO5WJyt7zdOUm2ATAX+wNgzt8o5zKAWVfY/xM4XgMz2pzNmTDhx4DMhVGfg3Ue25KBNN5Q8pyJNsCEC5DUGL1zsqXE/lJSA3gA2W8Az75PcVk9GDMA+B6QDYBZ+hS9HQzi3VinXIhkAFiugZz6lOALhiQDcMVbSgOIJm0AmjMgPgZOZ8CLtQk64IQ3IHoeQNLJyCNW6r9bPgOJzyv9iZzAeAbWyQgDcKy7H4blElzFUsLQFOtwBNcMi6CAro+tBvA1wFCF9WLVg65htzBUC5g1McE1AGcxarTyxdIFidwAteIG0Dm8QeM7qHMYlq6/xeZPu+wGBLIqIrI1Quis/np0R9SxOtR23NMdO+6tA19u39PHfkto2y39t/iclzTFado5eU0/p5NevNdzXU8tI5m1m9rM/zPzHcslx10yqfffJdZhfjxuAHwWFxJoVk9AmvatGlZQBD1oKfhmQSdd0n0FWMhq3XHBodXygyCoAaCAAeKoe3wDPjUAksWGWPWiuyAJacikFNWDprRrDy8KFNbF/AxBSxDWwqYAU6s6la8FpwG9ZL3UpxJNMkmrKIs88xto7UxaR6EFkp4iqT74h+bhzy9ZVbPe5TLXjpyvEmI1cyu7Wqt/ORxGZR9arlvLZv7ePx0e7vt0mOrXya26++Nkmqa/AcTgQISMJlr6AAAAAElFTkSuQmCC",
+  "DblInstallDeskflow": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUcZmcpnpMlZ50tpaUbmWYUJW8XpqMLKiQiY4wmn3Y3O60Xd/Axrccxx5YA/384xeIwYcE//78us5s22aI0atYys80uX8EzzJY///9/f383v9svXrxV/6oAAAAzZ84ztM8yy5g12KIA//8Af38xrsg00p1///8AAP8xY8gxx5UwrMU2wNwwYsQrV7BVqqormK5/f/8tWrQsWbMrV68/v38wq8RVVao/v78stIdVqv8xxZQdeVoA/wBV//////8bOncDRtvNAAAAQHRSTlMVWxydGQwXDE1cBgOfkgL/lgTI5PHNWVUEAkDHAwD8/Pv+AQL5+wIB0Mu2/65wA3ECp45TBNMDBIwDrSoBAwEok3kayQAAA25JREFUeNp9VYd26jAMteOEAKV7vClIHJzBKCOslhb+/6+e5NiJobzqwMGxNa6ubgyDxpLX1Xblf8C3xuziRtZ78vWi602aOAGfuOzs3gvR2dPW6qs/ZUlsAMJo7SKl4jhWKtq1AHQ21z7A/8FsBXTgURwZU3H0znE3Pc3fiR4LVgUwYEXtri2Ois4JMB/2kYriHawYAfMfT/0pJC6wSnpT+a8wpcLNArYMDgfrTy1gE3WIBmYqaAhYwWcgwwqPUoXgnItCxQ4wFhLmnarSUA8JdLRDXHT8Kpn/XocopR6EeIgq95jDL2D3UFV7x1QyTTU1+2uXMwtSdWgWbAUCD+NrYsIwvqKpKHVGg+JEPzAJPvZ3DX+dSTGc+x6BKZc1DtJqqXPNv+hGVsDimjHfDJJpXYD8qh0E5nNBfatIcC0HW+E1vTf6Tq6SJtSnXX/vs71vtHci76SRTi28Zi/FPMmbdAK2+PXanLeZh6ufDgNSVq9UclLhDQL+MKhMcIzxzluSwH6HNgCD+fN4MBjiB7+3wx47JyIBb307CiWYE6G9jdFK4MFnU6YF4XowHAt4Y+TfGhlPMhsmkMettK9P2KO9Z5K3TFtrm348HtelxsOeriCJITaq6kILA0CMjY+YzWbCBTbydI+Mm5Seljc3x7OKMcZHg6ajNSYRa/MwI662UJ2PPM25Bs1HTpkGpdDypoDhYNwLcBaGQdRqS9gqDQ+C6W4SaCPzvVpcGtUBJ+cCo4VoJj0b9erJW+0QsN7wVg+SEDxz48IuSpvaIWAz0+4aCUmbCm90s2rLMveeRhfGtCBZpc5afLrGxlaSm0ao9YrgBO77cIV9Bux4PHbpydFqglbVnWseTcAVOi3zPtmfKbofku//UObgTfqNTUrac/uh7u7yKWS2Qtk/tXwa6LLWgjlMnvr9NiQYkEmY9r9YXoZNL8kV3NHmAroMsjks+5cMERCyzWaOP9q/CnDyPy0Wi/wcGNnRdOjppj3b6pGOg2DpxizK8qVcmIcpybtrAOVl0+JLfhHjInzVATo+Z3WHOOiwvBAy8Q5G3gg+B+g2FZDP7vQ8ZBJCpgeXwTKfBKc3V0bETN1ZIv5a3lpV2bkE6LSs+V561oVpYUBwQTVUM2gvJ5NlO4D6BWbOPXtu2eakrbPr/j8WbDxv4yb8B4xlCnSydJ/sAAAAAElFTkSuQmCC",
+  "DblInstallDiscord": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAFT9///8A//8/ar9XV9NTX+VHTsEaKGticP85PZpISJFVAKr//wAA/wA/X987RJ1GUrwAAABYZfJ/f/9WY+z///9NWNMAAP9VVaozPI9MVtAAAH9UYeg9RqlKVs0zN4xgbv9RXeFSXuJDTLlVVf9Vqv8/f/8rK3hJVc0vNXYAf387SKc7Rac3QZkyRJhVYelNWdVQXN5CS7VCSrMAf/89PboTHTU/P/8zZswtNXmqqv9GTsJVVdQaHlZmZv8XF0UoeQaaAAAAQHRSTlMEAgEIBoBLE/9CBwMBAQhWQQD9As4BjQEDL20Ct0xRFv/KsWoDAwQLMRACFTQ1FI6oy1UwAgcOBAUhAzAGIAULaiTEeQAAAjpJREFUeNrdVtd22zAMZZN0z8ulQUuyPGR5O07j7Ob//6qgbEmU7cRq31o88AggLkGQl4AY/lDYPwDwhKsJ73WAubjfd7i/NS8CxJCGTe5O5xsahuIYwFM0PIXLlAf17B2/XIZP9KG8IxHGfSl5l/MeO58ukmQxvcaKW4Psjw4j/ETIS7k8+OCaHBqAIXSXvyIfNIYuYIAHfkJicqoB6qJ3CtD5pmqAQMz56RDCySE9DUjrHIwX8RYSeWYHEOi0AXSKPRHA9+a8lczgF4BfeNsOsLQhGL6q5147QDrCFwIMkLvWVePA0pWr5eTM7CXUrNALsCtZanLGkNQc64bkbE9JOxwjnuOqVB9w1phebU/pU7Uiv1NjICtdNG6IxmpczycFIKl0iTfFqw626lyYgshNgEFQA9Sw2NPOEsC+s0zVgI84YwL9vQgTtWNKpMRehD58NnCS4mu6RfOI3b30MJjgEQ7RNAbsGs61yYUlZMX10GqJdOl0zrIG8+Q6CZyIOhivpTsNQTlI3lr+CpC1ewxlDlkzaX6k1rimHm7YZ4SVKQqWB/uTy9n3CqvpHqA2FR/lD4xi7fA71XGCmr3hs9pWjXmVhpxTjZ0GUZ8kChZUU4PKvTNDVQQQl+ZYNBuKeFcuFaIsAkWpf7+FaNj65k2E74uJpZ7aMkeGYyjjFLJbYBTRxqbNALSoP5W8E40KF7fcG+s4z6H2W5ZAbvcuJocNxdwA3mHbJFNmXmiKvn+s0Tat7H/8dTglvwEpfq9fZ22OjgAAAABJRU5ErkJggg==",
+  "DblInstallDismtools": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWVmp+ZnaCWm52kqK4aXppnY2evVmSkXWLJTV2nT11zAACjTFgxXU6hOUnyeHhxkrAXHhj/AP//AHF2enunKjybM0WhGV3BITaoMUIAAH+Id4jAcIK4eYXFgI7CLkN/goUAqgBVqqpYf6aq///MmZl/AH+qqv8A/38AAACbpK2xITGjq7OxHS+TnKT///+psrh8fX2wusGkqq+qqqqNlp27vLxYWFejqayiqK7/AADPVWWco6iyOUmrLUIA//+SlpQBaTIZAAAAQHRSTlOcXzLh/x/5GP2VAm4UkAL/CgECTMR8BP/DAg//////WAMD/wMFAgMEAPz9/P38Af0G/4cD/AYMtckB/o7/xgEMwyo5RgAAAwFJREFUeNqVlul24jAMhZ2EEELp0G2ms++LFCe22QKlBd7/rUaWHZOwdKb+wTk497OuLNmJgBcO8W+Jmc1m6v+Bxcsi2JVjGnUboMlWyM6YAUQCtdbiKMLutJ04kVoiygjUHtgtl9HVaT+RVaOUMQRP4hvN6skyAlBHfmKNrI+stwbY8rTWy9ak202TrhwQgfFLGJeDmHSmW4bQ+fdba1wO/ICGjg/23Aiex3Rbe32cughmaZ/I5Kobw0jWr3x2M4ikgBnXIXPEY9dR6gJgyussIEJMYOHrMJW0HJVHhRgGbl0E6WpL+jlFc4BREK8cAe8OLVUYUVV3EVYVCkrMPfwNJrFE21XqACJQiATnVVXdBoCC7iwhG1cUVKAftLT9qebzutWtM1h4wi/wSJ6d3I95ZWuwb8Ma0lUgSK/JxAEQqzZge8cT6trqsbLEXo/csqLTbeyK9upr/knSRncIdL3TOXGmcZWvBx81E/NK8mZVwneOOOjo90QkH9aD9VPfEpSHeBRCRKnvvcMzbeg4yf6A9EXZ176WPH6o05dADSPWlwUTkykoOvCLnTlzaxhzlQ8Gg6eSAEuQfvvsNaMgX695/YIJUOrZe4nqRRn0Sw8UZb69eTgPbBVMJyj7jZyA4hKGv56JQPWVOnnaE0WRn7fk1pd0c3miJGsUo+tKdPTSNoSLUTqAXT08nAAavUWShPMo3eYWr+EEQJcN+3HEZHrH0tK5yltEOC9TjbjXQ7opfRouj6HqAOxHt/Q/od4EgF29agOG/Egco82Y9XRVweitT5yhi+aSE/5Gkdjr9cb2MrV6ij+E+q4oy+AqvR4GwMAXKccE9BK/vh1Dm4fL2wIX3pTwt6ZmQO/1AG9gdOfysL8X9L8BFNxq1N97PZTeD/gY9abpWwKyTg6aE26tHwhXvM3ourNLMb0ppT7Qg92rzT3lcB9SCHWIl0liX3RHJ9bkxefiMgu1FuFtRKcTjl/XpMuy7E+oW+glfrUvTn1p3Dhvx+1tzJnPAZNlL/ua6Y6/ZZFf9LDBscMAAAAASUVORK5CYII=",
+  "DblInstallDockerdesktop": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUem94CFSkTUHYhkNYfi9wgjd0UY5cLI1gehLwZa6oder4MZd9q//8cfcUAqqpVqv9/f/8AAAAilu4mpv4A//8ilesUWIsqtf8bdrkkmPAehtEAf38mpfMhidEAAP8Aqv8HGjYAf/8ik+oAVaojlvALNlEZdrUehNE/f/8/v/8RSXYMNlEgjNwWYpcbc7gmpvYGf7sLOnAHJDcko/kgjuEcecMfhdI/f78DKkwgiNAXYpoWWpAzmf8zzP8besIEKDWZwMXhAAAAQHRSTlMfFg9Xpc4bGlVOgRYCgQMDAgD8/gHKM/9RhEYChEwBAyECugN2LDBzBAQmFNMwbHMGESLU6FePBBEzQEMFBXMOl3eVbwAAAidJREFUeNrtlVmTojAQgIMg6s7M7nZIYkA5PUDG2/W+/v+/2kZFYcdramrfph+6Cqq/9JkOgU8K+QZSYZ2o4/5HDwyWk4Br71B7EnDBNqjR/RRAKS0+BjrbzRbYdkP8g4fC0x4ACmsh4v3507kBNE3TXKh1s94mg+agOcqW4SpADcNomVVa3VlVamRyiDPBZQGOqbaa9A/tE1RplRowpRJ1HmDMZcATD3X08JZ4oCNGGHPgd3KQPEeV9SClLC/aZVnu6eWplMcchrBCx1SPSNS4AAXbsi1Yol4Q1VJ7Q9Wy2yPLtm39FdQEeDvGcQQYCKz7BCZpSD8wpGoxxiJgLGAaCHAZTkXqwQGR/IIgl7Q2Sk6uAIQJcBC+ghoCTqMm8GyqTNKyJh6Mbpz8lLW5TO2psYPGKQfs1gAGqPek3sTGoVJLA2zky6ncByli9AiI1Vp4Y6/UK6HuxcpYEULx8HvseZ5Y94P0fB4nQAeCc4x3hc+UZKgQ4E9YF0XrNFIkguCxvWEdrsmhrEOYPRHO+zwdP1KAymNgCvPz8B27dl80+Jkd70L3EaDnbhzL9P66VMDPAj6079vvcMRzV7QD4T37ENx/tobjK8Xb9jK3M9L7cDMo3s4U6HJFG6Dza4nzEODX1UX2AnuN5hGDclWBbH3yWwNgmRuRbmgpcFkuHxcZe8UOir4W8ECb9YVewn+b+7vVZ/lHwmWPHxTHd6MoGro++37Yvwb8Be7xrgevXFukAAAAAElFTkSuQmCC",
+  "DblInstallDorion": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVXZJ8kLFgaITBjpPI4UGOKnNmZzP+qqqqMpdhyjLKdsf4AAAD8/f6Xq/mjt/2Gl9mJnOPO1vd/f/////+DlNe3xfyXqvB8jdB/f38AAP+qqv9///9te7GGmNRwfrhYZo6/v/9Vqqp/v//Cy+16ish8fLzc4//m6fiesvVOVnaWpNp7isWitvNcaZhVVY2WqfKQo+Vmcpl5icZQWYR+kNGZmcxNVXmMnteZmf8A//+OoNh9js15iceUpt54hb5vgrB4XrjDAAAAQHRSTlMTEREIDKMFAxQU/gD//f78/v8CAcz/zPYCAQMCVo+PJgQDBP+vB///0w//TtRcCbJzJ3Mn9QUpRwUBRsqcnE0n77Ww/gAAAqpJREFUeNqNlolymzAQhrHjNC0bHRwBG2Pj+77tpm3O93+rSotkEAYSzdgzkv4PrVarXVlw2zpuNBoMRpHbKZm0Cn0vMvuRVw/8EL9dEvf2QbDvxclODVUBLkDjpUeoTbHZlPReGjhcCnhi9UMghMRWjYhOcEhnboEuwHoh1Fc5IoJZrHGyCHTBehdWGHJEhH3vVkZoIILPDb1Ra8s2nxCZgAdHu0ovCfsIXh5w4bip1uMaR+UsBFzvblGnl8Tip+dmANxLPTFakbiHtga6sMbvU7PZJkVjdJUAOt3GAj/y9Gi0+czJnwoNmt0OAn/hQO0yQrRZbmv0BL8l8A+sQA2XEI/OlaB+CzoCiOCP/gwlzi0xy0IrhiFuupcLN6dujX666R3JGVpG6GkSthBIjIjLiHm2hHIKe4aO5UJsnpDauLNijCpGOZewLbStSGzBAGaoGYdcHre2CSWE92FoDWBvAHaqYQSvaGrfmCtgAlMBBNSImdQglrfP0YAPoyqA1wClJombad+YxKRJFZt2ZKiq5R4pApQwuelKt4oA16G1Sr3E0K3VB5fFxoWkFuHBfSM0VnoLlyV8J/jGYTrNeBp8ufC2ybgkWEN1zhf+geH9xQUSMaICib0u8QLVXlFnFV5DlasrKpNAUKKfz52nVciueuY33Wua+cBRSlmhcSWXehaDBkSGwkRWyGQyb2tnsJBMskQGbW8a0LpEKdbyf3ntfDI+1xDixJif5JOxJJ5ZtT7k7KwrnS4od5D4hJSbI+xJhKBQslxYvjHcqVHi0Flvy6ySWvmaG/ucc72OgDkLGed+nK+8hbJ7euXcOAjun6rKLp4HNNf9MFXK/7C/bkLq/4qngwgWWJ63/YnvT/rbc0sN1T1OHsz+wxePk/T50x5OR6PpsF32/PkP8CR9/N5IvBgAAAAASUVORK5CYII=",
+  "DblInstallDotnet10": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAABRK9ZXLuUAAP9VAKpHJcJRKtRGJLoyGYkrGHFLJ8dLJ8QtGHl/AP9EJrhDJLQ9Pb1aMO9HI7g4HJAzM8xMKMgFAHpVVf8wGoM/P/9EJbcUFCg9IaJHJrkOB000KqokAEh/f/8zM5lVAP88Iab/AP87IJ45IJQzInc6H6A8GKpJJ8L///9IJP9bMO5VVVUlD2E/AH9VVapfH99mM/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADjv67LAAAAQHRSTlMA+P4BAzPNNREmtkUSAmdRBP8PRQWTAwMvBLQMT4UKCQcCBQMuAV8fD0EVYQEHyQMiBAMIBQAAAAAAAAAAAAAA3x7QrAAAAW1JREFUeNrtk8d2gzAQRWdUQRYW4ADudnrv+f9vy4hiCCd2kpOFN9wFZ5C4PGkEAAMDxyYSUVMKQRcuKiLIxY7oPwlSXoiq2mj5CpBqSWitqdK+8HcS+E5QiLdAkQI0ogUYMayArKmQKZh1BZWXgmQYtILqCGi+CmxFEWVCJUxTGwQWNtamU0SXBjbo7EHhHFHDW0ew7WyIKHubVmySJQbO41YI4rM4zn2LvaBB9IT7BTIHH62wbeZ4ldAXxjBmuL5sheWEsIeER8My4DvBkzhqxF7Bv3wJrhEU8eTgdL/wDiumYtkI8OMeTvhCMSdZfdJ3RVwU/BshFo0QgWN41XwaAeSc84MJEIPxm63PYc+SrBmv/Uk7EiK49r2pEiYvIbHtCTNQSTIiIfEJNDhOqoQEWckUaFkhY43wTG1U6QNkytGC/NuMMTfUYVMyN6EXrDGa+lujg85/8QsK+Nvz9P+XX2QrVSWv6Y4NDByTT3jwEaTcID+XAAAAAElFTkSuQmCC",
+  "DblInstallDotnet6": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAABRK9ZXLuUAAP9VAKpHJcJRKtRGJLoyGYkrGHFLJ8dLJ8QtGHl/AP9EJrhDJLQ9Pb1aMO9HI7g4HJAzM8xMKMgFAHpVVf8wGoM/P/9EJbcUFCg9IaJHJrkOB000KqokAEh/f/8zM5lVAP88Iab/AP87IJ45IJQzInc6H6A8GKpJJ8L///9IJP9bMO5VVVUlD2E/AH9VVapfH99mM/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADjv67LAAAAQHRSTlMA+P4BAzPNNREmtkUSAmdRBP8PRQWTAwMvBLQMT4UKCQcCBQMuAV8fD0EVYQEHyQMiBAMIBQAAAAAAAAAAAAAA3x7QrAAAAW1JREFUeNrtk8d2gzAQRWdUQRYW4ADudnrv+f9vy4hiCCd2kpOFN9wFZ5C4PGkEAAMDxyYSUVMKQRcuKiLIxY7oPwlSXoiq2mj5CpBqSWitqdK+8HcS+E5QiLdAkQI0ogUYMayArKmQKZh1BZWXgmQYtILqCGi+CmxFEWVCJUxTGwQWNtamU0SXBjbo7EHhHFHDW0ew7WyIKHubVmySJQbO41YI4rM4zn2LvaBB9IT7BTIHH62wbeZ4ldAXxjBmuL5sheWEsIeER8My4DvBkzhqxF7Bv3wJrhEU8eTgdL/wDiumYtkI8OMeTvhCMSdZfdJ3RVwU/BshFo0QgWN41XwaAeSc84MJEIPxm63PYc+SrBmv/Uk7EiK49r2pEiYvIbHtCTNQSTIiIfEJNDhOqoQEWckUaFkhY43wTG1U6QNkytGC/NuMMTfUYVMyN6EXrDGa+lujg85/8QsK+Nvz9P+XX2QrVSWv6Y4NDByTT3jwEaTcID+XAAAAAElFTkSuQmCC",
+  "DblInstallDotnet7": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAABRK9ZXLuUAAP9VAKpHJcJRKtRGJLoyGYkrGHFLJ8dLJ8QtGHl/AP9EJrhDJLQ9Pb1aMO9HI7g4HJAzM8xMKMgFAHpVVf8wGoM/P/9EJbcUFCg9IaJHJrkOB000KqokAEh/f/8zM5lVAP88Iab/AP87IJ45IJQzInc6H6A8GKpJJ8L///9IJP9bMO5VVVUlD2E/AH9VVapfH99mM/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADjv67LAAAAQHRSTlMA+P4BAzPNNREmtkUSAmdRBP8PRQWTAwMvBLQMT4UKCQcCBQMuAV8fD0EVYQEHyQMiBAMIBQAAAAAAAAAAAAAA3x7QrAAAAW1JREFUeNrtk8d2gzAQRWdUQRYW4ADudnrv+f9vy4hiCCd2kpOFN9wFZ5C4PGkEAAMDxyYSUVMKQRcuKiLIxY7oPwlSXoiq2mj5CpBqSWitqdK+8HcS+E5QiLdAkQI0ogUYMayArKmQKZh1BZWXgmQYtILqCGi+CmxFEWVCJUxTGwQWNtamU0SXBjbo7EHhHFHDW0ew7WyIKHubVmySJQbO41YI4rM4zn2LvaBB9IT7BTIHH62wbeZ4ldAXxjBmuL5sheWEsIeER8My4DvBkzhqxF7Bv3wJrhEU8eTgdL/wDiumYtkI8OMeTvhCMSdZfdJ3RVwU/BshFo0QgWN41XwaAeSc84MJEIPxm63PYc+SrBmv/Uk7EiK49r2pEiYvIbHtCTNQSTIiIfEJNDhOqoQEWckUaFkhY43wTG1U6QNkytGC/NuMMTfUYVMyN6EXrDGa+lujg85/8QsK+Nvz9P+XX2QrVSWv6Y4NDByTT3jwEaTcID+XAAAAAElFTkSuQmCC",
+  "DblInstallDotnet8": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAABRK9ZXLuUAAP9VAKpHJcJRKtRGJLoyGYkrGHFLJ8dLJ8QtGHl/AP9EJrhDJLQ9Pb1aMO9HI7g4HJAzM8xMKMgFAHpVVf8wGoM/P/9EJbcUFCg9IaJHJrkOB000KqokAEh/f/8zM5lVAP88Iab/AP87IJ45IJQzInc6H6A8GKpJJ8L///9IJP9bMO5VVVUlD2E/AH9VVapfH99mM/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADjv67LAAAAQHRSTlMA+P4BAzPNNREmtkUSAmdRBP8PRQWTAwMvBLQMT4UKCQcCBQMuAV8fD0EVYQEHyQMiBAMIBQAAAAAAAAAAAAAA3x7QrAAAAW1JREFUeNrtk8d2gzAQRWdUQRYW4ADudnrv+f9vy4hiCCd2kpOFN9wFZ5C4PGkEAAMDxyYSUVMKQRcuKiLIxY7oPwlSXoiq2mj5CpBqSWitqdK+8HcS+E5QiLdAkQI0ogUYMayArKmQKZh1BZWXgmQYtILqCGi+CmxFEWVCJUxTGwQWNtamU0SXBjbo7EHhHFHDW0ew7WyIKHubVmySJQbO41YI4rM4zn2LvaBB9IT7BTIHH62wbeZ4ldAXxjBmuL5sheWEsIeER8My4DvBkzhqxF7Bv3wJrhEU8eTgdL/wDiumYtkI8OMeTvhCMSdZfdJ3RVwU/BshFo0QgWN41XwaAeSc84MJEIPxm63PYc+SrBmv/Uk7EiK49r2pEiYvIbHtCTNQSTIiIfEJNDhOqoQEWckUaFkhY43wTG1U6QNkytGC/NuMMTfUYVMyN6EXrDGa+lujg85/8QsK+Nvz9P+XX2QrVSWv6Y4NDByTT3jwEaTcID+XAAAAAElFTkSuQmCC",
+  "DblInstallDotnet9": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAABRK9ZXLuUAAP9VAKpHJcJRKtRGJLoyGYkrGHFLJ8dLJ8QtGHl/AP9EJrhDJLQ9Pb1aMO9HI7g4HJAzM8xMKMgFAHpVVf8wGoM/P/9EJbcUFCg9IaJHJrkOB000KqokAEh/f/8zM5lVAP88Iab/AP87IJ45IJQzInc6H6A8GKpJJ8L///9IJP9bMO5VVVUlD2E/AH9VVapfH99mM/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADjv67LAAAAQHRSTlMA+P4BAzPNNREmtkUSAmdRBP8PRQWTAwMvBLQMT4UKCQcCBQMuAV8fD0EVYQEHyQMiBAMIBQAAAAAAAAAAAAAA3x7QrAAAAW1JREFUeNrtk8d2gzAQRWdUQRYW4ADudnrv+f9vy4hiCCd2kpOFN9wFZ5C4PGkEAAMDxyYSUVMKQRcuKiLIxY7oPwlSXoiq2mj5CpBqSWitqdK+8HcS+E5QiLdAkQI0ogUYMayArKmQKZh1BZWXgmQYtILqCGi+CmxFEWVCJUxTGwQWNtamU0SXBjbo7EHhHFHDW0ew7WyIKHubVmySJQbO41YI4rM4zn2LvaBB9IT7BTIHH62wbeZ4ldAXxjBmuL5sheWEsIeER8My4DvBkzhqxF7Bv3wJrhEU8eTgdL/wDiumYtkI8OMeTvhCMSdZfdJ3RVwU/BshFo0QgWN41XwaAeSc84MJEIPxm63PYc+SrBmv/Uk7EiK49r2pEiYvIbHtCTNQSTIiIfEJNDhOqoQEWckUaFkhY43wTG1U6QNkytGC/NuMMTfUYVMyN6EXrDGa+lujg85/8QsK+Nvz9P+XX2QrVSWv6Y4NDByTT3jwEaTcID+XAAAAAElFTkSuQmCC",
+  "DblInstallDrawio": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADgawzfbAzvhgXhbgzhbQ3hbwzjcAnhcBHidRnidhvjeB3jeyPjfCbjfSbjfSfkfifkfinkfyrkgCvkgCzkgC3kgSzwgwPlgzDwhwXmhjfmiDrxjBDnjEDnjkLnjkPykh3okEfykx/xlCHokkfokknokkryliTolEzpllHwmTnznDDqmljynTTqmlnqm1nwnj/znzj0oDnqn1/zo0HroWL0pUL0rFL1rVT1r1j2sl71s2H2s2H2s2L87+P+//+g4XVEAAAABXRSTlMAU8jY++fhBYYAAAFKSURBVHja5dZpU4MwEAbgAga8W88Vb633fcV7w///V65GyEICJDNOv/h+Kc3s0yTNwjAYTCBR4p3oByS5d5I/AlDFD4DzsgM8Y5UnDwD3qqiiLqAfYMEis0CAAkJBTXiBFAIBF36ACU9ghMffKmrCCU7NwSlc1kBk0N4acKmoUkqkjw1RRs/hBm9KLx0LdV4BPUfbktTou2SFLubrwgEgpx9+1CWy2nQpXOCBFjSjK2bJbtaEDWCbig7KihPC01xYAODld8c6pM84iBnQN/E+bXTJVKzT1zk3gMNXxM93OmZ1NSwLhjd0iHQkUt4uNACM+Y25quvX2BguNsCHo4Nkc4wDR48K/PcAu4D0mOGaH9yOBrt8bKvZS3fmmX1UtsaxGduzmy9LRV9qgEQgIJIGgl5hgbxnHzboEQ5AW+9K7Hp1mGpPHE3iVeYLm3XP5rWHLCMAAAAASUVORK5CYII=",
+  "DblInstallDropbox": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAfeQAg+8Af/8AdNMAdtgAfOIA//8AAP8Aqv8ActAAbMUAf38Af78AWqYAZ7kAbMYAU5UAedwAOWwAVqoAKFAASYkAfOIAZLYAguwAcc0AVf8ASYkAR34AIzUAR3wANFoAed4AGDAAbsgAAH8AVJwAXq4AZv8AasIAUZEAZswAab4Amf8AkP8AqqoAPF0AWaMAmcwAcswAGUwAv/8AfOIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACyB0ODAAAAQHRSTlMA/fwCkK/PAQEDdVACBDJMbDHSEQgOGLQw0FcDLBoOJxLrD4gCT0cFNBwFYwX/AyZyBTwKBJgAAAAAAAAAAAAAAlF1pAAAAoZJREFUeNqtVteWozAMlRWbmlBCCKS3yc5s7///aysXgo1hzuzZ9QPhSPa1dHUlAvBvK4o8U/ja/hnA3DOupveT6+qeoAuPsJiG3wtxtv0xAA+yiUtof4GIywx+dabvcBBk4jXEXm4USNsgYwxZLoHl2kEWKFPQKjybCaIiYdJJbiy67FM0JsZpj5UcRa2x9MIbnVAR9qYgty5ZwJlj7yS3WAOchWNCfuhCpasD2yfdm7bdeLZU0QxQu/Aa716OGEWlxLD38FFcySMGRy7IymgutVI70VKCqY40d5GwOWhh6Yr18Emls5tBXTCLKP7gaR72jKPIoBMH/ZQCreo8KhHF0JqaJgTzEHREiFvtIIrCJ0ena6WaFYTRoBvWXN+7c7VEhPHNu6FkaH2guALuO6Jn2H8jvXn9ExIB9zt8ijyxpkraQyTVJJ0eHfON6KAk3rtJxHBWKkZ+tU/EMmVTtG1PUzjrZYbN+qG9p5jSwl4We1MIepx6eWBQmr6jh11QetWljuGYuPaPanMUrpuh+LSYck+U/KAS/LocEfKhEr6+2Uk3BHgNgZjnvo2mR6eabCBkpJh+4ED0W5tWJz9ZQN7AygqV4Hta1QSSzGI3Aqq6QUmj6DkdyswaTNQomcRGtqXkDPzVGUu6fAAvEhETSM1Jet3SKwYvY0NdXZngJaWH1ZXtUrbm89gw/gK3AsrMhNGlczzlkPPRr8qCcuQ/hxNk2RLCZvTAjGbH58uw6kgW/O03om7frPHkYObw+NqNCY4VlV0x7xtXOboiFZYw+Y0z1JZ206T2mBpfdH1uCseSejoaLy6K5vR6NGAPyEyob1T41n8QCzkK47/5z7F6YzRWXHP4T+sP82EbPFpeZigAAAAASUVORK5CYII=",
+  "DblInstallEaapp": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX+R0cAAAACDUJyJ0T/AADuQ0MREUKMLUSrNEX/PT3/f3/tQkLRPDx9AAAtF0LNPEa0MjKNKSn/VVXROjqqVVXQOzu5LCz///9HHEOTJye1ODjMNzdZIUOmLS00BQV2JyfUPDyqLS1fHx/cQECSHh7hQEB/EhLeQEBVKiqVMERVAAAnExPGKirgPz8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADo129KAAAAQHRSTlP+AP//Ac////8EAq2JAv//TSUDcANEFQH/DBEK/00OBj8hCJIQaQ5uBv8GDRJsAAAAAAAAAAAAAAAAAAAAAAAA6qpcbQAAAh9JREFUeNqVVolyozAMlS8MhDPkbpu2u93tsdv//71KNmCbxIS8GZix0cPSky0Z2CVkuTll2WlTyisfYWq83vvDfS7nCQ/4fLRNt0J0T+1zPxUjlPi8dApGqGLbT18jSFz9zwomWHX2yyUhZ6xRcAWqMR+nBMn+FhDB7zfHGAhrtlMQhTqhQUCQrJ2xR0bLpE+Q7GHWHhm7nmEI+/Xuhj0xbErBLlDATRQ2H2DsG1iArXEKTAbUEoL6l1tCxjpYhA5NkRAqpIVDClAHSxzRGNChFzeXcg8ppNUkitzE4ElUefaChiIUysRQOo9qMbikhQYQPOG+U+oXEnBTxIKseZLwgz/TIqFkTzHCARdIuPZmGiZh40RN9YBPjQppzit0Kqn9IDawZuMhSwKF6oT+jio8esePZZCNhEf8W9KTNA05ikq0NEIQukKK1YgyQpY1zvEqIHguQeKFWPWJoEWFT/CCPnAnIkZb0ZvgkkFBO1nJCZFaaOu68a9y/yFZXeJo+VElL2O187Q1W+NL9SIF8OTHhFinzNYYN58IkXoJHoZ28+VsCwtht7dkR7XMvj9Ay4/ouz2iy4vAmbrLHWWmGcsMVqj7CtmyUvk/3/vF+BYDC768p9zDpNxTQ3mdayiv04ZC2r7FW9bxsmXd3xT7tntBUd+xtms7+HlbhI39HG/sBNws7LltCro6FE177KdmLyfBbUTeupwM158Mcf368wMZeRgKww4OnQAAAABJRU5ErkJggg==",
+  "DblInstallEartrumpetaudio": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVjVACicQBoKQBlTQBtUgD2rgDRpgAmHQCTagC3iACeaAClcQF4VgDbtQC2jgAqFQDKrQC1kwBPOQDgwQAzJwDJfwJHOAC/vwD/7gAAAADmmgHupQD1tgD//wD7xwAAAAAGBAD+1gDRmAAtKADFlAD/fwB/fwA5OQDSpQBTKwH/AAAwHADNiAG4hADVowDltQDVpwDMigC6hwBzVwHYuACSZwDRlQAYFgBGNQDNiQExJQB0WgCqqgCUZABwWAC/fwCB+YGgAAAAQHRSTlMQ4gthlQijXaGaGGf+z3AicseIsY94aAT/AP39/AH9LU/+8gvSAgIHzg0BDvP+8s+zytYu5v6PD6yybwwDrpsEggywyQAAAhBJREFUeNrtlGdz2kAQhk9IdBtsp672inQSqnQMhOr//6+yJwlsMtgTf8tk2A8alX22vjoGnzR2A/5bQAw+nUHsPwYGguwUVkC9Y67vAkJc3tVhhasuRYmuAxSY9aaT+2mPvkRFhg2iu6Gneu0KMIBdg3NJxnEVQGZqmaHrottNr2UQ0JmQ7zgMNee8saB2YKEJIGT2Lb0CxOQ/PjY9r+kQ0gDxAt3C39iMUQXsMkFDykdPmXvlzTlvU8/tChi6GxBZCVSTiWDBZeJBLY6iOAAv5FiDvnvO0CL8lEGUl5WUNuzKVzE4iF1onf2HXlArgAF0HgpCwNRPVFwNPFo3Nd+o1wSHIjqjenZffhoiA0j8BH6cOtqrGZ+/TVCNNYPg3vcfzEAKoF75Z0DAcHnOYMNpcXuwn32/YVQw9Sdn2Qjoaz6yKgAPKj0vLiiJBUDb5za8nAAb+XKJ5dostX6z6QC2VJXsrb9zOYUyNbVOY70boSHQ8vILtdLQH6UvJ05ollVZm3PL0uSP5A/9S3nnoBwqS3I+1q2meWMTq++Gxt91FIX8838IVLP1XMjUaC9M0PhbVBBaW5Vf++MYyecYFtIuMBwtR8hx7niv4S/VSvJR3vZozbUeI+qRpfX88ERSTN8/BHLqRZG2v/4ic5625J2vPz5m4h2jAlRpNGH2F+dSJliHpUGQso64nd434B8CfgM8ZurLk8+z5AAAAABJRU5ErkJggg==",
+  "DblInstallEdge": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVR3HENZ6M2yWUcod8HbG8JR3E3y5MIOGgEIGIFZqcF+v0JYJ0AefkSdhkHUpUhmK4fra4zy+gEIScBeNN1/3VM3YwAAP8xoFt5//8jqWAA/wALNmcmnKBT0mcvuGENSXpVqlUnr64nq9AssM4optkLQncynj0v/38JM2ICdsz///9Vqv82xZcBbsP/AP9V/6pSxmFEvFpKtFx/f/8HID1/f384wFAAAAANU5kDe9MKhtgsw9MyxOsNTI0zyK9H1YxRwfu0AAAAQHRSTlP8+fn5DPv9/hMMAaACEF/3C+cT0wL3AVkCFAFkY62kZgOiqF8InhwDoKwBA6V0AQNElUgCRgKoAP79/v7++/7+864/KQAAAylJREFUeNqFlumWojAQhcEEDSCr+9bu9j77TAEKvv9bdSUhENDuqXP84eF+uVWpUMGA23BoGB7CkIb0zkOj9Z++tuDwa8DhjL3c7qJou11SYRF+DuBztt+ScxVFsET5C70PUFx+T6LoctYiKt6WaOzcAXCpZXS5XMhZI4qi6BbdCcDmBpiCveNy/OkWBUeubxSGLWAKYSTVTUIAo9FopghD7Y59qfUawoHrdTS6zsDTANRHDX0LQMSgQCvg9/Qg9UREC+heJRHXDn3YRY31yfkGMEYr+F4CDizL9YPANIOAaEiZ0dXA+AUzAYynVEhMqwqTXO4AK2/6jQMH2Et5kpgiEoHcAsYP3FsDE6IkClBuaoFMoG+SBFZzntIr7FEv5WmWZalEJKFqNmR4sugdEXquLiMQJkF5MGpgAn8RcAhPvpTLTmQuhmUWbWAFG3ShZqItT5DZiZ6yY8D13a4OPGLH1810CHGxlZTaAK4CDBUI2OA29ZkVA5PvXxxwvQasJJBq+iyznoCqV2orgG5l8BNOCOjrZyTvLaQB4EGYCH2nY1S7NEdgQGqCmD0ESofZfCLkNYAPEHgmWk69Xn4cM/UWPgh5RUz40cAaslQR3CA38bjzeATaqUIAJ8cDdPHTVBFYgZUnTFpMZw+djo6c+OwwxkBTGVkqMkpMX1hsYNLQdyZiDuDRYGlaIQJImMPLHjYc/p3kFOCHzyUK4CXgwXLVPPUU8oDiYflO2+BrgMUdMCkHy5gLRex5cTl4JYBFDDIdwEACF0JkI5d9Gc4hrgbZAd4Heg2CcJla08PAQvvaqOzHA1W2AvDA+3Kk9zHE7F6wGihbgRa5AnglaxarUR0v3N6fepBRtVFYhAIkdVyvfX/xZOZ5/qQNY+rYg3ZOlREP1FtsXM9WTKokWhZ5HQyYPu77eEBkVnnLQqiTSl9dKNxDElaTEHqTqb7VVxZ6PKe3BJcnbq3XLkXsrD8gpJGVkJsLqPXta/cdERyWaJKrDmIDHfb5xR77OEQIzldZ7ZH3m33x6cBPDKW++0wGris7bX/9ceK0ntvj/3zN8BhT2+73bfve1w98AIV8cJSW9wytAAAAAElFTkSuQmCC",
+  "DblInstallEmulationstation": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD9/Px1ARKiABycARhZAQ5YAA7p1deuaXO8AACgABujGSR/AACTN0c4AAh4ABRnGByiBCBrABB8GSHy5+muNkfSp62vc3uqKTmZABrv3uKBGSaNMTzKfIX/AADBY3ClWWRMAAa1eoLkxcp9OESaR1OVDCLKipOLABfPlJy1Q1PHdH6NLjzVmKKZZ2x+CiHYtbvaxMeWABmjMT5eGRy/AD+hVF9qABOCABa9hY4AAAAAAAAAAAAAAAAAAAAAAABZS76nAAAAQHRSTlMA//79/f0z//8Dw/8D/zjD//4t////////zf////8B//8L////////iv///////////77//wT/kC3/AAAAAAAAbrUtGQAAAddJREFUeNrtldlWwjAQhuN0hIJWaKF0E0E2AWV1f/8XcybpkrQcsRfe8V9wyuT/Msk0nQhxUQ091HLf1pyd/A3Pa5wRGXK/d7T+pKVokb8lvMjCv8hqi3ferYcWEu4WFD2pKXU3mSKZ4TGSfvq5KeSyAbXADRvaBLTEMvWPps1c/TW6GA6KQLzBHGhLAIdXmlbk9/taoBmWANP/RKMVvwHgc9kf6v5piK4OWPjK4YEd2CwfaUF7nlf9D8YL9muAizYNxz1Q4uwLTmAXAUsDqKrAQDNRo5wcegrYcWDhmkAbQQFd6efXBpAwMIYsogG3IgIFXE0cku/7yLYpBfZpIETUgU4GZAoYmGuB/gqLKp0ABnIlYyOEeBaoEr8vifTR1IKbE8Dk3nFms5kDmRJHaR7T6JoWZQJc1msSVNTlVKMqkDBQte8gOQ3EvdPzA/TiCnAvK7FVh01u4kU9Sw141DcACPQyffMU+vEmPZtVApgYHwQTsR4Zll4cbdfIsSrlGGLpLHE9twetCcx5G1kTONjp4VvmwLVUN9NbNy2PUnZYo0fZJzuY+guZVUVLfaDocY/nDOf8aef7Un1PfMIZv9LRy2+Fu5IqXb7BlwHPLf7x1nm4XOp19APfligKmcypSwAAAABJRU5ErkJggg==",
+  "DblInstallEnteauth": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWfI93m2e2VVrWtVt3OouWYJtFzH6avY9dSGGXAWvi1ksh2JZ8AAP//f/+qVf+DHLb///91HaK0H7SUL8auZq6CKq5xR5J/f/+oWdG4Cf9/AP+DFLqNUbLGOP9/f3+qVVXAcOrijf/9/P4AAAC1V+ivSOWWJc68Ze2ZG9aFJbaqOuOKNrWkN9yYNsu/P//DavWmR9e/f//Ic/ihK9y8Zex5Gam2WeqZJNOqVtd8J6iuaNOnJufHqNeaRMj/AP9/AH+mCarPAAAAQHRSTlPZ//+t/7AQ7xn///8BAgP/AWQDYwRlIAJiBQKOZAkCA7cJ/wD+/v7+/f7+//7+BP7+BP79xP/Cw////////wECdNeWQQAAAu1JREFUeNqN1otyojAYBWACCFStrdXe2+2u4RYCSlFb8fr+b7V/EhIC6LRnOs5Uz0cCYoKBZY6Po+lnJ3OIM3o8qppRta/xD7k+6uAPxt7DmwVZyXzJsHfvHQ/jUw1uMX5aFSKLOlcsPksQuE8wDQn+YMcqimgR1fH1BCxXlsfHAPCIPbeIInbMy/0gD1wPvzBwuv33t4gKrX6uz2K9354AXOMn3o8WP/TzYAJlmNJ01Tg89DkJWn2I4cCUhvgBzlc/4Qi6BUIFNBogSRIHD40P/FYsGicQ+DaaQZDtJ81+MsaeMcKWfkVhPqLeJqyf9PDImDJQ1926XpE0UX0AjvFZA9+37VkndgQkkeBOA36EZmeDglSBOYCVBO7sQqK0EoYAi5/AJk0ZSRsAvqQaoL5p9usJbkIuGgD6+Vb1zYEJf+jXoD/ow9VhLxJkTCw1AP1NDUwKB0fU1EDWBH4bsNcu2EnA78vNYatOgfYhlCIdLJdNsFEADQa0hNByUIlDmIVhDb4kqC7rvqRVBrYE4RmQ5wfUAuu9GJJcANQ+D+ybUIjdtwB87cnzPBMXfk9oxqKAW4GwA1wkQCZC12JIU4CwAw5iTogQ8TkRYL8mZ0DAgfiq7K3IpjWAAHP85UtwIPvuvV0PEPKrJEDAQUbNzo8O0RsJ4gpYYvXhgJhtYK6JAkYPP3MgVsKcXRiyvdSPYwYcWP0UyNm1J/qsEOu3wEiCaghd6H0OXmGZ+cD3cnVOUwYoKcUXiNxS9WPWj+MxjDDEjg7gLChZD8z93izXJalAXMWDxRjjB7cSHGSsVK5ZSLvPl3vYIyZXYrlNuQh5D35AVT9WMe5hX2Rb1rtVrc9chEKQbr/3fGRbFux0nlutnmKIsK7rfYNvo2zbPWGvBxNiA4gh+K2qLqY8vtp2+Y49MRKV5VLebeFytzMMgx1+om3s/KnAc8Y9CHz8rQX+hTdfx17z0eE3DyfHxsMJy/Bl6tzNu3l2nLvTUNX+Axj0RSQmzoSZAAAAAElFTkSuQmCC",
+  "DblInstallEpicgames": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAsKiszMTL8/Pw+Pj4uKyxKSEhoZ2d4d3fn5+dZWFnFxcWGhYUaGBnY2Ni6ubmnpqcrKSqYmJhgXl8hHiAcGxsgHR8LCgonJSYsKislJCRgX2AbGB1VVVUiHR1/f39APj9BP0CAfn8gHCB/AADAv8AeHh6Af4AhHiF/AH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADtD4tRAAAAQHRSTlMA/f7/BMP+/////////v///7D///8x//9kilX/EQMxAv///z8C/0L/RAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7PBknAAAAl9JREFUeNqlloly4yAMQI1kcx+2czfdNO3e//+DK2wnwTUk6axmCATzAEkIUVWj1A+l+j/ZdM0D6U6z8YzBA2Fscx1eVx17QrqqvgINxJ5ppvE3/p86x/HQLIBUIK0gD8y2vJ7mBs45ZFcAppVSXslYKd8y7pV1wiOiF3GNJSAwitU41kCFqaGtIL8CYivsO3FWKDRnhZZTF7SImj4vgRWi2DFHgN4FNHwE5E7cAeS4M7E2N8DJe4CDbQRcAuwIWJVXOA8ruGRLjkuZV/pI5vBKk+46XeHqyhxAIggIZJgAD4FVNOtvGN2B4gI4GH19z6ymbYW76jCY7b5ZtaMZvwLQ2YHngGlLM2BXBMg8pm/1J8DIUPD0ejRPry8AtZ0f+nwhHoIJwQhujI4DeDDk5dZ7H3guHgqyZiXHpZfAtVwuheIl4D7dAtuto4Yr3hraamq8U9GkhuBnISRnRyo5AFhPx5X0U4ExgyBRSjRKSqVM/ixx/OCWO6u8jhHnI0ChYJQVWbNSqDEbTR9M7wxFkLcSg+HQe8/zF5kyK2w10rXETC+0tx+0Au97G894Tgdt/E9uA4Oge+tYkIK8ZqX3LZTMCovLlUzLoOi4OXIjl477Yn54q/azidO0k/Tuq2+3nLVPP20XjSj7eVZ8fWmm/XMhjnoQIYSe1GheXpeZ9HQYEG4NTmLs4DF2+J7LvLTBzb4ZjiyXxAQ6c/GcNvtTle4+kWiEX11UlZhhNLDuT11V5VfAj5izD80UMdAcYm7+e/9NUEcDdDHcuqjoM0+MenhKdJvqueGjJ9PqOSk+d/4BODIiRpkUtIMAAAAASUVORK5CYII=",
+  "DblInstallEsearch": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD+ggD3egCUNwCsRADHVwDYZAD/AABSGwDjbAB6KwBHGgAwFQBxKABaHQChPQCJMwA5FgB/AAC8UABpJQAQGQAqDACCMQCCLQB7KgBdIwAuDAFhHwBdIABQIgFeHABVAAAAJACFLwCCLwAwJAB8MQRiJwAAMwBhHwCqAAAfBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADMbuKNAAAAQHRSTlMA/fz0/Pz7AU36sDAak2/80icC+3YOFLnUyVImg3M0gQMH4bwVmk4FewMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAKb+xOwAAAmRJREFUeNq1VomS4iAQJTQQyEHAmHg7zuy9//+B2xBATaJmqna6KpZiP/r1HUL+j+SrfPTlubr76CqULv18IdVZaq1PWsuyXHK9NiyJWR+eGlkRsjbAuFDUieAMoLbPEOcC1Z125oRSJTgU+8f6pWGtoF6VBpRCK/tHfM6m4TQL1w8m8BEOsZrlY5pw/RUQED9n/Mj7mvn7vQ5HQdc9GhG7ciaga2A0kEDeux006I/7mWUc6hlGG4aEnAIH2Kyl3BcYYRWPDhNSEhwhNNFCYYejv/WAoJmYmug3jXDmUb+uUpFEmooZO4qUBa4cQEBRkj/D2YWQGoQLA+WNvAPkAyPP9uafFekMU+5YMTlxQTj3BNv0d+c1cM+U6eoeoEF5AKxHF20D4M3enXcahnB8jEyXuwA42rGFEL+FgM5Tos8oVROnqXfaVHfR+5Gc7kamMaw0hPUSDy/kAG0Kaz6bOOUSl6eOfZQ4V3uhNLhDBPleX0ujvAdgqj94rMxC9u+E/CLlUHzZbPER8u22vE9S6gKAeZrY2DCeHTk5GDaYGBpouwWIDUTnGsjW0NLQxQjxEluUs8KO+7Oq3cDwBmbGhtlP+q1o2tDQNIDSMMOhMc4BqQoI9yMZGueYh6iWmZH+Cvkkfc5wskZObrrepiXxv/LhYLZpGCsfLezwEZ/e68dwlEQaSDI37iP/qI83WFwox/qIC6Wa5rdP8cQCu9ZdR/rqfXbjyDiwnb59vc+6E7vl83oFWs1CxbGiXLKT0YJYzsf5UAITi/nEtcBYs7HL9P280G+/ZfWplwuXn/wT7yLuycmXyD8JLhvTs7bAxgAAAABJRU5ErkJggg==",
+  "DblInstallFastnodemanager": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVsIXyIQZ5VVVXesupQGl3PZeoAAACyR82nO8PHXOKhNbzCV92dMri8U9f9+/6/P7+ZLrX/f//Va/CXLLLhcf2/P/+yR8305vjiuuzYmujCadjGc9y/f///AP/apei9ZtPw2/XHXOKmO8L///9/AH9WG2jCV91xOnq9U9jnx/B1Jo2qVap/f391Oo+qVf+6V9G5WtKrU72/f7+XTaSaT6/FYtWaMbWUM62LKaSOLqaNK6bjb//FY90AAP/LduDPieGnbCw0AAAAQHRSTlNQUgP/E/4A/v7+/v7+/v8E+gPEw/8Ew///////BAH////DwwECEsMNw/87AwITA6OEOgRPPXzQo6GEfP+hAf//OF+pXAAAAgBJREFUeNq9lmt3ojAQhulumQxCgmJblBakBUp1dXu/3/7/v+okEKpswbQf9vmQk5O8j8noOU4s0Cz9USf+solZdTqDLWTLdeEvwOr6Jejk5XqlQlrIYHVr2/ZeJ7R5u4JMCyO4DORaL3vBJQWV8AdubCNuKEpC/FoGZkJQvsYkZHDxbCY8X1CYrlTaxpR0pRx2zIUdyK0rODcXzuHKGsGx7RhiH8PIOvqecPQzwTXLu7Vw6riGOKc/Efa/J+yTcObwBlahJnrhc9c5awvRtIJzGlyZf0umEesU2KGocDkNE3lQIsRbWzhw2LqQEpyHNHtnnE2FOGy2nQMt1DeXgvxczpQQUgWJEuqAFtxGiEhANQ1FKuVNwW0JTArziJBCIrP4pcDWBckESZiwVISoamhoC7ghIFU0fRciwl5hzmczVfSE4W8RzvuFmSoaVdGyevld9QtVjhQ1QfVDzjYF/98TGkFeqiX4LSENk0qYqwmyNAy/EPQK6kFWoSdsbbsSThgawk4qAY35X8I9DgzBexJysNAzy3to0Z8xQOENjAyKFaAayiMd4W2FDnhUDSWG3TuDPBl3uyBbFvyCxXAw3BanyIKiqu3GsBijN+zFw/GCgnVjj6F4osXuemnzqVD5+ulA/bewHsadPFiFCn0+TvJ42+MkzjdeM9Ip/U7KvIl9AB+9bDpc9egKAAAAAElFTkSuQmCC",
+  "DblInstallFFmpeg": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD///9kz2RHn0dZuFlTrlNJsUlKqEpKrUpOrU5Kq0pLrEtLrUtLr0tNrk1LrUtNrk1LrUtLrktKrkpMrkxLrUtMrkxMrUxMrExLrUtLrUtMrkxLrUtMrkxLrEtMrkxMrUxMrUxLrktLrUtMrkxKrkpLrUtMrUxLrUtMrUxMrkxMrkxLrUtMrUxLrUtMrExMrkxMrkxNsE1MrUxLrUtLrEtMrUxLrUtMrUxMrkxLrEtMrUxMrkxMr0xMrkxOtE6gJq04AAAAPnRSTlMAAQUMDRcfMDlBQ01fZml8naWvu7u8vr+/wMHCw8TFyMjJy87Q09XW1tna2+Dg4ePj5OTl5ebn5+jq6+7u+ZfXYXsAAAJvSURBVHjavZbdetowDIaVhPw6xMal3dqtYyswVlq6dd0YLDi6/7uaA5FtisPz7KQ6CUneT1IkEQXgDSzosf8T2NthGCdZwYacC1l2Ao+XQZLmrKy4GI2n90+bWjUNIs5cJBzEHVRGkIxX61qhtUYbNmJPJgVrPcnr6bL1pG9KJglyDUW4FwjEY1eonhuPoYgOuYxeu6pXysePBhB4Beqpl/cKLO8+BcoYAiM4er7HHTGbG/WKPwgyLr9Z/seWmG3JTaz3MYDTz4CbEOsXYnbl0MT6mIScmZQCiG5I8Pc7Maoqd91V/JTo2l+GYATxFzwpKGc/iZ+mwBu8ihzB5HBPvZikRfFI/HzP46VPYPl8SfxizzdegW1STkniYwaV0ifnBDjOx4bPD/w5Ad7mkvgN8WcEOMtpWHDLiO8X4AMTDm+b0SPANaO2oyqBEd8n0APR1pB4479PoAfC5Lxz/fcI2gFS5iewtVsLbwRebi1fPB8V2yNAwToGG2753rJq/t7y2e/udz1TfgHK4o5y4JA+UG5D7o2AeFV8oByEw1dQeQQz3I2LC8OH2dLwAVSnszSoqjSRlk8WxHOA+PIgcP5x7TE0AySC9M7mA+l1d/LOEQBEhp9mKbVxp/nk1jbeLhQI7Xvmz6ImZKj5iXNiBPq91DhD47hMqXBNLUcjIfJOQgPnTsKen7t+tPEDP+zhs9mr652gVM5a6vF/JKhGcjz5uqqVamgNzTWfL07jcnruSO/DrGiXppAXd3ORALANngbmvq0dxXF7YO1e/jx/+NVt3L1Vp4sdbPP1IbTrWt5MV/ot2//pcBJap52Eb/Ep8w9V5i0cZVtK0AAAAABJRU5ErkJggg==",
+  "DblInstallFigma": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD7+viES///NTV3VP+GTf+HTv+PWv+XXf8Asf+Fc+YAtv8iym8Puf//bjb/cjX/cjb/czf/dDf/dTv/eUGpgP//ekH/ekL/cnItwv+ohf8ux///gEv/eno+x/9S14//hIT/jFz/jlv/h4f/h4j/iIj/i4j/i4v/mm//lY7/lJT/nnX/mJj/oHn/poJ01///q4j/rYf/rYj/roj/sI//sY3/s5P/tZP/tZeJ3f//ybC38f+/8P/F7v/e8f////8YvRW9AAAAAnRSTlMA8iUgXggAAAF0SURBVHjavdbZeoIwEAVgA4IoGKmtrUtLui92oXuFQPL+byWLQvSbUXJRzyXOD1nOha3WAUI0UgJZhyzmN3dZbu/fvz6zfPzFGz9vATI3q9B1zn4JBsiFqYChX2RA6StBwIMJgJx8wyA2YeDTYwKCFwz4dAGCMQ6edcEjCC5x8AaCBbppGoOAjDFwBZ/S5rnWgJ7EWDVUQQdlKD2P0S5J8jRWvjAcHvmn1z8EL5+U6cixizhZl0UUToKQ72irGBmGVcToSMlnbpFQYEA4hlW+385A0u+WoBsIBIwMex3DEbPVfCZCGAhbBaFbpy9AMK3nbasTKMCNQKCsyLbbfWW+WhP+BW3QaEnCwjbtpvCxTlWQTvYe69bF8f0Xt1ENIpOgm2dHNXIy7bV7Wdq9/CkPgyBKd5RPCsa8VdTXoCCpxpuBxPO0AGGagHuagB0WMLkfRLpAqIA3AOqaGGkC6otgQjYB1TaweaitPGIcG6+A7l+Hf84So5cI/TirV2MAAAAASUVORK5CYII=",
+  "DblInstallFiles": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX+yScAAAD+1Sr9yif/qgD//z/+pAH+xyb8ngD//3///wD/ogD/AACuawD/vwD/vz//fwB/fwDmuiS0lB6tiBzxwSb//1X9ngDynAA4HBLslwDYtiT/sRH/sxH/oADityL/wRf80CnMmQDYjwCqqgC3dQC/dwCqVQD/zDMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoX3o8AAAAQHRSTlP+AP7EAwT9O/oCATwBLgQEAgKrTie2AzvUCbKF/MPEdv/FBYUDVSADBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAyfXI1wAAAM9JREFUeNrtlkkSgjAQRdMMMTaJEGbEeb7/CQ1gCchg2Fklb5nql87q/xCYCPlVwbNqvO8Cx9bRXWODSBKnInFugOMCYnZmtIYJsEYFDmvanKepgNOIIOFKWYvCeCy7xLIUVmoBaz6pQPTfjpWwoxvyydHsEgVwKYX00JknRi97tUMJW4NoYoTAiQumvuCDS+wpggn2LMzCLPy74EKkL0QqZiQE+kIAsoh739DOMV4VSj6QpW1IniG+KitcaBC+Ow5jvcaNsbd2B/F+++swgSfPng+4e6P4EwAAAABJRU5ErkJggg==",
+  "DblInstallFirefox": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXyJVf+WDT9nSP83Eb90TWeTO34pE1rVNv1UUyqNuRZOLTzA23//2//AAD9+A3WDmdeRLPjmy+kCFt1cgaupDLkpByuVptpMczpcxjJB2Pn1kNzAGn4YWddExqobhT/AP/OiY+xTG3NuTrZUCsvAA7Hap3dyj3YZE7/o2bak0jeXSSYNyGtCFTWzESuoVD///8xAGqRO6bZ0j4AAP/FW8b/Vf/RQFX9Pz69nBmqVVWwWhehMcrUjkWGHL16IpoAAAAuVCQAAAAAQHRSTlP8/v37/f79//38/wsCAQWn/5QUBiIV//8TabADAxEbAf//YZ4J/3BmBqVuE2RdBAEN/5YB/wOH+mUDQa5UWVEA/6M3hwAAArdJREFUeNqV1ud2qzAMAGBjwDVxCGGGJM1u0t7u3r31/m915QHYZJxe/Uhbog/Jsg+UwKUYDY8ukUv5mD76H/AMxRMM3w9GUPh+2a9BLvSD+f7s3UDdH2Pba4qcnY/O9/3CrWGB2m3oYMDsZpifBCN3QKXfxEenqQbEJSyXevS6wNYPGnGwBWnvn9JadaXrL4OgBY4woMR8usTcNM3V/koQtGgLuQtKuKeUllCnLMXs+fWX70Fgk7zYQhG3oIafVIKMMZrmd/JSyqgtZjAzp0SDB08C7IpiBXj9+yuKonC/Zl2Jw5NfvMQGLGHnKaHU65+ojXW3jAVWGWowHz14XidoZEXVDjed4Z4XCtRw7/VEGKp0+YN101UHkUAMi53nOaQy5LPvr/cdCHIUBK6hdtPl0kMUaELZEWWNGOEqJLjv5yvSiCBgGO1RJ1hlZ4OAqg1Yh1rsDVAkNWPdOS2pQZp8tWgj1IYrkHnOmlkVWtEBufhnBQT3LFJNrjA6sLdBqQGxgM7vSFTholR+4DN2p1uyAJsMrhwRVbQB+KErfEo6wQaDVigScQm4PLuMfQC904/kW7MMOh4MxpbAKSmgpmGAgCkhpBEbBJaI3mSqyWe/1cYJXIQlxraIJrzbe8Zq+KGmBAnpCEfRkMmksvYHO3rRY1U9ScFbgWQ8cfM5uwU91sUciAnerEPFG7eOAOd8keujAVlTQhGZxTebDe8OABLMv8WD3T6XSBfcyTSBF7n1XBJ4PIhr+FG+LmAqCKupE4Tjha8634BY3CTkKDjXTv6ePFzH7uP+lFBKfSaL/tNbnBUmX/RfKFhwei5/qr7uv4HiFWSni2Swik++FLHq9IgkeHsRn3mLYhEQDknwJtbtj1+7cmnz7DFBlSSP2dxcuvCejrOV/edKxO/4XyOeZ5kQmZjHJ778B17X/yxsD68yAAAAAElFTkSuQmCC",
+  "DblInstallFirefoxesr": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXyJVf+WDT9nSP83Eb90TWeTO34pE1rVNv1UUyqNuRZOLTzA23//2//AAD9+A3WDmdeRLPjmy+kCFt1cgaupDLkpByuVptpMczpcxjJB2Pn1kNzAGn4YWddExqobhT/AP/OiY+xTG3NuTrZUCsvAA7Hap3dyj3YZE7/o2bak0jeXSSYNyGtCFTWzESuoVD///8xAGqRO6bZ0j4AAP/FW8b/Vf/RQFX9Pz69nBmqVVWwWhehMcrUjkWGHL16IpoAAAAuVCQAAAAAQHRSTlP8/v37/f79//38/wsCAQWn/5QUBiIV//8TabADAxEbAf//YZ4J/3BmBqVuE2RdBAEN/5YB/wOH+mUDQa5UWVEA/6M3hwAAArdJREFUeNqV1ud2qzAMAGBjwDVxCGGGJM1u0t7u3r31/m915QHYZJxe/Uhbog/Jsg+UwKUYDY8ukUv5mD76H/AMxRMM3w9GUPh+2a9BLvSD+f7s3UDdH2Pba4qcnY/O9/3CrWGB2m3oYMDsZpifBCN3QKXfxEenqQbEJSyXevS6wNYPGnGwBWnvn9JadaXrL4OgBY4woMR8usTcNM3V/koQtGgLuQtKuKeUllCnLMXs+fWX70Fgk7zYQhG3oIafVIKMMZrmd/JSyqgtZjAzp0SDB08C7IpiBXj9+yuKonC/Zl2Jw5NfvMQGLGHnKaHU65+ojXW3jAVWGWowHz14XidoZEXVDjed4Z4XCtRw7/VEGKp0+YN101UHkUAMi53nOaQy5LPvr/cdCHIUBK6hdtPl0kMUaELZEWWNGOEqJLjv5yvSiCBgGO1RJ1hlZ4OAqg1Yh1rsDVAkNWPdOS2pQZp8tWgj1IYrkHnOmlkVWtEBufhnBQT3LFJNrjA6sLdBqQGxgM7vSFTholR+4DN2p1uyAJsMrhwRVbQB+KErfEo6wQaDVigScQm4PLuMfQC904/kW7MMOh4MxpbAKSmgpmGAgCkhpBEbBJaI3mSqyWe/1cYJXIQlxraIJrzbe8Zq+KGmBAnpCEfRkMmksvYHO3rRY1U9ScFbgWQ8cfM5uwU91sUciAnerEPFG7eOAOd8keujAVlTQhGZxTebDe8OABLMv8WD3T6XSBfcyTSBF7n1XBJ4PIhr+FG+LmAqCKupE4Tjha8634BY3CTkKDjXTv6ePFzH7uP+lFBKfSaL/tNbnBUmX/RfKFhwei5/qr7uv4HiFWSni2Swik++FLHq9IgkeHsRn3mLYhEQDknwJtbtj1+7cmnz7DFBlSSP2dxcuvCejrOV/edKxO/4XyOeZ5kQmZjHJ778B17X/yxsD68yAAAAAElFTkSuQmCC",
+  "DblInstallFloorp": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVOHOOQa++0pOkaC9IfDNshA5FfBNhbA9ARC9AzBOlkU+uqAP9QBtYpB69OA61kVp+BOewKCqtCBYPBt9sFCn/iz/snE38AAADs5/lvBOsJEOwiBXn69/5PB+koBogtCukSDOgAAP8tFIfTy+ra1vEaAnYAANN7ANOwePJsWK0XCatxA+cHD+cbAIUAAHv/AP/i3PVVAKp/AP/GuO5TBLJVAP9/AH8LCa+0rNkqEegAAKo2CuMxAXtpBON2GekwBryT6D6sAAAAQHRSTlPz//+W4yWkbGwM/wMN/07//0ox/zD//wD//f3///3//vwB/////wUF////gID/BgH/AwL/LQMCLv//A7wY2f97nBAFjgAAApxJREFUeNqtlul22jAQhWUw2BDSLF3GeMFWwU1IG28QthDy/m/VmZEhXgQ9Pe39haX76c5IxraAv5T4RyB/GD3UNHrILwAy1a2ZynNAAXBvWT9rsqx7ntABOSz7Y436S8h1wAqW4zNa4mQLSIr92zngbV8kLeAK+uOz6uN0AyikKuhgPNZkHFRRsmgAqQo4fPUbyg4qIq0DK/hE40HHdxryOwHNfDr2rQB51aOOg1tyNHUbcN9XsgIUYI1xOFi0AnCBBc2MrfL4GMiLZRAE48DwdQm+EZCWRX4CqGMamyLgz+bz+c3NvCJBc8e+Bft7vMYjB3Ri0vOHYpNngx73TcAL9GlAqJI/x96kIQUINDLwAhYPqC3FhKbfu1aERYSAVTriIod+uSmTtoSKGKUrBCR0+bLcUr/T9ntlUV00Y0nccWj4x23/3tY3cewbRA7v5Bez00lNdVqIEG3vkIsBvAbhR4D25Pj00BS8woCAEGX4mXNJCKAIwJLoZ6UkrTJBLioJYB9ejsB6KGCLpj2obWVi4WTtpmesadZhi9rWJB2YIfJDBjJHt60m+81Bmqhbw+brjjMjYEO3hoeKYy9Wuub50Fa3BhG4UdsI+86QOZ20d9RE+c3jzYeF9UIiDGeWzZyNVzWTyoA1JMc/EPUdhdF26swUUPNzQMQdnwA5iKJoGw1LoOb3zIi1lrvKUwNsHqS+N3Hd/6z8NlSfGlImuI4bCQYmmgCzJ6sAtnPnEoERm3rAk0t+9w6S+qMS+3YRcBd+56kmXt8tO64Cch0xMRxGbkvYcRMoIyi/ba8EVADs2z0jM5FtAJta83KaitaQ6F6KO+h1det317DTv3Yx9ott/6rJtnsA8uyLXepe7FJe+HTY/Whp938/Tv6s33JY9amHTr+LAAAAAElFTkSuQmCC",
+  "DblInstallFlux": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUjJCX93Z6pq7B3jrXjrWGokVkbHiJ1cB1fcZFxXjghImAzPEyhiVLHq2ZSXXIocXHOvJj//6pEUGb/lxi4mnFVVVX//wDkxHX/f39VVapaa4h/f/+qqv9VqqpiPC+0tGqWfUuqVVWaf1EAAP//qlV/oNcAfwBzh62qqqq1u8Cq/6q7wMA1QFJ///8A//8AAACFnsr9zXqKpND+2YX80Xr9nCp8m9H///9/f38AAAD//3/+oDHWt2zsyYisk1f5umqIhtNpAAAAQHRSTlMR//7l75dTEqRWC29VoKME/gNy/+oDAdwCA2cCAwMhA5cDQgED/wK4A/8D/3MCAQD+/v7+/v/+AQIoAv/M/3X9sHIz1QAAAm1JREFUeNqVlodyozAQhsE0YyDuTnLp1/sCkmnB5v3f6nYlwMBQfP+MGSz+T1uEAAV6ZSVW/wVQugNJFtfncXaYAt7WYtCybVteWVujQIYDrpHrAUn3zq4cGwLwkuXlDMVJjKlBfsbxuwEgBsVDV9AQ/r1FZD0Qwb1lPOiKsdxqplUBCYDBWdAnFrgQ90Tw0M57Cc7Pl6yUql6vf/qScOGlBWRwHvFTZJuSroEEPg5kU9eRKyVRppSPBiDCKAtXrkhItsqWzUXAOsAtnwIC1YBDCbzAedqPNT5XKcXgqdMAVZEJ4A4sndUNl0fe26gyQgYuK92n1UxodSoRpqJYVbboLHVJ9oifZmEk5Yczgais0PXiJBFavJ8SMMRdtAoj3w+FfD/yEVGLo1ChykzFUhCAJeD0OC86pfAs8n8V2+M7aVuol7VT5DKrNH1LiMz0dwqAB7GtGgBfkaFLhF/83VESIkQDOPX4haKZBPQ2YIRRv58IvQb4qwRimA/ZifB1BAIm2/qZgD/wYQRA6dsjrQQrTHgj4AEW2igR7U6iSXpqfS030LfxENEPWjj2Cpa8Wx+ncsLSOZZgVgAetEkiUHepUm3RZLRPYhGRsOG5fgj8pRDjTHgjA0gghk045sfZNFNpAPB9NCmK7lQPpPrZSkQ45K8TqoFPRAwFEf5l5+m9KImwOzv9LvM3UloksNF6goRYb8PffAMlYM79DoL2G7P1mmqeY1rOXAubQnvaftO2/uwfAczNXNNog2uaNnfQvlDGXuwPezykpuP8dkwzTaFr7/l0gP1T3bmlcsW3hij//mm5vE+u+ziZ0n8D/wDpOZPpJ7JrEgAAAABJRU5ErkJggg==",
+  "DblInstallFoobar2000musicplayer": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUgIiFcWFwWDw/V1dW+vr6q1NTBv7+hn53ExMR/qqphYWGbm5hIJCQzZmYAAAD9/f0BAQHo5+f////a2dkCAQF/f388PDzJyMglJSUVFRXJyclnZ2eop6empqZ5eXlpaWmJh4Y3NzeqqqpGRkZWVlbX1tZYWFi9vb22tbWXlpVnZGN7eXi3t7eLiIeGhoYvKyo5NzWtq6sYFxeTk5N7eXhLSEiUkpKBf380MjFSUFCZmZmgnp5ISEZ1c3OZmcxVf3/twtgHAAAAQHRSTlMRG0EG1wbWfrIGVrAHBQD+//kB8ioEBNP//v7+lf7+BXf+A/4G2/8EupFrcv+J/0xQtCv/iUx0bjJMBao1RAUGO+vW2gAAAlNJREFUeNqVlmd72jAQgE3TPe508gA82CMQVqAQ0iTN//9XlSUZZNmicF94JN+rk27iwY3i2Rv8NoDfbKHXgNDAG73RZeAVvxpWOKTYs6x65Qs1UWgUJiL4TjgO3Bam8ESItBeaSv/oI+IMBi6Ab4UBxGYw0PxjvqSjPqACcHhAKS9w94nzKfxWyxTuHBaCptKguVyuSS39jXmpMxBGc9Tiz9I0PTSL5czwtAFM4aRhib+tu9KfcE4OAJdetwr8hXuXvohFFejC3ncCNPdCGwhhiW65h2+VKwWfLwD++hQ8r/jZ4CV5gG4Z+JmHNcvqnkFZRvgDGmWgK/Kmw1g7qSCdNmND/BhYb+iKtOgzIa1F+fJys030wQLeAx+HTH40Cb8l91qE6zIQ/RJAwhQRn6+v9FkfcVO4ybCQMf35lCITvdNB2pz9qTIpGJ/OYyutX5zAYqy8IcwzaaW/t7WrigMmeRVawEiWV79kYmHwL3bgIllfcVupDCWgncAyGenQyqVIVnys3SgB7eZcv7mtZGvE97lzSDomkcBOGsudTGcDZgHNpFq8SnaFl5JOrLN7WlPTPHDWtMfrmkAEz0ZRm/X9VN81RPM5F10nd76Wx1I7LrXKUx/Ysb5+ee4hGDmAERzHOmQTYUO9nZ5L+uV2P1LP8GX+JWyhHjC4MFA4iG7mt1qkAiecurSnmDWBBtAj0nVKIgqzytTzKkP0YDg0vWrs9sjQD/8LGERaN4arQD6JJPHlun8CkngTBXuAqwFBvKZvjn8FtYCMFb/BQq7N4SbALf8ApGiWCss+WwwAAAAASUVORK5CYII=",
+  "DblInstallFoxitpdfreader": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX+XgD+YgL/+/kAAAD9XgD/fwD/2sT/49H/dyz/uJH/i03/0rjHSwD2WwCqVQD/yar/pXL/lFr/SwD/gjz/AAD/nGn//wCVOABRKAB/AAAoAAD/7uT/PwD/YAD/wZ7/bTD/r4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDM02rAAAAQHRSTlP+/v8AwwT///////9vugP//////wH/ASsMAgz/BMT///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAob5eMwAAAYxJREFUeNqtlg1zwiAMhhOo5aPf7apON93//5VLKVoLiHQud95J730ICSEAfLJ6l2C1kQL99jzR9jPwyU9llb20qjyRlIAPfsgwybIDicnDMUNIMsyO5KHmJUISQbKS17DjVaIDQir+RUCWDnzz3TYgexe45c+L9pWH1YcH3gXQ92AHGAIozUU+WzcpbiSOhbSE4wHhh812lreFyK4RjD0FUFiincUqN6NLeEkT0RlBrknd5hZmAp8CCIWZvpcNu5uQ96z5+wADO+se1SJnCmP7gKCGfhCLPL/G9sFY3z1Mz/JRLCGEAATNHCsWH6ElSVfPZDyGxtW3EIkhsKAmWnwAuRvA6rz7gOvgsu4PPqBWctG5R+Np8Rl5C2778YDhIVgNvRbtCw+tnVtp7KGbEhCNwYbQaBpLNa9OxQEq7mIw/8bAPgeydKYZ7Vlu7pUU2WlsRttVqKZsPxADRMsblxQHulqo+IK9LFJ8qxbmtc33m/H/A/OFsvHK2nwpbr52/3Cxb306bH+cbHv+/AJw4BQZQ8usfQAAAABJRU5ErkJggg==",
+  "DblInstallGeforcenow": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEV0tgBsqgAAAAD7/PkxUghGcgZ8wwa//z+gzzaNxC8wSQiDvCbq6uhvnSCu1HDi6dRamwHU6LJ2pCzJ17CuxopmnRF9uCLo89NcpACgzVjd58qZt2q724SOs1OCqkTV3semxnK6zKCi0ja/vz9GYw6dxVufzzWazDCArDkvRwfD4I+kvXoeLQDc8L6ewmDB35CDwB+BvR4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAPnYsAAAAQHRSTlP+/gD/H4T/BMP/Hv//////////////////////////////wwQS/8O+/yD//xH//////wAAAAAAAAAAAAAAAAAAn4HmRgAAAYdJREFUeNrtltlWg0AMhhNSlyntbAwF2trd7m7v/3JmsFYrpY4e7YXH/wrm5PuTkHAAoiiaXgVqysEQfVEMzBaT+XWA5pPFrAQacBkoaOyAYP0D5wREVScBQVXFPwkI6VyiQoHCEClEra1TAYDMSDl7Q5RJyNF9BghD6kbnKJQ3Z2TZPQlIIpfmYp0pndpei8wjYnIC4OJdDn2i8UgCoE1ICdgTFQDZP0GmulbHlMWAt74qGNVn4E4BFDn0czA7g6K+JGQvmd+zOfrBmTKeKRrWZUB+JE9cs8G4DHHaN9Qa6J6qeUpL9gUckuHqKRlo4bNYBNTJcQB5YGtMHSlr2xoeGNsgH/txUufY4DxhQKc9Wcg7Dh97eyjK6R0ATXwlLHfY7/geWsnGaoRY7jbqBcDmIQCY+g671qapznltzX41agCPDJyLY1H0zcF61wJ8qO2RF6iDdRn4Om5VpABrM/Bxu6IUP5SEb4L3N4c6DpzQOYFg/R1ghaGfB1yVwPYiWNvv/Wv8MvAMj+4iX8gk9sEAAAAASUVORK5CYII=",
+  "DblInstallGimpimageeditor": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVWVk8nIx6ko6BkYDBaX10aHh8SEg3X1tTaehVfUjywsLBORzipqamRZDFVTTxbYGKiYR/siSIBAQFSWlk7RUyqqlXIyMjS0tLR0dFFPjBsDAw6QUOyaiD/qgDVpHH/fwAzP0yxs7jRcAzGjlL//wB1g4j//38A//8AAABbVENiWUhgbXJUVFTm5uZmc3dTSjhrY1L29vd/f38DAwPZ2dn///9ea284ODVPSDpORzkRFBVZU0WVlI1ZUD6KhXk0Nzayba1XAAAAQHRSTlPjGv8YqPFg9fbeA25Y+60SGf+fYiQDPKZiRgP8cgPqBBSRp7wB/wIBAP3+/QT9/f7+/QL6/gH6CVKT/ZD+//3+H75d7AAAAmhJREFUeNrllmmTsjAMx1vk8FzX+9h97iuptCAoonh8/2+1KYqo22dmeb0ZxkHMr0n+LYkMKhr7JMAcOK8E1CDbwu+PA9HfDXsyR4j+E6AVmgFu9PchRWwYAB+2Ldic79fNNV16dQqaCgLmRgBn0K1p//OT5oa+8Ay1cSMgMAUK0gQYT6dj/XDTwjAHNuYIKDK91HiyJJu03QwFoiFCt9n18whBcEDbbUupASmPh8LfkJK/gScM9woxXMlVfsmVCLQzfTRuUvoHMLAHQ9oE+3D0LAyO2tljL9ZKHoNLgPt9sP9Y+4XNwaYaThjsJfnjbufsl/sLILYlEMFAvZyUUowzgaf4pCNIy4njnVoWEUSrkFoDtnKc0yJRjH5xdicUugBGESxZ1CxS0uQGQMdJiMADIkMRWEtPWgu0llZRAtZKwIeM0mGKiAQ1gmFg5brKogIUJNK8LHqoEqUW2oQI6QpDktey9uF1fZHBqFRpTTkluf8CBQu1iUOgDa+Wws0+RJGfXIhzSvmaeD0UZOyqUZ5SBF2mqAKV4KOxQlT/buOIsBdUxjv/oKGPqmDvugbxwyHfisf1O/V6R6Co3QS4HL7zy5yyR0QTHReezX3JB07IHcMa9V79FfQrZWoCJB2f6RN4PRECn372er+e71V66DO8ldH50IaNbAbwWu99bZcEe99VdLOopekg1f1g9AWe655XEobOVxuVt4R/g+8/pGzDZbPNrTLyfbouYpJGbW85qdLu18CnntPnH58PJKsbx06FgcLXbrzbuVUmEI/juF9pZPXPOVWYcURUHIpu7Facotz9PP8E7uwNG4ddlxPAdvUAAAAASUVORK5CYII=",
+  "DblInstallGit": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADwOy3NMyf/AAD/VVX+QDHOMybDLibjOCr/Ozu/PwD/KirkOCv/VSrRNCfWNSj/f3+8LST/fwDkOSy9MCSjJxv//wCRIxzSNze/Pz//ZjPbNin/VQBeGBM3AADkOSnDLiTaJCSqVQCxKyK1LB+PHx/fPx9mGQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsRUsHAAAAQHRSTlMA/VMBA/5ySLAEBAabBpGwAlAC1lo2ASwGBAXJAxkKQ2IHAztQEAgUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAL5iSoAAAAbpJREFUeNq1VtmSgyAQHBhANIlHjJps9j7//w8XtFSUcx92HpLC6naa6RkQwBmY3xD+ELj8pMUDdFIOkKfiC6BERZOao57whGTAUvBsxhNC4RDH9yteM6KqEOFCTAaL6VFbbgxGFlaFQAVcdzkwsl+h/i6Ep6g6TfsV8AZNVcVVFXN9xOjxj4yoMuovJkS75mBePWNU+sEZBA84WBh4Xo4EFNxfK2b6S8iUYesH8+nRUd5q/ZJXn4PFDk/4EeovNRbC7SDb4wmRAKJUqqjLwdzGkyOohwK+QbR3g3G1+tkgXCYHn+FJ8mUfqPutI8SdwXZwUOscpJ9wn0Z2MUQqeJBQ6QQ1UpOAMPgJysHHuodyftxNm8j8hLFJPtcy9Xp99ZVVOygpLVd8PhuXucs6Urhj9NBqDe307h1UddASh12O9gOVXzv8adveG8ZYjWcSOqA2qiqN72EzQMV+5A4rg5dnPUDvlHv0WKpa5RdDqCJH06qKC71uAnqsWlX0pQzqsVTxxbDgAY52l3j1uB0M6XE6SOPXHG6vrCJ+yR3MS/GUdo1myXpmVU2ynvloG6Ts1FH5bx8nCnzLPfhfHKcPNkXisCcAAAAASUVORK5CYII=",
+  "DblInstallGitextensions": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUlcCWbIRlfYF4nLSVXV1dJqEljYmJFoEWtLyNUplVuIh14eQz2CAhY9FjONiq1WSGqqqr/fwD/cXHWOSsA/wBbkVvKMiaqVVWJWlZpV1U7eDWEWVNGiDv//1VTwlOtLSE9jD0+lT4/lT8+kkEAAABoaGhPuVDZOSt/f3////9ZWVlTw1RnZmZXWFhISEg9PT1PuU/SOSpVVVXuQDBlZGR//39HR0dYWVc7iTtwcXH/MzOJKyRJrErmPC0/vz9NTEsfcekqAAAAQHRSTlMZFaYdHprVZGQHFgYCBK4FAwICygHubwP+b0SMWgPJgR1yjF4A+/n5AgGM/tFuUgfJhQT/jQIRTmn+BRuu/ARnAd+QHwAAAxdJREFUeNqtlml7ojAQx8MlirX2vvbeHSAoCKUetRX9/t9qZyYxxGu3+zz7fxETmR9zZAgIaLVG9WBHsix3/wAB/yjRTsQqWK1CmLUXM5i4I/8EUINIxsl4BWsbKJbxBORJIDkE4v8BzFiDgQIGA7VWwIiA+kSVtAewPTCwm3QPgq+VUkLS80psgc18K94SIWCFxSGxvZriwgBGyyllg0CQHNNJYE0e/gh0tPICLtjD06vST7K71YvXNgfwKHYcyr0qecertNFTEUJPAUKSfKnKKnu8lBZAkYNXJUzs7XQS2D5bAHoVZhqSo+3FHjXfeL813LizgT5k4hV3qQo89nD2Rhq+9cMgCD7jhEXAGXTTtHvp0O3CZBzshHRMl9Bt0nNAYADBOAkzAvrgPB8TWsE9OGmaOnC/5gQFl8iBby/Ny4EaAuDKO2/Sa6cPUFE9qIURwDiPyFExOWnTdEFQ+4gM/grAFXSv0b7igBQwpMQOpUKiQkVYINSTrg+O0bsTRc47jjhoOe+RAm6+cDdX4qPn0g3VE/MFLFvfAPjQRq7rwaKTG83ZfnYTcEtE1y/nFgBz6nsElu3jwsAaQnwcsYWwMFgsRwEy83K0zBGId4EZfMf4f8GMeySNyIdQLRYrD1vrwvdrBtBBhX7Orvq4g3dYMwRqbac95DkNPhc9I+AHtdwb3DXNM/5wDuxghBMCJh4t8zqT7Pv2dsGlh8eHh08wZKAk+ymgBQMA5GMB0hxkOPOh6Cxd9eyBR3eEi1pylRB4xB/XOvkUQDdVwCSm61InM1F/5OUpQMKGAEkGpe/7XgZerst6ApiokMxrjWOMLQ/ZXkjqekYWdLzM6dqOBz7GLGCuq0R7JUupqtSxki7yTmED6sQttiFxXy1HFIgGRvHSBiT4vNNugaeOt5jmvPKphRUg0baQlocSRrpL89w0E1hJb2hth4QdYPW1yqg9W92FqwcD4IWp/eIw+WSqYDu3EeaVb/7Hd780h/Hy4A203S3wNyNUMcHgL+xPByN3QZUTZn+tT5gPfZzgUcDa//ypS6265Bv9BpSYRZ5SD2iWAAAAAElFTkSuQmCC",
+  "DblInstallGithubcli": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAXFRYNCwwVExQTEhMUEhMSERERDhASEBAPDQ8aGhoTEhMzMzNVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdWSGfAAAAQHRSTlMA/C/RjbRyaFVPDjgFAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAra4zNwAAAU5JREFUeNq9VVuSxCAIVF6is3v/626mTCb4wuzP8JOK0tI0iCF83X7qp5Tm17WXEmOMyKSvvTfQ4XsbEvjuHAdjB0JxarQ6HuPCcBokRcfSP/0nCI0b045/5cozV665tXnUtRxC7jD8XqunWX8xS4mZUlbNiZiTOU56QpFX9TmjXqR+r4LtAHS42gAtyzHDO8RH0kXXQC8tb3rm02Mn57JjdHMqTURZA6ThfHVRXgNy01Hkp2xJkM0ZvauINmt8HgEbVR8AuAE8UIkblWg/HdKzVgqlS9O56d197wq/bT7sUor48ueV2BMQF0rJfcHBigAhV4gaYqAyHZlQxyH0I6gbVtDqfCDOeVIGOcc6YS2jYLthxzmOyr1DisBi/sNYG/YUSrO94bG5ASu9SZR0AhDv4tIIyG4XSw9w+l55lJXVf9XJxs+R9m97Wf58yf4A0PwHOsLQUfcAAAAASUVORK5CYII=",
+  "DblInstallGithubdesktop": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWjZspiJ5G0lMxXJmVpYW6NX6qYa7lSInlKDXtXVqf/AP+OPcB4QqHGo91KG3H///8vIFpxSJB/f/9hM4WqVapxRpPdy+oVHxlqOo3/f/8AAP+lfcCehq6QU7b/qv9hklWqVf+mdsZ/AP+kgbmBPK+DP6yBPqpV/wA/P79sTn9/fyp9PKEA/wAAAABWGYf9+/5oJpiHOrhzK6R6M6qTRMPx6PfZx+bm2O/LtdtOE37Eq9jRuOK4mM9hHZOJRLaPVrc2vW4VAAAAQHRSTlP79v8TEW/4kvwGAf71/2ABEF8ClQOi/wliAgFwL7EDCAOjAknXiGoDBEQGPwEA/v/+/f79/f/////6/////vv6T17E/wAAAzpJREFUeNqNlot2ozYQhiWBMcHYiZM68aZ76W67vUsIMBJGXN7/rTojcbW9Pv2PHaOZ/5sZEQ5A+EyR7z/85PQwyvfe5x4yHPgf+B09e5fAZ87/8B9W19rvjx66f1kCj/zjisx1Wij43QPLBMDxz+DZpIN6X7rZbNyKnFb8PZoBX8kpbaeK6NtspnUL0HfXA4FnqJ9OZijZjwXUbK4V9x3wmf86+cHNjC4SUKENMhNxxJ0T/vj45evJjd5C6601D9L1CaNuY5/eogiAD/wjSW0M/hCdXEiTNB2If2B6wiO+IsPZ2SY3tB3P3RGq46Y/9ROlJknuEZsXt+kvwX0/ELkzUAf4bqKsdqdmseni1S5ZZi2/Pc2AjCQu1dVFol+VUjopWJcxy3WO8HoAO+bKAl2WZR1Jc1Da4cLVMVk+AzpI9okES4ENgRx+xjjJUkCeRiDPzJDIFxqALcbHDlmetUVSFPC9BWBCt9kSIBguoNAFgK1thlwAWxsugibPr1pYgElYzABXR7cStjoXDmuBSsKiB1pIqERrXahcZpfKdYEpcwkUPwDkCMgZIKXBqNbxNdDaTFHNATkCQQPwXFlDMPOKgOwBL5ay2RYKL59KXklpm2HNBORSCmIBpYlY2kXdJwKxBDpbxxLNZG8a5vxKxTOAYs5AsCyB2May7yJkV6K/hIvdzpr7EyCIVhUVgQKmIhK7ULjf6NJJ4URLQBpjqpwGYNHMtmjqwV6aErs2sQOebD0RvFaqFiIwZSCEm8iUVVlV8HUNBuCNSnBQUStmWipwReHTSIyAv2IGCkG0oQPQCPRILEdBwokKphiqrKQNNPHf7mb80vQOJAIaxz0hoDQIq9ilPPzL7Z1v1wNC1iUzBnfiCpAS/GUtwz6953hv/cZ3wxCw5Yqxmo0ArKpAhMN6b++tcJomIKQwctA7wsAwFofnIQl7frenle/ERJxpRwcL7eJzOKagwZ9u0x5fi/OEhOHseDqUh+EJBHpbi/s6n+XBXzyn1338tgSlh7eLN4HdOrwujP9GvAzp4S/c6xz4BoEdaD3XC+p43O99fNRedPCie+8ajw9XLyeAeF50g4qi52f/xtvM/9V/n/948bUP/KgAAAAASUVORK5CYII=",
+  "DblInstallGlazewm": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAR1XjqTizejYIVVX5T0AAV2v//1uq//9yIBL/AACRzrrkSjt3byD/X1+Iw7Beh3r//wD+0kYA//98s6Gqqqqi5s/DPjL/fwAAF2AAP073Tj7/qlWwOywAMTl/v7/NoTUAa4FaeHC/vz+mgy5mzMxqmYn//5kAAACT0bz+vUAAXnL7UUH9xEL9uz6Y2MKBuacAYnZqlYa/Pz/hsTvIlDLhRzl/v3/mTD2qqlV/f3////8AU2WNJhwAf3+ObiXYRjd6ENKLAAAAQHRSTlNpnwwK+6sCAw0B+akLAp86Af0BjAP/VgIOSvoDTxIEbf8iBEIFYgUA/v/+/v37/pf+WwSud50E1gMCATcbAiiSvsz3hwAAAVVJREFUeNrtlmlXgkAUhgdIQwXEpcxc2ntBFs0lkyL//79qMPM4MwxL9dHnHL7APOcemLkvlyBBN+cMPXqveq8yDIzdUkKvGgpi7wVguF0d07hEhBuF42FfoQa94XFsUYXScn2WhRHZVIj0tXedJvgBR0uhhUkPQ2H9Tlj4gcsSuCpsYmLreQUFfwmVzNEoI7xRYXUSCglnLHlCyX2gO70WSE6rTKDd88GjJy0iF1IwywpZFTZovghokAtjWBchTyfjpV8xDesOQz2c5ggOR24FQZj+UuBxM4RnGjO+wBIDmbCBoX5yqCpNS5nQlcXlvwljaNq7gCYXHlGZTXhmBJr8s5YUzk/CHwWrnNBFp4wQJ6nB97RUmIyS/3REYyMtBEThtoJ2IkSa5YTOUcgcztKMYUJG8c/ocMfm2FOTCn3C0r86DCdRwdmkjcNwgg3L7lHM8l0AX6ylakfQsdcFAAAAAElFTkSuQmCC",
+  "DblInstallGodotEngine": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAAP9/f/9OicQ6icRQhrtMjL8/jL9Fi8FJjMJGjL9Eib9Di8BHicBFi8FFisFHi75Hi8FFir1Hi71Hi8BGib5Ii7xIjL5Fi75Gi71Iib1IjMBHi79FjL5Gi75Hi71Fi71HjL5Hi79Gir5IjL49hbs/h7tBh71Hi79Gi71Gir1IjMBHi75HjL9GjMBHjMBIjsFHir1Hir5GjL5Hi79FirxHi75HjL9HjL9bYGezz+RFi75Jj8NKksejxt/a5e0gYSH/AAAAPHRSTlMAAQINDRMUFCEmKDQ1PT5GS0tVVlZXWFtfYWJmaHJzeXl6fH9/gICAgIWFiouMjo6Ok5OXmZmanKXS6PzmBNElAAACEElEQVR42u2W6VLbMBCAgw0OcdoQCjRQaMtd2kBLT2Ttkfd/q65WUhw5tpPfne54JrK032oPaZ3B4L+I7J/OSz8q56f7m7TzQwNIvzM3zn4SgpnmvcAxECHC2I3HgChvx73ADBAA6M+wKIa/SIYIs15gqoB4AvL44bQXKFVLwhBv/AjKXuCtB2rpcim7OZfM5POmviOeJE/Z+W2WAFeE5lVpaE3fuWfKsUG6WtU/QvFZstOi7wi3gnhU64+AwkK7qCGC0TIA06maYCaGsfNtO+DrTtxib5styBR1EBPATfoIr1fT9MNvQczNwjGHpe9JHa41EbwQSbwjN8OawusEeHCA6HNlPYHo9W3FSiA9rAFirRKx7C07jq2bceN2gCtdD5uJWbUge3QBaq+yEAEIEx2AaOkGXANhxrbH4BxnVsUIyK/MuHBaAUm6tRTTGQbWammawKfNR+M+AZ6Jeg+H9JvnBLBSUNm89QySOOqWE+DWTy6C3wuVEM/CG0uu6OAuLMWIrT60OnuXAB90TSokdxfYa0rlwd11VwZ5e58AB7g8rUvTfqN4WvEgAYbaBuQ6aCjso2XvvKaCzF7ayd5gTGtskr5hLidPmr3vErsrIUsf17vlO6gNNosGZ239dfQkXxNN04qyaBM8jro+b2dGDdYisJn1fuh2JxdfXkyQl88Xk91tPqRZnhdFnmf/6j+FvwLHCCZ76qM0AAAAAElFTkSuQmCC",
+  "DblInstallGog": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALOy8QAAAAQHRSTlN1A0yDLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2Su+FQAAAQJJREFUeNrNlgsOhCAMRMt07n/m5SuILWJ2s7GJyYi8WOhUlPAw5D8AZCvQANE9QKUA2JwfCRRAtuPlAGtg0GnKoE/AUBlXfw3kxMokztoCGOunbZKpZ0B8QPiLNwQB2qSkJbQ1RE1nl/KIsUsGwPwA+0AsKcD0ILodvehpnLQAjXEsrtwdSpWLSp+9uGWNuY3XwGT287jVD+p+Ab5soJYsFEMSDLdroNrd4AKoig1gv7u6NRcrqVpC1BTh9sOgKkDNbvE6bmqlDnAN6BYQqkOrCrcpGdu6AnAACKN0d8nzQr0E149x6ZRDdctp9+RrzwfuH4osxy7bitdR2kNe+q/xJD7p2AfkdFW01wAAAABJRU5ErkJggg==",
+  "DblInstallGolang": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAqtUAtuQAsd0A//8Apc8ApM0Af38AqqoApMwAnMQAiaoARlUAlLgAdpMAAP8AkbYAa4YAv78AnMQAJzAAZnwAOEwAgaEAeZgAXXgAf/8AdpEAosoAptAAf7kAVaoAqv8AVVUAa4sAnMAAsNsAkq8AV28Aiq4AgJ4AncQAiq8AOjoAlboAc48AlLgAv/8AxPQAqsYAfqAAf9QAn8cAhZ8Am8AAT28AACoAtuIAM2YAzP8Amb4A/38AHi0AAAALllxFAAAAQHRSTlMA+f37Ac2tAgOTbTAYT20BNTUEmBMrFGpVFQIybTYEAwMFFTHVDCeJb6ZPDYsbaQT/EnEGxihFEAbZCgW6AhEA3uzs4QAAAddJREFUeNrtVNd24jAQHWlULIyDjUswvYSSnu19//+zdkYysASS1+SBe45B1xpJd2auDHDGGe8KNpr2D7hVr4V3w2y3oZNfzNX4pXBF0/ejUUwjz6f03NbFlh7HAyRGoxQmYUrKSme0/uySwyUdAnT4XaaFFASJxkIEbYOSOBKtwB5nC5kPl/4nX0J2tae63ZxhrW0zqvY3iBF5yhgOeUqWP+if5BneRpq9qIuADDQHtmr4mwj8Pby/9pQKkPodSr+iTtM4jZM0Tb5MerS/SHYKSz5u6EtRaBS4pqQUrD5eXG42l4QB0FuZg7q9GbYYOuiYAXyCO8njfT+ravYT4Iq2ySzErFgi54O9/ozz7NDhUsNjaFVXxXmeu3lFgrCEsX5CX1qmK642tf2O9rretb9BQRowU3PnjNMYFvSATBEpVkvjP7sGR1E0Vl6SCW+2C0xwS85H1ke2MKzaDaD4yumbNefiuKqORw/P/dSBgW+pIDPxylEhxH9908upOnJGq/ERPzegGhqc8eGEYRUMZZhGHfPFaDVUovt+0uAKBo5KJcwDlYaPXDl2r3YlnPBqc1/qxWIOjfsnVOsF3yZefhqRD1SP27SCDjV59RMQ2UPaV+cP4xlvj3/2FRewqGpwyAAAAABJRU5ErkJggg==",
+  "DblInstallGoogleDrive": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUVdOImfNkjfPH//QD+xAAAdyYAeysA/3AAe3gAAP/VngDosgHiqgAAjjr/fwcYh/sNkTMApkR7eAwAoUQA//90GQL0PiitngAApjLpoAAA/wAAT6OibQD/XV23iwAATaz0Cgqaog8Zof8Afi6zNx4RHRMAYccAqlUACl2NYpFXkRwAmD7gQTPZPjECmEHBMSDQTlSxWGcAP79IeNi4Mi1rbLDkSiz///8AAAAmhfz9uQAAq0cBhC3rRDQAZtgAtEn36zhzAAAAQHRSTlPeBXUC/g1sAgMBYdmgWQL38s4JqQEH/RIVGAEbEQJJVQL4BP4hCaYDCv7rksyfflj/9wT/V+q5AQD+/f39/f39BnAcHgAAAjZJREFUeNqtlml3ojAYhcNEBEUUEAqodVxbx+6dduYlmcr//1eTyJKlQNtzej/qfc7NfbMcEHxR6BsAU9InAM0z/kRCX9KHCdfgev8kHYcQdwH2zMypDDgkxrgLgGlOvW1l365Jb6TVQKrfzSkVER4hpDdUCRkwLdPngCcCmJwUBy2ABffcX0ccuZ9H4GbgOkxoqapxoRTHjcAMbnIJ2B5LP+uNm4AD9Ct/QZBKvSUEDYAFvgBY73UNEEfaCyT8rvCzCE/4ld4VYIeJLwPeWgbYaMcaIDXmyu+HPZkQvWvApLKf2ilRtNAAix8iCXABWiJQeWuUxrm/t3DkyAQZwkIAptY474MZwFKJYKMNakAbaT5l55YtYdRrGG0BKI0pNWcMGOO4qTc6B9xoARb/S48oeiN+jxPFT03L5kCAF2pEyu83ahppUkww1ke7wisG6I19sMWj5LzrzRL2ykipG9qDUkG4JMpo92xJtj5SS77yWO29hAVKYKqOVH23AkfOGEGKnuHqJAlpmjy9SfoDY7akn+iEBJBp+i3sF28vELHSJjq1+7PJr4uauI34Phg8olLWoMcaeGGDZgmb+RVqDWARr1XE3eryvNNzmHcFZJOnkthBAcAGygjUDJS977i/ON6DQ4e/7h2t6vtQ9s7ahLj/4RxQAKExR6g1oIi43V2KGwfPwIisQ4+s8U5+Zvh+d/gnrw8QqQ9ZCPsfHTrAX/0xtru/GKL3z/3AMDZGo9jPg2/9OOnWf04Mu7kJE6J7AAAAAElFTkSuQmCC",
+  "DblInstallGpuz": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVom1+TnpHh3t9mjDtjaWCtzzoKdQhub26txaQNIRPBwL6011nAvrt7wnh2dnPE5kElLCSiNDddcCKSoGsoTS+ea17KTlSanJfCwsFhe16avj3CvsI5WTZ4rVyan5giOyLG5Tz//3+lp6G/v8HCwr8A/wAAAAB0tnFYllVpq2iJw3OLuFT///9rplfIxsinylFRilD49/NXVVa5ubiy1FBOfEuYw1GIu3EWKBaop6ily2MAAgaGxYFonGS7u7pclVneBj2RAAAAQHRSTlP0/P7X9f0HC/8wcv9q/kj9Xv4n/qn//xd0qPz/+Llojv8CgHz/AQD+/v7+/gH+/v7+/vT//vn+/2H//yz+0HTQPWDfCwAAAixJREFUeNq9lut2ojAQgCcWha6lavHS696XWwjhZljKtvv+b7WTRFxU9MgP+x0Ois6XZGYCCm5P4EOEyEQuOYNp3iLnTgGR+zlN08GAnCus3O8DQuI4q89e0up2OiWDHoLkPe0hRFFk/ug3Q+Te9xbSzIA3ULy1APjb4uF6K3xKs8Qqwx28A9i0Laz/4EeB0/o+2AEY83/vCbazXC7C1/9wjgcXVmxZeR50CIvlbEb1gkqEKoDGSJ4DtIT3jTBDYYxDF+0Mgp8YXlUdguc4ACom5PJUcI0MJ6RLCMe2HjQUeHqlOl0WyGonPjsUSr5ZRCgCLxA00JViqj++3yEUKp4QyyKElKUOZ9o5LgQDBZamSjyGgr8hOSWoSlaJXL5PFJ3CuBFUfE6AUyFUH+IYTs2gx6+wlAzBTuPVCSFu4o1Epuo/yStyIIRySSVu2bKJR4HpHBzViA5B91bFY5qAgqoOo8lelW60oHaEF+Q63jAyLfgl9Y8IOof8Sa5nYRjGWs9Aj86gO612Ao6fPSf+CcHeCgwYUGjai3TmkFg27tbtPVBy7JgCX7nKob29UTBewLOL5mYGSpkGrpBkLXluPwSM2h2FQohQbO5LLQCb13V9randXeGu4AUe8rbH9SBU0Ecx73yQaWFSIEPZOnkaIo/D4XzUcDc6ECbjyfirtKQqBT4s5q7ZMcONEl5k/a/2+NIp3Kc9H8arh6n7y/2G7y71wx6dMfZH/nW4rPAP5+pPb5crJSoAAAAASUVORK5CYII=",
+  "DblInstallGreenshot": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAA8PDw9PT06OT45NT84MT81KEI0J0E7OT04Mj87Oj2M+gNNYjNiliRWeitFTjhwuRl92Q8xHUQxHUUyIEQzIUMyIkU0I0Q2I0I3I0A2JUA1JkE1JkI0J0I1J0I1J0Q2J0Q1KEI1KUI1KkI2KkE2KkI4KUM1K0I2K0E2K0I2LEE3LEE2LUE3LUE4LUA4LUM3LkE3L0E5LkE4L0A3MEE4MEA5L0M4MEE4MUA6MEA4MUE5MUA5MkA9PD0/Pz6O/wDsPyNYAAAAEnRSTlMA3u7u7u7u7u7u7vr9/f3+/v5L2n8EAAACOUlEQVR42tWWa3fTMAyG17IBw5Jsc78WCgU6RoGSlQUqO///XyHLa4e9Zks/wDn4WxM/R7dXb3pw8A/OaDz4jBQYx8FnfAGEgec/AN6/a/YBOBIC7wFE13WGOMxPbgRyPtTJ8RyIIl8PHEs6HCcZSHG8DaHhfgC8cTaw9QIgJgwfRrDcCxi54r7wC+s8fncKRN8ZFIJ7AR/AOfp59k0TA8XgbZDAsScCmNSjVWD0HkPKriMJ6ew6XgHQdB40dycptDHyLEUw4LULcw6Lqmgg+2ALSMe0AYZsetRZ6xxymZLjVntktoPmaO3UanEaB0/LGtzLdQQRxh9SaiWO5Gooj6cq2j113tN9rmTLADDdCKAAMDezrQfFS7mYcqWmrCFqG3G3hJKI16X4+EQHRb92AnzOq1qt8yQ5N3jj8Im1Fm7YnQJIY8JPw3daR9PtEUEn2lE7GDhUqdnhEe5EZzzx8BoIycbz4s0ybHu/e+NwUc6KnINrd7qsQPfUQNPKkPt2uiw5O8FrQIo9QCkLzkCKIy/aM64n7bAM0CRH8FnC9AouLWrTpQ+TqrgVINrneZ6UHbdICZmnpdOvlp9bRl3phJlYbpxhi3hl32bPpLkR1DoqwGfLaHgyuyw8inHGjwt1XF91ibIpPbZEWzfVTolPPVL7K2uArxlIMpc28mlyYXUxAwGdfC42dnIBHLFWlh2Y3lgCuaCaz25JP6oP+2h8mKz7tjdyUL4Wno7vHbn0g9Ijf/dW+dfhL5/fgWhzkTSEj8AAAAAASUVORK5CYII=",
+  "DblInstallGsudo": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVVHCCULzhLCAyhMz3/T2CZMDj/f/9VVVX/VaqqAAC6O0YAAADsSVj+UWHGPEnaQ1F/AAD///+5OUT/AACnMz3/AP/WQk+NLDU1ERJ/AH/+UF/vSVjVQk//P3+OLDQpCQy4OUTFPEm/Pz+lND16Ji2tNEH/f3+KKzHJPkq3OET/VVX0TFpxJSusNEFvIimbMDr/Pz/UVVXEPElVGiJjHCSqVVX/UWAsDQ07FBhPGB2XMDd/f3/KP0zqSFfrSVd/Pz8fZaMgAAAAQHRSTlNQpxHQ/F8CAwMD/AD7/qruAgGIAWkB0k4bAv7IugRrFM+XBFNQcQIvyrUFhm1OOo4EBlIyLwPDJSQ4eALsvX0ErdSxtgAAAkZJREFUeNqVlot2ojAQhrV77U4SCDcVBATrrfW2a6/bdvv+b7WZBCQUCToHz8lAPn+SzJ/Qg0/h5nEc28f0Id7Hc/15D4zhNu40gO04iqIpjIo0e3x/nIFvAG4sQqinABeelpRQpxMgCrCh9wVxE+DCTaABgra6FBLrMuAwIRowIB2Ar/7zfIBDQi4C5jArgB8iu1IAaQE45+LnUewyhZ9C7ZYrIIHv7YNWgFdkA5wBq98sjVdYJA7LGGO4CoQETEamsjfRYn8g14AcphNCMWQPS7WLTKy1qI87uNWAB9isLGKK8B/81oAPVAi1xw1AKOiADYu/jnxtqcNWagxLmVlLbNfHICJNh8OrFBwc8haGItLntayT3YtInoZt0xoSGpROe1mhwKHmuzpg40pXwEEANErBbrdob6IDW9YJ9K0mMGwFRK8+zuC4BO4FEAZGgDUAcgmQBJcoiAuXwQTYkJaALa8lVh9rmSXXB58rBQZcWMzn6VgCmPlt04oGCFmZFcCJvVUUXzLLHIcpOzhFqNrLZHsD1ycMdDSMjLBKmwaadhiI1g2Uw+aEgpZ8VnhVBspYZZgyC4p2w0Aq0JyT470grHacExsZzOf3OJAdtjnua2JaQ0/ub7xlpRN8icSVlWS7ch08mBvOOLnTDVQpuFAAvBVwawDAWh1G/DyFEax/YZ2crTBSRwU1KjzvKsCHb93A+k1X8BD4OjMBQsCiFYBHBTUAPnjRu/hwWBTANIpEtjHO0hlRA0bxfh/H5U5qx3Gufwmp+A+/KYHGf962yQAAAABJRU5ErkJggg==",
+  "DblInstallHandbrake": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADfpiywjSXk5+j29/dLmlJet6Ki0szmqF7a3eB8e3qaeh+ho6EtZDLezq2Lx7pGllVuaRPzwzQvajfFy9Csqab18hvNoSpGlk+opVj//3mibCgRdm+7x87bqC7/qlV5wrOwjCXxrBr/AAC2kCWcch49mFTYtYb/fwDMtq8sjlkA/wCVchlLqFA+hkcyqZCJvZhuqJ52hTbReyCh5eU5e0LhwWIA/38AAH9///8UbUM5qZi/v/9Hr5hVqqq8v8I4MRaBAAAAQHRSTlMA/f37BfT7/P2nA/xcH/v+qBT7X2QfA1Nn/gISEWShA/9cDQGYUf/9AhMsAZINW///j/CcBJz/AgYCYrsEegNc0TsHewAAAoxJREFUeNrlVtd2ozAQHaGGwZhm3GucjXvaJtm++f+/2pEQNgLs4/edQxFm7tw7o0EywH9gDNIAJje7BwFAukPUjd77xwh27wELbgSkMIhgwJEkBa/2tqbzGESDRw4RYqJj9eUPEAJGe/vHvwMe8XceBXwAVVHf4M+v8jMKwOIANwaDFPZVEkK+QM+MUd4kElFaAJClUqg7+EoIGZ9qPwFJpVxw/vCg/WsFsQATtpNSSCGo5A5iOE+hkoQH2XhG4G3LcnuhUiyECOUzhnG0qLSh7OdhiM5CLJ6EHCLAef0ZHz2rXbLP9rTbfulOu93pFA8pw5BSZMgBpF8NnlFlklomUZQcortDkj6M7I7sUpeQIZ7aXJdgfCVLvqpnxNgEHttSii+GBYC4NBThU0if0RkBPllWmx40RYkAoy+kUNExCbzYmhDRooScCNZ0iBmHXD35CkKSGGIbkNF1KYNOHpacbtg38SUKl3SKofbWp7OEsQ1gGYY1CJWPEZ/oGuFRZShKq4xSpxBjaoRWa4wV8yg1BB9OSbyjUdUq6QZs5xRK2km8bwb3MG9YgTBvwIxd5W/EK2SC97hpycK8qduha0u8GfSaF7mWarpcPCnEa5JD86qo8qYfuZ+vVCkqlUWybEhBU7T1ZDjWPKvRHWyaAB4zgPMEFzXqrRoBOUMpfK5OAeAiwHSnmWDHfKLzy4DTBJNzg1xQZCSVJzhXN6v3hQU4izc0S4ivAvxyjeorQAXQOhB7Cnz8FDbXADA7i9eY+958dQ3Avs9Iuf1mV7c1xQAQH0iSmObrX3bOcNlWDGzLYNzvqxrN0H10cQPvttCourT0AhHHPb1z3GSbed48o/janwSW6d3kN3u74vUPkasjuJUjFn4AAAAASUVORK5CYII=",
+  "DblInstallHeidisql": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAvVBMVEUAAAB/W38qNT9YQk0meACGhotWckmIjYhjlUd0im6AhoCBlHt0nGFJhiqKlYmEj4QvdwhVlzBkpjyMlowwewaTnJNusEYsdwNyvkGbqZYAAAAFBQQJCggMIwAiJCEUMgoTNQMoKiYlagEmagAreAEseQEvfwJWX1AzigA1kAE9kRJAowRAqwBygWhjl0SGkIVouTVutEOOl46UnZSLrXWjqqN80kKLzV+yt7K32aDN1sfZ2tnK6bXj4+P6+vovK9oQAAAAGnRSTlMAAwUGDRIUGx4hKC0+Q19hZG+xuM3n8fX8/iXDdVQAAALjSURBVHja1ZbrdqIwFIW1jrYdqDfEGnBYS8UAAkWIKQgk7/9YcxLAK7b92+1aJOD+cs6RXOx0foW6vRcV9NLr/sitTqbz+TyO4TKdqN/Ze5NpvFgsYinRmU6+DKOCPb4SII+j9Ke16bNWDU8H7f6Xyv95pYp4bfO/zfzL0a+izJWW8V3P3d3ZmyD3xGDmua7fCnzGHx/xtH8DTFyM/SDYPyZuCnDdrRcI7SHKQqpuoANE/PF29b5meIule78X1xQEzjQ9HtMUwP1uh2eXb3CM8dYP9seyLI/HqoWObEBpEHg2xuPLirGNA782pI3xpNQPwDDrnSvY2rbnA4Ac5whDlwfRltBY1iqCJ77v2fb7uYqxvdn6AggN4yAAxzBQWYamIRQKwLc39imn7myzxr53BZioREvDig7hPwB2nofXm1kD/HkHwPN2AjBrYIkEHcriT8BTMyvW67WYGDUAagAH/PA5uBJYN7P2DQDsYgkYITockAQgJcM5SAC7LgbT3zagFgCidMNYiRx3WALNz6QSggrGGOcJOC3Q0ljmnHO6EijlHL4sENKbtafSLONSxDBJAYKUCvlAIBYTPUYz2szxV0opq4GlRMMG4GxlmCIYLyjVmyne0ynKHwDcqYGcUL2ZG12NkoyzayDnoZMzllkyJcYzRLXT1BhSRJuia8DIxcWCEkxUlYDo8LwdEURyAVDLkkBkWQUvHMs0lysq7DKj87rui5wEwBmra61+mTzL61tKqPZ0XhBDVIfgF9BJkG1OEBpeLlEdRmCyDMbObWOHt0YuSq5DJBl7KJogcrPFaog8JrKEoNHNvvSsV0Rxp8qv3W5kHUVHSUKLO4IVNEmQ3rIdCyIi2S2QkSghutK2fSsaITBYlp/deQZhCdFe2w+IZy0hSRQRmO05KMso3MGjUf/xkVUhUSIVSbv25cH4NBKINIsribTht+euMtJ0HQaPdF0bKT882AeKqiqD3u/4H9L5D6JJ8mzt68C3AAAAAElFTkSuQmCC",
+  "DblInstallHelium": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEU0UNIAAAD7/P4uS88zTtA/P/+HmOTn6/lofN2rt+wwSsRLZNbQ1/Q/P78AAH9/f/+aqOgjN5AsRLIrQq9VVarFzfIAVaoAAP9BWtMvSb83VeFZcNohP8y/yPF0iOAmN5UiM3ciKncA//8Af/9+kOIeNoUfP581UtUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACtywI8AAAAQHRSTlP+AP/9wgT/////sv//BAIC/01ThwP/AwH/wv//////Lh4eAQL/KhC6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzxUo4wAAAahJREFUeNqtlodywjAMQGUr2M4miwQoZZTx/39YOYsEp7S6q+64CFnPkSxHNoinJGUcrxyJ4zKZOEH/rFPxVtJ6Dmzod8qKIPAcCYIiO/UuI0DT5wG8kSBvnQbgSxwfAPhGAB5HcuuBRGSws8afBXEHmUg6YCNuZIFfhBxuNg8Ql/Tuuf7uCxG8e3ohIBW544+olIMg5ORMISXbVwDBl9J3rVtKAmpxdkciSRK59rOowS6RM6AtoF07LRSUonBTqCxQuUkUooRYBJNcOx/0LeCjs16BiFtgGEHTqbi2wLrTwYzztMBK9FXA5hrJKLQ6KguoVg3JeO09wBOrCdDGoT/pDxqrGqt96md0r0Abh40EMbRKSMpoWwJUNyir8COkeTU9qt6kFgHTj0ptkCoXodGDxSwBAHt/8FAHKQ/DG7W/H7ffHEBsVCRfJFLNUAkH6ErhT939sQjLQMuEqo9Mq3C2x/8DYIbETpq5rOzC8bcGe/Oxt/ebD6iZAOxPdNoEYLkJ4KwJsNsMu5GxWyW7GfPbPftAYR9Z/EORf+zyD3b+1YF/Ofn79ecbNYwei2K+QDgAAAAASUVORK5CYII=",
+  "DblInstallHeroic": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUgja4NGygbT2woptMLGCMULWwaNFJBitwczd8gd5kAf3////8AAP8A/wBVqv8hP2gAf/8XKkgAVaoHEBIA//8kUH8AAAAzt/UFBQYqxfQ7qfdFm/pDo/wl1vgAAgIIFBkc1usNJzIb5fcCBAcSNkki5P4FBggQRlMCBAUKGyIWV2tDsv8XeIwBAQEvd7A4hs0vmNADBAQZp7oSZ3QwaqcktdobmrInZpQUhpQAPDwZyNk6fMcLMzobaIYoWIwnV4d8qwaJAAAAQHRSTlP/nPP/aASn////AgEBAQPGAm0DzwK+AP79/v7+/v0v/P/9/079/c/+cfb//P+M/v/+sf7+8f7///0E///7/9b4/dfBaAAAAppJREFUeNqVlol2qjAQhgGtbe++wrAk7KsggutV277/W90JQowK1s45hkz4v8xMIgRJ7bd/A+Oq1Df4qWk/3ws84M+Xx9h+uwdguYy/z8y98pOq6q93AJYLlV/3Jpr1+DZBRP0xDLDJ6WT5aFpmY5a5nPhtjj1Ak/pk2arLI2POlPH5mokRxn9nrdwq7X3bs8pXmfZGkF9Lq83FtBQIeN96XApIB9D0KG9k1h4Alh2BiBkkl0ASTPFGZy4CLsKta07fousIo05tWEtgtjlNYF1HUKPSMphhO900wNvU6GYwXHoFVJup0dp0dozAB6w5XK9SofD7WtkAM2GG6hrwXYMD8wYoNT6gJD37YM+5wEgZcPK1wO8BIqkTaBpb1tTgvlCzABQbDaVHC8AGt/Mwxajvr+HHGjcFgYB7+qz68+UaoO5JkSEQC27RF4Fi1Z3iBYFM58RpnwXg60Ml6TwHBF44YKS093koFhyQcJWeuSfWLAJJwCUjBE7xngcAmmqtRl/ZIiDWfPaIRnNd0xvDnbNHnaML+3wB5IRrIF21XV1Lh14zRUY6UQxu18UVGAL8Q6chGQS8n1eDbz67SYMQnbxAjNHIEU4GgWjNJKOVHkqQhfqqboCzms+BIsfJ12C7cZ7lmZsC81fiPl8APuZBYvbw2O0FA6yj4bc3dRHImTBb5+ypwwnCbXEDgDokJN/WT2tQSC0tRoSEcTIMPFR2HTphSMIcYmxDhzgK+DcOlARgGzqO4y3ggJcnb3eA6OaRNQZYeAjEYO/wUtsQ0dtnnI+VOp4jpQvUbwHkdw9FGsFh53lPnod5QXLHsUtlsGuU7wK4qHfwYJexdKd24Te990sAFwvffdX9nw6sdCg+8K2BhVSJ+iFg2D4M/Ad78eIt1Uh/4AAAAABJRU5ErkJggg==",
+  "DblInstallHugo": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVyBhlZCUtVVQAAAAD+QYn/+/37OoXIF33TGIR/AH//3On/UZKJDlL/AP/EFXuqKn/ZI4HHFnyxE2/jK4OqAFX/5/D/AH+2FHL/w9r/pseoEmj/vNX/Yp5OBi92DUu6AH//AK67FHaoEWjCFnmKDlb/nsLGFny8FXX/AACqAKr/Ln2SBlL/aKH/Mn+ZAGaeEWT/VarUKn/OGIDPGIHMAJnMAGaeEGaeFGeGEVWMEVmLEFoAAP+ZD2LWI358EU9yCEYyaa4oAAAAQHRSTlMLDwMA///++/0C//9GAXsG/s1s/wP/Ao///0///xMlBAOqLrIv/4zMAQP/Df//BXYDBty7BQVNJUg8HwFQ+S0dPbCYyAAAAjJJREFUeNrVloly2kAMhp3K2ZWTbIrXNsZOgXAkJM3d+877v1WlPQwGu2yn085UwwAGfda/gv21EfTENOn+POr6cDgcmpdAIFH0dPD2G8BjEgLkAHOtS8TZ3FzsAUjGuJSIKCXKcryraws4B6hTlN+FyAaEvNEHoJJ+gL6aL+jeAxFTCElIWm/pitqLJTUmXcRCGASxnLR0RZtqPpAamXG6qUCPjBE93qgSrdV8nKG/vQt+P3C6rtsA5WtSI5vcdQikIoslqE0ghxOvhqPJtRdmKaes2QMJaKtGxGcUlRUl4mpEV9wAXkoNybrCRJrbx+L4kKLwQMFXx8K0GFc3TYVzmKFtjs058sCRA0gXET/gygI5fKYCri2HXQC/H+Ano4mAJ7jEfQBXOPHASzj9Y8BFMCBchALF7SsTt0Ug0I7/Eyiqi+qCHlUR3NbX4u6Onv7eD/cP/ku/Bqa/XyF0P7gddw21MRgR921R3ry4etHsaQUleQ8TPSZgtvRqAl+9a6gJu7u509loNNqwGYpYOF9+MH7pnI99SWbCWteOkbFdYrq2GVCRJbqc0qSTvWqwZukqKJizFVsvbplxxumSDFy13ZuMk+zVI+105NF1vz0feGZodmQ/IPxa8XJJClTXBAL4UqLrV+zXOqv5v9Az494DLBdWl3CtoXSV909RHnO10SXtWnfPA9tz+kpBpHlOU6FyCZDsPwlQO54fFmnK0/Nd0Fmj6YhKQk8zkE+H07z7+PMTGpw+ovlhrQMAAAAASUVORK5CYII=",
+  "DblInstallHwinfo": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUFHycjVnEiV3ApZYQvc7Aqb5Bx8P9/f38Af/8nbpCq//9Qnb9EiKhGiKk/v/88gqNkt+AzzP9VVaoAAP8AAABXpcosdpo6hapIlblPnMJBjbEwfaFhtNwbRlpVqqoAAH9Vpcc7hqsWQlVIlbkAVVUjUmgcTGQaRFUsdpo1c5EobpESOEsbU2lVVVVQncIIIywxfaEWPVEA//9Vqv8lTWMYO05AjLFKlLUdU2////8Af38uc5V/v/8aTmlesdhUoseC/wzFAAAAQHRSTlMUFUdgDaQEAgLTAzx1kQSo/wUDAQD9+fz7/P38/zUDAjzRRMwDLDAXzzLtMicDzw/PQwEDLhXOtkkBArYEFv/PPazjeAAAAh9JREFUeNrV1Wl3mkAUBmBwS9JsXa6zSlpKRANUDK17Nf//X/XODCgyQ3LaT+l78ODcmYerKODBX8Z73+DioSVbN/jQftg7d4fx9TdnrheODpsCbvlh5MxhdgNFYXVYfRyqjEZDK6PRbbPDFroHPRetVtHQkQ4UZ+AnrMwEjn3uACtcUgcbeDET417viTnAi3WWKgCggN3Eg+05mNVBlN402vAAfjQBVwc2YAYQRLU23A2wPPxlOjwOoIvDY4bMCTAlgN8XAeO12CDijHF2AhCrIa7UUeDRBswAoUGghhErhbsDRgMewUABfg/efSli+NwAVR16Ctwh4CHWJ60dTH282TwJFuHFEQgNFqw6UgMsVVWwFC8LytTKVAjWB9hhETfhAEIlXIah3i3VjoWhKQtqnaWQUTXB9CaYKBcK2goEfTU2oP8G4ok/JjTMfX9NKcn8RfwGwBtEhgALgaQkwN/hDTDB00roHHrQQZAdgbTAnEopqZzoDnO8gjuEklgBqSfcQDqALktiA0kIkcR8pCmCGEcI9qqOscDUTPgKyCn+W1ME+B32Zj1JW0AOlxmC/BN+JJJkl+icYFCBnQd+gh0gmCLYg9c366eN+1IPugbIq+4aQdbVo3Xnqizv4OH8RrbN+1TNJGZLzLqEVFlbd748L5sTWb5qu2R9XFh/oCzS7yrPz2or3+mk3mndCXwpXnkUFi1P0a/u/EcP9ncC/gBQS9M6eGs9XAAAAABJRU5ErkJggg==",
+  "DblInstallHwmonitor": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWuAgGSAQAAAAD+/f29AACzAgCNAQB/AADDAgDktbW5SkqsFRTqysrw2tqXFRXdtLXOhYT47OvQdnbDVlW4VlbFAgDdqKeuMDCvLy66AwCIAwHZnZ2+dnYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABcq6iCAAAAQHRSTlP+/gD/A8PDBP7////////////////D////lZX//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATIlnEgAAAO5JREFUeNrN1st2hCAURFHqghoBadR+d/7/O2MS87BFoUbJGQLbJTBBiRgiESVkysjtVBV2uomZQPVSXDUDVdhfAzdsgvTnBr8e2wOuazkQNQeumgQtCUbNAedJMGgOuJ4ED80Bq0nQzgCFYPxcr719b3Q54Dr9uy4HEBfrtcU+wKVfrD8jswecF+v7SwLUCl8p2OUPRfxMTtP1M8DzjgOQAcePs/QzOCIH5r6vjgSWBA9sAKRBH1bj+2AAB3wgwGF9pFlwAAmuW6BJg4g0aNKg7QIH/Cs4EAMJtvqnwMi9Lu4+XRz9OJmeP01xRuQNen8UYLZWEJgAAAAASUVORK5CYII=",
+  "DblInstallHxD": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVgZlfjqVolKBoeIiDfmTadjG5knmpiTCmcpY6Kemba29mkcSqc0KIvUTFSVVIbHBttwnhSVFJ6xoRjZ2M0MzTRuZbHxLM8UUVROhoffx81PEV/fwB8foN8rYIxQiS1gC6HlIcAAP9DZTdDP0MAAAAEBARXWFdoaWk2NjWXmJV2eHWHiIdISEj3pzqoqKgXGBcjIyN/f3/0uWphYGE/Pz9SUlL3xoP5xHm1t7BvhHEWJhj///+NyZRotnMFCAWYp5bpp+atAAAAQHRSTlP9/vtd/v7+/vT///7+/mgp/xL/n5//////A/8C//9o/3EBav8A/v3+/v7+/v7+/P7+Av5SBMP///3+/wH//zj/qskZcgAAA2FJREFUeNqFlomamjoUgE8iYXOrOuPYe9u7lYQQliDtHcHR8v5v1ZOAC6Nj/+8TYnL+nBPQAEQnto84R0XQnd6i3/H2NhCiaDH7/jGzxRxLuBZmflHXRVFP8HBDjUP+P30ZYOtZFXUvFPcE7K1Df24N6OKTJCmK7nNLN1L7vbCNvl/G2ntC31mszDJMSZCkaZq0bZq2rWm+IzG9xkoXaKAwV12/1dI7nEdmnTBSBvyOhyRVNwR2BA/NDFcB22gW2/4Wu1t/KMQGlSRmKqWa1Umw3Y3CobaL6Qk6cKQb7jOMRHwX9vzaQZgC22MFXIMAIUSMUwgD9Ef2egVTTQwXIW6aWNh4zCx6yOvuwivB/rOQqcnka4YxGRwmfh8P1a56fjY/Lf95t6t2BDNfhMPENRmM0DImskwoXEHlpyYrKEbQYNlZkBjnZg1gHAoqQUMlyn+tsBGwAJWM7aoKBkLzDeeVKEySolaQqHRNCE6KhVVBlmUEU7yMul+rEQ5NBsIIh9YPQ99Xac0YCV48UlXVDqQMUBSj6F8rlCaDBCHLzJ+4UKPxpWABqYI/rFAxKQFP0GeY8+ly6ULTADT+wZVsHdZ14gWEnASCcxFCvF74yenxeFwul5PJ4evBLQUWFYLEiEBuiCXT3MnzzbXgdhyXLoW0CENmBKCUkDzPnUxrFK4zfHrhe8353v0EErIkDNceRgCneERB8Bthyg179+hCphgWlZCLQASneKJDYUpthoMA35NoYDEngb1wD/PooUD3RsAbkgDnXh2uSe4ZwcnJF83HeT7mQ0Gbko5HUApbGuo1c3DRGE58yTfoeXy46KnNsHSlMbmW47Hjae4FDKitzOHvMkxld5V4Dwq0b5oF5Bt+WQPf73U3dG5wvFPO2DP8bdbhjPlVhj6WDxg79gr1eGamoTClQ4FeBGdM+fRG0Pwd1Bt3bE5TDQV6YwzAgulf0Z8XQZur9DEaS5r+1wkjW40uy0cpNI6Wp7+oNpRS6geUstQnYY6TlyX+RcsHTEGWchR9tgLFtpS4BzzCjM7t8wF3Y/MFt5JHRoa70NPpkRVRs9c1KntA7MaYYGGFLRYl4Lx73wWUi7vS9vxgnz+JWKn4AeJpPnx1+Pm0+v9jViZ8MXzX+C3b9y8nn7c/PmZx9n4ByLhA61JNbDAAAAAASUVORK5CYII=",
+  "DblInstallImageglass": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWl0+0mleECbKFXsOECbsYAAH+EvuMCbLgMHToBVXwChL/c8P4Qkc8Jg70AWHcGeMwPlNUAAAAJh9Gz2fDz+PvO5vYKeMgAf78rmdMOlNZMqNiNxugAf/8Av/8LmuIA//8Af38AVapyvOQKZ6sAAP8li8wJXJgJiMkHcbsHa7ILd8MVouYGR3YCiMYGdboFR3AFeLJVsdxttd0GPWo0o9oFKTxInNQGJTvi7vbC3vB4weYBcb4DKUQAqqoEZpsCK0TpbNmLAAAAQHRSTlP//23/+wL/0B5Hxv+9ozH+/gD+////xgT/wv//BAT/AQID/5AB/22yzKK2/0fTpy+O//8t/yH/HP////gcA20hTE3WwAAAApdJREFUeNqdlnl7ojAQxrG23XavJBMDlFgUWc/1Pqo9/f7faichYoKgPvv+ozy8P2YmhJl4zFI7+QyC4PmoZjMIkqRte7zc3GJn1GoXAH29f/ya/+r/fLLU74/mvfFe3b2zgT+MzW6m3ycAlNK/mWItCgD+YPi10qYD0GLbOaUxLREYkfSBtQ5Ai/2exPpeBUAIARjMdAxP+T/QD5SejUBgsFWEBuZxdu8MoIhUJeXhAs2g0k9zu9IKzR5SN+bORaCHZlX0NL4UIfPDMCt6P4lplcCOAIMHBNrscXI0LPhbpZ+QwZjdeQm7sXLhDRGdJnQAsIjE+2RzC5CCr6uej0oRCFjfemS4WFctkdKQBQUgkh3z5016XEmGRz+ZItB0AFPDWgrRMJIWMNLAk5URbzQW+IN+A/wQnaMffASeTwBQpXvem1SMjMABmmVAhKmrUtbcTagSWL5yqRepLgTvXgQi6AgdgELIBQ9LgNgGRARLYSKsuRuBVADRq+B19NMOvga4Agg9wXm9VkM/j8gFQCCgQ2gJNwAx76EYAQkEUfzeqaAEwKyl3nLhUkrZidznZ0DTAWh46ERhFHXf30sAd7cePoGwg0lxWchIb75SAGvQW0+8uMA0A6DYtMKsZkWEDqA+IPWJFnWPq7oMu0tE7h1AfaIJ+wLq2InaQvqF1Xc7Z2u8qybQZuPJCbDz9IJ2ecMCbsk31WYY2/jFlCJpin2RVtUIbJhpla6flOuWZK0Sm/E19mMzbrMVuc5v2j1S6RVmvah6oOAc+vBr5LLykYU/Mx8u+/OhqMdiSqB2Fkq3x7GbDfbecOBnvcH0+JzHwd5zB7s5OmzGvXQ6GvmWRqNh2htvcsv/H04Ox58Ejz9BM5e6Khx//gGt/7ELeyddngAAAABJRU5ErkJggg==",
+  "DblInstallInternetdownloadmanager": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAPJg0SYw0tVp8g0xbY6aVcm/EaM2LY6twanhaTsFcaMo3m41+oz21a4VHjaFGc1+ZoljEoT2XlmFvk5jA5cc9wcmz///9Un1ZQaSEHGAtN3jANEHC3zo4HHQqQritGdNNfYh+k2ConNWQAAP9OaFeqWkkA/wCip3MISwJ/f/+TpKRKZK0pMl1SW3gA//8MUwunaVh4xvt5kssAf39fdqR//3/HW0k3mGUJVgOXrGj//6r/AAChqKjI0YJ3oJtn0DjHAAAAQHRSTlMA+P35/vn39fn9+Pz7+f75+fr6/P73DAH991/+DfOn/PgO/50B7l8BHlkCoPFpXQEP8fdoAmQCrv2gWQMBHqulAF2NOgAAAqpJREFUeNrFlgtzojAUhW+CEEFLCbbIywdabX3b7bu72/7/f7X3JoDR1bY7szt7ZsBhOF/OvSEQAf6auij1E33JHnUN9AvIT3UsFgu4u0N7d/Ox/REToEmygyAAWAPMP/Lf4NEsZQcQBM4n3QL0yGorAhMc1ANsrk4n9NBs2+pEBAEYMj/eSIT+Xs/WagY1MDxRzk03987OCGiW41eABZAfn/szJQJ0Dxq4tKz84IF8ByheYeGRvacClDRwicD4cHIiaLc74Hk7gEJ6MegAS5hFUTVo73Q8kqrpMMAKV3C/mxt4Q/v5+W1cEe3S/632i74xl5Ftox0B7SfE9KuKhNhNzw36CbideLWwE+0flgGC7QLetP8pAinloCzKc5y6fhXA0sr/aqsGngAmiVQayMEgdurhdUAJFN2ojROEAVsoxhUh5WRIbm2n8RGoHxgC6J/ixThMlCZJYlVmNTz5NXCNi0EnTH8ApIKjlZSEe/Yd8LgHgGBJEvsxWCFKnSo3Y/1DgC6ZYFz6qDgOd0NrpVVJfkkUUEDKhJjEvlb8HDJD5VPIwffbinii5cuYCOOKyLLM5XwvAPXuqwhC8CpljMcVkTVIrsvrDjSQNUYXJEX0GZOayLRfQ3xWA3eANzJFXOALMQVsW3JpuBuuOs2oYfxEPTgxXmY6hJiOdLEKt2ES2MrL9lqvpMJxnhsGMhpJTnINs9kzYMTwWd/NRgOSBhShG1YtX1f+TbQcDi3XFC8Jc0q3xvu8Xi5xyex5lQ6eca17JNQqC/m+Snv/tw/eHNbob6H06mnt+dMjn8grWLVMhQZw/KOa48smDoAT5dQE5KsaERWQnt5Hctow8tWYehiD9vc/3nryco8p8HghIP1897y6z9UU5DN+qtsTmvH+H/4RSOFfawv/S78ATSVCc/oKaWoAAAAASUVORK5CYII=",
+  "DblInstallIrfanview": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUSICFYHRvQX1lmGRSnKCWIIRtoHxq3m5rfq6jp5uaTVFHOKCEZWFcoJCRPAgFzU1BrSkgaAADUgn42AQBndHeASUdBR0cA//8AAACyCgO5EQfIEwfGCwKUBwIGAQL/AAAqBAMIAQF2BgJtBwRQAgFQBAIqAwF0CgSNCgNKBgIuAgHol5MvAABSAwDUlZJ1BAG6WlVKBwSKFA9XEw/UiYbL2Nm4dnISAADLfHmZEwuuEwZ/AAAvAQDmGwvRyMZqJyRKriBpAAAAQHRSTlMcZ/vd666Z/Pz8+P4dWBXht4v9xl68KwEB/Pz7/fItATZO0ozOjVCv1G5s/JKs/O39TcyP/vz3dvru1AKu/vy17mwdmAAAArpJREFUeNqtlgeTqkAMx+lgu/oK2yIdBHvX8/T7f6u3CxbuRPRmXmZ0mCG//SfZbFjJ/qFJNe+6jwBQ734FpNHl2YF7QPevj+OzVLzd9u4pQNJiYH/kzz75/GS9GoCHDIbW4j558M72kxDK5HaNQvRiWtZ444NAQiwAZEiVADjgTPym1Wg09gqKHS6QEGFYrgYGia5utGWjsVgsFEIM255scmDqVOcQ87XGpmnu96a5VJQD2BNWCNxI2tEpXS72ZvO5uV5nw2ewn3IFXbpVJRig8aJhqmrTyrK5CraMhYBxax+6dpRow8aw2VxmQ0VRO21dAKpTs3F6S3mbz4dv42aLTA+GJgR6da0Rt5T1PBuOGUMUY0Q5kDh1wGycZZa11hgSzvQ+4PyeW1amYIRJsWWEoElVi58L574s1wqh5GgYU6xK9d0qyQYuFsfC+EMcgS0B5OdCkspA1Mvj7WhcAp+NIm8mz2ZGLDpKPrZV/t9L8DYO3fYvDZUBnhDKjRmdGUL+EejycyMCYVNd5w64bLxcuW2mjNLiOHEF6GGCkOj+b+7oq1EWFUAkmlUkSS8AqjCCQrcAwnxzhUjOVPkSoYB2BWBHGs23Flc6X4ylUACSrgkNzBLPYxWOlAWDEU86cE9l/SP7vi9PJo7j9Bi9XjlYQeoxdWU/VcxWntC1v2idXR8uB6grftzEELsiRq8gZlvRIRXTG+JvCp57Z9x3kq8SHnyUxnnVXPgm4UH5XFS1vF/KN2C8/GKvwtC5AXQvANu5bp8TYTTg++OltwD5vL7L36ce9xVHXcRWrzDqF6eLlctVkUP7BATHevZHPCzG1F21gi1PTxGdPnJpOBgM+iu4UaXDqWeDy1cRxCh4ugGEp/4L3Mc+7BCOipDe4dGbQBrwHEfvq8evDpD2+6/uT+4a4Lruzy8n/wf4ByJx55orToUNAAAAAElFTkSuQmCC",
+  "DblInstallItch": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD4W1v+YmLrV1f/f39/AAD/AADkWFjNTU2SNjb9VVWkPT3WUFDKSkqSNjZ1Jye6PT3LTEz////YUlK5RES0Q0PmV1eqVVV/f392NjbmVlavPT3bUlJRGxuDLi7/Pz//qqqKKio5Dg7hUFCoRETSTU3DRUW1RETUVVXMMzOqAACdPDzVUVHMZmb/mZnjTk6iLi56KSlxGhpaHh7/bW04HBy/f3/fVVWNHBzcUFBGDg4AAAAAAAAAAAAAAAAAAADIqIj9AAAAQHRSTlMA+/7QAgIBr20wBUuTURIUB4wBTidMdgMCDZMiphUuBAMWETQatSRhBgUDQ24FBT0WJxMiBwkEwAkzEgAAAAAA7AotaQAAAsJJREFUeNq9Vud62zAMBJdIytqybMkrcfZsZuf7P1hBUpRkW2nc/ii+JALBOw7wCAbgXy1AE0LUNd+1WgjTdYAPPxtwD1CYP2frtNkmermcTvHH/C6XWdKkv3qIXw6AkpI5I7tmY3IllYV1lhNqjYyY66FRP34I0ShyjxdBGLTbUUfgkaHczjnER+GRESMYLSFHW4LwbyDpsXgqEc6BHU9gCP9rQgYr3/LxywPHjxkhHED7HLSnwdKW6h0a+TxqpxGFJ0xxQ4kZiBIFFbFOBco6LMHEGIhygiqglEzOQIWvC5RNLBRMUVhyCkrE6CxeQwUzhJRegHgaZyg/yi5sU3rZRDirsQuGYxsI92o6uSkfcDmURGWsiF1WWdrlGCdChzJV3pz0Yk1anXaKHX59VzK4DrrLX55fDjO/yvMu27q7ED1BmVGaVQdPzezqgCBaAqoxgAKjcaU3G13FOFaBofYUNAI9YdLekNOx63/a3q/JPoFc8bkLZM0jwGOTudacT8kYgS76CTjMZn3WT2FBx2aIg9s28AVmlM7w4+w2iMdmYGsfwPGNhB78HALW7JCAWg+HeIx0qwrtnRkSqr4mgAh0Hlnx50kgWkI+QujPBU+PUZwRkv5k6eEefC8P7/g2kjJP+V3oM/XjcA/Rn4t3vku4J7R0Oyzg/OlquzbuOpk+nbs7w6Gk5L4j2CWe+zqICTH12hRzVybsrn/uqvWFstTya24vflfKWcpru4aU0ZdBvU/NZcRm/e5U0FeiBbzXtus7TQdb2hLy7Dy1X7yUiz8TMiRggYnStMm0PCx3UmdNmkam2AyzRs3jRMaeIGqSgJ9854X8/InAvIeDKpDZ6vnRG2cr78XOowhf9XUuRx5R+4rK6Fp/3fs/oPPeNnpSVTFaVU305m0E0rZ5eBIWYzIqsIMHH4lMiPl8nrWGrhDwv+030BkjvoXliMgAAAAASUVORK5CYII=",
+  "DblInstallItunes": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWSKmVuIk/UTKhmFS7fWsGyPZD/Zv/ZUbCwPIXHPJXfUra5RZflOXKzRZaqVVU3EDH/VVWJEycAAAD3W8bxXMn/////f//8YtT/AP/YVLX/Vap/AH//f39sJEvrXMl/f3//qv/nVLevRpW/P7//P7/tVrvNTaj/AADxW8T/ZszsVrv/AH/pVbnFSJzOSqW3PHrwYdLYTquzQpH/f7//Vf/sYM/RUrTmVrxwN3DPSqKqVapzJlXCSJ2TNXUqDRyoK1bYSq7HAAAAQHRSTlMdHCoSXSAFqkYcRWEEGQMQAw0A99ABAvoBjwMCAiS0AgOvJwQE7WYBigXLAnNEUQrPlUwEA6tzmQYrAxJwGREHvbpdAAAAAz1JREFUeNqdloly4jAMhh2O0ru7shLngnCEAFnuoxQo7fu/1cp2LgJs280MAzj6HEmW9IfB+TUI3HC1Ct1gcOEmK/23XbP413TtfwMj+rx1l4sOYrx46L4lS9eAgD41p8/nGHc6Mc5536nRkncFsMmZMfLNOFtj4w3HMYBlXwJ8gCnyWkX+Xoe9XriWv+5qHCfqZhnw4fdWbMnp9ug5c3HUBjhshVPNiRRwYTZH2t2yTnK2l8gE54wMToA/0BStKvQKxn440hm2wEBxIJMC4ENdtABmqbG3VwHAx+4+iqohQItXEq8UYK4+ESHdI7ma0+E27gvBDflgRNY2M8AGh39Aljt2vF0gci7ImnM0wLPhhTvagKkAJnya+uNDl2yLV5NOrgdTMVEuMBUVdqCdbG/Bq+iXAKqANnQQLA1YEHEjgAyIBD8HIDjySBIEmJ/o5Acjn5BYyhAwBUxw8GBKwIIK38G+9AQh+vF2ODVgqWKQJ7uj1LoEENqCvAkU0G9E97sPlfEuaoBMWg7dJZfs/hBuCsArZxXdPaPwF2TADQz7torhid9mlaKAlvxyVU0PcmBG3tUJ8GCJ8kYRsDMPCwDxuASP+fCOhRD0Ey4BtIjv4DOX0gXrQttfBeh8F+CynjzCsAg4V4CVLIjezwEXFrpILgHBo5UDa6CKcM+CLgB7+VWfV0+D1mm1LwC0dqxMY54AgySttAcdXNqcgdsGZ6Nq3YT6MOaq4zw9Jm75E5yWhq2aojGUgA2M67I1SqVhFaM83kcNoQDKnm4kNErF56ryduWK4cTkAgGUtRCSTkU9KfPy1g1kqlGgfNDAc9p5kc6IbKBPM2tRJpuKJY02TM7Foe0pk9rdwMhaNBsCxwQYp5rQZEaa8eIQSMbMI1gN1ZxYN+2k2sgT3ewzmPJ8zCSDbA8GCQ8uXnKB2SdaYsNHcZCB2WZyVKaTvCxrcufTUUlDpsKpMe9c2Ztnwjk7G8Zyj4PY0NT1vHOh7UF1I5qn416eC5tLbbL8U2spMBWcz8qCIr2qOmJ7kJKVjU1f6s/bZclSujchUbz7rihScqyfyW6i4FLY8XvCnr86PCxixM5i+eWrw3+8nHz9+vMX23/E4DOpMMoAAAAASUVORK5CYII=",
+  "DblInstallJava11": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD/AACuB1vUFV/JFV9IClaiCWJaBl9fCFrmEGLrE2LvE2JKClzrEWRRCVxVCl1LCVxaC13tEmSQDF/6FGSIDFw/CVmiDl6cDl6nClpSClvUUYtBCFTREGBGCFZYCVhZCltyCFJvCVV/CFNzDV2ODl6XC1qAHGKoD163DFrHC1u3FmLIEF/IEGCENnPUEWDfEWHoEWLqEmLwEmLpGmj3FGW9OHmZT4XrM3jaQYDXXJLUdqLHmrnqnr7qy9v89fmnwkhsAAAAHnRSTlMAAQ4YGBkaHzA7UFB0hIauw8nQ4ebn6u7w9vz8/P3ceddJAAADSElEQVR42r2WWVfiQBCFUWc8HkdEOY4aIAtJgOxkIQlkm///r+ZWdQIhgm8zFZ60vr7V1Z1bGY3+S9zcjG5+PjxPXk3T/M3x+fn5IUmS7bqeLE+n4193nNXlj0a3lK7pAAxjtVqt1xbCtm3fByBvgTzecmIrcP80eed0IghYtYRre74vh1EUTR/vTxr3Ty8zTdN0vQMgQSI2leT7/nYbxsl0fN9J3CL/DDDWluuyBADPlwFESTKlqriih8msB4AIiqqqqzJzBbAFACKdPgrg5/P7GbDKq+YPRV24tt0qhFGcvo1/MAABpV9SLtIRTcGbFgrxUeL5VekBRlAhsyyKElx9sJ0+MGZg8t4D9E3JK0uSW4AofedYUpK+TRl4WfQVggbru5JlSRaI5nAC4jR9YwACAsDRQQBZGc7YtqSsZoljSckQgIJOOyhdm8MqWeI7QDdzyhH5tpRVLCF/A7CA3wGrkhr1LUACc9txGFjTkTSlfBXQ9A0E6sxxPPxsa2WwRAaJy4AqBBxke54DAYMliu1VgAV2lA4AAobBf9lfAzReT3Y8GY9DAkJifmUPKt0KLCfCJgFjKUTly0DQ9gSP3Aosl0LiEqBqOQlsOWTLWOIBQBLl7iLAhxYiULJnqDoLQAK393ABUDW+OaEIS1monL7U23W+AvyPXUTpkWwsFspSBF+v/QCYzRTu6QEGFMGFbHWxWKgCUIOaVxooKKJ/eE2iKA4h0AK6rpqotd5/KYl6Ok+iJMbPI4GFolK+rlKxzXwAKCr3NEHEye4QzFiCshEmxIsoOgfEISRpCmRfN1WuESFCE+0YvNN50wJRWpAlVXkwUzift1f0SyLXUNCLptyRwr4WNgZEQ3rXvxPwwl3SyI/Kfbqf17Q+uV/TlIGpbsgJqX9JV1JrZOx4dV03BGZZyTpNVVXsgH0jE1aJu1d1llpaMHwgncnWxZlVtmasQoMLqYqNGCgt0tR0w3pmfLR7bRPkiEBMIHilm82Lojjs6BUNye7vRp2EAFR9aW5wq9uJxTPL9x1nMFB4ZLXWagLhGWfxiEN0ZhyfRtaVodhNUQGcDcXj2L0CbIdj99pgd3kLcJBwMNgZ+vrp8NF+OniUfvbp8G/jLxMvK36QQXuRAAAAAElFTkSuQmCC",
+  "DblInstallJava21": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX4ohlcXl5WWmBMUVlJTlj5+fbqsVEkLDiZnJanpGUzOEXdr1zw8vI5Qk3//3T/+gQuKzH0s288QU3MrGmsmm76xlsHB27t5KKh2Ps1PEfHt5BocZo8QUnqw3KeY1q6s5H/AADPx5o6YmItnfR5fIP/f39ckaQAAP/UlDY1PUSatuWipaz/tLRrXTVjEgCsrDkmXaXi05R/7/8A//9LluGqVQC5vsKZzJn/vz/RuoPXym/wyoIAAAAxN0V8fnwlLDouzmYiAAAAQHRSTlP7GGCf4wPd/BsS16P+4wIBCgilYlnvBCAJqF8XdKsRSwFTEhD8AhUDq2QQ+gMHBAQPpQYBEQP6BQS6TsMA+gT8ZYqZ6AAAAqZJREFUeNrtVddy2zAQRCVB0uwiZVX3EveSngPw/3+VO6hmLMfJWzLjmxEoAdjbvT2AYvCXwd4B/xLAcRx6GnjlYPMAHuZgNWwxfLq7fT1tWVXlLwxONHma5sIBl0qA0yCUrIB+So4DLTZ8DZiAshTeSs5Tq5CdW5/jCDK2nKs4LCtwSwDOS8G5kN4KkDbl5yBsjN/hRnlJIFzlQqwBAAY/F2DydEpbkVtaZT9gKouwxsrXbFWxBNQkQI9iaUdYibckK+XDpV9rAOqRQiBAY/IGuSwCOX03yInFCb7FgJnS2FsfewIITCjyRo/ssVHIdmyk8tamcs2AbuSxut77fE0lkm7+IZ9i9qmhEo4Dv4294nAXAA5VxnsUQZLGtCPcKOxIWDV32vVkS7CQLxkar1YAXBNe5XaCTIoYg5CKw31qp1AFQIXsgeE09vk8aKJab3N8ctIj0HUtiMEtJaH3+emp8ip0y6EDlFn6OP+CYpRNm2ZksQa3cUl571NhFFrRg1SK5AqlUKE2IhwMKyebPvTIy7lGerM464smcb444gZVVbjsDhcAXetFT3pHbH90gZI3L9oDnycJ8TMNw/YCCvebzSXUGaPoEijZEB677Iimk1fkHOrqW8Quo4ixASQMdNV2LBs84VKR7CAq53WZTE7OT44IcBZqOEBw1A4/ksWlcxum8qwu6Km/Z11rGDtHSUhZgAkao+zg4SVDb9qMEo5blumlS5hluCiLddlgYMx+iCuTDLJZFHLNruCya6Fe2loU8DyI2CqiVawmZgfPMO6ifTRzdUWxE/04YzsiimZjXHfjxyHo7TtNpS7kbu/O2qMTFOx2vgQScuQp4eMfJAeraQfhwBXhIGh98/JlfFa8bEOh33p7l0mN8bW+T3b18f0/7j8F/ATmLp+LXXc+NwAAAABJRU5ErkJggg==",
+  "DblInstallJava25": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX4ohlcXl5WWmBMUVlJTlj5+fbqsVEkLDiZnJanpGUzOEXdr1zw8vI5Qk3//3T/+gQuKzH0s288QU3MrGmsmm76xlsHB27t5KKh2Ps1PEfHt5BocZo8QUnqw3KeY1q6s5H/AADPx5o6YmItnfR5fIP/f39ckaQAAP/UlDY1PUSatuWipaz/tLRrXTVjEgCsrDkmXaXi05R/7/8A//9LluGqVQC5vsKZzJn/vz/RuoPXym/wyoIAAAAxN0V8fnwlLDouzmYiAAAAQHRSTlP7GGCf4wPd/BsS16P+4wIBCgilYlnvBCAJqF8XdKsRSwFTEhD8AhUDq2QQ+gMHBAQPpQYBEQP6BQS6TsMA+gT8ZYqZ6AAAAqZJREFUeNrtVddy2zAQRCVB0uwiZVX3EveSngPw/3+VO6hmLMfJWzLjmxEoAdjbvT2AYvCXwd4B/xLAcRx6GnjlYPMAHuZgNWwxfLq7fT1tWVXlLwxONHma5sIBl0qA0yCUrIB+So4DLTZ8DZiAshTeSs5Tq5CdW5/jCDK2nKs4LCtwSwDOS8G5kN4KkDbl5yBsjN/hRnlJIFzlQqwBAAY/F2DydEpbkVtaZT9gKouwxsrXbFWxBNQkQI9iaUdYibckK+XDpV9rAOqRQiBAY/IGuSwCOX03yInFCb7FgJnS2FsfewIITCjyRo/ssVHIdmyk8tamcs2AbuSxut77fE0lkm7+IZ9i9qmhEo4Dv4294nAXAA5VxnsUQZLGtCPcKOxIWDV32vVkS7CQLxkar1YAXBNe5XaCTIoYg5CKw31qp1AFQIXsgeE09vk8aKJab3N8ctIj0HUtiMEtJaH3+emp8ip0y6EDlFn6OP+CYpRNm2ZksQa3cUl571NhFFrRg1SK5AqlUKE2IhwMKyebPvTIy7lGerM464smcb444gZVVbjsDhcAXetFT3pHbH90gZI3L9oDnycJ8TMNw/YCCvebzSXUGaPoEijZEB677Iimk1fkHOrqW8Quo4ixASQMdNV2LBs84VKR7CAq53WZTE7OT44IcBZqOEBw1A4/ksWlcxum8qwu6Km/Z11rGDtHSUhZgAkao+zg4SVDb9qMEo5blumlS5hluCiLddlgYMx+iCuTDLJZFHLNruCya6Fe2loU8DyI2CqiVawmZgfPMO6ifTRzdUWxE/04YzsiimZjXHfjxyHo7TtNpS7kbu/O2qMTFOx2vgQScuQp4eMfJAeraQfhwBXhIGh98/JlfFa8bEOh33p7l0mN8bW+T3b18f0/7j8F/ATmLp+LXXc+NwAAAABJRU5ErkJggg==",
+  "DblInstallJava8": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX4ohlcXl5WWmBMUVlJTlj5+fbqsVEkLDiZnJanpGUzOEXdr1zw8vI5Qk3//3T/+gQuKzH0s288QU3MrGmsmm76xlsHB27t5KKh2Ps1PEfHt5BocZo8QUnqw3KeY1q6s5H/AADPx5o6YmItnfR5fIP/f39ckaQAAP/UlDY1PUSatuWipaz/tLRrXTVjEgCsrDkmXaXi05R/7/8A//9LluGqVQC5vsKZzJn/vz/RuoPXym/wyoIAAAAxN0V8fnwlLDouzmYiAAAAQHRSTlP7GGCf4wPd/BsS16P+4wIBCgilYlnvBCAJqF8XdKsRSwFTEhD8AhUDq2QQ+gMHBAQPpQYBEQP6BQS6TsMA+gT8ZYqZ6AAAAqZJREFUeNrtVddy2zAQRCVB0uwiZVX3EveSngPw/3+VO6hmLMfJWzLjmxEoAdjbvT2AYvCXwd4B/xLAcRx6GnjlYPMAHuZgNWwxfLq7fT1tWVXlLwxONHma5sIBl0qA0yCUrIB+So4DLTZ8DZiAshTeSs5Tq5CdW5/jCDK2nKs4LCtwSwDOS8G5kN4KkDbl5yBsjN/hRnlJIFzlQqwBAAY/F2DydEpbkVtaZT9gKouwxsrXbFWxBNQkQI9iaUdYibckK+XDpV9rAOqRQiBAY/IGuSwCOX03yInFCb7FgJnS2FsfewIITCjyRo/ssVHIdmyk8tamcs2AbuSxut77fE0lkm7+IZ9i9qmhEo4Dv4294nAXAA5VxnsUQZLGtCPcKOxIWDV32vVkS7CQLxkar1YAXBNe5XaCTIoYg5CKw31qp1AFQIXsgeE09vk8aKJab3N8ctIj0HUtiMEtJaH3+emp8ip0y6EDlFn6OP+CYpRNm2ZksQa3cUl571NhFFrRg1SK5AqlUKE2IhwMKyebPvTIy7lGerM464smcb444gZVVbjsDhcAXetFT3pHbH90gZI3L9oDnycJ8TMNw/YCCvebzSXUGaPoEijZEB677Iimk1fkHOrqW8Quo4ixASQMdNV2LBs84VKR7CAq53WZTE7OT44IcBZqOEBw1A4/ksWlcxum8qwu6Km/Z11rGDtHSUhZgAkao+zg4SVDb9qMEo5blumlS5hluCiLddlgYMx+iCuTDLJZFHLNruCya6Fe2loU8DyI2CqiVawmZgfPMO6ifTRzdUWxE/04YzsiimZjXHfjxyHo7TtNpS7kbu/O2qMTFOx2vgQScuQp4eMfJAeraQfhwBXhIGh98/JlfFa8bEOh33p7l0mN8bW+T3b18f0/7j8F/ATmLp+LXXc+NwAAAABJRU5ErkJggg==",
+  "DblInstallJdownloader": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAA/Pz9CQmiOg4IoJygAAQMCAwRGRknHlDE3Nzj4ugKXXgQWFwcXGxsyND46P0I4ODilfB8HERjlogHhpxouMSoeKAundgjnpwKcdxYMICYsOyjW1C0KHSMNJTATKSsZMjQUNT4qNyQZQEszXCspW1ImZ3hRbgtXdhZSdy1qdgtRgEhqjguUdiKapwiFtxKMtTGvpSnspwLNuiHKwQXdtSDSuEbyvgL2wgLyxRfH4RHuyjfb4wfy3R722jX54UtCmydwAAAAHXRSTlMACw8QExcfJScnPlJVWV9ghJCqtLzC3u3y9fj9/pX0MNwAAAPBSURBVHjazZZrd6I6FIa1opZ6QyxyW0m4BMN1EKcIiOL//1ezA84UrXPOzJezzvupXX2f7P1mh6SDwX+u4XgyX0jrt7e319Ef2CcLeWsYGDlJdSk3s/G/2EVpi4gFIhgF9aU8qIvJP9hHq61BWr9lmSYKmktZhNv5bxubSghbNl/epIHvU5RcoUborF9/41eIZdsupa7lUj+OfYIyIDRqvr8999M4DlwvoB6lNvzsW4her1WpO/ozYqogP03jKAoCGsSeF8emZUFTTXVgrHr/0tUI+o9Pp49TCmYaeV5g2raNzOO1LlVWVZtHYIlxkJ5A0c6LqOe5LsSxMaSAEnp10eYP45IxBf/5fPLc/SmNAOBIl6LQ6qZShDtggbifA0F0Op/SDrAsTI7XpjhUTRXO7wt06+8j3tU+gr5aP8SOoAQAl1Ae9oA5iVsg2u3PZ2hoxwFOEN7TpTgAYPRKDGUz/gD/eb/n6+9AXkeQW09NzdDia0ccae27Wwm7HQXvKTeR3OvIoOlHG3m/e/BbKOBAkTtIHt/tUUCjNO2W9zrAtgmIzw5CqIhsPw+6bFAf5hT9bKeLAAUIwdiBEHBmkbP9TA1T813X827mLjFE5gjiwy4P7AEw/YC6tEUA9G4J2pZoCyTkDjCwGVDbdQOY2M8h2G0GRLJjDadDJaQHLAyMbcptsLZ3C2DzEhh2NYPUper0Q88NTPin1vXi3taHORsIIreAZhL58/iNoSeCXf4BQRTuJ3x/MEIoaZqMf6gHZsj9wwo9EQzAtzQN2iMBANjhqqmb7y2Q9M/SYAIAtuL0GwBpTG3AIS+CoTV1nSd1Uxb6tn9BCTLUd+I4bRWbpgW/G7BD4K8z59iUpSrdfUBz/mcW3+T7jDqEBwB/zlDWVKU2uwMEmaeg8S+FPiMh2OtKBxAuG+3hpoGdxehGhFw+7fwqrwSpi/Vg9DqbvfZOLOY1fL+zMxYe6zzPVYdnh2u50DYbTes1NpQ5gS3K/BAysOSYf8/zjDks1LP6UhXFAbQeDe4JGC1rleTcr5rwSnBVVcWB+wtwKBsGQtihlDI9z7Jc0x1Ekj6wfrj+Fls+XYclGZea8NmhsG5a4EsBvrlLxTFZooIyVWfcjgx5/d5cnhcYiouVoqutdNYubxjKSpxxAoDN9BEQxKWk0DBJQhN2E14vR5FWS3EgrHMAHmZ9I+ZLSVJ+SZKWoihOxpO1Vhaq+OQZehHAsFyuOoF7KrzAuz2ZK+phPXz+rA9fBGHKJQhgHnaVx5OlJP7tPwiD/69+AASZyz1nVMJNAAAAAElFTkSuQmCC",
+  "DblInstallJellyfinmediaplayer": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEViXqgcnd8ZXntWiNySWLVfU5hearZgJWwijcwnaZ4cHi6MUqoaJWslX5tfc8RoccWzcfSWXLsesPKeXKw0eLclf/+RZsd6P6n/f///AP9KSm9Vqv+/P79///8WhbwQjsePY8FVqqptabyqqv8Nhrg+fcFFg84Ho73/AAB/AP9VVf8AAACTZcdudc1NhdMqk9imY8sWmddZfM02jNKjXsMAAP9/f/9/f3////+FddZ6bscA//+qVapVVao/f7+dXsFbnIoUAAAAQHRSTlNf8xb3oh6bE69XDmMJIa/SBMkEJZwD0BYCARcDBAKYXq0D0gNhqb0aAQIDAPz8+/z+/Pv7+AECAgH++QEDAwT5m7SEdQAAA2JJREFUeNqNlYl6qkAMhYd9UXCprd335d4bBEVHpNb6/m91z2QAqbVL2k8F8k9ykswg6LCNx188EAfvLpuP3wGX5Nm2h69fAh51ttNpIujtd8AbdeAOO0h8Bvq1vyKWPwMFjReLpDIHlz9GCAfTbQ30wh8jnJK9838tY3r4HiggoElIEWI/KbG3/nihgcGgTJIJzNkT/hF4UwJUiTp4krwqoEebrwFOaMr1VI8mbHu1FR86drRQJZ3a9CblhlxNOKvNYUCuUCEEmN5S/wyX/XWs/K2YVvIgsKwSOgnPuDKFDHtMfEiqBZyFg4UK0IzQhmXkeS9cHwL+cUJbCMB6kv+X5Fp5nqduq1Jip9hjxYnTbxJYXjgqQppGO6IFsGJ0YInsu67blQV+CitP8zSmu30AJeUKDTA8EqmUJfKQdEE9+LdD7DRg6DB2DvYb1i1fdcdMihh42tdQkKgUq4o6eioc+oNLN1UWYKE20KcBD52DdFYU6xbHdEVLGTHgI7sWcEkdboEN0kFCk3qMjmkoY/jP5wG9t4DT0NYByCtWTq8CrJ6zKs6hAv6Gj3ANUJUosbEhKsXKch6KK3oCMM8inZTYlShJvALt1QPEQKr2tDRNBRjXbQ3eQgcg6rYCoMcBbhCNsjn+zAYYVxu/g9we6hJpIIbUOwqMeZZlPssWalGPt9nAU2Pd7bUBCwHMtWkgQGZ0qwh9fVJwTQsKJ2XjnlppiGYPyTcQIbvBLwC80ba8kfUSrtaA6ucuS+xSoPxR2bUkwTtZHSwnaLG2rmOyRd3qxppUhNnsBY0UKH1nqgGHPr1H9MW7ymk2Mx6BIqY3YMCuAH0gwHZXEYAZACVbAfpwP4H8jfz8QlhHkKoCwNAK8ReDrQ9S16t9VtqarW/62t8IaC081EgDZRKL83PnwwkfRmYU+FkVAOMxFEd0O23OalXOe9d1BSwIRqMRt5grxIBPLwDs2r+aIatlmZrTNjBESqIGWjOR8zabV+61PzSYAu0SJ8i/CaDGurLaP9PudR/Q4M7tfVmWraFrAjACX2Pm36iW83jzQSGEez+ph0gZBFQ2868fbyI4HdcbSPb1GJ2bZgDQjeNny3r2/dEoCAIMlW7gULYPsmKzpG9sPTQPv0WlWWw277DjY/V5F5nm3rT8B7PpY/Us9BhKAAAAAElFTkSuQmCC",
+  "DblInstallJellyfinserver": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEViXqgXX3ktbaoll9qTWLVearZNi9wljMxcU5lgKG0hHjMnap+LU6tgc8QeJmiWXLytbe5ncsYZsfAtf/+fXa15Pq1crf//AP+SZsc1d7aQY8FVqqpJRnpvar3/f/+qqv85fcG/P79///8QjsYNhrkNh7qqqqoPh7t/AP//AAAAAACTZcdudcxNhdMqk9imY8sXmddZfM2jXsM2i9IAAP9/f/9/f3////+FddZ7bshVVaoA//+dXsKqVaplgtkQpuWGPpXeAAAAQHRSTlNfExXpopvwrR0XDVdjsArIBNEEAyUUAwHWnKkDJNMCA6UEAl5hkgMxAgEA/Pz7/P78+/n7AQICAf78AwH5A/3/LVwFNAAAA3JJREFUeNqNlYl22kAMRcc2jjfMkoQEsrRp01V4wTAYYwj8/1/1aWYwhtImOjkBg+5IT8sg6LKNRv/4Qlz8dNn8+xjwhYJOJ8DLB4GAuts8nwp6+xjwRl24wwT9+AgwOPgzsXwfKGk0n0+N+Xh8N0LYz7cHYBi+G+ETdY7+6yqmz/8HSghoEpqu15U4T0qcnR/MtYJ+v5pOk3WS+GfCT4E3FsAl6uIbBEiSZEj1vwGVUK7qyV8lys5qK046dptzQnmH3qSsydWEv6ovA3KFCiFA/kCDezwONjH772JayYvA0iQ0Du9VZUoZDhVxklQLuKf+nAM0Q1crGUUxDDeXgFoltIUAnCfV35LcXVEUqduqlDgq5hZs87E/aBJY3vkJiDS1j0QLUIrRgSWy77luT5Z4K3bwT2N6PAdUSSGgj+GRj+RWFfKQdEfDlIljiKMGpWA6gnacW611xyyyFfByrqEkYRRzRZ/UUGCMfuPRTdkiLG4bGFA/n2OsfSS+oli3OKavtJS2Ajxk1wK+UFe1oCMHKqHkMEY3dCdj+C8WEdkt4FPYUWvgU1Cu/KEBdkN/VbIK+DsewjWAKdG0g4UwitkKNRRf6QXAIrN1UuJQIl6DoER7w2eTUFKkvNPSsuDPIY4RZKAV4G2vFQA9jvAB0cRZZIvMaoCRWfwucvt8KJEGYuTxSBGALPOUbMGHBmrN+sE9at0btoErBLA2loMAmdMzEQb6puC9QZ/CpGrc06s0RLOvyXMQIXvFOwBq0bZqkfURejN3qH7hKok9itgfsjeSeFtu1cUyRou19XxLmW2ZDzbEEWazn2ikgFtX3b0P5NNfvyP6weacZrP9N6BCXaYMdAygLwTY8YmBGQDHUqIDfbmPcV4t//5B2NiQygFgDPzCYOub1A0OPittzepbnvZ3IrIEd00D1TQWT0/+yQ0fQnrkZCbA/jvZ4pYe8uZ253o+u64rYFE0mUxUi1WFFODRNYB+c7mbqd7trg6WZYvFGRDgmjZAayYKtWY8pa0Azp41oA9ijPybADzWxk7893vH9AFr3314rqqqNXRNAEU4+/1+5r1yy9V480XhC+GazTHHswCj2Pn+7ZVH+6ZZoIEeoyfLigC6cQy9nue9TKIosi09Uptr2b7IynpJ/7HNtXX5V1RaZV3btn0Dw8sjjj+blj+uZ17HO/7gTQAAAABJRU5ErkJggg==",
+  "DblInstallJetbrainstoolbox": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX7XTMBAAL8eiodFhu4Hdr09PT8gx7FH9ygoKDmYyr4Bf//FxdnIhbiJKQgAB//AHinEKOhGaBoBXQGAgGqWxLQWCayHdXlK1mXF2KxAP////+lOSnIH5z//wCkB09UDVj/cXGzKzX/Vf//UkWfGKDmJGDEIGG+WB4AAP9hYWE6CUS8HrG6HmL/qlWzHOzmPj5vEoRcDj3/qgAAAAABAADyJm7SIa78N0z5KVf9Vzj8RUPmJIr8Zi7IIMvbI5j8dSU0caf9AAAAQHRSTlPlswXx9//v+f+hAwIQ8RsCIVwQXQhnnZ/2AwEXpAER9AJRA//26mJBAf8ajUMDbPb39wMA/f7+/v3+/v79/v7+6SFMaAAAAgNJREFUeNqV1ul6qjAQBmAUFFnrbutW22p7evZ2YrSm0fu/q04AMSRBKD/0eXRevhnEBAvMx81NyReWuVy8+LVB/xGg1wN47NcDS4DunNJ5F99rAOwmnB8jSmn066ehLwUspxA/R+x4REC524vB714DePrfEcP6BFDOHRzlrgwEWL6cbBljWUJCxji575vACpufbPGQBHfdlNzpIAB43mwVgAkudwt9pSCYAjxM9vutQXCHu2Oc3P9RSAgnu91eEhLgjuM6476cEMxGh0MRyMJ1xPHXTzIEmIH3JIAi5AgR0oA4AwFYHwYgTYHl98TOWxLAKgimTvGfENLIQVMDiljbRAMGkd0gfH1PiAY+yyIimpVrwBgR0Vub1AZHFknlOjCIN0JKgRAH+edm7JaQClCIKHSjg5MWQUgNIEVsqkEekYp64BKxrwJKRCVoqxEVoN1WI2oDywBsU0vaFJf6TseUYKkR5/LXVisDl7/oEDxdZEWdVg4uCbAYjsQUqZBAUt7qpDMMiktl6OWXNr2jRL1U3igulYsFwIt3ku6oM3hNy2N9MW4CjOR7MAHp6e2BcX9oir7O4JAApRttQ0Ey885z579vfG3LesdRsiUnu6yDik1xOIVwJNbBnbncsO2ukkv89E9rvnxjH+IF8Cyt+SuPDuEf3MAG33o4WUHpYZV8HpSBLwNdqX2SupR2AAAAAElFTkSuQmCC",
+  "DblInstallJoplin": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEURW6Ebh+AEUa0AJpMKZuFrpeEag9gAAP8AOYMNWaECTrERcMshoP8AJWdV//+TuOMJRHULaMv7/P4AAAAYhuoSdtkEVroUfeEFXMIAf/8dk/gAf78ZiOsDVrnZ6PgkedQAP78BTbAJYsYsg9tvqeUA//8tl/AHXcHE2/QTe92qy+4QZrkUfeFPk9xHiNNNmuQAOXKaw+0DSJjh7fotieG51PEOaccOa8kegN4HWrYAf38AVVU/f/8NVaYAqv8BR6MzM7/XAAAAQHRSTlMcn50fGf96AWFhwKP/GwP/Gv7/AP7+/v7+A/0EwsP//wT6wv//Af/D/8L/ccP///8R/23///+smP+tAgMELgOk09Bc/QAAAmJJREFUeNqllul2ojAUgFHbTjt7DCEBWpG6Ibjvtp3p+79VQzYuJHU8Z+5Rjz++L/cmuSR42EQYh2+hM+KXivI0jf8RYV34yf8VrUcrZrPZdDr99sCxv1AY4ZtWBMKvByXk6KkcnuTvou9NqgQpR2VQUnBMCSPcGkd+5DSICXoUhld+7sZ2HZRCWhgF7pf0CHuOsn1/x7+nU8UjhMp5lCW1xr41zXEPxAAJnrRVSa51GXdBKAGhFadfcRFZCWxB8GiDO16MW67lcQtn3PdC/Bg51t9fLteSXs/nCkfoGcfemy3IBUUnKRhaCXYGvQEDKSSIXBbMhhnhcoZqg68TQENcJcAGukYwHcf7gCT2Kk0aAl9+Qna3eZbthwR9LkB+l0tse4VQ8sut6oaeQ2B1QfCmfRwCY+gJCGK6vQsCqwuCH2p8W3KWELBKkMuZSWSYJItqlcz4ARAkr3ZqqYaEguArQW3XTtWgHnktMJcAe4E0MjCFC6F84ma+7h9JzNUDAIWgLuh22wsiUxmIFthnAlLLmst5zuWGmPGNMDUZ9MZl5WO/kF2SB4a3BWR2rrdXe9K9BUJgZUDrbiN6KADxlQsxPlBw4DaNBeSDdy684gcKDuiqKptPg3vs8cP4N+QRG+QG3ye18dN0JW+gA634UkmGOT/js1/1cngCedyH+A/EVefz36DBp2lHXih9XFDIK4fVlTQNNnilL8UjRchSGuPzgkJ97X7BBaLNDHWcpRuOmYudz6ONHFUx3XhpuwMvdvFesNqcD88yJpPJE4jz+/0PjG/+7+WkjJd+3Iy+jBV4/fkA21/FEREXVFoAAAAASUVORK5CYII=",
+  "DblInstallJpegview": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWlpYjf0pwqGxfOq3mzpXqsr8S6yKTi38dJSTxsZVyoy8hDO0MAAAA+UFtpjZ6SdmV6iXnYvIt+rcNAJCMAAAAAAABnZmhPVFuKqLNSWmOvxLcyOkWWtbdaY2g5RlAqKSsWFRNHS1QvNDmnubkMCggoGRXQ1sb+/fV2mamOdm92dWy1yMLP1rTu6Mzm5bOPhXD59dCMZ2oXHSB8orJqXGHFy8PEzK6LnKtHNzSRtMIbISSlqrWvlXNjWFqTrMCmim+VSl8IAAAAQHRSTlP//v7///v+/v///P+V/f///f/5/wHD/v7+/v/+/v7+/v7+/v/+//7//v7+/v7//v7+///9///////8/v///vz/1eMPsAAAAzxJREFUeNq1lg1zmkAQhoEYEzVf/QgXwsdxJyRCENBUS4zW//+vurt3B2cznWk70ycyEH2f293DUZ2vf4nzD8LV/R9zRcJ9Gsqe8PfIJL1XQvh5sVi8Ig/ED80bcK7Ay4fzRAtycXNzsxj4rkH5HQ68xucfQiO89lldY+CdUNdvvwqvp/EoiubwmM/fIy2YlsIHGsFOIvMeuMYy016IrMV1lvKPCq2dCKdrRxiF4wXYwJ9yohcjJG8n6UhHXzZPyGYDVxtQoqklRBZzEih9AY8LJT0+RlNhhKklUOMmv0SoDAiPT73wYodJwPyyXbbPACnTD0K/J8j2iYRnxRK7qraWMP0lvq2qCvoxQru8gCeq7UUvjO24ylfushegqbqul27LtHA5HgpQGOIQaIcKkK+rahAqZzwew8rj8XbsKFzHrdzWyte1W1+aN9/dHYWasix9FjPf98uyaPZnrtu2rUs4o9HINQIvJ3EcsB5/Mpn4xXF/dobRTxBtGme7tSo0vh/bgOPfgnE8Q/bN/lg4ldXSzg77SFkATbMfjfYoNCPo1qn7oXl5UsEIRQNz7Z398VjAcGXzqe4FP4iDAKN4BFQEhbIBIF4UuAuwGdy0BAMHBMwefAvY4fANgBBWui2K1cpn7MAO+YnALJQAxgorrUCgTnk/A4t1ATUzggKwWmEeBHhxEKDHD/mDEnyK4+txMAixSBIhoC+loNyb/kqdYktYXyeAoMlpeiaYVnRJGlCwtRECEqAGRAWdQVSLYi+0JdDEtfkwXic9oRBUggWdx2CXJgdmtk8kzAhpYj7Rk4QFUKDLZZx3TTPpOt4JBazWt7QLkusEWqTSl7mX51lXzg5sJj2e553JJ9YM11gy5FJyL80y71IeJmI26yCe518Y04JIhwqh5DxVrOFbCP7vuk7yFA21D6AFpkIqKZlhOt2paWhxj2eel1MaNzDYaSHTeQnDc6wFrZGQcxxI0M1BZxCyDOOYJ4FAIYVTNtMbO7SUpTsuGe4trk6PEA1lZVwkNHMyzIB3QKWl1ILMJac+80yKUN1VNgiU4x6ncRE4QVoNl+Jq9G7uZzCo4dVVZoHqer3eZff/9tPhP/+a+QlMpQPT++BqiwAAAABJRU5ErkJggg==",
+  "DblInstallKDEConnect": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAvVBMVEUAAAAogLnL3+0zhrxcnslqp84mfrgad7UbeLUcebUeerYferYfe7Yge7Yhe7YhfLYjfLcpgLkqg75NlcSEttaexd600uXD2+rL4OzV5fDW5vDX5vDZ5/Hb6PLc6PHc6fLd6vLe6vLe6/Pf6/Pj7fTj7vTk7vXl7/Xm7/Xm8PXn8PXo8PXo8fXp8fbq8vbr8vbr8vfq8/fs8/fs9Pnt9Pjv9Pjw9Pju9fnv9fjv9fnv9vnw9vj7+/z9/fz///49cQxsAAAAB3RSTlMA7vb8/f3+NOU8IAAAAqZJREFUeNq9ltl62yAQhZMMGi1Uysgsktt0Tdo03ffNiPd/rDJgu46NkvSi5cIfsvkFc2bm4KOj/zBOxPEdhziJgFjceYgIHC/6zEDE7XQzWRzPAUT0Zz1RK+lmgApt7DAKyQ9SmEJBW+INgBx9GFNRh3kHS+9Xo9GANwCDnya/Eg2HYnnu/Qh0I+BcAmrtw9z5l6rNHQn3gUZ9iutdUeWCRiS6BhCMvH7yusEM0II10GyBH6I+NX7i9TbtvQcQDCE20XRNtQbKwsUDLaHN5AHRsB6/tCogAQou4/oPHH1uB837B9G/KcvAO2Hjeq/rfGlwhJF4nXZ4O7gYgCGcqaVGhCNPflA1A4zy+gForviQQhTe9E0TgWmKH7rsZ6u1EnwASrLy23mbh+reDIAdWX/GCqY8vLIcgwtJoAyAVYW9WCVFEvA+qTRlVUIQ2gxf/UWMUG7y8CYe6qeoD4BSO26BdQ1sSqPUMXB/H7oDwCQhk+YboOJmiKlAPASmQ0B2cB7DSNW9C1T6Ozfl+lVboK+LpO2VknsqLULQo4uNuAsg2bR1zPc1WWVJoL1TtNNAkj3gUdKW995PXAMX3lRb13AMIBQrfvhiMyaArfaXquEdPj8dLBtLLQYw7rkt1CJbS8EiBggnV2oR+hv7JpiSAQHUtrmeluoqCGWhRHZK7KlU3CFaypnii2ma/Fj0Zdt1soLicfjCO7ugLNDFQoguZwoR7HXJqYk9epoDCJ6wmH5pY6sx6ezIU/8CKOsaOgi4MkDCxEp0RhAYFtWsLXE/hrr4OIqWsIQzfu+yD9FLMaz0xgUO8oAKoiXK6Ni2TtkUPc7eQG36SUZL0+26AG6/stqCY1Dd/vfzV5Z6cP5sx49uvxSv3Z13AnDn1j0A/vpi/+u/Dv94/AZApLUGn5fJNwAAAABJRU5ErkJggg==",
+  "DblInstallKeepass": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUtLCwsLCwjIyKjtJuKw2NKSkhFRUR0mWSz0aJUVFVapihiYgqBoGtAXTRoamng6No7gSBBQT7AzrsqbRhAQD0+QEBxjXEAAAD29fdRly5oszRHiSxbpC83Nzbq7OliqzTU2dHY5NE6eiM7Ozt9fX0qKiqmx5BFRURVVVWXmJY1eBzJysg3NzZHR0aGh4VYWVdol1MnJya5x7ObuI01NDSpq6lupVE2NjZ2s042NzWLtHUrKytYiEex1Jl4eXfD1Lvwp/rQAAAAQHRSTlOkZBL+/1mg/v8V/wX8//j//07//5JzCQD+//////z+//z//wQD+P/7A/j/+87P+vz/Jv7/lPj/Uf8o/83///v/2uzemgAAA2FJREFUeNqtVueWolAMRrA7M7oVFIKIFKWIWMau7/9Wm9wiyHjc/bE5Z85wv+S7qQQV/Zn0pii9pyqlCsxeHr8QpvjXyWuKcjopSi3vCOiVh53i+z5AGALgg7L7i4fayYdssY0dlHi7yMA/1V4Q0DycO0ZJnHlYoZQI6gbNbaMiNlI2qu5VCTM9T/wPcbuttZbLlibIzoef5Pdy3T3kAPN7IJGLEk3keQ6QVz3kCWwN27C50TIyzWjJHicIGltI8jKh56nc3jmvuIuz6545d4X/GUP1vJIHxZ8j/N2NZI1uNxneD/OGqjko5ZB2/gezd912tUorBB1UXmF3J3j6CfBm531gRusqYR2ZronROWHCaqvQsNRYQGfM1F1WCS2X5U9B1WiuyIN6Cm12FYp7e+gaRkRoFOBzlqjMwwwzWODZZOKeH/t8ZgRzaFM3vqExeVAog/WAM6LWQ0ARRwcBZbHhOXh+hs1ZmkLc5X38nHMk0U/09uF7jHCgiBxzOBS6wbtgOK4r7c0hYgs4MEINm2wESJAUmfgqEgBpcAS2WCddmekbwMOREQTHWWm8Z0NuTfARz7DRZ8oUc44xu2Eh5kQzqaRaVAKREIeKPkVCEmLrPx8Ia9a//qdZgHve7JeEB7RVEFhIx6FVKAUBiy0RqwiJktYYgUQSPnmdjtyaFDjGGktalpUTOGuiccKxW2BtWVZsHFwxPqtMCBjBKV1i4YS3RON+A43G3hqjCCUnGDd2ZviexhX4aGASmHXAFEyQsOcLYCxB64I5w0aMdwNovEdfCJPu/ZKRTaPUEOOtJvQCXawRk4IQWHhgGDmwQ/EC4Xv3C13YxttIyHgS1InQtiRSRzU5mMolkNArNJHqEW0iqtJYAn08QKp6xZqBzCgxArEwxvcLDCNDB6VF1mRBPTICq+RwAU292HyeN02BNk2/3mUmXWSsuX233mc7Ju09rEo9T/nyvuz5rRdx//7C13d60HuP6/4Qwhsb0EudFZLZv11odxtvEB6efFBSyGLe4HZQRwnafH/HGd3/5YPi6WoTYOFUV6WzAGg++WQRQ/+Wwvs1Ln3m7Pj6DmlDL+yrn91GCpBd51qMos2vGTDzlx/2xgZK0mz8w08Hr7P72UzTZnPXoUg6//fHiTSjnz+zp6o/yA/2hMe8FDUAAAAASUVORK5CYII=",
+  "DblInstallKlite": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUZmQxeYl8nJyciIiLh3t+Zn5reXBadVC5ilVygcFdMluluhZ5MTEw4iOAhISE4aZ4hISEndB/Gw71ecIS9xMikPghBoDXSPQBMTEzDvreAmnyzusHEv8VISEhFej4AAAD4+PgCAgLo6OjY2NjKyMkXFxcCAgK2trcmJiaIiIeoqKgFBQVHR0d4eHg2NjZYWFiWlpYDAwNoZ2cEBAQEBAQDAwPSSAGzRw5/f39Neao0esn///84i+lVVVUnJyc4dLZpDummAAAAQHRSTlP/7hag//j///////+t/2T/y/////////9Q/////wf/Af78/v7+/i/+/fz9S/z7/fr9z/pxjqz//wL//wH/A27/B2T0cAAAA6VJREFUeNqtlgl74jgMhhOScBRKoZ3OzJ74SmznvgOU4///q5FtQmA7290+u4KWPOF7JVmSY6zNJ836F5rj26cAow4+EyFaLgQO/gE4bs3nsl6UklPmVx8BI/MRVMXKxxIp4812+zfA0TAnJ8tzH2PsM4QIC50PIkQnp8g4IwTlAOA0txen94u+prGwMTgWRGeSYdxEwfs+XNKInEyGjCTKb0xo6PWe30bv+hAs65XAgvZ+cbFYRkPw43b7NgDBcmFLXiq/GcgpL5sqMI5Ho832/Wg4iYRXrACceLZzSWMYiCCIlqdTD2w3p7jMU1/EuGjq6MaZ0jlgRVYmMoyDK/A9lhwKk6ZBr6tqZ1XYiZJByVIKFSaiB46b75lQHcJ+A95i5S27ylK4r3vNcXQFRpnRq7cgIENXGVNfMEQZy3A1VClOZQolVdVMepl/kalWC195rIc+2BkrsZDKL7+TgYk0VllKgZsBWJg1aJl2J5RM1SYPOWcUjIS46IHtxkm12B9kSqeFsHK1KIKoXwwRogwLqGGea4daaXQXU1dEFKNhlmwfpEp5oxqMfvWQqlwwACsRsjsN+c3z+AV2p9YULuMB2AKQU72vvGfjc/4AttNO6HRqWS5BpemcpXfDygeAzcbjtpu5Rn8+Pxx2cP08/WpZFiMoMZ0zKTVYUgT6rh1/m0Hjdo+2zHcPe44QuDdAbjpngBonEGFiy1k37iC555cQoflhD/+9dbm2LFhPeAtUuIRlMch5Mu6+mEK6u8czADRnECQkMC83QKQBEHnj8cRsU8T3hxeG1MQCkBNCzWwYYAR7XvmdjMev80thd4fznGj71YK6EiqKO4BqoG3bCdMphfvHF450wz0AXEJMI3og1YnwBJCZ0rsQ4MUEIKFl2a5LMn8A/ijEpdNf9KrB6/5gPxOQgXHL+hOmpvSjK/BW4H40Jm2nagMB7Pl8N6eEkt/X1ppR6NwAQOegR2zGqNe1E0jd2z88gh2efgGA2msbIuT6kX8BKpwjNPvWdW3b2dDDp/3+/ARmcwKjzkKYeMLFHSARmb2C/BU0xJ2rZ4zMPU6vhsK4GYBI7X4qbbuUTK2T9pvI7CN1J8zugVLddXtVvy2A5KGUZZbFaXq76ADHZicanZLlSQkqfQYJ+PNxcTPeAMCqjbski81zqLeiqKsq6o+V/nwo4NARdyp4MtcVyEY//yUQFUbXaNn9KfVTIKhB3lQfKP96KMJDPgqC/+fHyX8DfgCt/ieEDNDV7AAAAABJRU5ErkJggg==",
+  "DblInstallKodi": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAXs+gA//8ZwfoWruIUpdYAf/8UpdYAf38VqNsXsucWreIBqv0Av78TkbwAAP8VqtsPeJ0OeaAAf78To9ASjbgAqqoTnMsTmsgAAH8DN0sAzP8TnMwHvf8FWHYA1P8PbI4UrOARmccAmcwVseYAAD8NgqwQcpMRZogWreAATEwAMzMAJEgAJCQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQ6IbMAAAAQHRSTlMA/gH/+IwCcQLmrbIDBFYBpyIiBFpNA3BSAg4FhwYMBiGbOgWcBCVMD8IKBQcHAAAAAAAAAAAAAAAAAAAAAAAA0WJPDwAAAfhJREFUeNqVVemagjAMTFMQqSjsije67rr38f6vt71oQ0Wo9fv8ATPJkEwTgP5TLOGeU6o/jMfvANIUYBqLR4RXxsUvxjIQKs4SPtOpouI/84RJhohSpfRwpg8Xf4gRelKL16qwHMVrPZ4xhv9x8Q1DHAdVTeCcM9ZhbGCY8B4S6hHCQ97FZ8MOCQgJS22psbc+IUHh8aYLJ1cZEt7it3Ufq1nBmhJ0fNm2AjLGq7CDhezvAi4TeMwDPU8Sz3LVQeIrPEDKkhXMCcHijwqvfQXky6V/ZMgFIVA91olElcYzRggdPcRXWlV5MHhCaOuz9niiCmHDPEFVScdHVeSs2/ZKhXF4R2jjF7BigbFSWMpfZS+Ay2Dw8s02JFSqv9gyJGEqv4E3YMcFQuYvk5Ok1AruMpwTq+cCtKi6cmJvUstwQkWShBI+P7yzTA6Hn7nHJcJMPped9p1cbHQkp0rjp360vMkcK1iafKZfqZ5jR5ND6vmmZtKqFm3GOdTGTE4V1ePGdWUyqE/dOntYVYFZg81g4tscO2WQbbbvuUDY0UMtju3G6L+pdewQoPq9Q9Ph6TqBF3bX5CuuCc3wJCtOTZchipHlaK8r8Q+OLxTPmO3HlxYePEOcolZvYRhazzpy7WrG177rtxFVPFKPu2nReq7cGHnW8xsv/gFt1hRm+uItCwAAAABJRU5ErkJggg==",
+  "DblInstallLazygit": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWWnZ4cIFYkLT16oIrm5+ivqmVj6o8qLz9qamrm2xsrMkGK19B6fIVFSVYpLz8uNETCu0x9foRfhO+Jw7x9gIaEfILQx0G/v8DJvykrMEGUlpsnLT0qL0ClpqooMEAAAABlaHKIiZC1trmanKPHx8qGiI60tbWnp6nV1ti6vMFZXGddYGvn6OnHxsmeoKZrhM+XmJqPkpaQ/fM3Pz8sMUEqL0AAVVWXo6NjiPG+wcN4h7Jux4tl7JCNuLH87QDS09U4R65+AAAAQHRSTlPqHh3g7O/+5AL7y/3B3IF++b3/9r3H9/T+/sb++8w+AM7F0sbZve3u49XOze/tyf3uvv4KjJED8P7X9fz+8f/ewK4h5AAAAqRJREFUeNqdlmt3ojAQhqOIrdXetu3uEk01ISQgctFarff//692hovWLeHUvh84wpknM4yTN5BhqcZrjRrHMIKX62Hz/s6p1d19E8JKYPh25Tj9QY36jnP1VmZ4G87hdlCfYQBLziEUgMXi3fmm3hcLzNB0vq0mZLhu3Dj974X3nZvGNRkWBfXrVbzi+5A05nn87XgchqMqhWPQbV7FvEGaTgb3Qw80nVJKXVSMF7ihU3z+7I0zYOA0yWsBjD2Lo+i5smdW77EEXo9A6BXhuHzMGIvjPAUyPc8AYDz7JET4y4vHK4DRlPP1uoinKRMFwndPO+55YRWQfHwkFIIESRJS5KDd2WzW5WYAqhcMfqy1Ukprtpyhlt7oK0ApWcPCQgiV/Eq0lFEUCMF23e7TjlYBLmUphXARSEWUlDLAG0ayNtEaIIC1lfSBkKtAlL2qAOIcgHgZaR8EPzTmgFZXAgwAV4iVlAcAWkjs2haLk2RNTYCGV5bS9yM9mUxafrRpWySFDhgAly1zoBUpACa+r5RYieXaVJLLUhYEGRC1WpjiICU0mTKXupUlCX0GTPC9AUjrAGwSlEKiLD7KAJeZulQAB7XZbv7kFQGgU9cEqLxLcrltbwnOEgyTTh86tumPU9glSKE27Y2OIpUh9n5vAFwqlqwgYJawHpingNgYb5qlGIc1WMkiGKc133W0crwZ4ZgCEWD0QyffRbitp5UAtzYEY5AR5O++8xs2bIwJeNV+mHKrvW2TVKMIsfedvR1n8QiEJoDC+tAcqN3u2DAU2RtUAmgzlpX5Umkxbu5M3AyUTlba0tH7rApf+mKV7skqe73nE3Bmxl5pxpkXn8z48ZMZH+0+NNh9+J/dX3ygXH5kXXoo/uDYvfRgv/zT4ScfJxd8/vwDLEEI2oUfKk4AAAAASUVORK5CYII=",
+  "DblInstallLibreoffice": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAXpQIAfgAWmwIBZgAAvwAYowIQfQEObAATdwAatQMVlwIWmwIA/wATiAEkkQARhAIXmwAYoQIAqgAIVAAVlwMANQAUfwATiQAOhAQktgAkbQAPWgAqqgAZTAAVlQMAKgAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABiK5w3AAAAQHRSTlMA9wPsBwTBTyEl/6/PAUwHZge+AxGQCWYNNAcHIgYKRgYIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAd2HNYwAAAPVJREFUeNrt1tkOgjAQBdCZaVFAQATc9///SWuFpgvW4dVw36A54RZIpgA6lISh90LrXv5I+X2hXjQLP1u1ILfmsrb9BnMMkq8IMjEs5HiyHkEo9ksvVZGvJNyNFxsLSBRdUFQqsYPKgLULUvKjBRkRAPDfG0GqW1VcoG6Q1YoBoNWtDh/BAepWZlqxAHx2/tSCBfqdv99VcWWBvlUH6cX+NSKgb/XwPmoEDDtvSy6ARItbWXJBv3N2Jf2MI+J5AiDKBMopAGYwgxn8PaBoQtDFZzy5QI3dehlNjWhXHh3s3pi35/T40cFJ4x4dpmfs+DN2GgJ4Ad7mEClGw/NiAAAAAElFTkSuQmCC",
+  "DblInstallLibrewolf": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAABqv78/v8CtP6w5f8xuf9Txf8A//8AqvQAf/+M2f8AqPvW8v8Ak9QAv//K7f8AZY8AAP920f8AmdgAVY0AsfIAerMApPIAi8cAmf8ALFhrzf89wP8AnOEAZrIAot4AoOgAZpEAeK4Adp0AnOAAv78AHlxDv/+e4P8AmdgAnN8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABboV58AAAAQHRSTlMA/f/+////AcsC/wX/jwT/KQH/RgnUXLBSBRH//3IUmnMRJiChBBD//xShAAAAAAAAAAAAAAAAAAAAAAAAAAAAii+FTwAAAjdJREFUeNqdVg1zoyAQBRcERetH0iSXpN+9a+/+/w88dgEFNO3YnclM1Pd4+5Z1kbFlDJW5s2GqgX0fyqTXRn2N/2V/+/7QHrU+tod+72/dioqxP7uWAwcK+6fdnen2ejZW/VlbXBQA+tk9WV3+lME95bQqotjjU4BLWdqQMlCeHtlCw7DXeweXtSh8iNpx4P6VmXz9nhNeTmjPIQrwPtWo2Jtbv0ZQI0ZMaRQNXtVO4y32USmjES87XLOcHZeo16EIaKOqSOCd8Lh6mRapRBVivM8Sip0CXizKykVgnIKNQZ01PrH5fC7g/AN9dfhPn9Xg++cBnF+xxI/FBTXQOTy4vlLsBR3bhJolnlaBhpIC/cIG2rIduFTLHO6qZp07cdj57WudgMibaHRbVwKuhhKtM7332olAKZom7HaNErR/eyL0rnixA4l8MROsC9LvadMOPMmoFB2tPQl0wH1O/GDhhixci2L0hKbI2s9Vt7iSCcPu2BGoDsHCZQXvn8OR/bYEnRL4mBBkTNAWviQkEj7RhJClBDE+lC5KaTJ9mbthjsucpvSm87LKxAHMPR7Kmm9csywR3Z02LmuNulgjpK0RN58sVglJ8yXtLVYJaXtHL5Css7aoJ1/RCxS9oouQIaH4FaUhAG4IZHEJG9PRZApDIB4zKwLLMZMMsji6ZJD9i2ZlMirjGsWj8q+qbg3jqfO6W8N4+7jffqBkR9YVz4frl0fW9kNx+7G7/WD/wafDDz5Ovv/8+Q94tB/isjOpJAAAAABJRU5ErkJggg==",
+  "DblInstallLocalsend": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAgoIAfn4AfX0AVVUA//8Ad3cAaWkAdXUAa2sAenoAOjoAVFQAcXEAZ2cAR0cAW1sATk4Aa2sAv78AmZkAkJAAgIAAc3MAb28AqqoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB5v7ZEAAAAQHRSTlMA/QL4BAGLca6I1A4qR04bWDCiBAX/rT4+AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACLjSfgAAAbhJREFUeNq1VtmWwyAIFdS4Ze/+/z86CtmaOJ2ac4aHpkEuuxAhcoQqEor/IhWG3jhn+iGoP0Q1CYwAICPFx0gK9K/y/GNgITPzsoFq8TT0r7XWRbK2pVfzEDqTgMgyIOv41FubKGoZDQk8ygcL4Lt0kg61ZiUoOg9gwxERPMhbldNU3ST4sOdilIcqm0ZVxSOPW10aoz9Rfi00ao1rqRPCBtSb2AzJX1njZeZf2OKVEGbNBoom5txONqNQ1zTGNE1HLyQQEwLN4pQSTvrFHzFUnsvmq2FhVl46sQmx7tajqTOoN1Y1Xb3LxYujCfckzhbS8x7Y88uuiRAXZ2fxCTKHhphpKUXpeKOUvEN1RsNalKjhCICaESjakaEBoOX+ORpgE9xXPQA3SJ1qQCzlcwCv2AGbjE1Iyx41R3mgiqkJ0Cet6Ya5ZDU6mQNIdlgLl26gojIzgDsqAzB86oCKfQJQ6NJ70JADvAddnFYqXP9N4dq5cGpsv2sNM55tvnPtffl8gV47G2VXtHgIfDlm2nX2lQ6y8lFZPIzLx/2ZhVK6smgpPvJL8ZldiuVr98RiL/90OE8fPn9+AOUQEgqKxrA4AAAAAElFTkSuQmCC",
+  "DblInstallLua": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUfH46rq6omJmEdHYeioqKkpNJhYa7Pz89ZWW1fX5ojIywREXYwMLAmJnYxMYtTU5UoKMxERKHb2+ifn5+srB6iomj//7TT09PIyMh/f/96enrMzDOzs7MAAAAAAIAAAHz////9/f59fXwUFIuqqqpWVle9vb0AAH8AAP9VVap2dnaVlZUoKImoqKiHh4iWlpYXF4s4OI89PXkAAKw0NJFpaWmIiIikpKSWlpX//wC1tbWqqqozM5lISEjW1uvHx8fLtZ8LAAAAQHRSTlPfYh2ilP//EyMmEIoFWmBiBYLxIwgTA6xpAkEFxwD++wH/BfoFCgUCAQMzEI1zLjDRaQkDiBBJLUwCsIwFC/+u5wYfzgAAA3dJREFUeNqNVteCozAMNCV1U7ZdP2GtDYRQw6a32///q5MxyUJCcqcHqscayWPJDBoMfQTfp3vDPwb3DYW6TiZBMJk0AWhqcOHnLoOPD9Fd+drHu/45bfTgGQmEoQdpKrJdAus1iCn0Rg8PIwFBHSBoOiPyVjX8xl4CjGcOGespHzUPmBiRCtXzDo/Tw8RzKYBIGGPpcDJH9oLJJwCxYyw7dHfL6FSsQiXqC3O48sCdIXwCaK79/pQUYeZPT3m/S4/BdA6W42jAA0Vx9iCOZT66Q4soS6LBrCFhHmF2DRDY2b1QPufgLVjxU3Emk3EP5oxfAXwwMsAggNFMjT1xpmeHDWEk9bscE/OSUlffYqnH1iyGhSy85V/LtAow9ogw/xU7vDqeFz64Y22HM8bI1WmlXTBodeYQ16fnrNV6brUJEQNst7BJVZLPWZri6GJ8+/lNGSHk6Mfjj0GSQEcBBPh2hB70ZzUAl3/e3s6Irkr4UlNCigBwckWoXY5/a9F36yuNPZ7V2ld5kvX88NYJ8IdSJ01isrGFBmSkGhg6twFc5XaKfkLSZAib3yjOgrlByZmJ4LxFwxQ8WLJLD5Wg1S+Twg5DEDqtE+g7l2vMWYF4bvNCJjkcINyBz1ywQzAhry+y9tFutVqs1NUCBnDMihieM9p6T/JaRJyfREsAizyUMXiCNN8EqGIJYEL6QZQA1gow/hcgJkoEQObDLqQEmNcx1AF5KQ4mIOxSWj123wGllSiFpTSQop45d222DHpgr4gS7R+6mbBw+P0Q5gILaQB07JT20Lu8CzB18dLyTl/UU3zbBSUVac4NFYpKIeux2wBJZVVk9lpXDV8YiYsDzG+R4s6oKNyVDbTyYQvbG6SogL1SufW+Fx2ppKT2HGwfmhBUy2ij+e635BMg0NBvsWxYb+tLQSit9DgBnaQPQsA2V63g5EfVMap3tF0QIqNskee6dIxUcYeeJavClpZJH13sfKx1JzgBBEb2WpVLqvhUv6XUeliYxSdSXXTZdhEy49QpX7vjhWUtcvNVdyHYEGFs6NOrvdBCPNvUc8l7ZLx89nhWaaKu8V21QfTfD4PBYWC+q0aGyQrvnAQie+9V39O1kmYZ7zWAOrVrHDM6B4SZ8KgKrez0P84a0SYE+5u33v2EFwqhI+4C8OIEg/9zmlEHFCzOQA32F5taEH9+nXtzAAAAAElFTkSuQmCC",
+  "DblInstallMatrix": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAMu4kNxpIA//8MtoYAf38KpXkAv38MuIcA/wAMuIcKmnIGd1cKonYAqqoLqHoGa04AzJkAeFcNxZAO0ZoAqlUA/38CaEYA/6oDV00ETDMAJycAfwAJpnoAWjgKiGMIimcIhWEJn3QAqnoHf2AMrH4Ai0UFWEEFWj4Kl3EIiGYIhV8Hg1wLrIAASEgLsH8AFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADOMoOtAAAAQHRSTlMA+vwBrwJzBJAB01IxVQOMKQUO1P8EAg8DDg4NAjIHLWRYdAcyoQsrLTEeWCGhB24MAAAAAAAAAAAAAAAAAAAAkcs4ewAAApJJREFUeNqVVtl24jAMlXcnTiAkoZS1UKDTdtb//7qRLSdAcYD6gcMxulqurmQArs+TMSOVwbePmD5qqXM53lazByEKNA8n12uA0QOIN0aHc2YLgPu1bBhnPUZjXvdKhZIznxJB5EJkdxGV1taylhPidlIrMxGUw68y7xDDSYnn7tsEjepxyIuPwaTNn/yHs1ZKOwOlkNGSYrykY6D3g2xCvS2lYcBxSirt/0N23DD2jg3ExOA1IIrrwlcoiHP+F6F0IWpfOYZ4vo4gI/HhuJi1CWXwfBkCnrEj/pA9Z81xVxT1WVMCue4rIPrnsuwu4jFw9CEsliNO13MUaMjHK0ddjI6CnwQQCpb7eDmCgvw7uGpRFn4L3XY5OhQECAn5ShOyqQgAL0g5f4Wpt1/fUkCNTLTWs+7p8jaCKsg3Iq1d1zA5JyOM5J3OQnPKAVHi7Q+APVges8goS/aJjCR3i/IgQYCtN4JtJM47UwlE5o0+vXB4hf4NjAmwD7HF8NxizXXopSeV/wUxl6xxaYRY5J6k0AdDasEm2xbD1il7yoLxtd9TU08Yx6miSFWiBtEP0ojy0yx3UYCJWUHmHUmn6BfhFPUeidtdEJUpvP9H0sQK5qfeCNRvABxPAonllzK9bhQ4Usvpui6K3e+GRfuN+ApYRomYTkQ0rnFlptaMpObE+V/w01LwrK8gOSte85MQ8L1fIVx+0JZLbw4cJENz3oaMGnkYUIzAqQoucROMlIKZX5rW9Vt0UAEoe/++Tfribmzvbt3k5SEurIlZ3Xoesg7RMmu1ru6+V5lYnK3M4bm9mGB9zv/m7huKWi0s6zFvD7zTKOG1zkkWOjnkXw8uIZhV27HM9aN/NqYCvn0yNTIm1eD/V+oX++uFLf4AAAAASUVORK5CYII=",
+  "DblInstallMedal": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAIDQMfIyMzMyIjJCAJDQYgIR8JDQYlJiMJDQYfIR46PTo4OjY8PDo8PToNDwkLDgghIh8PEAwjJCE6OzkMDgienp0qKygJCwYPEQwcHRknKSUoKSYvMS02NzRAQj5TVFJnaGZub21yc29yc3Byc3FzdHJ0dHJ0dXN2dnN2dnR3eHV3eXV3eXZ5enh5e3d5e3h7e3l6fHl/gH+DhIKKi4qenp2xsrDHx8bMzcvU1NPW1tXY2Nfl5eXw8PD////1Uy87AAAAGHRSTlMACw0PMz5fe4enrK2tra2tvsvx8/T0/PwiXlmcAAACwUlEQVR42r2WW3uiMBCGWwVFu60K64MJkANtd7vtHtoiSbCA//9f7eQgFbWHq34XMUy+d2aA8MSzsy/SwB/PtCbdsD8Fjf3Bq/t8AP758l3NgRicu+yePwL/6l0BMfI9W8Xzx5N5uPpA4Xwy9j0DQDsf2i0y9g3wOT8yhAEm4RJ9pgJahhMDzFYIIZdkN56agmlmgLkGPqe5rbA0F13lnnrR5ewrAYjgBIRRt24nLqoNHRCaxYTy62tOcR/ANpqYWLgPIPJPKiX/kD5AfuvoI0FHAGai3W63MidxFpsyGCYklxBsBcOHAEq5Xto2cl0U3JQhvCjWstFRyVPUBxAmvwzQNvVLLTkkxFzCtGkNcE/gvntAQgvVtnVVa0MjGKVM6ORtvanbVhX0GChVU4nStvAihZAvtsVSVI0qaXIMVI3M2Z3SaZ1gqu5YLpvqLYBlXLYbqUyZRslNK3nGTgH4FajlfaHLbFVxDxcdgE8C9EbVgnMBN2p/1Q19A2AWeKhaJZ7WoizF+lmotnqwADsNcJqrbbMRT/qxPotNs1U55ScBTNcaIEzUNTQer1Yx3E5dC0Y0sD56Dyj7C83cEsJLIQq9dTArhCg5IbfQ2GOmd0M4NcA0xPAVwE5o1I8MZ5QxmkG+3Sz7qRq9V6CLHYANwEopeKy7A5mvRguhmAtZMgPgPQB2H8u5eT2aSdI00VHzSnnO9N7rATppnGVx4vKncZy6GnvxPgAJjRUU76QvErNwEtDprDkzslCyt3wImFacu2N2rR0C+rnoZrIDWcRBB0DnJ06OSDvCAZHNnzg/2ZMjzDKOIguMp9Fb/j4RTe2B4geG6Pkp6JCIpoHvDsVguojSuOe26pg4jRbg97pjN1h0ftpTRyyC7tiFg33oWSIj349km1oE3nB3sGsNR8G3TheXl1dXVzBcvMaC0fCr/sb8Bzcw2ntyUUmYAAAAAElFTkSuQmCC",
+  "DblInstallMediaInfo": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADv7+/y8vLx8fHz8/OEf/n6Gw7s7OwAAAABAQECAgIDAwMFBQUGBgYICAgNDQ0ODg4PDw8QEBARERESEhITExMUFBQWFhYXFxcYGBgZGRkbGxscHBwfHx8gICAhISEjIyMlJSUmJiYnJycoKCgpKSkqKiotLS0uLi4vLy8wMDAxMTEzMzMSIewRIfARIfE0NDQ1NTU2NjY3Nzc9PT0+Pj4gLvEhL/AB0CEA1CER0i8S0jAqzRAtzBQ5ziI7zyQwjVxHAAAACHRSTlMAECg4QNn6/geNOt0AAAGDSURBVHjalZZrV8IwDIY3XOgLiDe8goIoCCgKghXv/v9/5dq1YzJgSb70HJKnfRPaZEFgLYxUgUVhkLHCcIuk4aFiWkkY7wklsJCrP5NHIqhc/v1cLP47ab2oyAFf75PJipM0rTlCOeD77XGSc+ueXv1pO6BU+5BkgBpBywA1xZ0MUB1ccgBKtVMVbc4JNJs5RiOTxzZJ2scdAcTKQePWH9HgJd3F0K7VpajtALnAKdDcDOjj3frYae6h6jT5LPLAGNYoW6D4JK8pB9gQaiU7m8iOWeubgf24MvG19gF1VFxhO+uBeMuTIQwwto4mYJYz4HwjYPRfwBW0EDBqK6TBlqTm5oS0jIyk1R7QPfV+RlkVXcfeinP3USv840y30CtXYwS0WHfpBgO71piXT7vnzL3e6QNqsB4QPcyXT/RF2ASuhG2mJepLz+iLGtm9sFW2D0TNWA/y7X45UJ54A6XkgJ+PV87IioRDUcnGdDJ2gx3R1A0kkzr92ggjvh7/ORNxt/8DZNBlAiFJirsAAAAASUVORK5CYII=",
+  "DblInstallMediaplayerclassichomecinema": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWjop/pVAokJCQXlQ1wjKpxcXFra2talVYpKSlpaWmnVy+jblZRUVHZ3d9Tdp5NlegpKSksbbfNOQDDtK2ampuojXYdHR05j/GmpqaotcImfeKuNwQZdhSCgoK5wrlEjD3eeEO8wMQAf38AAAD7+/sCAgLq6OnX19fIyMkXFxcmJiYEBAQDAwO0t7WoqapISEgEBARlZWUCAgIBAQGXl5c1ieo7OzuHiIo3NzdXWFcteM3///8OpgFVVVUAAADVRgKeQohMAAAAQHRSTlPs/yP///UK/1mc//9h9v//pP///6r/zv8E/////0z////+AgD+/P78+/38L1D8+/1u/Y/N+/8H/f38/wH/Bq//eH2K+wAAA4lJREFUeNqllueiojgYhukCgvX0MmVNIIQOCoLt/u9qv4QIuOfsmZnd/FCU9/l6AtLmD5f0a8np8CdAVfGvMAt/AzA6sfJuJTrOfgE8dXEo5uIu9hBCafEVICw7iwca4ASx5T/8G9ClaLxbEvE8ijEOCPKJZJmfACfxbS4WQcztkgCIxZ0ZfqxSdQ3akiSKA7xneo/oRcTFh9MNcDL4p5NZPMEtmMWNz8LgNw7GJ30w7yBDnPNAUI7LIhuFsfnLOD0ZA6A4d1Ls5cxuDWFsLacLw6hOlWEYHzqd7Rs9b5qUJVjqjtLlohhjXWi8Oz2gBA1JoXz0XET/qHFoOo5lWRAA8dIeeCrznwBgqgiZoigm6CTX9Uka0K7EfhBegcMCs2iAcBwTrCXETykNeId99r+PeOl6YFNwebDHlFLC+8V+ekhUOPV8kiQpjnogw0mNcezDIAS8rDWTIabbMxTcsRCyHogoAUnewL85k8V8hEBF6T7N9XobE99vcDEAIgceF+iCfdroep2AzkPX5QfnHgg7rTAHOY90w6LlMBqQdc7MfabjQ8g+9uVBANXGhBS/WOT7PdtzZdV7MK9TN0QcJ1IsHPqT44RPZNgDCm74nfV6zZuEEm0Oa8Z/kIl6nACrd40QAOwXT5r+kGWZeX+ez1+W7eOLBtcx6I+qx3o4AFVJPZRc5MtKlldrhLS2ncV1u1uCi4mqqkcVLuKuc90GegDAs1+nW1uWp2BWm3nIX3bAG7hQCZuX4gqcNg8B3PJh3KQLB9j62e5mLhhOPAC+QcgDsNkscHdK+Pfy5Qpou53WXU2OqgRfwQ3Ah1myf8ivRBSzfVzGNwA9Kz2Q4S0HVqJMnYOZ8AV5T3jnBg8R1nnJp/ZFXkn8sp1fHSBJFZ0bPCjXVrtTkfWQAeStHr8j1rlwBDTi5nol29ClZ8hAe5Y07u0btKLvXAdUsA8Rul9zDzaUEBzM57v5I0/Df1Pf4HYyAk6Yumh9udgih+Rxt3tp23Y54wNIiMt3etYDTyV07p7VSH5lKUjL2WymbWHPjaecd06crWdMYPps256K54f7cTPV+DwARddq1/1ku7FjIdnWOR17yMSTaaRjslrPUzgWxAlRDmWFPdf0umR7I2PKc5FFUTh+PphwDIDXdCQrS64LFUU8q28fKOVgrCgy0IXK168O4bmzF/7uu0aUwYr6FbL1X19O/ifwN0JfOGUI0WzTAAAAAElFTkSuQmCC",
+  "DblInstallMinitoolpartitionwizard": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADaqhfq2l/z65rt0h+WzuoRk9apmSeOkZBgsd9oXhXp6N6kol6QdhUJebccjazIuFRxcQpt200DbadmoFkmJSGQ2G3///8A//9fkZ6i4JLLfABzd1hkZGR1xexiVhBhTwyFu9wAenocYQr/6wzjowdrpCwDesiTk5UdeKmjYQllzTk0LwgMXKqa2zKqdQMppuWmmhR///+Uag2kpKQtYB2vihKFek99fYIESnn//2H/cAAALlW+lhNRjrLFkAxiwKiUAAAAQHRSTlMA/f7+/v79/Pn8+/39+vv+/gb/Vvj9/wEB/v/9/yD+o17+Ah0CBPb/YJgJ/1IN/5kEEgJYBEt4/v9PBQcig1Of31A1AQAAAzNJREFUeNq1lttCo0AMhjMzlNBhBmhFKrb2ZA/2YD3rrrrr+7/VJgOtUOuuXuzvhRS/PwmZRArwT7Va8L+1hq+X0YFAa/3VyB36gdBovZ6cfwqNx9fXrQ4MB3B77W6EidYDWH5CX3bKK6OHADegUSlprV3zh31dFr9+Hi1goJTWC0gVSSqqSQ8+PPj4luFFkxQkxFndyyPDvFLwpCnLECb18JcLv+mUS8aMJY+UbCBbYu2gGv8EXqHZbzA+GjUDpqS0OjKyuJSGHrxV5Y98xhus0ShPCPGwl/u5ZHkS6wWNiW80+o1ClEE4JvcjNnh0jbV6rh2/ExtQSIO5P0896QlPWkQ+xm38Dvj9mmGU5zklSedzIzDhbIiraoNqCdjR9P0Y0yiOsywIlZCJELPVQ/WJqzz1NfbJEcMpKQwDQ9nErD3bztMt/K6URNFzC2Q4zUo+y6iwdDWrGpq7JlH4VCU69uN2u50xf5plWdpe0XxsJ5BKapYOVzyfstYm26yK+FnWbqeG7q0rz0Bkv884KaXJQEvna4hvFzIcZXsYbPCbW5wN1EYaCBMEgfQ2mw07kE4Qh8V0OMNO8akxIkHme5rHSFiNmxUmHiW4ec/gR/MCV2EYKkyYP+bhluoJ0PMEosTW87shInoeZ4yzg/gfx26skXpmyUCOsiJniCI6q0ypUBViXvJzG7dLVoguptWTjqJ5XO4Kq8c8K3Er5xYO0/M9A42xLDasFwTEax7tpFgg1BUDOENEBs/lkNrxdFLkEG6BhLVU0gOcl+vzGu0MsuCFZ3irUWCxb1ZUDGWKMoPsOd6j0AlSb2iyeR263VmlpBNY+FsD84nHjadGCu4mJyHDe5dKR2FwvGQDsaIQSsEZHt6X1HVqwQbmOaJXWLYOFF1xBdPaPz54IYaf13gfDKSugLoBxq2SVwcNQixh7811U/LyoOHq48tjio7fGar42x3sx+/ARRgyvzVUoxM+2Yt/z3wAzxRmV1LhuRry36dwIH5wVn4a3j0+/nr79Xg3LG+8wF/4vVInywNv9ftafGgtl9PpZDKZLj/5ClCv5yu6/yZ/1rkg/uybXye+x5/dd74O/wEsnEO+CA1OuwAAAABJRU5ErkJggg==",
+  "DblInstallMKVToolNix": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD+/v7+/v79/f3a6PH2+fz+/v7+/v7+/v7+/v4cdrOvxdT9/f1tnsnh7vXw9vn///8thL0VFRUrLCxHSEhDWGgfZ6sacLJiYWEwdrQwhr90c3N8f4FUmceNkJJyps9xqtKko6Kvr6+Nutmltsaex+HHxsbHx8bI3e3Y2drU3OLO4fDO5vXK6//R6/zh7vfY8v/t7Ovi8Pnj8fvk9f/r9Pri+P/z9PTw9/zz9/rx+Pvz9/vt+v/z+f3z///+/v6wI2czAAAAEnRSTlMAdqamra2tr7e7y+Lq8vT0/f3KBeFQAAAC8ElEQVR42r2WaXviIBDHt/fdqkk1Yk54SCBJk6Kmqd1avv+32hlivKpbfbE7L3wE5gdz/AV//foPdnJ2eaCdnRjg9L5zoN2fGuCmc7DdGOD6cODaAFdrMzMlZVrrZqBrKaWarS1fGeDSLIKBv6S+HyUKv2utksj3qQS+We10LtcA/KglHdn2iCoz0qoZyXrpsAVoSV3bst11wEJC7wFmMfqPoiYITCFCwo1ne4A6si3LwRQwAzwiiRyrZ0f1fqDXc6g0G5ojJXV6PwG2b5I0QC19+2fAjVULKEjqb4DGACyo6hKgIwuD3Fsliim6G4Ddsxy6u0qgisixbazSKiTfsWAG9bENwKpps+MnkLQ2BkkDYZqtdgGLRbXQjmmdajYxddgFQJ9jvZCiCUrH0Os9ACoPGt0KqZWTY1mt/raAuWmT7RplNABoAxqBrZx/B/TXZxlhEaP1TjdaKj+/9Dag36evwt/daV+8Tt83AP1RlXnxwv1nWB5tNa737POXIi+rD70EKsE5z4v9JxQ5OIiqBZ5yFgRMvGWNWpNVDkmj1uxNoEf+1ADngnvEY/mX2geor5yBCxfnBrgLQ0ICPtE13Q3QWk94QEgY3hnglhA4IJujvC1rodam+XgpQN90Z57BEYTcNsBgMPBYibcGqMlxzU3U3GPUdfBSgEHJPHBbASTMwEkl1Hdd0DcSoDwc+hTlrjNGNoCBx7PxrFZpHEXgYaSDAA5U/XuccTxgATx4AA+9ECpdlGkSx7K9yGQSJ+m4gC6F3hDC8B6asnKIr98fEmCEEGmq2hxUmsIEeJNhvw958qasF48CAoQZRBicI7IsL8s8y8CZM3THVcLE48VCGlPBIK5ht0s8zws2DCZItwtbeUxMV+KbZIIzWIRSw+qawR7QJC9gXGQTvSHvKodgA0AQ6BtDANwDSC2vvl8C8xKPYWEQPCwtCEKGm5cbv7j2ydLzalwWkOu65UU5ruZ648k6+lE8+tk9+mE/+q/DP7Y/XpHLlMfWG9gAAAAASUVORK5CYII=",
+  "DblInstallModrinthapp": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUTzGcEaBIOjzoIbUsWn18DHgwc6nISkkgXwVwXwl45/6z///9///8XvFwAqqoAAAAa2Gkc5G8a1WgA/38AqlUA//8VtlgYy2IA/wAYymIAf38JejgYyGEWu1oZzGMVt1g1/3cSmEoOejsJWC0A/1UZ1GcA/6sZ02cbulwSiEgRiEITqVIb4m4WuVoEORkzzGYAvz8SmU0Av38TmkoUp1AYwV0RgzwUqVFV/6oJZTAZ0mYWw2Apt3AIRyMWwl4q1FXUaVt0AAAAQHRSTlMVDg0SBQ7zTGiiBAECoAMA+P3QAgMBVqwBdgIQkozRbwRSKBIDsgOUDBI0UdUwDgUEEwQuLZMnbAMPekwGF0oGE8IGHQAAA+9JREFUeNqdVoly4kgMtYFJMsfuc7dPMNiY21zhSCAEEv7/r0ZS2xwblqkaV6WCu3U+SU+28PWJGt7KdVdeI7pxaf1XuHf16nvRfYVn+ovHWSvUOmxlm7g4+j+FBjDftxzlOIofR+nW/psc31Ro+EBdk9zFo5SuU2DRLQUPCDRLk2UnSRJxIyoTwP2q4GLZN/dh1lnG9jzOx9u+Ca9ZPWtYJ/mXKV9yBAKP+WfX2amartG7VvAwllCeKEfv8FZAXDsCyyZrOJvSh1XIbwSUDlCr0fvHi7U0121gQk7Yh3tWaPyy+LAP9MjzR31IGWccJRlYudjwpR69Nc4KCEX+Z8NFtzkVcEgW4UNzjkEPO9b4jpOCi8DYtwcIHEFWOTmVPCHDAQYVdLgmEwmKFCK3y+82qj7qIp4M3wPbxUxe6vAXbNHR3wqFZxZTT+i9iTwZ7bLvajSSQqp3tF28KlZ9ZoUIsSYp9P7Fnu9fSbw9Gkkh7Fc+CXBwZ+w4JmGLIP1UfFgDR6ZSYCEAUkUIspTDmvttiWJPwpz0P4ri81cCVUsy2zyGepp6fuSiRYdNiiR1+FJyiB0+smA7kpjts1k2nHOL7DT92n6X3n2IRYEwU484iNOA40lNh0+4oTwBqOz5DiLLw5bauEKXFFGyI4nU9PiEGx428kQGQxQyNCwyGIbUv1KmIdoir3RW4WTsCG8Ycg3C7FGS8KzT+MykSBZCTuWFx8w3U/6uOBZJNcSCCzcaHRgvOg9IoSNtIoaW2RhH1MmCtWpU2DHcswejUPOQiMUDQHSgd2080fsMKBUiBGnAfSUhuQOseZr7FXA3OE53ICFRiHkR0oLRcZZl0rumQKjCkPEnmH9w0snc5MBJE6x0ExOsxAF6ogvUDWOkWCDXBr3swcBKbUk3GSxXWlWsNw3qDyFcMyt1HKP1MFFVKlyBF7XX2FAXjQxk8MN0BM+0RhdMZZVP0xrcX5pZTBTSLvwBhnrLvNoom68Hv/ajIAFpb+c1NGGoLQ1YteAqqnXKh3NEBXmVA6RMoqLR4gFqW8w2mBcD1HZn01bHwsWICiO6lyNKfTcuR9STWUlpyAwJxE7RP2cSSPdYIbsmga57RTNU9vhMM/SKAfQDYbbysL6imRORzeGdiIzvR+g3P5jIOprJARfM99NQZRfUSwVVEpZtQcbHyxeqJF8dIeM1OEEm49lsxBN9JCWOUk2Xl2Rc0r3jNGnwj6OS7j3yN7tJ9+xjXSwU+3IFjpvO7YUiKys009/fjvO8ki+r45YuVlb+dWWVS7HsbIPtvaV4d+36dxb7Jy92VSz2pPV5Z7GfPh06p0+H7h8+Hf7i4+TPnz+/AVOYtKigQxo5AAAAAElFTkSuQmCC",
+  "DblInstallMoonlight": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD9/f1WXGR7gIZMUlpbYWmvsrZhZ26prLB/f3+EiY5GTFXm5udQVl1VVVVITVU2ODkwNDhPVVxSWGBGSlGVmZ7GyMpTWWBGRkb///91eoA2OT5LUFc/P39MUlhKUVg6PUQAAH8lJUu8v8J/f/9HS1Lf4OE9QUU/f39mZmYrLze9wMITEyckEiQAf3/d3t/d3uAVFRUAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD9q4M+AAAAQHRSTlMA//3//f7///8C////xwOJESWu1Hf//7oJAf9IZgRAmEcCBv8CRf9IBAUg/w0OAv//DAEAAAAAAAAAAAAAAAAA4rGkugAAAiNJREFUeNqdVguboiAUBQMh0sRHaVnZPNudnX3+/x+3cAGlNNM539c04jncB9x7Q2gIa3k8yjWahPXOf9o9Un1Xnyo9F5lCUaeVXRrDKQk0KIWv5KSWnkbohzIwTAsalId73CVC59zRadD9l7/Byz7/s2k3JqsgWJH2MfnZVyxRGts9CWF7wZjYM2I1NE77ijQ3fEI32wjjxQLjaLuhRkLz9Jr9z/EJ44qNjUAh4owYxYefrN2rNP4Q8QdjX6Akwihi+eofaWL84RjfCjDmxqvEd+ligmPhkCBk5u3Zy1AO/vBwxfuCcBVy8Cp2mVqiwvivXpLwVgBLJo6DU1QQMYtgO34tUPurv+8M4q6sgZNxyCO0AvcITtE3ayJpDXQUI2gNRtRL1LNWk00bJNgCgdtfYaNJ8bO5FODRtkujDlMLuhRgvIWwU6iOOvA8cjaUwOfjCA6j1jUMSSV77EG5IsRLdygae22iUPQ1ylQ4+hA8/GCU0perJUFU3I2if0MlJGnhQ+iKE1dLcBIZOs4XzHIpgxhmBj2WVj6U1lkHJx9dDTJ4NeZevunXO3DX2xbQ+0gBUa+AHpYo75XoEsWuCYRTmoDCeV6bmd/IvFb5e1qrfELSNmN6rxlL9Oum3dvxQNiUdq8r9SO7P1CydGgE/U26kUXMx6L5HB5y6BIPDsXL4FCcP3bbwU66wU5gsI9Bm65kXTRl2RS1rNCIN1/7cfL4589/GO0lObjuGpwAAAAASUVORK5CYII=",
+  "DblInstallMpcqt": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVXV1cAAADZ2dl/f39lZWVXV1dNTU2lpaWZmZnj4+O1tbWEhIR1dXXJycm/v7////+3t7fW1tZWVlZjY2PLy8tbW1tgYGA7Ozuenp5YWFjNzc1OTk5bW1uxsbGvr6+jo6OUlJTm5uYkJCQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADNas2IAAAAQHRSTlP+AP4D/sP+/v7+/v7+/gQDwsI0t8Nj1AbDCrjDXDhKOErDBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbqQxXAAAAlZJREFUeNqNVumC8yAIRGu9bbb3Xt/5/g+5SNBoanY7f+ooI4pACkKI3aFgythgSHdoDEJM4mlMWTCJvy+MyzGjsJee4eJvNIad+JVUgXHSuQDMgkTqy1pMTv4RO5jEu/OggaCtRMTCYkJmCgPv3sWEgqOUdRswWREKC5mZwlQ6FoHz1hAsCaRh2OxiWVwEBgo8WiTFRJMHW9aUnAUXZ7Uux5QJ7XVrHwpTyV1I8E+qyPCObsDMInOmMIyZyx4O4tVYhqmjmfYML/gqDnAXH/UCWtPZ9AKAdhE+xB0fbg8rqGCN98YGtV7Z48M9CAIGyhHwfcKPgugxHxJuj05SHsbvBQZtTDmKys6aNxoI0MDHlUPptwW+3499NopekFPV6rWgm+0FcUnlToE+4lDgHflWTfTnMS+sBWHeSCVZgx/mxEXXYSAoDpKr+Rlc6l20AsXbZA9Les8CdK7Wgro4EtS5VmDZrZLtkXhn7+xaAMbxm4UlSVXgy5bFVuCLAJq3KEPD7seCAUYC873g4Uj10kMMLl1DCGCXVsktaRRWejiatC5xbEJytt9slBqQO7AP2IewOrhAh6lByUdNRuWyzj0VezRNbCQf7pNq40AvqbaMNE7vpoA0fVL42bYLiIrxMaTbJUoFb6CrUj3PbbYZQ4HRi3kOmVm3mXPnH2PTNjLXnfJMgmt7hNIqEdQqfWyPeEWBEG99N47ZcG7GadWMb2/zh/2k+nvmdp+/gUH1EVCn/GHHvxridIMncDuhaRbgz//P8/4HnK93wX9OBA2eAJkBj5/AbPkFcy4hD3zJuUYAAAAASUVORK5CYII=",
+  "DblInstallMpv": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWko6TV1dVaWlqglqKkq6MtKi3d3dyfn55pZ2qw163V1tZtVHLM5MyJfIxRH1q+wb69wLr/v/9+coN9cn//f//AvMAAAABRJFhHGk5mN29aK2PLx8w7FEL////Y1do1ETwvCjbo6On4+fi5trtqR3F/f39dM2bCvMSomauVhZmyqLRzVniMeJDh3eLe2uCDaomqqqo6DUK+uMC0tbRXNVx9aIK0trNGREiKho24vbiXl5h7WYGlpaWHeIpTU1OmoqeCnE65AAAAQHRSTlOgoTbgMRfdXFIZb/IVrf/0SgStjAJBAP7+/v79/gH+//78+/v+Av7+/f3+/vv///wD/f/T//1VFGsJVvxryQeOOp4aewAAA5BJREFUeNqNlgl74iAQhtFoa6+9NxBIYiCYW61Xa+///692BjCxa7rd6VNtH7+X+WaCA8Tvi2gGEfV+RE600XvyE+AW5dHF6A5i9ID/fJ/9C3jw/evLwZmovKZpSs8j365hkQ8BWHAE6lJn3EZWNy9vI9+f9QORfz+QaU150AbngW7eLo4JcqS/U6KmrTjLMstob+S/ngDQxIEqaKCNmLJwOp2GjCJP+fKxa16XYaAau3zGpgnE1AQDh5w+7f1f74HI6M3ytBWHJgDhrN4f6iBOf6lKqw8Pcqd3xNOjay+x+t8qtX7C5L0a9AwISpcjW4azdCZNSwKWWPUxYgl+01lCQw3Xxr9ZPnGBagMAwepzUwbBjt6r2CaYAgBF6DLN86rZJitm5ABAvOBWQMBUzINDgmS7lkpiLAqasBZg+hFToKXxQOk2QXIl1RxiEcexFFcdwYIbTEHgZaTEIUGY1ErOYfEFAiIW21Xn6Qo3FQLnnaOEzkEvYhmbEHF15AnKvjWWBmrHbU/DpAA/stDVQjqiXnVF7GF1BM5UbR8aJIjlfCELzp+qRSwwii5D8NN26V5KW3MIFcj5PAYAdvUyjxFJaQvQH6Zo/1V1wE4uLJBxRpu1EPlad8BL9D4DC5MG+mMzgCCphViv9Re3mwC4doDSX0yXMAO2vzCfb0twtE41a4GbCwOMoWjuAO0A+BRqAEdpRVsgI27zwXfHADycMgHNmReM1qlpUpqWVg/AShPXVqKwSviBFKUUYu5llekQJGgdMbpaPhvATAuQ4zBiIQUjcS7sM8irLgFjYXnhgJHEInByQWe0E6OfKi2oaanRZ97YWsIBUNEgOxCQI4dIIbyt1XN4TZbE7lZ4fYZHx+18pGxFy7W1X+1oq4f3YohzwHynobEVdQMV2hdu66YsmxrkFP2j/pDAfafPpVyyzMgxWLenTVL4K6TpsAVMFbGmB30X3Omh5MomsMDMH8Yq55Sfql22pNyMj+cSmIpV+jfReUsaZ+hotj5LmQesT42P7OvkcBCR9nR4hiHxdEJQ7HOVTtoTgnTnyaOQZ0XAWKfH3xVbis3Ej/pOoCGBJKVmR15CukuFebg9ZxyY3G9gwFSNzqwdvSty4U38/jPOnq+TDQ4l3HiV2bNk4n94irpbwPCceBvceRvyth/7x3b6rg72hjEeQox77w4ndw3/9aFdMnqYfX45aS8zs9n/3WY+iz9KRO6cEQlStwAAAABJRU5ErkJggg==",
+  "DblInstallMsedgeredirect": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAAgINVpsUlNkvxtoDetJN3Jhi52g6yZ4FbXgCJWkPTV8JZKImnKQAfP8GL1UBAwEKW59t+WsMXp4XTzQAAP8M+f8koc5HslIqr+g0oWcAAAAKOm4jrbVD0PQpoJ4xq9cM/wxc11hX0lX///8cbB4vpHh///82jDdVqlUrrJxVqqoAb8MBdcsTSXA9rnNHrVchUx9//z9Ro+F/f3+q/6o8x3s8xnwzzJlH0503yLgoay0/nz8AAKoHLVQA/38Uxxx5AAAAQHRSTlMB/fz8/Pj79/0KFf4V+QL9aZ8HYP4BAaT+Ch6QZRH3Z2YBpUsBD5UC5gO5A22tkP9QdAQIAgOb+AWku7UQA68C6ZRNDQAAAmpJREFUeNqNlttimzAMQBUbSHAMCWGEhULIrc3Wpl237n7r///VZMUQ20A7PeJzLMlgG4BuLKtqhVFVIbwe4dGR75Yv4mpUyjrnnufldU0pvg/zMSobgpuI6krNMzz9RtHcVLyf9YByh3iHVjEJahp14ghVrnivw0+C4EcBzx1j1Tv9WQiCAt47fMq5wsngbTR8EDxC0bJXoyamZ2HaPhhFnhYwx6IR5iPTUNOaxlob42ujHtPw3ByaH+/gi8YFPBgGpegYY4w9bIk/HOU6uozPGIsi7hpKGP9eHOj7gs16zQyDM3RM44MW9tR3CJKvOZuaVUVocMsgYUclPWECnJMzuw98Yhhvz4ZeqBxHfd81uG2Q8Eg1PXEfQxGGkSe53QcZOxQybIERbxlz3EgJ7xjwCSSkOkHHgFtv8sY2MIOEvOVdI4wmjoEZYuD8IjjG7cQ2VA8x+NxIYa7MPLtBITCMj7TxLcGfXYavtq6gXoKEe1MweSrJTrBVGRLeu0zIF3bT7xZK0MuqDN/mw+LG5ve0r68h9HXYPA4G32xe79Gwl8d9Unw1+F8L+NxsUN2E85rtzT4/tGcANsEdfpbAUlg8cu38GdVk8iPGEnB5EKI98uDk8mhImw/jyxmTxaLDMzaz5wcoBRbTHDPla7woGStB9BxkXf5vWj5QkW0Ck591eP2EsfByqzhHUj8vjILOjej3zfpDwB/3QpG0LwYM0b3lYpD3QzkS0XcrSmg+dJcvBy5ede2eqC4LT4E+rKGLXZwSX0lNMakYvNfpK1mp9ZIpdYOwmlmKl39OYiep+I8/mkzKOI6lCLOewX+sYCqGGBpi5gAAAABJRU5ErkJggg==",
+  "DblInstallMsiafterburner": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXZ2NEYJRean5gjVDBpaGlcYlpZnmeq1qRezDKZ2F39/f1mzlYxoE1eWVzO4a1cWltdozAjJiMoqzilpaVzqIYycEehoaGOl2272sVSTDShzjdVIBiko6QWFRXaqKiPbmrW0lktwzLXttF1yZPTyjadbSrVpTXW1tYPDQ3VrmDZc3MuUC7icyc7x0udqTm/wcHNPQ2ye348S0v/f39/YpBEPkBDPz+AfoIA//8AAADq6urS19Lz9fR1d3OztrKVmJPHRMB0AAAAQHRSTlP8/vv+Dff+/v/+Av//n/5m/xf+Df7+Z//9///+k0/8//////////+njf//CP///7H/YRECtnt19AEA/v39/f3+oD4aRgAAA/lJREFUeNqVlmlj4ygMhjEYiO34TJs7Paft3DN7r8HA//9X+8qOG6fb7c7oQ5vEPEivJJBZ+5PGXvktjtPhQxrHPwC8WLOI3wbocX34I5ewPC/p6+INAM/rP3MXuNeF954Hly/xW5qeA7+NXtO2zmVgrIMZC4Ixz/0+nsYJoD55PchgO8Os1Z5zJYW84J5rtqS9JkB+9FrnjnVM8wuYUupSCBEJzjnrnhbPBMOnku/pY51zw7xSXK8ZY2utB0RybTr2TDCKb2kttOWhW2Nn3nu417B7QiLpIeqZINF1W9qO7YPVmZqr+Xw+a5rmNsuy+/uLyyiKXE+kafwMHIgwxqpZNm+a2Whf5goeRRQFZoz5NqSmr8PhUOcGBNOz29nJGuWcUyqCcuxnl31QQ+EO7yNJBCGjVeoCcq6dgoyNxzMfU1DHSr+PItkRYVhyXI588hDgQSIoZ/FkTy4GoIY0EMYMSJasUGRNzSEEFQRBQSKPkdEBiKWcECg1is0IEaKZQ7cQEnnkJVwMac2lqih/I4HtLCEyqpo5ZVrBBeP530NIcStV01BU/ETAh+FRVc2wGiVpFBzKX48aakmpIAsTwvhIVLNbFDJLklnGWOEgou/WUl4egakPu8F6AM2XJEm2ScEKVfZAPABIhZgSXdhV2ey2acgBPABY5SPg1BxE04gz4bzK0It+HZIkmyu91uoFQDZRgW6wvZjVNiNAT4CVooB6YCLC0EntrKxm6OLsDOCom7iECeG7YenIsOuNSpBXrD9piIPcbTYSBRKCDcv4gHTs4/cHDQ0EJG7MUss5riGlMiUuqcLG7nbXx2qwqw/bLbKqiyRx9VC4tAfgAYCknrCbaLdjHelmQIqbdzfkgMtPY2ssmetdAEDPWerE3VV/Pnq7WiUJ4gr5sfmA2HAEHPOWjzXvrj7eEXB3h/0R0am92ycDwBGAM4DVyK+Dg8+fPxS9D1sgovzTeOIW7aIj2ehBHLN+f9wuzPCHx8d3NwOy1shRPZ64tH3qnMSRj2SQkewBwdim+vq4BVHQabr7vb82jhrShbEAguyvITmIuN5UOA/b7Q0kF+wqnl73abs0AR6ucVC590gBde7DVyIgN9Ga/9LG0/mwQGq5c9zJQJcFvwBBx6FRSGlSWJznMw90e+9tcNgdaSJTSAEiydRqlRTURemLCQRi6UMIjARSf2iNGmc40Zp5V06u+2cDwREPjR1tCUL3KJybdZDladBNZ9yijfecOxKB1rGoboH/3OXx+cg6m4lx7kgzzRTLisIHWj4dxS+mKCKNS8kpNPz5C6O3pvn+P3OaoBJDuizrf0/6V14d4sV/vwe8/q5BbxuD/eDLyU+/zbxp/wDedzcpkjf8+gAAAABJRU5ErkJggg==",
+  "DblInstallMullvad": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEU4RU9ycnOunCpfYDc4R1QeJRDuzBqXjWnt7/MKClsiMTsRKEkAAP8A///FrihYOzBxcF07RTbhsm2boauBZUAbLDwvQVUiL0DOuYBMTDO8xd8iMjX/55gAAAAXLUXRkzn80iEbMEcqN0MiNUskNEY3OTv+3R7FjToAVVVVVVVJSEKmfDyxgjsjNUhxZjvinTiUczz1zSL+4h4oN0YnLzyIaj4nOkwjN0xnWEDLsyeShzEAf39aU0QeMUdVWjo/P39+qbizAAAAQHRSTlPgBP//Hg7///8EQukBAf8I/v/9//+Ds0v/Cv///wD+///9/9FxCv//AwP///+P//////9HIP89t////wL+vf8EruqDOAAAAtJJREFUeNqVVomSojAQDTCOM7pzH3sSSEhAjkFAEWU8/v+vJhASCKC721WWBbyXlz7SHWCO2WJB6WIx+gkMsBcfBwTKftp6Rt7e39/IbK01r84SvpkPG+Ig2BhyyOaBvbygQAok4TUFHcg5hU/TXDkKuqE4q/pjn6CZ9KO3OGrU0Ac1tT7h1lwXClz5L9YM0FO4ctSt4LgsDUNQnKu+AlXw+HeSuszsXSwYtEu489X1n+LHnZvazFxXx0LDv+soKP7i+OZmem1zy3acgT66W1q1eIShMe0Q0kxvPqwkwZ84neDM508vN79K1xbmHptNTXxOoCZBELOVK0Ksl6U+fXm8lvjU1ZvgkqquKgV6gDAAmEsc9Sy71ls8U7hv1A+0Vvg0N3D/Y5okYRhFUfiKn0q7i7fdndjvhoErBQKf/zxbjS2tBBspD2pD0AWBcB98Bz5KfG1bvMskI81KUShzvyas2WOsEJY50rNBlJjEuiZ8ZzECucoIsWG7dqq4wIylAiyYCyy5OFQYlheA+6ymuLEsXRbYBfDrsmAiVs9e8VG3M0WAlYcPTibgKd73CEtvi4Fxn+mtAATmSRDY23ipbopR8gAfj52yrAh+W6m5NWJb2NsSd5qbEtyoEcIdRuU0C2v7YtvGNcg9TthDNaw8ccICvm60xYnwqENoEufPO70ijpI83gdbb8wJh5dGdRykhVbE6tbqBMxoWw4R5d02U4i9fpjyVl+UNz20EkOC17QNdoBuO0cUns8FEAR5RDXRBFAb146FwuWJNmgz+7FcWyHqtZm2kSVLb4RQJ1tpZLJV4mg5xEe1146mtErRjFEywCcVHqnNWLZ7JItD7j+ANf7qwkAJ8qipuzAO+CoFlfN3MLJq7zEIggBjeQxGRlZnKPYGYz0Ub8+O3UN/7Bbk8mD/yQc7n6D/MNjrq8NkRgoACjKb/PXq8P+XEwGjpxMdv/58ATwuGXfLWmY+AAAAAElFTkSuQmCC",
+  "DblInstallMullvadvpn": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVoaTjtzx93a07UpjIVKT1qamoXKkAQJ0ksOjreq2Gco6aFiHAZLEAQHjHmwH+Af1n/5JZ+hH4+RC3Tv4KekTW5xOHDytYAAAAXLUTSlDobMEb91SQYLUQpN0ThnDkSJDf+4iG3hTwUJzoAPz8PGioAAFUAAH86Q0FpWUGTcz0FHBxJSEJcUkEWKkCmezzFjDszMzMAVVWHaj6rmi0YKT4WJTOQiDMNGijTuim1oyzoyCVPVjkUIS4Af3+IaUD5+/8VZ30aAAAAQHRSTlP///3/oAKa8v////9jXPr//////////wD9//7/zf7/Uf//jwQoAwL///8K//+x//8FA///chf/E/////8mAv//sl9MzAAAArZJREFUeNqtVodyozAQxXYSp10vEkICg8FUQ2LcnbP//68iIQmWkmTu5t7YA4h92qpdDDSEYM4RDL4yugvP7z72CE/8n/iOt6R06X3yE7X0ngbHwxyEQ1w95wMNa6okJfgDXb9FWPDdKZTWHOpUL7uEBdrdtAVJrexm1zA0IUAvU7g7gVdCX1DQ1eDjtjVhXJbbE5MUgv2uBp9C6dvbrTXjsEaGUkJ9SFhcbygB1hjjbwdLYrYPpQ66uV4ADVfQnlvj9+VhpBlHxbiCJjnAW4ZP95eGcJzt1WZOTfiDaoN4IKfT7/eXX1tN4DoM5QYXrAhPaE0w4zsLglGWPw8P918aecs6qOCuRV0JDTuKWRoSbg0j+FRao2MJ5S1lE6FJpSFAj3j84y7P3QpnxnhIobx1ZMpeh1e70ODhz1/vTNusYJsxC0ctxl476EkfEozHd2YD247YBDBmpSoCgpOK4PP7lQkxWeHtrBclDr8i8CSEYdxi2PnUqB3ZN0nlqTACJI4YY67ZRsoOkgIUYA8FxhwtiTAv7RDsFTttj7z+9qyp9SWacwKVBRzZHYZ5TkPjYE0aBYQ2BL66srtKbDdi4QnUmSQs9Q49hlAzhsdQmCSdHmDoKDDAEE63ajuqM+Fm50LeZoDg1InTSF1hullEYay1ReC1r0qjCQNeuXF8ztKoqK2LwNmVpYE8cJ5dM4/j3ATONF6r4ntGDjjQrAoNRNwQdHknoGWwohvZQmea0B04ohpxPxehJtRHlDcB7VVk9pGrveomANpMZg4hJ5020zQy1y6GGMKLViOrWyUr7AH5VMh3WiXaSDdY3itZt4oS3Qy2e/6L2kfPjcTqQLvnA0Vlg2VxobLnxhl7c6DokSVYLEyzKEuZbmBDIwsMxc5cfGsoSjz2x+7j/x3s//Dp8JcfJx9//rwCZHnsOBlIfKIAAAAASUVORK5CYII=",
+  "DblInstallMySQL": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAqf6oqf38bbpIWao8UaI4WaY9xpbR3qLwKY4wAWIIAV4IAWIIAT3xKiKZuork8fpovc5YBVoEIYIoBW4UBS3pMjKWErsLR3eYXZ48CXIYARHUAS3oCUX4CV4IAWIMDWIMBWoUHWYQBXIcDXYgFXogGX4kKYIsaZ48tcZY1ep1GgqJUi6lflbFsnLZunbZ4pLyAqL6CqsCIrsOPscWPs8aaucyowdGowtKtxdSyytjA09/F1eDJ2OLK2OLd5ezlEurLAAAAG3RSTlMABgYtW4683Nzj5+jo7O3t7e3t7e3v7/D4+/xGT8U4AAAEY0lEQVR42r1VyZIjRQyVMpW12D1LzwYXDgQHTvz/xzDMBDPBjSEG3LarcpF4yrLddHCGDIddrkxJT09PSqL/ejHROHEMw/Y3Lyn4r132/rFM07ou/vInalpVuFAxpiBEiv2w+TM2fPmjhBB//ZMivD4jjoPgMyRSa62pNvUfo8Cm5qtpYLb1SPA3K8eUIlvNldOZ4KSZ3YBdVw0KEB5hqLtx/vg2vH8nwXhIY0rDMIwsSoikxO7bkAPT+ewR6EWQ8P3BvishSTPt8LWJnsWMGUe2SJqFe24cQmjn5fxwLCSf5nka58+73/a79KriuDk+C325GSDt9mHgtT5kQZavPWF7TW/gh2ZAq4YX7At0rSeHFPBKUrs7PtxphktsIKhw3FHLZXcERutZ9OU55LCyjHx3OFBIoMMoJY5xSpJksSpOaurF2SDto5BGCSgBYYsnZJyL+AkUIo5DKoZqRJC1nNxgGnM0kmgBFrwfJQ2nYKh6LYVxPjbJvdJEm8FuV4vTAAspPEYRGq1xy+saNaTw4U0TVMweDeZGKgAupoUSqFSrHQ/wq/LbKCogVy1sBvsRmivRRLhWp0T1xmSRWvjjN9KgCrO4XiKAVM2JE1cuDfBQKQ4uRbN1Ffs2RuRBjahsBlNgUDkw9GeSXRteW0BjBa6SKomIckbhzt1ghE5QmgjVwiccRQbBQGZdDCW0kGIoyFwvEVxdKC7yhtGKpupFgpPg5dHsG+/fVMnxsDUWNBxCObZmMoSRqbbec8GZioCW22H98dMc+CK+CVIXRp8OqIUGJ53j1kHI3sOX2NK7UMLD6dK6vePRjXmhUaQ+af4YB9aHmkkG35HrTKCglPEzheXluV2lBsJIvIi6Qor+doPkHchJK3pqFHSvd46f7aACZAlOlOLw7vMFkufnHWUn1193g2xvEylwKJpXikKPOWyDC+y3Rn/111cDc1bpYSmN6ImB9UMwsOcgWss1d3UwmEma9akBphal7rE065W+nt/CfS2n8yNLN1DOe7VtOmp4RMU0t+XzUwMnjXkrFxhAK5CTjdU6Zfo1PYXUdy5rHAYIu/Wh1Z3FoMvE1wjbtPPI2zDhCcfuG+R5IVe7FAL9K0LpwsVcitPO28N4K1KvVRefPBLON3IlhXEP0Xp3RLqxr9cI16nen9HNmJzoPhrjHlfASo/luBxaVK/3jRtU4OmajrPckV8qN0Z06QbexFuz4B8uIMy0SF7nYcDVh12+yI3VusyePwv+2BuTXWhJHBL//IoaPLA268WhmGrv6Zd5ttYHFzvzkTErB3TgC9xuLFLQ2yAMgeVwqFeAW94RcbOCfpEPlM+nhQbpF3KXDL5edlq/0NfdvV0z5/OurPzLD1AzkKAkR1yakEbkP05tGwKoT7uHdIj7beL6afdrbusiLqsRY09VIv9eoWA38HzjOjl6ZBFB7HHwu3q1ehq3eiqnw3r0K9sh9frTl3OYtgKVaUGrLDN84QFzZy5nmobO//+x/gZA5ZimnmxUFAAAAABJRU5ErkJggg==",
+  "DblInstallNanazip": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUADmLh8vwAKloAamoAVKYAKFNCnOUAK1sAPz8Af9AAVdSRut4AAP8AQ4YAf78AiN6hxuG///8Aj+8/v/8jec0AAAAAiOcAd9gAbNEBlPQASJIAf9T7/f4ALmIAiOYAMGUAP38AL2ABe+QCku8Av/8AeNnS6PcDgN2z1/Mzl+YAbdBqptVstOwvh9WTxesA//8AVX8Agd9iquRNo+cALF1DmuUASI8AIkoAf/8AV5IAi+f////G3fAAKllPltQ4oesb0FNRAAAAQHRSTlMJ3KIC/VD/3ARIBv8BfwSl/wTDBP8A/v7+/v4G//6A/ATD/8IEgP7+/v6A/////wEGgP//+v+ALgMjfAT/c///exUEpgAAAfNJREFUeNqVlot6mjAUgPHSdr2v3ZKADXULNkDlMtHWWrV9/7faSbgYgkD8FUKS85OTED+xUMnN3Ww2+/i13W4fZjp3N1WYVV6kqJNUFz7Q5t7zvEdvAHg69xsIqAkpunQk55TSgdPkshwjF0bpBst2HHLOgzAMdQFv0pEiPKFPB0sF+/HvL84HgW58FkkpAkSLD2YhpEUxxkXdwbnwVBOeZR/0LqMoSpKfEc7rZeE8NwXZ+Q0354QQrHFcgEMKhxv3CIKv+XyeJEmETQVC7LiYtJkAubzxIi0TwQngwZ3HsW8osKVcJcawcUrBbhe8hd/OqZPm5pM+bA1TAcfX10nGThAgrcbecBaasFCCWXORMG6MUHYkgSTrE2AE8ayInHA5aV80FceiOQIhvg9CAM8uGlDC8qkQUYCpCy+yWwg7O6OwmwjJG/y8wC+tQrCMlpVQ0SIQIYQ0I/QUIaI0Mx8hLhaJmwpE/ESB2FiwC4yFFpoC6xaYLrw2BVs5E/Z6RIDE5deWl0odTkeEQ3dZVAsAHBW60IQrE+FKEf6hd7uHdwiqCePO8PFYF24nk/Gki9uaYKH9pId9FSr4gfaraVf4dHUGQcrfLlqvXHfajnuxRqP6q8PZhdvOyl3rrw4WsobDvy0Mh2slUL/oQYmz/rSiRP0H2DLhtCX23vQAAAAASUVORK5CYII=",
+  "DblInstallNaps2scanner": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVTVl+lpqrT1dl1pNmnw9yCptV8yH0jJzY8QEp+gIcaxBp+f4Q2uTYrMEAqL0AoMEAAAAAlKjr6+vrY19bL6Punp6iVlpbm5udzdXrR1uSp2fipxuSwu9GIiImRx/G35fzLysu1uLcdIjPQ9/4sMUEAVVU3Pz8qL0AvNUMrMD95pdSNt9yIqNEmKzpYW2Sa0fYqM0RkZ28qMz9/f39VVVUrL0Di3eIpLz8vLz8AAH8uNEQTJzp6tulfYmywxbF5fIEhBxsNAAAAQHRSTlPg2On+/v7+39ng/+L+/vs+APf9/f78/fnT/f///f3///Xq8v+MAwqR0fT+//7V1v8e0jwCAzv/gRACfg3/0v7TA+jIwQAAAhFJREFUeNqdlol2qjAQQBG17VtGyQQMILLVBRG1+lq7ufz/XzUgaFDJU+85KnrmMhMTJlG0gre2hLdDmJK+/dM+vt5ByvvXBw8rBG04BSAtCQRgOiwyDLU+wLglz9AaA/R5KBcGgxFcyWgwSDN8w9V88wyvLxGQ68IJRC+vinZeEMm5VJSmfPZLY+NhBBaLxWazmY1J9veI9D+VJbTEpJwnH/cY48Nvxf1gqbQFgdRUizGGBZR/UWdEFNqiQJQslh3YW9NqAXQMOoZIx0e/WuAloXEK/glhXCkoFzI8VY8BIGK0U4YFU5AIYQdL4T0DTSITeE2G0hOgNJIKAD7t9IQEzChN9blATFpmFoK8JMocEUYV8p9BN+tdt7vH7cZNrMkF36rrInXLlwoR6050SxCSLkaSiSMzTNxjtG3bTQclqxXCX5jYh3CXs06wF8oWH4u94+3n3IhZ8CgRVLWeC57nZUZssUfJA4TO2k6NZ93TM2O+dlCYiRMhNPmY53auZIbrJmiGlRlqGM9tz3vmIH/pqZFgrVpw0Iknk0kjn+kGv44bqFaWRAJE6wTeCHyZcGwxObx1BBKBZUu6sBhdbR8eVIlgsPwpyLoS/1xtf/+lMoH6e8FPyS6CLZMIC3rGakXNsrAsrdaduduZZRRSbsaldk8ucdLutRHcwOieLevWTfGObffWjf32o8M9h5Mbjj8/MHygOcWTK1cAAAAASUVORK5CYII=",
+  "DblInstallNeovim": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUgVxhq6VUkLQlLjDr/AAB/qlVhtEsAAABXokNVqlVVnkFQlj1//39KjDpVmztYo0NPhjVPlT1HhjdKiTlJiDkA/wBPkzwAfwBOkjtVVVX///9UnEFTm0A/vz9/vz9/f39/fwBDezU+ejdTm0A3aSoKHAoxWChCeTM4aisnRBlVVQBmzGb//wAYNhiq/1V/fz9QmUBIkUhVfzlRlD0JJwBZpT0nRiNTmT9IbSRVn0FarEM/dDE8cC9Wo0NWoUNItkivySyrAAAAQHRSTlMRBAqiAQb/AP0D+qwClhTKEzNUMWsBlQJpAwHNsQQEAgI0DZwnCyZMFBMDBQEQAwQ3BwlEChIV4AdlIkg7k70HkDWrXwAAAlFJREFUeNqNlml7ojAUhW2nMyckUDWsAor70tp9mX36///VBCUbCjRf9Am8OefecHPTgz1idIxefWJfn5i2Ane/axqXOziNQOy+MrK0lkzxj2PUAEwLRISw1fhKz7nokyEmTZYiQinh4i0LIL5JKCB04RFKxOilNYDMDFcScBz5PmGGRAlQS6MCxAoekYNjbilQQmcYW0CIly2rBCjJdvvYsnRwNTWAEH/yv5d9RUTKVAUcXLmGwht7D4KNtETJRq4nFSj57oeFBq4Zfnz5tagkCOkP0ti2RKh/3HIJhBh6d1RJRFWQFjCyFD4Q8BeVKFI9blaAM3bZcqEzdYyiDQDW3pbUTLUCLpKfXMUtMu90KcTw1rkyld+KTLUDTjiM5tpUgMIEhqeAkAg2iTRFRS3FHQBGW4ZMZ2o1dzoAXHtYaokAFwog54GBByQ6U777CWD+qk0xfAJ4gm9mqhtwRqpYxXgP5P9mAO5Om8oht7INwEyb4oNOS8CkF2lTMmttQByuMiXBKlOPLYAoHuOz5cetbFMoD+FIxU1XB1PtQOHMiXHq5GcsjS1AHI1cZ8of1i295eVpZgLih6kwMgQ2kKY8en4ILUA8Mgs8S2LHOPn24LltqSxnI1Ob+nF/Ax6VFWcA4f1Em+Lpfa0/3CLInyaWpQJrKZDg4aQDXYAv7BjE9lWfaoL0TI+7QbAoS9TosuExU4nqJnZTFK4WzxYwSv3D+l8buqjIC/NQGDNjBN8Su7NbbVe4ykx5YarHrRXqVwcH65PbiNt61wi73j+9zXSN/6YPXFOlITHdAAAAAElFTkSuQmCC",
+  "DblInstallNetbird": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD3hDDyXTH/fz/0gi/0eDD2ZjL//wD/fwCrVQN/fwDpey3bdyvadiv/AAD//3//qlX/f3/keyzYdSnZdiqoViX/VVVsNhTLbSfFbCbUcimJSBqSSBmqVVX/VQCcTie/aSaoWx/key3////kVy+/fz//vz/sgS3tai//bSTlWDDhVy/gXivMmTPKbSnRTyjJTCm1YCO4ZSO7ZjOxYxyyZhm+TCe0RSWjQh6yTBmfVx//qip7KxpQKBozMwAAAADUrubGAAAAQHRSTlMA/f4ExPz+AQIFAs2PqwECAwKsT3YOAxRqSi4oFwMDDVI4cAGyBASI1gfPlXwFgnBDZDoPJApTMCoKIAYdEw8Az0wR4wAAAZZJREFUeNrtVVl7gjAQ3AQIhHAooIhH1aq97/v+/z+rgLHkMPSzfXUek5md3U02Adjj34i8lSXA/4Xd3S16FW58m9gCZuC38osQSXB66y2v03UbohvTqObnCVIwA0+I2HudTh95iCNKYWSr/OQ0rnfHwzS9Chmr1hgLB+mwXIw/NT66g06VAYwcLdTxHLR8UFDzK0WKdDAtCso3hVrbFAQTRTKAn86sINP5JSQFu4+bVlpwqDQcY1VR8ArWeFcUBKuKpIwqwpWy4gaiYqReBA8C3QBjwlcy6YxrxI2iMdhY2D1PE/iNBxEEhLfU2npBQ42/trClDgmF1wpH4tcWc8MYUMhD1aASBGAavQjGtmKAMUJvrmeasgN4UPnYyeDSOJYeFKoDOfnqR2ZBrhf9BMaEyowC5MgKsgTXyJ8shtpJ42cwv04xPzlBQc4NZ1yhC4V+mz4W5qfLBaZecHINfSOfwkAdCXIG5o76LtWGjty0VNwRJ4i/G8uWhPr6W+PglzJPMzKb2TIuYLLr/9O6Sy0VdP9l/xXf5coUY1RTV0UAAAAASUVORK5CYII=",
+  "DblInstallNextclouddesktop": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAA3hcs1gscAf38A//8/f78sbKYyersiSnFVqqowd7UwdLI8kNt/f/80gcUZR2pVVaosaaMzeroAAP8nXI0cR2wsbakSPFc1f8IdVYsAf/9Vf9QhUXwoZJgYRlsmTXsZZn8AAH8ta6QjUXkkVHkfHz8saZ4APz8AVVUVKj8nYpJVqv8ccY0XRYskJCQkW5F/f38ZM2YnY5MkbaMwc7A0f8IfHx8aUHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8gGnRAAAAQHRSTlMA+tQCAQR1qhgDl3f/Ar0YA0zJAVAtNQ3zEAIGSicPIQoCgCcYCGcEAwwNAwkLBw4CClUOKsIIEwAAAAAAAAAAPANOWAAAAV9JREFUeNrtVNd2gzAMlTE2hjBCCiFkpxkd6Z7//2eVHbk5ZJWmp2/cF2Rb11wtAzRo8J/gvhA+r+3tWsutxfEBxlkQx0FWmMUxXNC3D6rFCK0F8J1jQvStIIKuE1pC6HT1EWmMKpQyn0wB2m1IGeuxLVK9B/fz+aIiJu0YBZ/AEwcNZ5WUZbIyZsJJYyclYW60DOg6VODhJx5vblLvuPDgzaHjYBlpcS5IEt0LvVzTbkFofwGP2jX3QtIYtsBEowx7KK3szKaGwwujiOTQqFAm7dpTojUiQrEt3Ji2RrjQgVyiu4AYrZv1bGD0Y3DX23xcmWRgHIPZutDRoTsRBP+BICxhX9LzaUkng87snhx6NmidVnYkra/VtKIOU4enj53COWrzB1N1D5vLFu6h71ZbQ9nWkMldmcgjrbHffGyv+aaTvPxrex8eIIXLgwO0M6JFnRE9/xH4/TPToMFZ+AJHdBS5047VoAAAAABJRU5ErkJggg==",
+  "DblInstallNGENUITY": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADv7+/09PTy8vL09PTx8fHz8/P19fXy7O3IDy7JEC7LDy/MDy7ODy/JEjDLETDMES/KEjHJEzDQEDDJFDHIFTPPEjHJFTLSETDSETHJFjPWEDHKFjTKFzXZEDLLFzTQFjTKGTbSFzXKGzjMGjjLHDjPGzjLHTrKHjrUGjnLITzLIj7SJUHMKUTNK0TNK0bSKUbTKUTOLkjOL0nOMErQMUvRMkzQN1DQOFHQOVHRO1PRO1TRPFTRPVbSPVbWPVbRh+tHAAAACXRSTlMAEBgoMDhAbf1HaoE7AAABHUlEQVR42u2WWVfCMBCF2wJtAFlkUdwARcENFURBoXP//78iTXpqWWIzLx4fuC/pae7XzGRyOnEcJTcIxO8KPCelLLdGErtr5ZfKab8nrJW3jyeWy/RHeXiCpTxvgWgJwdQB+AsA2ByT9wYA13oGp7T3OztA2IaaDs++N/xjE3D1Ci0KV/Rjevsy5ICjOCIZAujuMo6E+jABjzFwokZM6p/yYdWBaZd29gjP58uXFjHqgHKzOWAUDrNy6bgGWwDz28oTMH2ADQB8VC9GOvkbZAHAotctJpXAEGZA1mB+X2q8UzoOmu0FVIlJlnj76EkC3OPNBhLi8BP4JwC7oeR4gM9siiJq6xy/uj8UWF03ks/0W1820vcZPxMJfG1dA82oXweb/ikNAAAAAElFTkSuQmCC",
+  "DblInstallNilesoftshell": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUOndIKXKgAZuUTmfcHP7sRk+MAk2sAzMwRwdsOUccRkeAAPHkSXekTYnUAAAASm/kSY/kS1/gA//8TovwAf/8U4/8Af38AAP8MSLMAqv8SsfYTXvkPWNcRlecTefkPi9gRYO4RyuMPidcAv/8Af78AVf8KeZIQzeUAVaoAv78Ii6QNh9MOS8EQw9wOtMwNfMoMZ6kHZaQOqr0OrcQAAC4JW5kAWngOUMoAmf8R0OgPTMQKhJkRc+ERit8Ocq8QjeNeBfWIAAAAQHRSTlNgHwXuErwTBZ59OhXSDQD8+/sB+wL/AgEuA/f8k8r7lNiuVQQEAxfHBAQXOESpZTIZIlheBRoINAXOMRmuoEde1tGh2wAAAcVJREFUeNqNlulWwjAQRou4L1M6aVNQqyyyg4I7uL3/W5lUCplpEpvDL7g382WZEwJwj9j2ZeDEMf9UFxAuHm2GS4hx0onu4SitKCC+dpJIGVhNUJjmbYZVkH/z6xFA738BEQo+ip5YDYug1jnf8roG+gWJzyYfRY8gfUKMcEx4lioo5/m6pHwy90RSeW5FSIykM0DpEuIYFB+aRjIckFsYsDw5bxial65IGBf81tB8y3UOEnf8xkiGExh7TtrgcyNZfZS6aCukuCC8NlYTz22VsAypENYPeR4SCaEWsvHDFszW0IIpE0TpctNF92DKQoluqQbZpRE8lGu0fA1krTH2NdA7nP6Til9vlUoIbvR8DfQOXVYj7PoaSN+oT258G4al464bNzTTwQOkLiGNFd+4Mg2RnbkjyZwnhshe4M6z6Jw3DJHV3B2XxgWvDVHM7+w4THf8pobIFiQPFQifG5p3dpz65aRBxlU9W5YbYidIeKNC47zJ87A1QJPw7ZrtHTV3aY8Y7aalQdk59A2jva7yTu+M9r6d5yc9glmRZx+qCKrGWgtvjvkt/dBXNdT8Lt7yxu3BzLb/nlcUwT2//Z2Wqec/0S8+M5C1Q7t2nAAAAABJRU5ErkJggg==",
+  "DblInstallNmap": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVij6RrnLMpZ3Bnlp+s3O5xsMxVeo1pfKQLIC58wtsJIF6IscVJYWyDnKh0orc9Znlyrsg3U2FAVmIAAP+Ir79/f/9mmcw/f789cINlf42Bqb2Ir8OZzMwAAADO6PGz1+WTw9inytnj9fuIu9GY1e6Ry+PC3Ofc8fl0t9D///9/f3+Ktsuz0d1///8A//9ym69VVapwss91lKSu//9beIZVqqp/v79/v/9wmaxuiJakzuBNZnNacX4UOk5YmLNVjKboNtKwAAAAQHRSTlNinhcU8+NVHA7+FLAh/+xHvv//AbACBQRG/3TIBQD9/v39/fz+/v7+/QECzf8CAY4Dzf8D/wMEBGz//f//FZVyEa4yLwAAAjBJREFUeNrtlNd22zAMhqnhbacZ3S1J0JQoa8Qr3vP93yo/Kbmpz4mb9KJXNS58TOj/CBAAyfhfGrsC/zHg+8HPADZ+FzCcpy+Lp+wNYFiKP6y+sxFb+W7x+AfA7ueP8lAZAZMq/Fjfc56OLwFPWHpS9F8sMWoUcN54FUDoekeKBDJRGRAhqNP9Pa8TkKW86SknU0QDZ5qkc5DX5Gl2DiBNpl3ipAfUag0GFEXUOjE5Kw94AlAc37NfDFFEcWwjkJQU26VDNp47YgWAZVQmI8OYEERPZ7Mb0rSBQ5LNVOYNnj6UQMbbI+eze4V2Zz29227vbpCP+vVBEOPp0AJpGuTWoaojA6DZdrrerpGNrJyOG/HH1ALNH65LMnHlLCBS33a93m6tVAUkCT47AhHGfCUh16KPFiR9URij1PR+trvvYV9j+gncoi812q8Yz9iC55ArLavmGgNcrWe7qYJEmspNBJHs8AXLUCGtiWhjhwJpFcIUypk0phAugFQosSZUqm3L6tc9L9eoONnJkMrYYzi9MlZNaI3OvXq36kM10l4twi4bnA3nLq2QVg357ap9GmfX6Wy+wO/+OIkjsi1WpR5BSMdRfGNF6Zfs4WxafXS+eZxEkY1jDTnHsYzimpV87r5yHzLM8P4wiKS0VIwf/Kkd7eQPL13ROefBYdCCOAwB1WoscJN8+RHIkJj/1fMmk8ntgfm4oMu3Xo3zO59+ete7NG8sl8vFfDy8vt5X4B8Cz+QpDjUt2xVmAAAAAElFTkSuQmCC",
+  "DblInstallNodejs": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVclkxaaicaVxlhp1AgLxs2czRvpmhankyq/6pDfD9Hgzt9w2BV/1VAhj5/vz+Av2VMfUJRekg6fjk/vz8AAABxqWJwuVJqolw9hTxUlkx4smJknVlFjENapklVqlU/fz9AiD5uw0o7gztYqEV//39/f38A/wBVmUtKikX///82eTYAfwBah00qSipVf1Uvay5otUZJi0RVVVUqWShuo106gzpkllNklVVnm1lSmDk3Zi5nqExwp2FFczd0tFkPOQpZQTqjAAAAQHRSTlNoExPjDmQTqQNoZ/8DvQT/STipBAD+/v79/v7+/v0EBP38uoACAgGBuQGOAk8RBkyoxwMuts1zjaZSEYfJMdIO4qBrMAAAAjBJREFUeNqV1otSozAUBmB6173oXgLJgdCGrkWhdmu1Vuv1/d/KkwRKgARrxunUkm/+k2TmBI9Yx2I8tT8gnu3HC+PzCNA7IeT6BR9kt0cBrGW8DcNwcK2+fwawjuFzGPpyPPbw/7QTTDNyu3s71/Mj339YYYUdACvw3r4HgU6gEfUpPj9xgBSreb1JAjm/iIiQbHEpi4UFzAjpPydy/gFgBKV6KeMWOCNkH6jpJpACya5HsmUNYOT+JinmV6AUoTyVtJbwVE2vAyUwZPvbSEjJN2O6CcoIFOHDMCvAjJxC4ATFMlDk6uAR/CeXAA4ghd4rH+7lTmrgxbWIBtCriNi8ApcxQEeCIrwJaOIGeODA+AFMFTCKqgNQEbwNaBcA1gZVRANIIWwgdgGIOKuDf4GOcAEsqAVwQOwCnAsbiEVRlAUgsSQwCNyAw88mwDrjLnDVAMAE418Bcid0hG3RbSAUEC4gGmCgthoHuLa1mSAKwJznYAIvKQNUhANMKjAZsGpQBxCbEvwlezAAuBIOTQDbzIgJI8K+6HyYGo2snzNeAl7MNwDw+V2tVWLjXM95FdEAsBk1W6Usb12GcLMkOf90RS6Wlna/yoUmYLZKuMJqnmw3ELbwu7mQqxe0bMbUn/zCJ0vHlYXX7PqeHyJkv2tdpfVLsZeR/kgSGUH1pTjrvnaxrvdcMJDt+vH102tXHQn+/cGtPfJil4fyA5ey2b2TbHrsy8niay8nKmXmev35AP4P09QUd06YAAAAAElFTkSuQmCC",
+  "DblInstallNodejslts": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVclkxaaicaVxlhp1AgLxs2czRvpmhankyq/6pDfD9Hgzt9w2BV/1VAhj5/vz+Av2VMfUJRekg6fjk/vz8AAABxqWJwuVJqolw9hTxUlkx4smJknVlFjENapklVqlU/fz9AiD5uw0o7gztYqEV//39/f38A/wBVmUtKikX///82eTYAfwBah00qSipVf1Uvay5otUZJi0RVVVUqWShuo106gzpkllNklVVnm1lSmDk3Zi5nqExwp2FFczd0tFkPOQpZQTqjAAAAQHRSTlNoExPjDmQTqQNoZ/8DvQT/STipBAD+/v79/v7+/v0EBP38uoACAgGBuQGOAk8RBkyoxwMuts1zjaZSEYfJMdIO4qBrMAAAAjBJREFUeNqV1otSozAUBmB6173oXgLJgdCGrkWhdmu1Vuv1/d/KkwRKgARrxunUkm/+k2TmBI9Yx2I8tT8gnu3HC+PzCNA7IeT6BR9kt0cBrGW8DcNwcK2+fwawjuFzGPpyPPbw/7QTTDNyu3s71/Mj339YYYUdACvw3r4HgU6gEfUpPj9xgBSreb1JAjm/iIiQbHEpi4UFzAjpPydy/gFgBKV6KeMWOCNkH6jpJpACya5HsmUNYOT+JinmV6AUoTyVtJbwVE2vAyUwZPvbSEjJN2O6CcoIFOHDMCvAjJxC4ATFMlDk6uAR/CeXAA4ghd4rH+7lTmrgxbWIBtCriNi8ApcxQEeCIrwJaOIGeODA+AFMFTCKqgNQEbwNaBcA1gZVRANIIWwgdgGIOKuDf4GOcAEsqAVwQOwCnAsbiEVRlAUgsSQwCNyAw88mwDrjLnDVAMAE418Bcid0hG3RbSAUEC4gGmCgthoHuLa1mSAKwJznYAIvKQNUhANMKjAZsGpQBxCbEvwlezAAuBIOTQDbzIgJI8K+6HyYGo2snzNeAl7MNwDw+V2tVWLjXM95FdEAsBk1W6Usb12GcLMkOf90RS6Wlna/yoUmYLZKuMJqnmw3ELbwu7mQqxe0bMbUn/zCJ0vHlYXX7PqeHyJkv2tdpfVLsZeR/kgSGUH1pTjrvnaxrvdcMJDt+vH102tXHQn+/cGtPfJil4fyA5ey2b2TbHrsy8niay8nKmXmev35AP4P09QUd06YAAAAAElFTkSuQmCC",
+  "DblInstallNodemanager": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAB/f/8/f/9fX98/X984VOJUVOJIW9NVZt0/X99aaf9aafBGVOJUY+JRXNxLXuJGXNtJXd1OW9pNWNtNWN1LWd1PYO1PYPFJWtxSYvdPX+tMW+BPX+hMX+RMW9xKXNtLWNtPX+tSYvJMWdtLW9xKWtxNXeZLW91LWt5NW95KW91LWd5MXuJOXeVOXeNQXOZRYO5JWd1KWd1MW+BLWtxLW+BPXeVRYe9PXedMWt1LWdtLWtxLWdxLXOFLW95OXeXsGGB9AAAAP3RSTlMAAgQICAkJDQ8QERESEhYbJCYqKy42Ojo7QUNDQ0NDSE5QUFBRUlJUVVZcXmRlZWZqcniMjY6OkJCQkZKSm/cs2k0wAAABaUlEQVR42tWW61rCMAyGS1d4RHEIMs8OBFE8nw+oSe//rmw7W9qtdUzxUfOHQb63WZs0gZDfsV6jkrwN2CSETqE9lzzZQY4RIUx87M+hP+TCkBESoXiA8efq2gaIdVED8gk2aVh/DHJ1G1BRJgF5fK7ULqCYy9in76LW5wD5e7cgp2D8BUBtJbeTAfCZuwiIIDCwE+vIfYBCegbou3ovIIi+AVLX5QeQp38f4NrKgYQjWgfFA0BisjyVJfbc0Yf8hFj3AS862xE+7DpXpZXWsgvkpEHFzazuK0YK3DaEM5ZTsJWmtGX9vXF0MwtwvZZfcOsAPnwwNM7VljZXHJ0CoB3+3nstzZszJXYSJ0/JfYl4+072kmx7r75ML+GjdTNvxaJv1E5cSWnI/CelteQc678o7wpA5SZQuc0QMipvZKPvtcqyZrzubfcXoXZ/FRp2E/9AOVncyCoORT6uNnb3kp8Y7F/467BYewcFH/2I2GyudQAAAABJRU5ErkJggg==",
+  "DblInstallNomacs": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX9/v4AAAABZpr09PQAf78CZ5oAXZMldaPh7vOcw9jV5++kyNo3gaoAaKD///8jdKKPu9IAqqoDbJ3I3ulbm7wFcagREREAf38AbKIJJCQAPz8AZpoAVaoAAP9Gi7FupsS20+Jgm7wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADkihFuAAAAQHRSTlP+Af7OBMT//P7//v3//gHa/wOl////DwTDHASVAwH/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+yviiwAAAXRJREFUeNrdltmagjAMRpMgKa2yCLigjjrv/5JToIWKVdrb+a/4mhy6pEkKiLeN1Qm9Ok0ON0TASMEer+fUqD7+vHv8HGtrP19xDxtMDzkNygmLYumvR8jaDylueiAnMar0r6I0ZsoNQEJloxKvjFEJmgAIkgNkIf5ZEKDubRSgBPM2AtD75N37DPknQP+fds4ehmPdY52W2Wd/NQNlWutI95HpknHoV+xcHZhIjwiz7aQb7tIQSwMoYuJZ44VgagyAFiguiV0EeWT8IbkUyxkAnu/+T2ubZ3AAkPzqzhK+A1C9EFzBGgAPh+AHrAPQTgS3EALA3R7oHcIAEAPBizT5AvR3QvurYAAaN2AhgD5c90ADgO2cN2GAZCfE/xKYE+g74EugwCV1YUBnGoqvzPgAU2b8hcwXaVPIlqWyqaSsZEvUyv6rWaveiqaSNH6oNWBMHjJlzE2KD9VbbV+k/EuKblmRTTG67cY19uinQ/TjJPb58weQIxiV0no1vAAAAABJRU5ErkJggg==",
+  "DblInstallNotepadplus": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUgHR0eHhtXaEeamFxunF4lFRYdGxqYnpel3IRTWDpuamU6UDTNzM3///9sDxCn3ntIOzVlWDY4TzSLZGnJsmT/AABoZ2dGTjhNX0jUparMdH1VAFUAAFWNjVUqf1U4TTBgP0N+0HE+NUHa2m1IMDIAfwAAAAD8/Pyu1XiPynAqKCYGAQcyNywMBAo3RzFLVjobFxl3xG4cGBpQSDJ0Z0PW1tbp6OkJBQgoKSSkyHKW03QRCRFUV05tZmiGdUt3dnfxUz7sAAAAQHRSTlPamvL49hVh+/zsCeL/AQn36xSr9/4BrLhs//oDAwkGY/T7/wdqAgD+/vz4MPRK8fWv/fH48f7+btL6/Kn9/Pz97p4Z/QAAArZJREFUeNrtltdy6jAQhlfVjQDp5fQmbBXbmGKDjXn/tzqSTSYQmITc57/wCI0+bWF3bRAfFHwCB1I15GXYLcMw/PouYKQ3GDQoPNPChQBvYtWU9keZA+TmLWDIhNm485OlVgq23nLpSfW2S2VnYDJZaPnYLTwk2AlAIagqgFKgQQ9MNte9qUUlwiOA1RJT6nm0AbmYLBbdzVv3HDfLygZ2CNwyaDx/Op0mvk/lYAFd3B2w1JtFfuTSd2j8hE47+dpbysKZ2HYWlhOvPAq61H5ir+8UB5udSw1edoQ8TmtB17vjFiCyj9rakVuLbJAYHgBMlNahZBU7rddJnP3uY9YrCnjR1OzIAtB1/KJ1nLna2BbE9/0MSnZUGkpbR/aUxFRLqYlbr3Z/8wFQ4lF8qJG/6j1cjWjdR7AP5CQeEfxyvDvs+31EaX5sQa/WtMCY+muXJIyzJE7WKzJKCM1kfVzeCo8oyqnWlCTTX1OdZZRSLEFrKGrzqh9uHUBHkeA4N3UBUZRCJgFBkSJTKvaqgW57C5TmwkRXgqfaGMM1spsoC072dDhkJocCeJ1GdYGv3B5CD/dKII2Q6zW2D3D8tNnKrG3JOJ0RMpOzuVUQ4dm8HRfBnNi9wvPuEOcOGIrx49NmgzO3nwaYtAFxalPd3pC5bAm5uZnZfh1IANMBf6+vf0otGxzcAxQBbltnYSZ1MA9mTtm82Hp3D5wdprXKrEXF2R8b0+Xl5Teeu3KwUaWgmDkxZhD90ZOcq72soAip3eA5AP4JY7Nz8UVwnaYp6gv+7VGpUmyv4hK4wanZm2gXp4FQ5Bg5wIaBcC6+vD+MTYqNYFBJJHCqzpneKIis5zlnLMjMWeO+ilC/yM4ETNXnhwfyLJeYIzQg+yifO/K9N5BCSMoKqQ+8spTVR95x4V4VfH4JPOs/GihBiWJijRAAAAAASUVORK5CYII=",
+  "DblInstallNotepadsApp": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD///+/v7/p6el4eHi0tLSlpaUrKyuurq7e3t5dXV2vr69sbGzv7+/u7u7u7u739/fy8vL5+fn09PTw8PD29vbq6url5eXl5eXX19fS0tLR0dGqqqq8vLzs7OzExMSsrKyoqKjt7e3u7u6pqamurq7t7e1kZGTy8vKTk5Opqamtra2qqqqtra3u7u5gYGDu7u5kZGQ8PDxJSUlZWVl+fn6ZmZmampqdnZ2enp6fn5+qqqrIyMjt7e3u7u729vbZ6ObxAAAAMnRSTlMAAwQMDxEREhMfLTBLdYiLkJCQkJCQk5aXoaGhrbGzs7OztLW3uru8xsjIyMrY2Nze/goygGUAAAGgSURBVHja7ZbbWuowEEZRq3hA3Yrn895b7ecR02SqkszM+7+VkyZAo1boDVf+N4t+mdUBMqR0OnNM1uut17n+iV+SAwxkZcEz63QWhbkw82wQlPK3ypVSXeEgsCscfCle2vyzK/XqfH/nyPO0v3cgUCf9/rEADve31hJhm5nBKIXCMtKLxExCkMuLRLhl4qExUlgRkIjKQARjSiJ+SYT/LCvWOgGhs1jRWu9F8nMi/GNCaV/VRdLo2gO/EabkVwgCjtbCF4vTO6CSPZVKdlCWOL0DO1NoI5vNtigKxzMISmsZHxZBa0ezCQqG1EowAK6tANhGkHp4s3p2YWi90kJ4p3cA06YDI4CKAscQ/iSQCwJjCTHy+qcOZKu35Dc+plGQilc/EVAV1YWG4bNybvgP6KwcHHJ6jIIN4x0OlWq8iRE94rxjQ4foxB9FKMXfUyM5vVsJl9ME5qdE+GvHeS1r8U+hmCIRriZ1tRqldDFJIlxPOoyH2keNy3UqnLkmQY+TCBs3j/chD3f15MUgpMh76YN6cXUlZjmrpztKNrf/MB9j5UqVT7uIfAAAAABJRU5ErkJggg==",
+  "DblInstallNotion": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD5+fkBAQEeHh4nJydlZWVmZmZnZ2doaGhpaWlqampra2tsbGxtbW1ubm5vb29wcHBxcXFycnJzc3N1dXV4eHh6enp7e3t8fHx9fX1/f3+AgICBgYGCgoKDg4OFhYWHh4eJiYmKioqLi4uMjIyNjY2Pj4+SkpKTk5OWlpaYmJiZmZmampqbm5ucnJyenp6fn5+ioqKjo6OmpqaoqKipqamqqqqrq6utra2urq6xsbGysrK0tLS1tbW2tra3t7ct1/h1AAAAAnRSTlMA/MKYcw8AAAGxSURBVHjavZV5W8IwDMbp2sohylSEKgLCmHI6BJWBYL//t7LHBlvXjvJ4vH/tyK9N0jQpFP5B4AT9GKBM27dg2LktY4SgENEBQ8yEmImjEexmAJI2gBBxYUy8eZ2vgZYKwD/i6vnN3b2/3DCvUm5f8EUwzQLGQCnm25ZUwEHm3FDEkakCOCjtCnPtPeg3KywZGAmDkQI4kEweSV3kS5supALHBM2ATCw/nNZgHoq8VXQAdNv+6CVYK4mVIemAaU4VaYHPU4Ewa7aYeQR7uUDjUiRWhoHifJqB9SHpTEUYF5IRoFdy1ai4KPt3LIZW9DYWbxZAOz4Var8DQvtY7QC8icPYA1/5AGiKD0/2QHQCFFgDVF5DftnsADCT52e9AwA4vh22QBRGBOwsAGoJPOybVM8O6B56FDYAOAmIJoQ+QFx6OoAmy1s++hLYsctEsgBoJHbwB8NZMM9c1jQQZTC0bQKxI3nAcxoANVlqmXW5Votp/8xRAOGUy3+Hr70WuS7JGWZoxlyraFqZezHvPMkpWta0ayhbcrFaa4+3mbHriinLDOodb7Lgs47+/mC3A/5Y38ZzMkQDdSTvAAAAAElFTkSuQmCC",
+  "DblInstallNtlite": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUKm98AbaDrUx7rnhgAZKEAa6D6yhgAkc8Ap+oAXHSeaF0Oh7gDlMyPzCaW0lR5rh0ApawAda/NogKlrRMAN151tB8BfcgAAP8AgLu1oUddoU8ay/+nVy8APz+qqlXZqw6FuEz/qgDNOw3/AABznU5wn65/fwCq/1WqVQCQgYH/fwAAgbzCaAi6VjS1kwD//wD//3/vyUNvU11Pc3p/f3+CPCiBsj4AAAAAf/8AeLGqVVUA///3ZDe2VDP7cUMAhsjc2SPfAAAAQHRSTlPvX/7+GZf+qQoU/nBr/vxIA96q/hz6pAGi/gz9bwQDSEgDqgF4/gIDA/8C1JyCLQEC/5tqAjNJAAKJAwH8dv+U7UAbawAAAUBJREFUeNrt1GtPwjAUBuDTrbDVFQRBQC5euHi/394VUP7/v/LttkiMGuIHTUx2kmYn3Xl60naZ4IchJSjBfwKTeRGP/f5vdJjg6SWP4XA67eN4E5jj6jWP5V69foiTTeAUw2UeQQb2vyxbrIHBw2y2FQRBGBI8E4yANhDrRmxY0GXGR8qZjEkDdjDIQatW28Ytoii2FiIStVXEMptAqXWHBhIZnLH+LmztEtywVLGQDnBCwOpILEaJs6YAwg5hNQfQzYrIisABlZ6OfdK7sFCSiIL5DOJm2wmLVxUCDp8on7OxQVf0GoQFUJBOAWTVywDnTNM5HgaBegctgnPNdTQPxg+juAGf+F1r3+EjCKsHOPruxoqrIHAF8OEBjzzl24UfaZpmScq1fU7Qhep07sfjyx0f15u/pfInUIIS/CF4A6Hwv4uXp6UJAAAAAElFTkSuQmCC",
+  "DblInstallNuget": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAASIEARn0AQnUAAH8AGzEAf38AAP8AN2MAPm8APn0AOmkAQXQAK08AM1wAGSsAJ0YAR4AA//8AMFYAIj4AVVUAExUAf/8AIjwAZmYAVaoAAFUAP3IAf78AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADefKaNAAAAQHRSTlMA/vjQAiUCAXiqBI+6SWcaNcMBUy8DEAIdBQMDxAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6B7mDQAAAepJREFUeNq1VomO4yAMNYYEWCBkmnau3fn/3xybJlOuZKJKa7VSDp6fD3gOwBOm1///s3dnrXk9vz5aQebORvUHHAqk3wxnAZIJEBdQpwCfDwb1fA6qtBoxOG9NtnpsfI7quIsQh8Kg7izdXDZfAMF5WZkLjxWlKbhaFK2hnXcQQXKJG6OHU9f/RPW9u6wYkBG6yTewK2mtxBpB9xgqhIYoafnC16aHkO9lb3UK6AqXkUo1iQ7CVBSvXqCDD768wL+2UsLHMuOZ49TqzmZ6WUxwy9q/RnQPT09tFgI9be4MYARXYmVwXMraGgAKCxel1VsqWJvESwvYGmo7BD0AIdwcY7BZj3GD9hm41RIfTredsQcoIuFr6b0/YliD2NxLM5BgXQ0eATIGt8nbLFO4hwBkYVg7e4NBcoC/AGSEvz/qFU4wGBizt/YXQCWeIx8RIQ8BMhZ7mU/jS7v59gCQAMXmSwpQMAw5g+asbQ6AdIBySMiO8Ej7XZDClzLqyyTs4/UNrhxRhFoEME+CHH5t61NVTaV+uqaQgYVbsYo4LmrUpYqPdRYC1ykwW0xC1srrgtVJk25apqTPHakEeIOlEuN0l8gWetsbJ4Pry/2wM5bp6WxsOVFooM37Hxf3OjQT62jEqtaXVs9/mHwDPSARt8RneaAAAAAASUVORK5CYII=",
+  "DblInstallNvclean": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX19/awBgcAAAD////x8vHy6u63FBPIFhjPJirPGyPDCRLu1tHrp6nSaGvPd3jJVVXnlpfYhYq2KCjuyMXLMzfLSEzYlZOaAwPuubfoho+7NjjNWmPpnKPv4928R0u5Ihfz7vHkd3vjfYHLCyPz8/PYhHy6OUbMIRq7GiXf6+3hRVPYOkfnoZi0QT3uvsL13uDb+vCcFhXmxL3hhHnjOD7jIincz8LZvLverarcpZ3TeIO/VFWfFyPoa3EAAAAAAADHrNf1AAAAQHRSTlP+/wADw/7//////////////////////////////////8P///+V/////////////////////////////////wAAHIktwAAAAxlJREFUeNqdVgd74yAMRWmQAO/Edlazuue119vr//+tk7AzaHwdpy8hBPSengQGq17v6B3W66neO00d9c76+7bq7LZ21jtiQF+92fodAM0fzS03zb/XAAH08RnkECC88/EkmWWzWXo8jF4D8Ozw5NZaY9kM2ZviawA5jDBOjCNj6HNVlcYYi+WfSLX5HAB4NC/JGrFc61x+S0PTuBsgg5NTcRdFsVKxaOK/5CadkriQqfsiDuxFDLjzWGsuyaabPEJJKZRG0mV/OmZ5NPDRlsacTlpEADgG2/iTM9WY878xQDxikOPEDWIH0GpYWiIzIG5OhnOZfRgXpfXudllGHrEPSHlmeUmGsqddlaPMGXtlLeH5M4AaMhVdErmUJ6I4ahuVOpKgNPUhtgCt1s4QGgsJO8WV46QnVxnXSiXsz8FdLYXfRZjfOkKy8Iv7xSlhrlSNeFowV4Uy4xayhTcArT444XHInLmjJXKEH46cu+N4V4TIsyJwtQXkIKOQcbW4UOhyPZ9w1XA6VHohwXkoSDphABH8VOrc9waLasAECLksqJ9bB5Iyz8LSdQUiwDkH7I4w8xolQhIAFs6hQ07hwTCAe40RXGgVI2MRsgBQeT4GaA9gBHADLUCMAfs5zIQDsWhSBNbjv8BCVAEekASAVABOBlOQYNC0CIUURMjgZCtpxYCJKHJwP+eyek8UPQAD3hEX0kOIw4VjegnxnYsCXEavgkUdy4oLg8PhniRe9VJICHiPqQmOxEFU1bw1ppINukrrYLcWXjP51MZVk8PCb742n2L3AK1kt0aDdkIQelynaR3Lqdn4+2T2cpCdm7SFhGy49wDNmloBnKtweysJ0QAA02/+AZ4/pdjyg7nWKsxBP8abSRjhNGOb/h75vx/5M+46lwoYwTPbRKjbkz84ZrRf5E4rlH5+zDQEJyOJsRfHd7H2t0xQpc3pGptD+nLsyToAfjnSQci//HT9z+O+oYnq+13OWR0FV1D3laWifJ2wreNIb8deuBR10NfNfapfuHa9i//qA5b+/13sZ/03m7w6vPvl5L2vP38BOscvYeHrnygAAAAASUVORK5CYII=",
+  "DblInstallObs": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAoJikZFhn8/PwMCQz///8gHiE1MzXX1tfn5udJR0qGhYbHxseop6loZ2lZV1kfHCC3trd+fn56eHqYlpjZ2dmpqal0dHTl5eXHx8e/v7+lpaVYWFi9vb28vLzi4uLW1tZAPkDGxsZnZ2c8PDynp6fIyMjHx8e2tra6urplZWWZmZnJycnS0tKAfoBGRkaWlpagn6CDg4O/vcCAfn/h3+F/foB9fX2wxMRhX2HBv8Hi4uIqKiokJCQeHh4AAABZDyGTAAAAQHRSTlMA/v/8/wH+/v33/v39/P39//0D/fysBjPJkgQ3EVZrscf+VCoObbJ1MZIUKzGX/xlE+SH//5T6QQ3//5AkByIAV073EgAAA0VJREFUeNqNlod64jAMgG3LiUfsbAq0lELndd7e4/0f66TEmaW90wd8gPVLsiTLYeyARNFR82L/I0fRFP2H+jF93C2v1o+P66vlHSHHr6iTvYftDnpZbB9e8UIL52eopos6qaqk9hp/nJ3iykv696iuq0zxuBHObYLM2f1BJyVjN6iexnvLx5I6gJsDTiJ2twBIuEjTsbrCd2JgsZkTJdusQNs4TmsxcYBIbjWsNvP4v63AoTnl7AwgRDk4m9YxYgvSV6Iunuk3cTl4HAcVsS1oRQu6IiCOuzT1jIbTERF9AMhQX2SQCVTPRSN5zyieAZTROKA6RvuiIkCMpCfyGhadi2P2Bgzlj4sEUhmPAfISEAMnoa8i9hkSoVogmQHdPlSewM/WRcnuDTQOEDBuEpEQUkrRuTBH1A9InYNv/xOpMZVstBrBb1mSKdEiHs4bFxG7hSoASmut5ABIpY3Rvi1mCrdtTJcr6PpN1rhuZS9WG60N9hgRFlZtljZUNN7US3Bln1wVXIjKJVYpm3rwoineponoAlxrPw6bfPrxRHqfXNKRVntMYwEXqB6xJRQD0DBWa+c0xRZSK7hLRQBK9nUK0F6t+1g4S7tvbWA6vMo9LA95aIJInEtCZtsGEdl3UQTgogfyHuDO8RFAq1kICcdQn6UBkN7LHsgbQIUsYR1MqEM8jmkaEckeVr/bQlxDOkuTkFU1bDkAKaxDs57Dez52IQhI8KPr8Ha1DofuqD8OvQtE6lrOO9zAG1QOB67KWyTvgMJ1DtpWVXHaHzmKSfNJUFTrbLJjnA/DGIjYKhy5niioMUYbUHjcV/3YKNk7MP1ExarKxJhU5mS+s7838K45b8HFuutY3IbEo436cT4eTAXmdJhLZfR2R8eUJo2geV1YSdH16rGH3WVUji429gBIqCyt6kL7TMwGZg1dSofpfWKgUHxv7Z5P1RUdf3PCyvltiIR+ZhrV40yT/vHzG2WJN4q38RTIrQe4XrLDd9YWB4TPKLMhwTxDdbNl83g6H+ztGu9N47+kmbWYAI8GYH350jXa3JW/bhZmuKfN4ubP648DtHRyenV7vdtd316d3rMXrQ81nFko//14EnUhRP/5PPO6/AVLaS7TxGcVVwAAAABJRU5ErkJggg==",
+  "DblInstallObsidian": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVpXKqRc9Goo/UqFm1ZMqWoi+JiJ6lrDHROJaNsTapZI8itkuT/f///AP+OaNzh1PyoktRcL7Z0Ssd3TsePadwAAP9rNdajceiYYrF2VbxgYN2qqqrupP+Ga7khEClzScVZR33Esek/H58Af38Af/8A//8AAAC1l/GriO9yR8jNuPZnN8eTaOrCqfVSKaRjO7abdOt8U8/UxPa8ovJbMq6EW9ahfO7///+LZNiJWuhqQrxiLstDGZl/f/+qVf9/f39jgIBmAAAAQHRSTlMUYAkWVakPCfZX+NUCAav/VaSWZuwBEyAf7gQDA1QXyRXVCAICAQD+/f7+/f7+//3+/v/+/v3+Afv8/v3/AgMClHDNMAAAArRJREFUeNqNltliqjAQhqMsimtrtbV7zzZBZF8Eodb3f6szCQEiFet/wYX+X2YmITMQOK/jA1md/YOc96f14zogBUObEThcCUz70DNRBAZXAUcAjTJgqUyOVwCk8pv2AvqrH4EjfGgORZnU3t/B00/AM3yMuR9lL5H4ugy8AKn95h41aG8Vaa2/ppWf7tBvz/R02g2kcEMjGkVRmRH6kYBJJ0DgxnGiUjQy9zbX3emi5CSA5kQ1YQvAJieFE9k/GCPAFTlVANtfkvTPWWANfWFn8u1K/oMcQgL6cGPV/kiYUbuLgMXlWFS4GdDrANIGsBDwK5ldAL50Vi1TALsdAyYd5/CrBey4ugHFDy0pJW5mmqVnz0EHdZSFoRVyivqVnV+9c8ABRsUoCJnYPvmNHwHlO3APalFsR0lFSH5Tg4fvQPr7tmCEOS8JUwLM18ZH6oT0ggFFYc05QEugvKwaefn3rYbbLdcom5dFVHZONDtbA8q2UjifsyBUktSjBPBVBcAQNBwvs8fHIFvSqEbGb4eVBAzSJsB2434KxZm4rTypvgToTQCUO3SFPvOqJ5jr9LkB/oI+5GtvNjzCEMWB2I0F0at6OSkf98LPEExJBIjj2PU4Ma57PwcGU732o8qUYi7PzZ1ICiBqIKBuGgm7VyrOHEcTFTfbOuVEwMSB2p/nnkfH/fTYfjXw3UN/kiRBkDN/ac5ZQC97lRpsfdJfYKA9y5LEK/15neKt3JDlC2SgH4m45d+oKeloM4ZtZ3bgxiybTVVT8KjIs+60txp48716feZOgv0Cp0ZHm1nDq5m4jT9has2t04Eygd77EAGxeikDy+scWXieb4qqqovFe4AFoexMSVcXhqK04XeLjPVjA6aX57QyIPr9E38VFGOGHxDHaz5OAFbkIH2nXAGUU56Qaeun/6+4XXBJGTThAAAAAElFTkSuQmCC",
+  "DblInstallOfgbohfrickgoback": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUsMUH8/PwkKjoqL0AoMEAAAABESFXo6Omys7mqrLEbITLExcjm5+iHiZKlp63U1dc9Qk97fom1t7uZm6IqL0AsMUE3Pz8qMD8AVVUvNUORk5oZHi9jZ3HMzNBVVVUTJzovLz8pLz8qLz8AAH8uNEQqM0R/f38qMz93eYMrL0BWWmZYXGhESFWHiZLe3+FPU15jZnHz8/Pd3d+8vMGeoKeRk5t+gYx+gYlwc329v8JdYW1OUl47QE0AAAAAAAAAAADftF+dAAAAQHRSTlP9+vv7PgDo5Ofk+tve19Xp6+vY3JGMCvwD0tX12+0DDRCB0AJ+HgI82Tvd597m7eTj2N7Pz+Du3dLh4t/fAAAAXWIlogAAAghJREFUeNqdlmlXrDAMhtMwFGSt6CwwjLvecdSr3n37/7/rlm5DWXrA9wPntOQhTdomgK/1uHDo0ZhB83jwr+6uwanruytupgF/dQOAnkMIcLPSHlb+EmDtuT14a4AlN+XAZnMOE3W+2TQeLmGyLrmHi/sScJo5Qnl/Ab5ZELbUGcqZZlE+3C61fRqeKIXf+fDJDBupVSxv4RPI/HhnpKUCopf2mFABeNx8IQGkxDaITgeBRRsIDlTo+TMJWAP8fqZaajdsIFeBRjsSCA9Z1Am6B6jwcw1s7Rz1gbUN5NWZVMVwEnDU60QgIIFQQqcB4T+TJHfQA1kaDlq93Bqgeyo7AAmVgikAs04C3+kfhJw4AMA6SQKtpEY8fU9cHsC+RSiHOL7TNoD9y9ZfUpocFfOJIjFrTJK0vw97K+gCMbYm9r37kPLUqKzuCIkFkJs0k3QIUBu7PbyTrwKo5UT0bQzQsVLKoAHeEHiZBMwcgCc+GaEA9kAZYxSykRg4gLRoFFcCUIebh/DSPxoKeJVJiTtZ+otjAP0S5IEGdqqK8SpyGA26LMtfGvgji8CW17jKkdboSQNv6gKNZamQ15H91EDK5EwxBFTWSegG3VqSLsY0b7+vO0BOQRdjXe6RZaFRzb+XHodhpgpZU+5NQ0FnQwHTUOa3rLlN8QNtd25jn//r8JGfkxm/P/8BMjko7Bd/JMIAAAAASUVORK5CYII=",
+  "DblInstallOhmyposh": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALOy8QAAAAQHRSTlMB/sdDOLRzkwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAq7WV5AAAALJJREFUeNrtltsSgzAIRMNl4f//uKDWOs60gU77pPtgouPJJoGIY1xVzgB4vbwV2J/vMxXF2/jZNRDBZqjvBhpN8FqySCAaYD67FwA1IlOUHVqrToALOgJSiZYcAK0AenJQ17qDrAN8Rs4OQzi3twHEo4gDSwPIhfCGqIVkCiy3S4pZBgpzB6OOg0SmQ/62S9KNg3ozNdq5dAM38IvvkqlMtRzGvaAU5d+VrCyKJfll/xoe0PIF0FwIMZwAAAAASUVORK5CYII=",
+  "DblInstallOkular": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWiyeGbnqJiZnBzjaBcc4cqMz/a2Ng1lM87R1dWp9i8vcEyNT3Ewr8cb6UrMED4+PgqL0AoMEAAAAAmKzvo6OjW19cpisfJycozOERIlseIhoYuMTy3t7hVWGMmKTZmZmhISk43Pz+YmJhop84qL0AAVVXZ5+8sMUFHS1c7Qk+GiY+QuNC1xdGkpqvJ3OjJycx2eHkxhLhlaHETJzoqM0QuNER/f38dIjOkp6wAAH8rL0ASdrUvLz8pLz9VVVVSVFcWQjdCAAAAQHRSTlP84dTh2zzn+dj929P//f7++j4A+Pv6//rU/fzz+9HV+PUK+/+RA/+M1e3Q//jT/9r5/dMNHn4C8+kCO/8QgQPzWeAEFwAAAmVJREFUeNqdltmWojAQhkFtdXpmKmgl7Ajihghu3T3aq+//Vp3goKCGI/1feLz4v1qSkIrSz/XWq9DbyaaIn3/9j5dPqNTnywe35UB/OABArUIIMBjmGYb9GYCjVWfQHIAZt3JgMhnDnRpPJiLDE9ytJ57h69kEvM+OYD5/Kf0x1NC4r7zOpAG54CL77FV5AO22GeaNODXUEqDBg9IrA1oW12y01DalhBA6xxLQKwLC68C2uU+szi9h5iKHCgD8ZmowHnek64qwc4i0KoCVCEkZTXRdJDgqlQPoUsYYR7IEuR4rgJgKO1129M70BJS6vgBaGUAUXR+Rszw5EGUJSKkiQhpSwIEMoFYZ2O/k+/DI15JMdV2fFgAD5UAsgKWuWwU/oaYcWN8ClMIyXQIBPZZUBKabrhQAaBN+HKxSD9Z7y5ECuBKA8r45r9Li76YJiDJA/R80r4kuNs0l7UZ5G1eAfyybE0vuZslopEwp28aeDPDyQqyNNRotFou9+8dljYG0aWB5LWyRLBPVtl3eVDwASQbAROwEoQZpc7Pv+2vbtsPQlGbANIserg/zYB26XOE6CALHNPEaQHAQG25o+w76tkGpcRSj7gAHeCtD5DU8HvGQFS4ycbf4xGmE1z2gp3peBJHth4wyWjh7/P/25sbxOrF78A1eCj2Zs6tpFd0CxPVlOqgygxXPKku355Nx0YP2OzB323M1lKmxpyHKv2nkGxQcvau97fF8eDEIBHC6jLOlQ1it0jiYa7vdraEhLuPTdY+oZbuBeBW4dN3XHij1R1bdofiDsVt3sNd/OvzkcVLj+fMNh62hzYn0OfAAAAAASUVORK5CYII=",
+  "DblInstallOnedrive": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUUa6YFcsIMo9wFUW5///8HauICXawJa7MBXKIEME8hjsIAIzcAb8cAbsUlnNgAP78AAAAnp+oAd9MCY7cUkN4WlOMRi9srt/0qqtQnp+kCa8QA//8Af/8AVakAAP8Af38HhuMDW6cGZ7MAdM0hnuQSidUCYrQShtIBTo8DRXInpeYAOm4Ac8wBZLMAOnAghrwCYrQAf+JVqv8Af78HarEop+gUZZUAAH8CWKIik84JVpETkuMATI0zmcwAqqoAqv8CEZYzAAAAQHRSTlMalBYgAhrYoV4gThJ8z6oEAP7+/f79+/4GgPwBAgUBAv+LNMr5z86uURbRLLSPD2er/wMEcn8zAmllMsYjBQMD2Mqy8wAAAcFJREFUeNrtlddygzAQReWSOI5TFlnCMd2495LuEv//X2VlQQKyTEie8uA7jGCYe3YXsZII/FLkDPwZ8FyUnxu430cPjpsH8G0c1mEYbvF+4f0ECMNgelm3LOuy0hoD2NkA1j3oobsuhLfFWCXSwCvMFtIcyaq/KUQS8D9g3Ev5BdICTwv4RRHpyH8gbA0gJnBIFsd+JN7AVwF8Ub2ZtClKh9TUDCWAAqVLKmVpinJTgAfuJKAJqUivZhP7G3DsbZsqUoirQ6NEgOdAYakCiSTURG36L3JiEHDgKqAaWZGdc84YDv3wML1Y0uyW6iXtJmNMJOH8QhDEg9IJPzc6PAiYFIK8SxwHiAtTndvkhhDHyDFi8gKmIA5MNHbjS+yLwMqGIID2Uhs8VgcRHqV4AlcAWfZUXbwPj+Qx9Q3M0EomMfkGiuQVBhnBk3Xh1QUH/8MwsneMLGFdjFdgT3CmnoKs4AmEr8Wftr1ZN4ddqCtbYwXX+fyNIjaeWA/lfERjfugl0bIfQEaNn+zGPO5WOc5H+PKkjNHdi9w8ol1DrKbSe/O5qdVz8736veLinbqcfS6svKOdz909nNTOP5+i/wv4BCNLpiZWsFqeAAAAAElFTkSuQmCC",
+  "DblInstallOnlyoffice": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAABsx+tRuuXodU2Luifuimemy1mK1PCXxzI3r+HjZTlocCCHtCdw//91nCXUbEjydW1VmbINbHRwpSKsX1ubUCpbstVxfHjQclCVqln//wD///8O8P8rcaJrHBDxay6kwl/F44k0pdTUYjf//12RnWRlscsKpqbMWzJqr7TjiWq0//9WrM83oc2O0OXbjXH/AAC2clmePywZJ2ezVC+CpTI+WQ+TtuT//6r/mZnpjWaSzdInep+Fu8KYt1X/pYblsKDIAAAAQHRSTlMA/fv59/v6+f709BeZAmiiDU8KGQ4nmApjWAEBAhoPCqD7nZsCF1IDcA+iAzNlq3kBTBoKW3EZGgMFGlVEba3/B27nWwAAAm1JREFUeNrFlQlzokAQhRuEiGIElMP7vhLjEc/c+f//al8PoICobNVW7asawe7vTffMoBD9G1Wm08pf4NNH/nycZp0dOKZvw5KhSosnbw8K0KBN9z0tjC+BC8sX8NYNyxPRdlGIaVER4TSJhS4KkgxMFuIbqbA4JWNqN7HSgSzJKRqgSrMdwz3M8OKm4zLC7guKeLGNsa7igcXixlphP5Z8C/ctsjUNd9KSJUmSb1cQyIS3/UgubqUMgsmlOXk0yYRLfgmx8q2Vjbcq5xOz6B5NVuT8vDkfwy2cD6LpRZ8iWDw3n89LEkY+kOR/z7tA57EnqoFR5pt8iihINkJaH2GUFUUp67SdJPFJmDwQjfTAUi0rmqJomlKuYv3LM720/CRnRVK0cygxLqQpJUzytDzjeix5QFtVKoWRIIp+j5/f359HJM+4SJb8NcSjXNyv7fcSnStcQ8ICrARdxdEVVfdIazw0scL4lce+KsCTA3v3cEN7zD6qRk6Oz4LqvXS6VxdIBO90MTYOLD+X+A9wBznqrkPeBD4rFoszhPVElR6TQyR3uLFPJRhnDX1L34f7Dz08dc4wSM5CejPM5XIihCtbxvWHPkT1MdFuWPRznJx1uR4Zai4qowbLuF4n4LVcXDvuquEYiTBbWEk8ZzjBI24aFynoImYGa+jib7VjqGqkM1WNfeXvhh75PbC1U0PYJxPiODfZMKM/0g32s5bKB7id/L/vfODj9fkSf2bUXKe8UXQzxeLjjWvvLO+N6CNiWZlXJj/LwZbpK1X9/VXVGjblzb774jWb3Nlq9YpL08z2ardjlyxa2+/vNv0n/QGS5DTwiIesPQAAAABJRU5ErkJggg==",
+  "DblInstallOpautoclicker": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAdHR0eHh4gICAaGhoUFBQgICAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACVsywUAAAAQHRSTlMAWmRmMhZcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9L4ZxgAAAOBJREFUeNrtlckOgzAMRDPe/v+Ta0IpSxkDh6pF6lwgUp6XRPG0dguZwfMDMz+x2yGiavmjKrDj6KoBSIZ2CYjiIAkEg7QD/S/q+OP+BZARvKofbwDEqgZ2gAieAntAkWI4lz2AdjG1vAH6IdcVbQGjd0wAsBawD+AyQJowCXmqAzqtgjRhMdcwAHitw1q7y8vkIhctRAoCLI5pqaAAiP7ATwMmFLB67n0MaGw/GzMNchFgNdFRSVLQBKthOb+e0oIyh66Y0VBr1+22O0oEOLZq9zT2rjR2PzlxPLHmXxp3D9hGBlc+Fr4eAAAAAElFTkSuQmCC",
+  "DblInstallOpenrgb": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAcHBzu7gAA7+7+EBAR/QwFEvT4AOQKCg0bExUA+10AXPub+wD4AGBd+gD7AKH6ngAAn/0A/J/9XgAJnxViEhATThEEFV6hBwxWAFL//wAA//8AaKgAamoNAI1VAACsVgCZnAAAagoAXWAAmpmoAKUMcA4AlmEZCU4AAGNeWAAA/wD/AABV/wCqAFVVAFX/fwB5AIb/AP9VVQBQZAAA/3+DAEWqAABmZpkAqlVEAE0AAP8AAKqqVQB8qgAASU3nyM2pAAAAQHRSTlMB9/7+/v79/WGh/v7+/v7+/v7+/vjQod3p2AEB7wLqA/n5Bcnk9d3wpgLfAQIDAwMC7AEDsALwAwUDtAIDA/u7NroaCwAAAdxJREFUeNrtlWd3gjAUhm8RIQEVZLpqHRVHtdbRvf7/v2q2A7B46se+Hzya8zy5uYkEgD9ns/f9rgDfoh8Ik6CiSjT7qlQqtVotSKIC02/7mqZxoVYuB9HJIi1AFKd8hfEkAYJBHv8JmPEHQjnAefwDYFfTpKEEauTUUPyhYAUom0c996CC5C0ryG44dN09QwoWTQTtdAO0gDKUwHhvjOA6VSL0/Z0hBc57XtYJ9nyfK4Tvb6MoCXa8Nz6mbwD7PNSYsW1BicRJjjdqDqGujBkZWCzIRyLxUilKNdHQaajRE7MNAFkMphmm9okL1Ak3cz7UhnFJ5jZ1akrQMemI5RWG5wnX8J0v7Jakh/AslzQsIFSrjd1gp16vc6GTsa0UZlEPwMSu89Bdejw+OEFXHWckDGzYtlQwTI+7lrjjmE6TjsQGFbjRyXgkQoE7pmk2Yf0OXYMbVIlT+JqsyZG8ifiKlGFn/b3hSfErPtBVRpx+gOCedCF4840PxYYwSAdTyDBCjpsjBEsgCDKEgeEj+xpocmElf3e5EefcS0tpTNTBneRVjZHc8xe2Jnz6OsYjs4mvRHBsdNGvt73CmVLg9TDYF1pF3ln7AvwLlxLIa12cGoKiOWd6WeSM6S+cHx4cKZxM6FHZAAAAAElFTkSuQmCC",
+  "DblInstallOpenvpnconnect": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUWIibieR8SJF1mIwbfbSmqWxeoYS3ddR8VMlnheB/vgCFrShIYNmP/vxUAf/8A//8XM14AAADsfiEaOWf0gyL//wD/fwD/AACqVQB/fwAZOGYAVVXHaxvkeSDUch7/qgDZcx4AAH/IaxwXMVv/VQATLE+KRhPIahzbdR7nfCCOShMAf3+0YhoUK1AVMVn/fz+XUhW5YxoXNmEXM17KaxnQcB3ddiC/fwD//38AAP/UcR3/qlX/mTM8PAAAVaoQIj2S9BpZAAAAQHRSTlMQnwgOIFoJcmTg0xSMBAIB1wD9/fwBAgEDAs4DU7SQA64CbTIDbxmEzdUrAi0okQQuU6ylM1XOBAIBOAMFBAMqXs/+QgAAAy5JREFUeNqtVtl22jAQlTFLyNJ0zNiy2SHsgQABspP8/1/1SpZkE0janFM9gC3NnfXOyIJ+uMTRjoyiMH0Ko0j+FRC/6b99ubzXD2/xtwD5iJ/tbtydVKuT7ni3xeuj/BIQwpWZ5wXsVuB5M+wnpwEdolVLi7ml3ryVPjoGxDRq54UzUHtE8THgiZrnJ8Q1ZNrE8SdASE3+Ql4ZaVJ4CIipD3HO+57h1UnfepUCXqE/+HbBxmsGiOnF6eMgn1ZnlPkltaEBiZhyzuHzVmk1m61KrfNcWDwViQV0qM2ZqmklS3plmhnmti4HAAOaG03qt+2DDZHEisATvxJYXcxziCrAK3lWnnlNVISehmj0SD+uM4Sn4hYIZW79YS5RJ6Secej5GQynkg2EgzmEBSrSdzr6SifkF8PNZgjjz0RlXaHUfh/C2E0mVkWLrpTmxX1Nr7uCQlxRy55PfB3DyGmYkU+3dFOvmVUvNG6hYOY8GAGQwEmjoJuW0snDRhpM10qUULLYAKClKSMq0LCWWx8Qj2TTmAAgFpHFMxeR53eq5wFDuDgAcZwPHbG0MXF1RAldHwLuEWRCI5MWZGWZAzyoMzoEbHTe6SEHiBwASUtOuYTcZ4AIQY/ZFfJ00I4KPEbQubSqoE+kdUDFfFqlKZypPFxY1A4Ll3EHlZWo9N56OBVpp1tqXGpqAFC1adkrakRGAX7WugtBvjslf6YfsbW2530Ii3xdghF2lFcG8K7al3zbdryFMFx6unBc6fqhdHHriGXot91p+UmztexmjGKH7ts05LTfi66tdxDVQyBSPcrap7Iu9kcatNARzM0RiBTZMROu0jZkT5BEpMOsapL8lEjMq9DNpcg4hTaHlw3aWF70VFJT6mD0RdmoNPwAADeWo9MGREGH6pkCVgxys1XqWRZwRc8YC6jTL1xyVFEnmGLy04UyRhxreoRWYZlBejQ11Z1ydKHIkHbMPl1g58xySSCehC4YCSV5dGWFtNV6CnRpAWd4kSTaW3edHFyKS4xS/P2iewu4VFGryixPX7s6bT0Sv7OOvs4Ovvx0ILG4MWvxT98aP/44gVcNs3r/w8If5Qi0eMJNzcEAAAAASUVORK5CYII=",
+  "DblInstallOverwolf": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUzAAAAAADyZDb/fwCnQyXjXjK9Pz24Syn////tYzXiXjLmYTN/fwDPVi7PVi7TWC//f3///wD/AAD/qlX/VVXoYDT/fz9WIxF/AADjXjPPVSyYNie0SCVwKhaUPB/ZWjD//3+ySCeqVVXjXjP/ZjPCTip/Pz/ETjCSMxnoYDN5MhzbWzH/Pz+qVQC2UCSfQyOPPSCWPiG8UCmQPB7MZjP/VQD//1X/dT/CTCiiRRd3MxnfZDf/dkDabUhVAAAkEgCO0Xu6AAAAQHRSTlMFAP0CJuQEUgHNqa0CalSOAgEBAwOSBBUCyjATExUj1QJyA48FUQQND3kjswQDI0BHPVxDBQMD/z8LHon/BwMOwqFOfwAAAYNJREFUeNrtlddyg0AMRS3AlGWpBmPANu4lTu89//9XYXGBXS8lmTzkwRoegNFBq6uroQU/jNYJaAiIFYH/okIcDaXSiBcs4MIwEdplISRDEJkKDphCebQvR4/qIbZH6lYR7YBpgDRtg1FOIF9HCOl6dl0DzlQSQWgST3p/L+uyEWABuDvgpUG6LwH09hXkuuyNEQF4+aQXiqKMxxbSNE6yZt3Eac7I41rjah3S6bqZvbdF2ksYY/HCkzvp7Rel8TT99MStMN9kBsWpIDLXGrf2OpB3cgaf9fYuAssmG2cXK7j1wD3Mi8Pt1gFYHRSHIUFcDbgOWNTUgqMFYhqm81NiAA/lgAfBhnVGKIFaXuGZZyYjXWMuYOe7inx/bd6ND1o5PADDTh/LlMizomu5VjIH8CAi7lRW5GFFWdCHGQdQwXgPzexoYNK9oPxMxR4+krcAOuka9qds3xFMOMDrLTFzT+2HHKFsrqyOSw4kGQoVc2WrwjGAf/lDEc9lNvDpL/rPgG8aoB3Cu5JxwQAAAABJRU5ErkJggg==",
+  "DblInstallOVirtualBox": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXc3ORSb56hsMoNER2XorUcMlr3+Pk5XJkCBg41UHRuk9FwdHtEWXpvh6dbdqOys7OltscmL1nM2eOUmae3yOIAAP8qWWSqtuUiL0sA//+4w8xsbJW0xNQEDiNVqv8PHDlca4l////M2eVWW22tucojLk8zT3g/S2Y/f789WYE+U4CTkZv//6p4hp54h5FMWnN/P38AAAAZOWT4+vorRm4TM1wJKVZOZ4zs5uhyiay5xtiKmbHIydZ2mNBnd5TT2ed8V/hMAAAAQHRSTlP2+v0f/foD/lv5+A37/qQIYxioXfYBDxuhAVUbh5kDzmICe6mPV0qBBFO4rwOuM3EEAP7+/v7+/f7+/v78/P79Pfzp6AAAA6hJREFUeNqVlol24jgQRVWyZLCxCYSQtTPdPd2zr5a1WJYs/f9fTckkgIHkZJRzQoLr1nuqUtkmzaW1uNo2byxyITofP/IPAmP45vsCf999AMivEHkkLSGf7nb/vQeMyRc/krY3krXkepUy5G8CY/jf121LCwW2kDUhZLU+k3kFHvDr2xVpWyZ5cLVhrpJ1bHfOvp4C25T8Fr10lnPLvFNcB+aMMP2Zs1eFq2vSxsClY0HLvjI0aHAMJFAswGpxonD7iNb7oArLjOJFZNbHmhidcGloJHGVv/aFpA49trhqrQgRXJlIDUQWmZaah7bmsiekvWny7QH4FDskotHgrTAghDXBCaEryrjCarWEwpGlvFkRH5MIlcp5o5UUIgZdsB5TpAs9wDHwZ7Ohnvgk0jotKTVaSEn7vtZFn5QtJODrHnhqFp6xiMq4uqBNj0qhd0rQ9AWFGf4smx/2wKJZE6YNJWQUIZUO3lOubTu6mYERvJwCGaFKi9q/IJSLio/mo50BSKUlAr8eNw4BLIpkZOerdZUfyeRGKKESsD4AeUM8F1IobXy3E9m7kZhJqGL40mQH4AoBmSqDIq7rdiLoBtOrFC80DL9NgWsvAyRC6cp3XXdwk/LLypQ/HwN5851UEKxEQmhsbdf2mF6m9FKYQGtTrqfAJlbSeivxOiJmBMb0GE97JgGBo00vmg0ezcpShz1OFkgCRjtiZqkV2g7Z8fFOQMBQQ5nFquhiD8gijZFSZ8BTArCyjBmpRwASYJxzRdIchpOZXuDZSBcwBEufLAF6BOdwWwUqDOUpEH3Qo2ljexiBWeWYhbEL0mKjp8ATngknkogoXNgBBicabQo9Gwa6fK3qDshvN3jwfKFTHUWx24M0CuOVAjqU5U9TANcXJEiyVUi928N4KtDOMJQwz05vZHkzZ3juGNcvfUAA/8JDhOv3o/i9wr9N9geOA070AVAChnIo7+eXgGadZd8Iili164NRyU45wPMk/uhmnGVZlcaB8pc+mLosB/MZ4y8DWIdvIW3EBwRqgAEFpCymAsdA3iwpEl0aob6uazsA3pqLafwU+Cd6G8YpvbFYTsMlDPdvAw9NRjvvgLVdd4PxkldA4SR+8si6a5Zd5ykwVBjwSQFA6f17AJr6q+0iDYHcoB3jKOWn8WeP3WXsomchVAHDzXn8+XP6F9eTnuLkQKGfz+MvvAlk92AM3jI+P0879varAzLzeWpX9sF3jffXRWD78LD9X8B76z+KIG7OzexaswAAAABJRU5ErkJggg==",
+  "DblInstallPaintnet": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWbnKRcW2auIy4UIVVvnuJgc5csUJnRGygKN5W2yukTCgkxbMQyUXGUT1mKotinO0PHzN0RAgNpN0dgJzInHDNfDxR3Jy20AB9Xgrxmf8CXO0P/AADDnZ+HChGACxPBwb8AAAD5+vvm5+jGxsfX19gSEhICAy5Haa3///96eno2ZbWxx/NRc7W5ubosWqpwldjN2PJUhdOLquWnp6sQVbaYteuluu7a5fhqicxLeMd1hqsDAxTTDBkFSrCQptituMyB1P4jAAAAQHRSTlP7/fv///7//v/7If/////781b/+P+bZwP//7gB/2St/wD+/vv9KP//Alz////V///////9///////////+///+fboNagAAAuVJREFUeNq1lleXmzAQhSVAxmCMvTU9MSVmgwjVFDf4//9qZ8S6y1tyTu7xgx/uN3NHkiWT2QdF/gn4/YbME+Bp9sdHeddFzgHnVO6ZnOklQNhqJ0I83/MP8jz37yXAhsOBUBwEreNMU/fQUApEQ+EFRXaa8qqq0teBABugPWpau6paANw3AezAviRtUuV2xdMap38jUhg1Tds2FW/LkqcQ7XoHNoixQ5O0VdPkto1AzetXgDiIBZA0UbRs7Lzide06rwJiiaIgCIMoyfOS77fxBfh2AqzCVRSEYRyHYRgtBbDv4CNgis8REDQRhAIgCCBRm3NQfYj0NJs9Ko+zT0cApAkRiJYZNKiqUizsfgbzq67/OAJYjEAoAjWQB/aaG+luH4zZ40RXHk72YQuLJBDo0CR5CevKoQc28ZziAfw3pnmy09s4yLDDMhMA1BdDu2llkLGO/rOjsYUFWizicLlscAZuGJCrzBMtGyu6/nPnPxyN7QLsMPQIhtbyMs9zLUMF4N88mOZMCkAkADCUpiGiaXSib5S7G8nh2yKxWISj0WgJTUBAJVheodS8BHr7YtD7AdC0smQT8N9RgqYLAAUEJoIZYF0Ne6wom82txXzJ4fucl0lSGrxMRlmmQRZNC9CvqBYjjgTo4OfS76sB9YGBaTG+ZUVZJwN8Z2rXaWrwqTjRvKXjPk6UyQFC4GZqSerAWYBDR8YTZaPfWiTlhiYFmDoYWKrKVqybdh3YFV2hjGmGk8oBOldVdY5SVesWyyswLR6+mhuynyi97+0gWhDw31m0gGsj7Vr5VUlf6q9VClfrd+V+jb1QwyGRR+pF/F+0cMhaZBM11LkcWIv6zPELUpB1D+yKyAHUvet6pBPf5wdJAa8gKMf1XUIpKY7ly4YW6kZwexFaTM+fICngOl04YIRQ4rv+qa50cFeMgoh3Xv9qJI9g9gv/VcAlMF7veF+ka4+u7NndP7Dvetg//Nfhf/+beQZn+S6U1JMn7AAAAABJRU5ErkJggg==",
+  "DblInstallParsec": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUObqYeldGlACtifMcXDyAsr+uPVZ7JADkgrvIHc3r/AD8Af/9PjNXELHGqAFV1abPVAkO1MnwVJkzWAGIAAP9oWJFfACUZzP/ZAEP/AP/rADOZZswafbKxOoK3ADhV//9mmcyZmf9VVaokwv8jm9sAqqoAAAD1AEkntP4qpvbiFFn/AFX2AEgYtf4qqv8lq/43nOj+ADwA//+PACv/AAAfrf8kpeoglMzrAEcmpu56AAT/AH/mAEbXHWKoQontAEdxF0e5AAAAQHRSTlMYXiT/DQ7/WNIIBAL//wP9ZuURGwGSEgWFAagFTf9EAwUFA/+IAwD+/fv+Azz+Bn3+/wEqAfmxWtaNBQKv//+VLf47JgAAAbxJREFUeNq11tl2gjAQBuCIKC5t1brV7utPoqUVVATc3v+tOqGigjWGi+bCc/TwnZk/kEGG1OqwUhXKxVLfvPizrgtqbVR9/x4oaVcoVTjnIV1f1QLNTevCEYKLAjVXPQcGuLFplYUkFXayrwRcoS2vt91V0XEE5+8MT0owwqe9XetxXGROfXlawB02OBURPsvuyQlA5HIb3jy+J38C292G92m/PnTAPnx4Da+uA3bhxTx9GxWAwjtxXwyeCrhH4StMBYbloXsYnssaB5t1DMT44bCvMtUQDK+nwdjh3dsDUaTN+kZfAQQvoBnsQItAiC8FmBFAb5OIlZAV1GCOO+AxSEJxDeBFI0xyAUSLnGCKfwVeTkDbynIAehToqD3rAnucHDVdQEdtRucmNA1NsJszXW3gDuUIcIpKEMEI0kfNaSgBzUorSI0AUXSVgO5UtEnNmbW6ghSptpJ1GtADip6VBwALKrLMA+T2ZsKfA7gawNzkAXFf1jINQiWg9y/MffjfuVNSAplkstxVePNNdNQAU+orGWahfEfgDIijGPGL2FL9E8gkob6WBl76nh5ANN0+MZoV5MVGLcr89AOmG1lhif+XBQAAAABJRU5ErkJggg==",
+  "DblInstallPdf24creator": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXb1tYpLSsTExGenZvc2NKuoJQoJiP+ICD+amqnp6X4sK2ZiXCfnptfX19qZVvkzqVVVFRfW1TU1NQ8PDzp0NBOTjn/AACLelqIfmtVqqqDgXh/f4FIQDdDPjMAAAD8/PzU1NPhx5Xp5+fKycn///+0tLSJiIe5uLh2dnZ9fX2WlZXdw5JoaGiyl3BHR0cEBAOqqahVVVXr1rHSt4u7u7sCAgL219LHpXjkzKP9xMT+V1ctLCoPFxWqpqbKysr+JibynmkIAAAAQHRSTlObG1dc2umZ/v4Q/fqnGN/6W5ta/wUbAf+DA5/2d6MB/v7+/P0Cx/39/gP+/v39/i39/v78s2v+/v79/lAax6r+f7/7rgAAAxhJREFUeNqVlguboiAUhsO8m1azM3tfICA107TMbrb1///VHrSaJrNpv6cHqM7LdziA1cF3NJkI3KZO8yNx1T4FYDzouuhpByFQjxCidltMGsCkiieEyfFTKSFaAURVO/j1KUAlJ6nu5w4Cd1XGICHCM2gH6HOgQ5gU95n0KNBngDgBsTZaLFbqTwU9BGCHuzWQ5St1sdjkqXgEQBkt3KsAmRChan+YojeM3fuAwJZK1B49x1fqKTqCtFzXbQBCWJeKnsQoYQiXSnnXQeDeKY4H0GTQUKjtALZG0T1dL5tr0KpwGgT0PSWqYCQRUNOhK+d0MiZTqa3YSitaqyQBHgdUph7UVdJybdH7eGo/AC98LhOnQbTWOHTaCHYPDrpoAwaxRimn3E/W68RxkulotNks+m/X5/x60RMOwfCK/CTJR3meAwBE//u1RedqG5asjg+iJFmPztostLajocr4IOM0cgCYXoB+ib82ASFeiMw/gNVqzhpyuhCb33ccLGzBpaFS4OB/cy7xQCh3AZeyGpAOnrc4A9PRVLm/hiU7OwRh4jn96bRymfaduwDsM+O8BrgfaoktJ5fz94fX165zfVhlWaVo5vt+6EzzXBKJnrZs3L7HqTx40qIi8jUo0ZV9650eDD3P55BaBED0y3OSJNGLtG3jhMCpXujDgEFho8jTi0L/cxN/4/CjRGWJFQ/WEOuFku5xmjafGuIky5qUCJWuiwpF13UlRZZ4tSz44hwwaTikWKk7nBZtvw/wbOlcdDioh4PsYNBpqiuBibzJhM5m85lPImhjQmLoIrI1jKOxI6ZJyMpYySu7fAeCWcDDmIQxD7KQzSIOV5vZtm0eibmTwPYWgHkzACJpxub0/JCxjcqBHW8B/sWP5gD4MJyzeewDuTJN0wAHQ/ZNIAzD7ALMw1DOvtvtbGJDa95NCfQhJUjn8oxtpBTMaiCkNIvZLKgBe7utqgMFs29TCqsvolk8h1FcOayM4/G4qx3MCjzUO+0ux+Px37HUX6nzm7EGOg3rrtf8jdvvr87+HiF0ert//F/jkf4b+AcnExP4BhJweAAAAABJRU5ErkJggg==",
+  "DblInstallPdfgear": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX9KjLTCQrpFhoAAAD+MDvyHCLcEhT/Pz/++/zMBgb/MT3+NkH6Rky9AADsCQ7/AAD8Jy/5aW38p6r+5+j7x8j81tf6t7n1VVr4dXn6iYz5lJjyHCLlFhrbKCj/AD/8fYL4XGH/VVXeEhT/NkH/nqH/vcD/6erJBAT/MT7ZNTb/////3uD/v7//f3//b3TfaWn/yMoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACuePPtAAAAQHRSTlP+/v4A/v7+BP7Dw//+A/4Dw/7+///+///+/v/Dw/8E//4Dw8P+/8OVlf8E/wQEw/zDAAAAAAAAAAAAAAAAAAAAg6WMcAAAAnVJREFUeNqdloly4jAMhmXZpi5xDT5zUAr02LZ7v//TrZwATWBp3f4zGSu2Pl0OMwDnu6ti7TgH/knBjr88zAv18MJ3cMXnVbHm/CoDolhfBuArwOEZBKP1aINY9sAym/Ts9WaNzHyuNTwcgQ8khKyf0mP4xr8XAeTQKicbVQoAONVKiLG4JKc6CRtVrwbgo4KolieAipIsiwDQylcgQ5Dwm//6GBDSqQZkqyq0f/nPkpJ8AFmrzuhUVBL5WqODF+D0qGmhSSDzfWotJAyGrgiwEXUXHIatnB8BaRUpbLHOq+9oKD+yFelIp01nfdVuUCzHgLNOeZpIfHz0dK3Ce+dcm7PXFpNrGgSYAI1Bp7RWzqDwSoOPxhjs2zC1TzaX+Qagpc7kAEiBrbLgfdM0emg8KNujEyCmoILMANDVEpB76HAfbUg1ARQVLZAABJPUljJYazUVImVMg/8U2IBAyBkAmjwdHxEx+0NS+gwwuekM6pxJUUOCRpaF9KkeEuyBFQXBmu4gr1UIIW00hU6OiqEBuS4noMbobXUApMzpe5GBNM1s9P5BR2dgOJMZuOMrear9OXVfR/pxAsojcNcDFKzfwz5uzoF7/wBCtQYODrc9cIv/V+9vYpRvWxlYXAIkfdNgWrU1cgQsLgNGR2H6TwuLAJbjY/RwDtzj7FwMk2CsUzUbneL9O0CqGatVy8abe+A6A+zEv2sYW6vEplmvB8CwE82YdeTvI8UZ75tLAFunNWPRr6f+7wCdZSzFU/8jcOb/6thrTLOzfXYJaIINDWPlwMz+mbF3AMMK1fdww5+vi/XMbz7/54TzxeKm136ZarGYvHD+D9S4Oe+FWaSTAAAAAElFTkSuQmCC",
+  "DblInstallPdfsambasic": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAACkkb7/PsAizn////7qzA1pWfK6Njz8/NmvIyJy6d2w5n29vYknVeX0rJFq3FQsnvW1tav3MT7uVGj17ubm5sBj0Db8OW64cz96crY2NhatoLFxcX8xGzl5eWNjI2cnJyzs7O4uLjo6OjX7uIpoF393Kr7sDxfX1/g4ODOzs7k5ORLS0uurq7905Ph4eH98dx+x6H+47rf4d/9zIJ/n59/n38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACo44xOAAAAQHRSTlMA//z/Av///tT///+3/////47///8L//7//0b/Uv9xJiZbDMn+////EKGNExEm/5r///+a/wgIAAAAAAAAAAAAXMV5AgAAAt1JREFUeNqdVud6qzAMtS0DBUIgQMhebdp0j7ve/9GuJBtik+Tm69WvBOtoHA1biFPRnYjr0le6BqLj8WY3GqCMdpux/fQP9cf5s3Lkef54GULe13eqJ3frS3Hhx+UN65RpEaLkcRLR35vlWSda3H7QcRRL6ESGyQS/fdyeIrR4I/NRiFqOAGQJOXnrI7TYmpDL+N6HNBBSYFsfgfpkf8HmyoWExvUia/ThIbR+If0cGpALtBel0g9siIgXhystnljf2CsQMok9CJRKPR1daLFE/Ri6ECiwaeg5QSPLFqH1KwZUO+eQ7ykj90uIQb3aoLRY43Hm5ZkRMyn4aayNCy3Gd/4h81+6UZIJ7JIxI7SY45mfY7aIv6gqTh7kYm6zGCk1dL1z0iyRn8XIJD3uKHXiV+ph5QdFRI0ZsKGIHEsTY30VzNBF48W04RR2SHpnqJHEqPp8WAXByssCYqV2qK4pheT4GftGzVaHIDgElRcTLCgJnAIxcEiFgqIPgqCqAgYk3slA0GQM3LaYon1UDX6oikOyDUDM1RMEaB9A3KEmBvQ+q4J31fIN4VSlUjHACwlSimiGyiQz2x4gU/px34bk1I0bwnB6qA4zZglkjMQVYCqne7RicQpG/KLEP1Uic+71e+hodQvXyImK6ICofV9VD2rKVeEBbAtnWqOAtiWHwIk4Utvi7dvWoCQMe5QXZglh3Wnvh3bxUB1Gdn6ovTOwAPKF2ygeltOyTgoJDh9zOw80QFxRCsmuAlp7Eo4rijiyA2RHFHngpHN/9Ny9YUfULoESDK3nAURdtwTsmuGalucB3DJLdzE9mbUCiSW4p59NvEXWrkos/8Ibyk5/31uV7TJOkaavEwDkqr+Mu3VfZ97+cHbI9vSC4AsFe0keyW+oVaOzFwpfWT/NLkpDe2k12Kq8Qs5dWe6liO08TJKkNvvp0qX4/Wv3+xd7+3T4c3w6/L7ydPiPx8n1589fE54sWl95VYwAAAAASUVORK5CYII=",
+  "DblInstallPdfxchangeeditor": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUjWXExcJBTsttcrtJerM5Pmata6PMsiLBIka9HcJZeqOItodQfmqQqlsYHLF0kiLWx//+e3PQucY5FmLomndhsxO1meHsLHR8AAP92x+iqqv8Af/8ZfKtqav8hirg3mMRuxuV/AP8A/wCBweL/AP8AAAAlmM1qx/BYu+U1pNRSs9sck8lGq9YOjMby+fx01P0A//+FyOhbwu3Q6fQAf3////+I1vmq1+t///8AVappud1lvuZZstkYZopTp8sciLplyT06AAAAQHRSTlMaINCYbBcEYVkiEOANrBGUA/ZFiwTNBxEBpgMCiQLTcloCAaIBAPz7/P77+vz9//4B/f7/AgH+/wID//WuQlDHdB9uPwAAAtRJREFUeNrllll3okAQhZtmVdxNYvZZi24RAyIqrvn//2qqCgLM0ZwkrzP1JKG/U3Xvbboj4Isl/hfA+SIwgfwDIE8aDz/As2D1UYf2bfXTBjO2YPA+kIN34nVvLByUqglxQaGVSgt/rJ74eQDXSsXm21TngAFupLUc45s8478gQMTgHaAFIgxDrUOzQ4NlMFFUqMO5DPwEkBqRMA1NfGuvhBmXxP1ll/ISCDVrcUAcmFBMiEu5HnQUFog62ICTcY/1UCTJJeAJxqnmHlprpU/QXgH3GP5CqxDItlidTmebZVmRl3HyTJLNhCK1gpxarG24OevgOHaL3XBlqAvihLJOMQEm3Auc6mgcqURP9CqOYvIkrk+V2huQ2PuYgYHIYBTMgrJ835fdvjsyaK4chOYOCh+FJMDjkcTb+ikXydXSw8gckCkDOKO9R5sWN4Wt/WA2ayJRFIWp7KzaiVkAI9yC5KvJwSXgTmeIUBVMRJWaaM64ADxg0UML1Qt4AGOOKjiqXRhFZZNQ4uRuBVgIrNu41wUZ0p3Oo5eqlsvhBkGNy0YpuUSiMev1dQt+E3AFLnYoZ9+pxWazXO6mkR6jU7oULUjCHZmNwJZ8ms3mZZGSQoeoAYMA3uDkUgI+qt0tqNRuV8iIpqHBQTDg0W4V+HEwsCVjg+VLUwbOFLl1BwRinqjsIAJKm8MgHYvNco8JmmDrVKt9oSG2Erv6gHpzXF6LKGRMJbSpw55cwv3dqr/pBB4xO7SHalFHPlpJVe6lUyxvmgCFjW5SDetd8g0MiQ0I6Cizccw8gHiuRqr3ld/F9wceaQB33zHmSkOOYQdnNe3ii8khlgK/a9tuHmRF2GdAYPAJoMTZcd+DXmP9rJrK5cPParPOv47KBPqvRfkN0nch+egG6vWEEMfHru+T6j4DzqeurMnR7XefxefuuGx7VYxibD9/KWbZlfPlW/Q2+zf/dfgDuB9Dtu8l7QMAAAAASUVORK5CYII=",
+  "DblInstallPeazip": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVTbShqkTd6qUHPskonXQ90oT5fp0/13VziwlGqoDx5pkGzl0BhkidgNxKdeDB+sEPuuj+ZzDP/AACZzGbeyFPQsErgvU+AnjhVVVXFvUqhrED//1WumkOJwUsAAACDt0f+1FmHpDqHrUGKw0x8tkfpy1T//3/+4V6xuEf31Vn//wDQxlB+oTmEuUcA/wD/f39/vz//qlXUtUutwU5/f3+DtEV/fwCqqlV//wB//3+WeB3///+MfDLpy1X/zGbxyFNe9Lt3AAAAQHRSTlMgX2RND5cJ+GoYolsbERLhCQUBBZwdo/kD//8DJtIA/v7+//7/+AL+/84B/P/OAQIEA47/ArQCAwICCAEnygWvlyrzjQAAAqtJREFUeNqFVod22zAMpDxiJx5xmqRp0hbU3pIjz3jF//9X5RSp5eI9+9nknQAcQFAImhYvi4XvL4pl3LKJ6uCi+r+IbxO+yed4nqyuUXRdTc5HsdRFWALM+ivPJBYE9NtbjWdsuZUQnwDGl2BkajYKLmOAU9xG8AH6kdm0IOqzzTrBh/mL2WEvc8WQhN/wJwq6CKPotWQg+fx7sxNvemaC4EsnEHzUgU1C27LeLCwZjLA8vbbivfcPK00taji78zeKAD8DrwkPCRpjbDOC8wAlIYa+2Qa3LBtjl1AoAWODBUUIP/xZM6CQB0LNpT7oj8EhZ4RvGNcF8uxU4BMzoS6IK+z04JkSYphfavjEsqQD6szlBPyIICeEAvpBWzgsBXfNPbDYiIs7lvSqSghTSeA4qhMnDHnSR6+B5ziLRyJSoEbQKIdzG95VcipPhDBAS5jU86VKrte0AmUuwgz4hQpY6XryVEOTq2NXUsH4AfboHq4aQYlJDEsXEu9s4RP5oJ0DJhDVktnaxVUHTlYjeHzflR44wa4S9JDKBmJCeyIkjCshaUl7SpPEZBW2K3ietCZraNVEwTU8k1UVzuMPtyuFsysEWjjVGu8pa37KsLGIp4pnraGa7+ORHa+yvg28aD7Z3h6vWFLWt/F80d7yACUpr5hygWsmDpA8omHK5Fw3O0g5eNaHgM0jkD1q1/E4k0NAjBlLnZuWx+tjhg2ykegjMbaapg8yMioXkfnWoY3sO31U0mE86gaLmn3p4z4GhG+YQ/DT6oXiw/Sv04nPpnCoX1kHQNsuwlbhtUvxDsDInIYXx8kMttm8dnfkcu3VKATeIxnuOi52sj4whhzIicPegC13vTrkT3QJGcNtlm2HBqK7T/nNl5OdX/2/3/3nbYb52ew/ie03ecvmP7x+HRvNzv+KAAAAAElFTkSuQmCC",
+  "DblInstallPlaynite": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXdbSBfGhOuUxllIxOkJSmcHR2nUhegTgwqEQW6IjLeMDrXbh3/rxpxcQCjHCzLLDbFVCD/AP//qlUsFAb//1X/Pz++Yhp7FSIAAADWJjz+giP5eyPtVy7mRzP1ZyrkKEHcNDj/AADiOzfJZxv/fwA0AQP//wAAAAB2BAe0WRj/VVXGIzf/AH/QbByqAFX//3+uVhfHJTb/f3+wHjGqHTD/VQCWSxT///9wNQ7eJ0AwBwywHjCoHS+yHjF2ADRyFBziMBUPAAAAQHRSTlPXGZ5ZqCJeFSPV86UEAm+lXgEDSwMEwowA/P76/v7+//4B/7ECCgEsB6cD1ALKAwJutwKyaANqATH9SMpIlQUsFzFRUwAAAm5JREFUeNrtldl24jAMhu0s7F1nU2yKmwlZSICyF0oL7/9Wle0k44S0c+Zi7qobH4I+S78k2wT+0cgX4Cd+7f+LLwYwLdZ5gl5+Mk4j/SG6agRSgORsn2llP+q29ri0GwAf3DdPmrNxz/JD6N62yIhzRloUogvAh40nFCBwyZbLmx4ZjtCfM8ZIG1Y1YI7+hone74eH4XAoAzAZZB9FFcAF16vaowSKCJwFUAVWsBRVfxVBBWCK2MHYAObwevDqgA4w+6kZUoTINThCqhW1ACM+icHC/RHawdYAqPTqro/ewQBGCNjYA66IAJ5KwIVrdPoVA9h1BRbArRZBqFZBtGRPOBD+mOZEDpAJZ7OAMSswZKuUwkx4L+FcjlN2KDOyYmjJ3TGK1GGVol149XrdDsixnK5FGcDGrGXTvlFooWrSKYAUbtDLlsAczIyojhBApy9lKA+dEnZNrBW/MbtM0G9ioQ6i6rSDKwX4uqjemtLkutIEnf9CFUkWNowUgG1WDat2TY0RZ3Zb90E3W2u4g01ljh7LuUPHWQf62h9/qbpI7E00zp32I/n+XKreamAtGueOFZNaLAu4V0CYHRozyo2V1ofvCkjM/XtGiSoRivkj+ajmR9PLuo7jWJY1kRYEhBs5BfBcB452XLvI4gUvVV8AwonhlK7SdJzbdoCt2vOirnVAHOPwVL9Kk4GcPF7REGbav/vSOTXcvgM5HFzP+b3RODwREDbe11s5tPxP46Z4HPD8Hz/yVzFkhFlM9WjcwTUWMwb64ZsQwT6YBXY+3rmFn70i49rtvVKX/WfWfoLntnEv+f5fnyr/653+n8A7oHLmAZAC9iQAAAAASUVORK5CYII=",
+  "DblInstallPlex": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUoKi0AAADpogw/Pz8oKSzing0bIi+7hhTTlQ9VRiQhIiYlJyqqexeIZhxtVSBDOyjDixIZGhsYJydVVVU2Myp+Xx7///9hTiMAAH8lJSWbchkAAFUYGCAiIyYYGBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA14GtNAAAAQHRSTlP+AP8Ew///////i7X//////y8TA///Af8CG/8DH34KAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQUd2YAAAAR9JREFUeNq1lluTgjAMhdMAAVuUm+td///PNNq647ogJ854HnjKN2kOaVJyUcdsRinOkTMqAZ0P+VsF3z0BfSBA/hKB3WafE6TQDzFDIFDneKSOYJ0UyJzHAe8GBf5UULflXe1CRoDcZS+ALDmpJAggKrkqbuKVQIAsWIOZC67ADFLzDdDPUiCAmnu8AkWDAVp3SlELBBBVHKvgf9aOA7J6pCjBDGptIl6tnQDU2lR3tcYyyGHC2imA1r91NwIB8jNu7SRA1D6IrUDAU930HcB6JHPRVlutP87eGsbms7e38QKZr6h1CFjHjH2QGUelfRjPj/vBtlAyXVknHOjiUjyj8SEuxaEH12i+3+ziYr94bE1//nT44HHi3Nzz55jiru3uDze32JfuAAAAAElFTkSuQmCC",
+  "DblInstallPlexServer": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUoKi0AAADpogw/Pz8oKSzing0bIi+7hhTTlQ9VRiQhIiYlJyqqexeIZhxtVSBDOyjDixIZGhsYJydVVVU2Myp+Xx7///9hTiMAAH8lJSWbchkAAFUYGCAiIyYYGBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA14GtNAAAAQHRSTlP+AP8Ew///////i7X//////y8TA///Af8CG/8DH34KAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQUd2YAAAAR9JREFUeNq1lluTgjAMhdMAAVuUm+td///PNNq647ogJ854HnjKN2kOaVJyUcdsRinOkTMqAZ0P+VsF3z0BfSBA/hKB3WafE6TQDzFDIFDneKSOYJ0UyJzHAe8GBf5UULflXe1CRoDcZS+ALDmpJAggKrkqbuKVQIAsWIOZC67ADFLzDdDPUiCAmnu8AkWDAVp3SlELBBBVHKvgf9aOA7J6pCjBDGptIl6tnQDU2lR3tcYyyGHC2imA1r91NwIB8jNu7SRA1D6IrUDAU930HcB6JHPRVlutP87eGsbms7e38QKZr6h1CFjHjH2QGUelfRjPj/vBtlAyXVknHOjiUjyj8SEuxaEH12i+3+ziYr94bE1//nT44HHi3Nzz55jiru3uDze32JfuAAAAAElFTkSuQmCC",
+  "DblInstallPnpm": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX5lCAAAAD2kiD/vz/1kR7ujR7agRv/fz/Pexr/oiPUfhvxkB7ujB7ujR7ujR7/qgD/fwD/qlX1kR/1kiDxjyD/AAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIc30wAAAAQHRSTlP+AMQEyLy0BJb/p7/I6pEDBAOZl5cBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABhX+CQAAAPJJREFUeNrtlusOgyAMhVspXvG+7f0fdQIO61wGuGi2ZOcPOTFfkPbQAIityMSsTLQei4CRgh7HhGnAhtsGB25H7EFgUoBTQai4VUjcJig0AEwJSm7l89cZqFOjGoA0sFiJxK0DUnugXAMVQGltOgO5s78HlCvgFgusdqhzI1dWZw2gnN3buLho6PAR2WxN64AXvVrp8I3cDlP4ouM9XaCMqcOGpBM1xlZGxm526Lxn2ADvq5R5AR3v0mjuQwCw7nQwcE2P3uGrfimurP7G+aPxWfjCprd6XBEVcIFOmt6L6EUf/sD5wEHTO+rpsGd6Rz1/7kvOFH+xmgLvAAAAAElFTkSuQmCC",
+  "DblInstallPodman": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAulBMVEUAAAD///9/f3/////Gjca/v7/FtOPVyeHQudbVuOTFtNTNv+HOvt7NudzNu9jOvtzMudvKutjNu9zOvNzOvNzPvNzOvNzOvNzOvNzOvNzOvNzPvd1JN2FOPGdZR3BgT3dmVHxtXINwXoV2Zot5aY19a5B+bZKFdpeIdpuNfJ+WhaehkLKsmr2yo8G8qszDts/KudfPvd3Qvt7Swd/TweHWxOTXyuLczufh1+rp4e7r5PDs5fHz7vb39PiVl18hAAAAHHRSTlMAAQICBAQJDg8QEhgoLTE7QElbcoCWq77L2Ob5WUMvcwAAA8hJREFUeNq1Vdty3DYMJcCbtNKuN53ansRN/v+vOtPpQ/OQae3VZSUSREFJluSN2zxF3rE0JA8BnnMAKvWzH7gdcNYYjahUShTjGH4AcKU1+gEwf3P6SjS29H+AqnSPmlkWTzMA9Nd4bf8TYGr3GVJevM2i+mN43gP07vtcfEnpJmVW596N/C7gl+I34nd4OfemfwdgzsXTu+sVnzp7/R5wkv0Vwg0LAJmxu1YPtwBffUmcIsmSt9uThIVzo14FMcu7tiqEPikUIdbEgMeeGGxR2KJ9G+FUPsW+Yw0UrFljIHUj6hSj/nCBcR/BuI/MpGujYkBYqWX03mLKkT//3qUdoNCYsFIO2ViVdiJ4kBTQAGlbXXYpVa5mZSGEuB5qSUqFGMECq7rptwgGn4SeOHYRC29gUwNibCOUecygH+YtMqdaMfBwobrsL3GnAocXPrruEpEVWrUCtDCJoeXT/X0dA68s6djC+dd7G4cErPeATwlSTFgr8OpKOCmcvRrJH5Ut1RCBF0VxNoAUmBSKOIakbgA0AmoAEV5+eYyAP8F66AULfFHc5I1pGEl5kxWM//jQ5zExiIkLQMsEa/kKf8u4hk4kN3xNmR3VdFKBiCIO6LjzknzpKBoDFLEpSi/o8ZK8HYHEwWX2F+i9+VRyVZMkVKHa8sNw6V15h8+6pDzm7VbOZqtrD2MErweszbceOiprao9HGXPWboVutowmOUwYqzLNRsq+OmSJ5HwpqI2lqa1oyTAJFQkQ4JBGUwF7TaRlNs+J1rDqsL55GuWX8mhOZSNLRQ01jUmlbhHy4jkLwMSUaBBNUt/XIrA2hqfOlmADCBY4KwpxkIrsnY/qQOw5iMOC1jYJ4UkD7CJw9gCHXhyGY3dHySeybZPn6VpYcbPiHQBmVsauNKn3pqOqFJVeGqzoKnL3U3Pmx2bzUmYZEldCqld0CM8Xk6IqMFp9da5azI4rYO7u4HAYSh688USEB615HIuyV8XSFlaAXooSQ3+AwTlAk/kVKvAafNEtpaPQjRMAFgAkKszIU9uQ1YKRKmu1y8EzsYx2Bjj9OKsGFuNQGpJss3wsl5b1VyxodtJUARlgDS6tyCTSLhnE5criyGYQy/OyobEh96WpKS2dS5IwWi8ViJib96snFBwbCjkCPqzrpWUZ3LVvUTcf5XU2nx7nCl07kdVv2j3irhPyRzMBEHf3It5cP6h3iFykGZOb0MyDHPf21oI1RXgFxD8BHpZ7meObq5inXXh6qa+cLS2TFU505Ott+re/5nj+yz95ErXq5z//AihazvJwipWOAAAAAElFTkSuQmCC",
+  "DblInstallPolicyplus": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWgLqeeR6F4IXzVYtWrT6+9LcWuMbW+QMX/Vf+gK6aFPJHXY91VVVV/OI3djuFQGl0AAADHR86zNLrkZuvTVdq7O8LbXOL+/f7eYOS/P7/DOsuuLrX/f//pa/CrLLL2cf2+QMXHSM7jm+fotev/P//TVdr/AP/45/i/P//VdtrbXOK6O8L///9/AH/uxvB2OnriXOnQZ9bdhuJoG2jkpujz1vXel+J/f3+GJo2qVarYhNzbe+HLV9HKWtK/f7+4U73nVZXKAAAAQHRSTlOYUFB8Pf/QwwN8FaEDEv8TAP7+/v7+/v/9BP/6A8TD///D//8EwwH/BP/DwwEC/w3///8S////AjsD//+jhAQ6Lu4DxQAAAgRJREFUeNq9lltbozAQhml1Pa46IYRDKHULClahSKGH9fj//5WTEKhbpI174XfRZ57kfdvMXDQxoMnKG/XGW7WYoegU9iRdfRZOAC4G50FvzgcXEmqEFM4OKKXXvcHNgzNIG2EE74FY25nr4B1BKfyFQ6qVQ0RRiOM80BOCPI5RSOGVujq8S18RxiPlLtWMm+ORMhhQTcOlA8iMN3ihrmboC7wZI7intmboPYx+SLD0eEsJt4+WZh5v/0e4+Z5wIwR7s0TqbJVN7I5AnkORuUWwrJpyl1A5MsklIZEqn8m2MLHbJRI6zmKWIDflkSqTotkm9qQRmvMKYc6tmeNUQphya+E4IWn6aQSrFbgQCJ87TiQFIhZC3g7gS2HKBRuKj4KTmfzJz8IdTEgbIURL0W4hhChEPrE2+xO46wpyNHgYNaVFQfYIiyhaWlwKsyh6InynsMQefnHByB7qcofAUHiqGVaJ/gnpCF5HYHUpxso6grclXCaJoliVJMXXwjFhf1QkwFhd4jjbDbV7LIUHRPRCHmqB6wr8pwSDmZphBgoZDPWFIf4ZA5SmdkqQF4rB9XAuYYjh6khPOLoCcWXBb1j7pr+PRmSNqLx2Y1iPuenvjMnHawTVxR5DeSoW+7/e909LyaunA96/5dAY98YYlhLaPE6yeN/jJM7+ec0IJ/d6k2ct9gGtmMjT7xteXAAAAABJRU5ErkJggg==",
+  "DblInstallPostbox": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD+/v7+/v4AoO4Aoe8Aou4Ao+8ApO4ApO8Ape8ApvABp+8AqvAMrvEZsvInt/IyvPQ4vfRHxPVNw/RNw/VKxfVcxvZfx/Zly/Zuzfd70vh91fmC1PiI1/iH2fmL2vmQ2vmT2/mV2/mV3Pma3Pmb3Pmb3fmf3vmh3vmj4Pqw5PrC6vzU8P3Z8/7d8/3h9f7i9f7k9v7l9v7l9/7o+P7r+P7w+v7z/P/1+//0/P/5/v/7/f/6/v/8/v/9/v/////ZiD/FAAAAA3RSTlMA3u6if+MwAAABd0lEQVR42u3W2XKCMBQGYJdKs0FCWhFcqt0FokKLFRU47/9WBUerF+jgdNqL1v+OmfORcGBOqNV+IfVG5dQ3oAGV0/ijIFbPjr2Jl8Fk5Dyok2DtWQZBRZpcgcspJfzlBAgdHWHGBedceODqhDFG9dejIJQEG7Y3jd6iMIQpL+oZI4Y6Aj7aiJh+sbFklQL02DbEzsrBkJKbAGYDme+oD8F2gXxTXJWCQCA+BZ8jQgl+Ao99RXdLgcvICKYCb0p86NG96JeBrIuNEAYIU0qvjQlYhO0fYlUClh1NJHAvi55yGYE8AFZcDswlZGkSx/NonkG7AhDx/h1mF3AB3wAmnAew8ej5SgWLdUVQVOicm9Ky7xa7z5vikyAfXEjTUNOYFYBSpgvHFagcWBr3vfHQ6UhhmO/QxnnxWC0AZPPICldiOy/nE5Vk7dZttLlMura/LgGp3x0lB13K77ubz0dHZXbYVtmyk3POh9R1g39zxlUAZ/86/HA+AY1US7ST0/9OAAAAAElFTkSuQmCC",
+  "DblInstallPostman": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXQYDGrSiQsHA+qVVXZXS5hGAz+azYAAAD+cjryazb/fwDSWy7uZjT/VVWXPR7/AACuSybHViv//wD/f3//fz+RQyLmYzLcYzLnZjP9ZjPZYS/MWS19NhpRGgxxNBmHOR6NNiWZPiJsKRJ/fwCyPxmuSSX/qlWqUCK5USn//39cJhOTQyFUDwXWWyutSCW/Pz/xcDisSCSvUyWWQRyORheROyKMOx5SJRI2BxPYYDLfYTH/Pz/////kXSjhXjF4NRqAhxf8AAAAQHRSTlMtWgkDoxX9AP7OAo2vAw0BVlMBAgQmcoyQBkVpQRMVMBEtGQIULQMmUgIqFhATFgTUbBcwEEJGFQ1/oAQBE8QmnBzrKwAAAltJREFUeNqtVol24iAUTduZPAhZiDExGmOsVutWuy+z9v//ah6QODFAe5wzHD1RuJfwHpf7cEBvkRf0sQXzyDDodMFBr/23F0QfE4b4DVPOfEp9xtOw7rIR5gDliLnYCDbxZKMSwLMQeriYjCpg0wihmRrRCThP3IHXlLj9kgMhgauBq8EVZXCFwx1CANfUCJeUu2sEHBE8uHSteGS4l82qnBqf2uYn6kMfaoYkJOsbK97P4kw86c0yORA88K14MX5P8dd39QpH4mPr6mewnnDIxXyxZCAhSkpqw1NYTp8fHrn8vUsiSRhCRqz5hKh6hEkhACQTunIggtAWsc/PGMBiCxJAaIhgB3dkZN5glMRbuopL4HVKyAjBImhGjPlJYTreArujzZYSpoIObfmcjkOYfWnPFkpCasLnABPEV695uztFggfchp/C2fviqJ+D5wTAdALiZ+PwgqcdCTAInFtdFiK4yXh7/rKAAekEduv0obsLJN+Uk5f96/MeCi0TfQOhgK+MQzh+gpVrIPzQlpTllK3i6knPhlySHjQawaa6n2nz10HraSUDsTtVYdgekVYc0vAgHMqkl9QgDcQnfTg3H0EljSPxIX6NvUbB1+I7kjfif0KZWxxNybt9gMT6p4XlPDUHqHVEUXPD2GqAzRFFE3ijNZ6Hjt3/aFmbQGMz5BvAZmH3y4PNHIyMsaL4bbVX/6+RQbKUVtmUHXPEv1pWidw9/cC8BT5tm/Hpdv9ZQaFaQVElyxwCcU0l6/SieHrZVS/ZdQv7Ttb7/3V1+IfLiSLN1fXHM11//gARw1OTQc9ZuAAAAABJRU5ErkJggg==",
+  "DblInstallPowershell": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAATbr4VdMgAf6wSbLsUbsATa7kSarcSabUA//8AVaoGPXcQXqIAf/8KRXUPV5cAf38QYqoUcMIAZ5cOWJcAAH8AWH8AVVUQXaAQTYUQXaIAqv8NV5AAqqoPaLEAZswFLE4GLlQUcL4MTIsVb8MAmcwAGjUAVf8RX6UAAP8IWpcISIMJOlgASG0Ub8IUcMQTccAMJDwAmf8AEwAAzP8GM1kAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANFFg/AAAAQHRSTlMA/P4FhP172K0BAwtpAihKAlPOBWgCBgOLV1QDLQM1BREmfwuABRwDpQETKxoH1D2oFQUNBSgAAAAAAAAAAAAAv1+bPgAAAitJREFUeNrlVll74jAMHIuQODFJgHBDS1t6H3vv//9rKzuxsNm0fH3uvBAc6xhpbAX42jCDc9hH+/NPR6hv08Sh+znFTZJG/md0HgkuxOKgSFkMaajeA2kMxKAiZ0FKK+psTzBUtMa8215wRryi6NsOVeYe+yIY8T+AJudjhj+o3olBWRNwnpLNh1I0BXZ9FuxtJfuX+OtXa2tR9+TEPiYoJaNRVxxSL1juMemrFV0y1xYlEvJusgrjLVv0UHgN5KBJAmfXWD4gpZ4u+P1jvAhJ5pZdofz1vwX3+U66EGTAMfRvzHObZWRDNYxQGAUvrQUw33peQuFe+gw8xs2lH8BTHlvQNKC8iIMzD23ycYmMPlae5OSIo8FKApNV3liKtA4NeBMXBE/jXIrtDKoT5YURJq50EQdSixPlHdPROxTsvgoYMKtH2T/HvbziyDadhkU2i2nRSJRnUAcEpjVnU+KnPmk0S9Ur7+6oPE7nGdsiR21jtgffh6ikSL4YnCfHhVmiX3lHyq8dBZpukBtmq0kFd4tXXinKu/RrBgXnubF7klGHleM+5NgDUd7Etc1Wx1zAJOSOtmDTuuNDIktOAEN1XT4Duym1J3vbvnto40fKa1oKtIFl215P+qo5LBhvb8Ydi0h5xhd18l27u8b9yToof18V0ud1J8lj0R3LoEgfKq//jlQHMbjgPp/HLJo3Kc8KO0fSm+MoSQX8fFt/ejrF82x/dhqaL/698A8LQBnxpSU2GgAAAABJRU5ErkJggg==",
+  "DblInstallPowertoys": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWuqqJVdFApeZ3cY0PQMDRlYVyBcmtapUadiDiln4cEoef6zhq5uXTDu6P///+cl4eUPkArLCI6cHmhcnKHhHQerq2SjX2Cwj2cfzyaPD7xXz9TrjxmYldPTz1DPDTnrShQUVBKSksAAADr4cLSya///7+inIy3sZvmKC0BpOznZkP1yRxLs0bd07fSya+Kh3uup5Tj2bvxtSRsamRTtTrmXkAgqajo3sB+uz68NjoigKh+e3GSjYD/v7/Rya+XWUqWvGC8AAAAQHRSTlMh/////xL///9M//8D/wH4/xv/BWn/hP//////Rh0i///+AP7CBPz8///////+///9/f///////P//////BLL/RkKmggAAAWxJREFUeNrtlttygjAQQKMFrUC92/uFJAilCiTamlYB//+vukFbq0INHV867XnaYXKym5DMBhEJGiqQNLOhpCQgWPpd6qiA9N46Qyeggh5AUN5YZ9Dvb5mnQr+jg4BIKhhWokVTGJ8Qh3rYlmRf7UKwSx2SoCFxhPdlWO7cG2EohY8Mtat2u72UXJ4C9QrQrQJdnCdgW3sErp+AiTkyzYvxePw88H3fmBcIb1J4yYQR8CqFGQh+taww/xf+uKDlCIPvM2iadiJ5GE0mZh24mRmGUXD4DrIvbG6X2o3DiyiK4inEeBpDtJCRHUlsnCt4PAhEJIdFFCKWqZwHPCwQWBCGQTZvTUYrIQTOjiVsl0QPlxQx12WrRcsoUyuMuayVL+xt63Z0BKGgJLewJOyJrUV7v/E/LOL8wxfvHj5RaluTnQ6k0LJSrtgUXZFChiZBjb6rxHkDkeaqsXOqwGdjtyxd8elg9X72OCn3/HkHZ7JGnI8DYOgAAAAASUVORK5CYII=",
+  "DblInstallPrism": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADm5eRwUTmZzWFeXqFLPjL6kmjy22zeY3Z2rpWhr5trJSZvaR9iYWRxUDZsrWzn167r3Gj///9Uh8WCXD5HOi9MOS2RoWFUYKDj0Gaizpt0qoptX1SRxFyQrlOqVVWDa0P//wBMf8GiaTjjkmLscXipOlzQW25tJXLVl1ytrcdplGbulJN2rD7waYEmbXw+VimXok7IZV4A/wBtWV4qJ1FpPIY9baNdoaH/tGqMcKJ85moA//9///9mzJk+MyjGFRrAAAAAQHRSTlMA//39/f39/f39/hMICnAE/wQB/f+cY/6hdP9z/6BoA/8B/w6nEhmWE2f/T/8T/xEUJFwBmxT/UAQD/wsBAgVFwT3RGAAAAftJREFUeNqdltl2gjAARAeCBAzUrVJrq23VLlq72H3v//9VEwghAcXYOR59mZuZLBCB9WqdYAd9Zj/nlvZWF4jGYEDXKuYGWIGQILjkCRfb3BEf/WZEiABug0vu78a1bYD71C6AFGF1U3nk9jEhBSD0wNBdbz/rAMpeALfBHOicrZ1rNCJVIPD92RSYVol7bXgN8IXmDO9mHeCakM2A7z/wAgYyIusBP9fMWJ3Pir8C+LNiE1d4KtuHjrM0/WaG6x6U7EJLA6A0dzMB6IijpNspZXLeMZgA3NMMaTua2oWd0hVOZELiugpxSlrmdkrHqtKem+vAqaid++lc7l6kAc064BCdHNjfCZjuCkT/AE5rAGdnIGxmGh6JR3h7JSeUUsDUEmge4ccmARrwZrNxwxwI80r60Tje3CgMrxWQKKBxXM7oeRoQG8eb2xv8Y5y/hSckgVglQNobKVGELEJPKgWAu+IRlcPzL4Xg48XreRqi3pn8OcqGz5Qhiw/PVM94LfV1IkW8l9Q2Uf4BSoQZ4qoqGdcbsNKr9bdhhph1vFfgy/DzFU70ENew41meCmzsVQCTyeBOW1BNvGSiemkJvE2pjtFLIgrg43zXX6RZLwkMtt7S4jLri5TUfsWv3SuLu531RcITb2jjRiQOccJXEogt/21Eag3sFW9y/wEdcSvULp1sjwAAAABJRU5ErkJggg==",
+  "DblInstallProcessExplorer": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAN2IAQ4YMGSYAAAACdM6D2fg0uO88wvRDxfYJaLgFmOYWpOoFbcN71veX4voAAP8ARnwlq+lVqqoAVapVqv82pM0SlNwnfqY5vfIhl9ak5/sAqqoIaLcWitICcskKbJ1lzPUIVpkEXKMpg6UA//8BYKsAf/9Hu/AnfJkRc70oo9oAgeY8wfI5sd0ynMgdeaMXdZ8DbcEAbcMAYq8AXqkAVJIkc5ESidU/AAAAf+IAf78Af38IY6MAVf8JXqwAXaXPCX1nAAAAQHRSTlMTJhQA/v/9/v7+/v3+//8BMf4DAwOH/kDQ/v8D0f/TQP+Hh0ABhgL/Qf///9P5hkBAzKZ1bigq0wT+BAJcA/88bLhUtwAAAktJREFUeNrFluty2jAQhd3KXsmyTStoTUxqShtaGsj90vvl/d+quyvLsoySIf3TM8MYrPPtWdYaQSJQLw6SYCVoF09RQq+XhyjpgWfL9CDdio8EzMSHw/zp0ib8D6Asw+vjALpqAyTTtGkZBd4P7pepAdULWp9S7gMllm8kGSWL3hm/FgAsKm/ttj5foc3d8vUYKEujJNmqbDKZZFlFSUq2eQe86YEy53s5+1W2WCwYYASD0rzE9TwESC37J+RmuyPALpc98M4Cpzgeqbi6AypuS7VjwFZoqGNb3ydklQQJcQAXoBr2YwkFIG3ECEjx4YZfgPwYgUATA1oEVouwvoswEeB3A11HY2CFC6eRhC3ez/b8EeCVuACnbGznObnVIwe8tjvzIYASgDbjmQfoIxhjqon3eaAwhkYuBwm8LQtTrIYT7afEgBwBEoGigCwiXIgAioGi8r34jrCQjADKcERVhf4MHgQ4QgUEvt9o29E+gGPShdbKT4hQpfFmC7Rl9wAJ6Nd6w1YSXjfkT9M6NlYEgABtlJuo4gp0aNTxBGyKVcBGqY0N1PZUquMJYGodqnbnWB0HkAiQ7bbpiWAv9QCYonZMwWdsT+ijJJZAj0/Xbc20DIgvX+MJROjCHq8QELfiVxzQPTAi/uCv3OBJ+5YIAK/zjvh2J9YimYqLRxKCjN0dJazF57N+xXRfAZ9doPM63aW75f0aAUx5fkKan8wvL6+u3lrNB/qE+nlzfXNPP9T/9Nfhx7TTsdPseDrS97VYzxxwmPy/mafpL2KfVGkW2wc8AAAAAElFTkSuQmCC",
+  "DblInstallProcesslasso": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUEVQ8PbRsCWQYAOwcAhQIGbBQIdBYAAAADlwgFhw4BpgP6+/oAfwAA/wAAsgIFVhEA0QAA3AAEQg2stKyFtomUw5gseTQGcRVNd07v5+67wLsCVgUuhDY5iUEClwVPl1UGhQ8APwIAyQAAVQAAqQB+tIFqqG4BpQIAJgAGXQ96t30AewDEw8MEWxAAygErmi2ex6IATAgANwUlbis+cUEAGgCAq4JmmGkA4wAAvAEAsgIAvwAclCEClQUBngMAnQKwUSw3AAAAQHRSTlOV511FZf7+AP7+/v8DA/zD/sNo/////6j///9n//+l/6cI/QUO//+oEvj/L/+dm///Giv//wr//8OgeAT/2Il7dpXDwQAAAZFJREFUeNrVltl2gjAURbFtEiWJU6OtHaSIWOeptfPw/3/VDIhBBS4PPvTACuHes0lCslbiEC2eq74xEkcVjEDE+RaQ/sn8rZGtj1XcAiP9eT1bPanqr0+4AmT3GvUqRN2AcQWQd+l3AapeSLPDyaQH87vu91B2KSA/QLvrls8Icz7JIxQoa4BJoAzVrQFcqL9igO7pgbT8YvGV9MdA5ahalAqczOUClzgRwQZ4iACMCwHYG489O4+PAE0DmBdB6RQdAhaCYwArhTKPTNWotR/YA4TKq8pgMGjHQMKPDHClAbQF7iil1yqQDmAbQBpA2QCKgBvlaycBeSlhfceAeksBZJOtpXgyJAy4p7TzXASQg+q0i7bw34G0QYdRvshfmo7spbGUwChjHjwhXpWvFAqhPqgCnm4yFC+HM412hV2JA2h/LSG9LhMV+4mPALk6PYAM0CcOHDiXACFrsL+2Mfv0DIN7pHdRtirBCGeot125sfszgH3U3FhHh7VTy1FzaB1OOOxwsgOkAub7LF0+CyLjH18+XRsUGhNxAAAAAElFTkSuQmCC",
+  "DblInstallProcessmonitor": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUYltEcod0Zo+QQaKMgoOwBYaMAbbkAM2QHSW0AVf855f8AEhwAeNYCd8AYh70ATaFx4PdVqv9V//8A/38KeMYAAAABdtAVVZULZ7ULW6YvuvMEleMNiNcFbcIIcrYnreoAf78AXKUAVaoAe8ATpu9q1/EA//8Ultotls9axeliy+lEpdMAAP8hdrYAf39Tu+MvicIITJczo9oAf/8yxP0QeKgZs/1QtNwAqqoGhMYDWH8Aqv8AAH8EV44AgeYNZ5EVMRuNAAAAQHRSTlNjoM4lGFmUFyQDBA3oXFX//wMDArwA/v////79/v78/ARQA4n8/wH9/v///wH/Av////4C/VP//wOQEgMCEv4x75hUxwAAAiJJREFUeNrdlely2jAUhW3MljTpfo1kyTZtJe94gbC1pLz/W+VKNgOlM1jpTP/kMMgjcT7p6sjGFrxS1hsCDnMDlWegMJu+OAERTEbf+jU5rbAqnAfXRA6UGriDx98m/ocxzK22opER4I66FSIYmwFTKLqUxkZ+d3JKaeq/EnjmJmJfu1gLOD55BnqyOyCCteqHt6QBC60K2IGFdn67/FgDnzTggO15cd++cZEh/NLAZxj8vYB/PUHihXhndCkh4F4Z0upPHoHBu3YPJUxDL8Ypz3JJWqVLch5DYOnZ6FfADtYIEN8n6idClD+RNEn1UPvxCQ8RuNfAEEMKObmUKzl+3cshBCy0KuAeQxIdEOiWpjkltFrSS0CI9zDXQAT2RmgnTWSlLsuMqk56CcRCTOGLAvA5tTex9tcfF1lCSSADbdUXSk8AhqSf6RJ+DgSnKCLrJt9+oDLRJlphYSSvdSdgYqBCQuAOhkLwBUrmlC5ksO1KoTVWlmaSNDiZK4St9owAnvaGLbMsk2pCmsuU4I71iji2bXK5raoqYWKPB6CASAGBMszolchigU2d1HUSM7GGVXd7WyImMxTtGn0995tm1swQOMKhA2zBZz0iCDyf/ltVSH0AhsTOAGOBATA4tEABDgJND8BVSC1QwoixvpIIAo/63MCawx4BHtwUxz2rE1PACtbMSI4+Bh3raP+jV+NjW9G/vePK3fd+RW/wxf7/gBfJ6eAeHQBmQgAAAABJRU5ErkJggg==",
+  "DblInstallProtonauthenticator": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAACyn/xvS/vQoFWOaOagdKf9/f3ItOlqaG2yhJC6iXlzcPvq0KplYqOvn+MAAP/gxEirp/BtVNCnn1qRb+OlbbSGcrB0VuCiZvWJb9Cwml94YKewrqf//3jcxdV/eRLhxT309ArJr1nWsj7/f///AP//vz/Hop//uP81Uid/AH/Lr1GOabvusnZ/Kv+kldbhraP/f39iOKizllCjlbOmhIjRu7D/AADNuosAAH+HbGmEcGvjzJB8X7b//5nDr8dT68DBAAAAQHRSTlMA+/v8+f4B/Az5/QXzD6IB5BBoFqEOXaEKZlxbDAL+Bv4CYfwCAQTsAwwCrqcEA1kOAhuTYoevAWECXDR4hQV37mBsCwAAAspJREFUeNqNlmtX4kAMhlNmaAfKtKVDbyAgCquArK6694v//19t5sa00KLvBw/n8D5JSDI5ArTID/mY+/AhxZkzfgQJ5R/G8zyKOH54z+5jzHHlaQXR+J0cMX79GHlHBV7ms8vVZF5DQQT3F8oBqLwTwOPdRY0hi7wzYAzrDv8OuOdRrVpJDOKu+kvaczLQIuqqCCdb9JqiqkthR5diSHtnot1z+AzhqbtI0+fuSYfQdKf1PWn1NwpKt5gz5GHcPbKyaIYPf15coQwqWvfL0HHo++tNJ/KX1vxl+yJgv+5tDxh1AIQ7tbZVUVSt+wawqQOp6owPE7kiEzsGtfYopr5lMKNHgsWx7NpML1UF3LyTKJDy1CQZ5H0LFOoXhDoBSk9C+s066iYNHBDLkCVQC/iyY3KRjV6RloAlUlVDZjNMVIY6EMl3cwZAzDTAYl1R7l4UAldwdyQKDfibrczB9PJx93SDAAEBXxHQRIGLq7ercl0NoaiVVGKUXxLQhPGUG8wwMYNdQ+8I5Igz+E10CmoHh3kloG8Mh5kDOCzl6IZDQ9DeVj3KHZSTSanhEgoHmKQvZGiqoilGP38s7rBJCZgiYIkc+6zXx9fxWc8Bj9hTgBUwQoZDR6y5Df88ln57qQKsSEU5wA0hpqq+JPBX8yzj8g1U9rTh7i3eTBO/zzEFsWX16UNuM8zUjvT7nlrWgPlm3+f4K4gqS9eFzCzPZw/KjBoo++LVnSkGe2KQvhO1HxSw+AZfjr1jc0GIRQZ1SNrRvxiNRk9+7Q4KYITUmYE1DwbDO2kfCdXSGjElpMY4EXIn/dOmX05DJAlplfRfnd9lAWLf5QdxGl8TMMUkt037Lfp/ADy1XTe2Apx5ct1AktEfXKuuu4+NZjcvyTUqQd0mZH/D5GC7hUlgKaaJ0lQs8Qz8W1285cuTcHP2gf9QluLwCXUQy5Yv/wNYCy29l3WzWwAAAABJRU5ErkJggg==",
+  "DblInstallProtondrive": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWgbviiZvTltPj4f/jzC/Pcqv2Vat7On+qZb9Z/f/92U6vaSLS+keO+kOnVUd9/AH8XD2fCldv/WrS/v/+Vc7SQbpC0OZSPMXb5wv+vgu/LQqV/f39XPo+yjLYAAACQS/CsTOXNTdfYpv5zSfvJmf62iP7otP6nd/u8TN7nTsz/v//hrv/tUdKqqv+0h+uaa/viVca/P//GVcbXpv3/P/+KUvLOUefPTdb///+sTOSxUfPIfOp5Ufq+kP7ksf3oT8xm+l3vAAAAQHRSTlMK5QcDAsygrF4CJ6WjQ/8CCVIFBFIlPin/3GcCKTwA/v7+/v79/f37/vsE/v4DQ/kJBAnABPn/wwHD//b7/MDDWUP+ggAAAcBJREFUeNrN1md3gjAUBmDAhbNq97oBFBBH6dJSR/v//1VvCCMJQeo33+MnfR9u4vEkanBitDMFbf6ddjXAipalaih+OoROM8T4cZodWB0HEZihn7Qxrm8C1FaK1BiowxN9vJ4LtzlUPzyKKNCgqefPp33XvTfNFyn9/ojtDYHuh6HQd90pHyfJtNfBGdob6FuyXuMLl5/0sxzcAycXPahT8G0RFl2uH6ZinCt4pGCbABIK9WkhTgsuY5COIGt5TaJzGjBnIBO4FcyeZpJkH/ITUpALQiZy9tmX9ZEDXhSI7zCw4IEgJKI7bIAIREEk4PBgY6kEKQV6CkqH6MmPwysAeQhJNy2Ar83MKidECY4KUgT27CgRwScFti0ImaiANMSqBrKwKoG8LM4kYOE1GBjYmVATvxH3M7C07XJCke/FfRVQkhjQvvcTg18BqAiCuJ+BoCBEs6PA40EgEWnMzmN9HqjEjANeARREPmYmgDF0l0EpYZMy0AIDj/tbVi8lNoIk1xBpeL4+LPkU+gObgTtvhLcPHvoXcNMNgmNTGGg9YzW+AfEuGr+KeedTrxmGMTfwCkqv3dr/rujonP86nJI/LmAw0TUQt4AAAAAASUVORK5CYII=",
+  "DblInstallProtonmail": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWvoOhtVM+wpNZlQ+RrYaSbX/Db0vSWZ60qI2ipprSNdeZ3d3//AP/BsvhbNK9nVsadg/j/f//Szv9hPP6IdNDSyuH/qv+hjP+Lg6eJbP+HeraZM/8/JJp/YP9mP/9KMa1/AH8AAABsSf7Ft/64p/6sl/7Sxv51UP5VVf9tSP6jjP6/v/9rSfychf1/P/+Rdv7////b0v+/f//j2v9/f/+pl/aqqv+4qPaEZ/6+sP6ahPQAAP+rl//EuPjPxPy2pfecGYOVAAAAQHRSTlOlYmmiHBPtFhEUoAUB6xseygIg/G2kAzxAw00FHP88SAIA/v7+/f3+Azv+BMX8BP0B/wT/ArcDuf39tAHDuTvKoGgqTgAAAeRJREFUeNrN1muTmjAUBmBQdL3vvffbOSShzZoCwrKytPX//6ueJKALowid6cy+wwdHz0NIcjQ60DPOqwRR2rU4XZQjZN3qo3IEb2RfnklxDaMJgQye+R2NdvZxAFw5g8zZwC/OaZyL9nr6eKbkFaTOgwb88bJ9IiO4nEkln2GjAeOc7by2iaTgXUn1EnDGP0B0ghQpuIrur/geMH0NTohFBHeKbi9lCXbMxqepXx9dnhk39XvgV+JpAjfN+o8wGYbS1tNqbmhZ37NlJXYXMK3Xr2C1xi035Rb8hHXAaYw89326BgDzQzntrIuoATd5tACR+1UEif0gHsAQDbBhJQgQ1UE482pHUliZegwbwLx3EMspRPRYKe2u+agGHiqAW19QsQ09lt4SN8AWgAET+wyo16YuVgnZMUBTjyuQjO/vw6AO9Lo3AKpSxCQk4ktg9mnZBLch1cYx1Yvt7RHgPzUATV0kBMZii1gD7BSgqSdJkgfYGSB+Duu3PwuOJLT9nPcDugt6gNzvCcrG7AiqXha//xsQ/wZEP6C70oJhF2DbWK9SAV+7g3cQOVCcH0KVXyvHnECLAtw1Bi1BnsRJEo/Nj689RT/9aMuXtzd/KN7h2B31OxQp3763JnuTUeav+K9Dv/wFMQI6ocUrTGkAAAAASUVORK5CYII=",
+  "DblInstallProtonpass": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXmzeOfd/Crged7UPizra2tl6V9efbqtaBzVK+pcrHUptdvY6eLeLOyafiwinTwr6xVObT/f//vwqbvufTt2Mqwd3u1ltKXc9n/AP//f3+yrfPDmM9/H/8/P7/MpbD/v397UngAAP///7+mc6yheXt8ZNh/v39/P7//AAC/v3/XwbMAAABwS/60d9iMWPDFh8rQt+ylaeLVmbqVZO7y1da5pPaumPnjqqvOksXjx+PdorLCrPLptKb///+mivjoy9wqgFWkAAAAQHRSTlP69/v+ElAH+00T7CNQBk0KTQLyCrMQp6sBAgy5AwSeBDEBBI1LjgQEAQSNAP7+/v7+/v7+/P39/f78/fz8Af396ZYDfgAAApVJREFUeNqFlgt3ojAQhRNEVNDaWvve7XO73d1pEUWqiOD//1c7kwcMgno9nMOR+yU3yZAgoE23I88bvbQ+Ei3/eY2b48AIIHiX8j1Qt6eBALwbKaUj5Y0Hg9MAmpxCKhVOABenAA/6cSwdrcLpN1LtAT/h/BMVG39R9DHiEeCH9iNRWPUhPwyUfkt8o4b1VKKZxxDfVvVUgo+X+Tkx5KkE93c+24iklqoEPuA8DDs1JE60P0mG1Qpa4AL6oRJn4oTcpCqVsPVj/HUkTqyGcM+BD1rfsFKnjRhUAOaZz2NSAymJzKQiYEB+JcbYYHGm7EmW6VSC2g+wNOcVU0fijNx0qdoV4OUjKb+U5D6iiShTivx7XCwBt3Djf5WSNUQT0hLXOAzxAs/OF5dBeCdIRKgsCuBWBPA2o+JnyJwjivjWBHbxWwzgeqbFIMly0dhlpOXDJQIP61mpEmKdIFEH3hhATIXYWBgpKiP9gef1Yq20h5RE2UE0gFzgTD36C1LFOHwkYWj96QNNK9zlrr9ZLCyjERYrlEL7hbhUC4frfbWxBDH1WGFh/BEON9fF58JwtVHiiCEKIbBturpoNOWdw6/VarOyxKIiZJEKrbRblTfAFREkw+hOMNY6TQX9yO/yV9SFs9XWIBVBfqOufantJpDD2XbLEEUY/475q23mShFb1snMT3co7XebG9kYznoGUUTP32mluy5ctm2VmGqy7Rlis/CX2k/zmbdvxphq0jME+pV2yyXLs7/dP2EqTWy2S6suhj14oFAqGsiK+/NjR9ZfnWrC/O7xQ/EJuhMKfsjfPHZzcIXQbiHcvTytB7sL46mut+m40X7rpwNOivtvOn10oT4/hz9O7ho3JwAcyPj1dZy3PvoPwnt3DgUcYQMAAAAASUVORK5CYII=",
+  "DblInstallProtonvpn": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUyo96olv2j6fSLZ/z9/f/G1vzCvP9jYfd5dPxso6sbytVdV6R/+/uoqfSqpeF8fX5Xn+yc1OCbndEAAP8MZXCIauql5uljW9uR1dmnZPQrns9pUs1k0+Svr69ePKQA//8wbbH/AP8WMCQqI1cemLE7MJ0+cclaT64Av7+0arR8xMIAf/9/AH92t7XMmf+AY+OJjK8/v/9Vqv8iwLoAAABrSv5mV/qq5va22PlZZ/ROd+7Fx/6Vdv6ql/5Fh+q0p/4lICF5AAAAQHRSTlP9/PT3Afz+9gkZ/RcCDpoD/p9hAQ6hBpZqBKtn/gMjARsBDw1bF15MBANUAgJHBWdDBAOOAP7+/v3+/v79/f7+dx0twAAAAnRJREFUeNqVlul2okAQhem2EQgSUNwdl2gySSbJrBUQcXn/t5rqDVnaGb0/PIL3q7rVJUctuFGWeH13fTe+AXDFWzaZTBb++1Udnlx3UdwK3MAPHy4DDzHMWqgB6sdsUfmUsSBwqzDvMGoJ7YVaLTIYzJ59VIlj319f5ZBWDItWq0wQocPhQO7ve71eEBRgIAC32kD5JXLi4iBHFYeAyX7QQoK02+28TYh9DwyBCYz22r6v2k9aeItDgsChN7I+IcToJ9LezvPc/gmhhVubJZ9JknCsFKZandtz3iJAwH1ykk+lJHE4J/2qobYjQDkgWiQFUgI5R3DeXAs7zPniJhunQRSkczj7aSg3HcIzJy4hJ223e/KUcPUwEkQNknccYit/dzNX31Yf/CzLErOcEwL2FuWJxalvySjLTIyDUn4MNC+ehz7zs7McaVVXxKa8vN3l9TWARzvaZUYpPwZibgmAt/6Oq+beZZEt7fYYhlAGXPh63BlEJZCqQGcgZivHQBDVIPVwWxUAVthC6Ow+7qKt8vegAzUA70yPdal5U+ox1gDeYBVZFbulJk4x0BwaACxhGllnRZYMlG5pV51QDfDilVURleVTqk+oBsAvmJb9USrsPNAFoM/6Zb+y027ZXwHAg8dSoFQBa69/CeDXWl9SKeoVKzAAS3i8U4D2VwM1OvzuT+9UIOmnQxb+C3jBFlxFoI/SCowzvMCUA7p+tzqAAcDDLRpQStcXfrIqc/+RfrTTcaNBE/BYQHX9+gmZIw1hTKmoT71OeAWwZB6V+tYMZAJ4rO5FvxHAHB/j8droN3eImXxmrwYwVGcYwi3A//5r3KC/iTqC/L5/4jwAAAAASUVORK5CYII=",
+  "DblInstallProxyman": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD9/fv2+/r5//r//voIDxIPGigdKDURMGEpOEc2SFoITNAJUcEKV9hAVWkKXtAQW+AXX+AMZ9lIXnQLaOwQbuIXbd9UY3cza7QjbNsKgNkEitINjONceIYOj+1Dedoak+Make5BiNsOpO9shpoNquYaqO4iqOQPs/AesO1ilNyDlqtPpO1rpuV0pu6QqLZluuVVwe9ttfCSrMuJr+JzzvCou9SKyvK4x9671/PP2uHQ3PHd7Pfv8vL9/fv///4PIOAcAAAABXRSTlMA7fb8/SwysCYAAAPeSURBVHjavZbrsqI6EEZnS7YUuAVEwcHxgiCgKHgBQ4AQ3v+tTge8a535N19ZRQy90t2hSfPr1z/Q102dr496mG6B+iLG6o+6zz8AjAkghFg7uAr+MsQHNXsDWGMN883lWeji5DEkVrMyO5/PxxfBVJZ3nkNCYIxQeVx760/yvPUxR4gH0QIdPqzztcdXg/Wyy4Vf2/HGW+c8UNS5hCSwmq59uOFvNhvfa9SsvOHyN+dz4NGaCbccBCQc3ewIZr6/XvuB7zaCi88nuG/vCEZXgAmoDI5HbxkEvh9w82mwCYLABoA7CHzvcNyUSLjmwASWeVngBbC679t2cMhKSmmZn4Ip9+EF3g4MwOyaA0Jn9+y7gQu/uZ2WlF32vcrcue/6geuDAWzU1w04NIBvu/Mgo1VV152SYIwJzYO51wKHew7wFFrAtudBTmlVV3imSJIsy+Mttl0bXL8ANQCua9t/7LyiQoeMRVFRZqvVaqYo2+Xc9m0AGHooDQBgpekUsu1Ue1GUh2C+3SZ4P1PC5RuA2ME92e504uQA7MWurMxm3J4URTKTnYnrZgCwOyDswMPScdK8rIj0LcnjxsGeFCXeK7+d6Tydn56B+Xnq5EJFSjr7FiWlAfb7BOMEr5TcmabL3Qtwmu7KClGagwNJHgIBAChJtkqRTeD2M7CMJlFRVWWJu10AlGGTBHey3w73+TswPQFAcwKAKF0JngZQw21mxK/A5KTHRYVxSRoAiPGMI1zDbaqfJu9AWFQJpoXUlVtiOByPOTVWktD4EJJhZSWBXVp9y7IkirwylAZSlNQy3j3ExuhnAdVGCbjghMhrCRhFGi/MD8DJGFmYYHjU/Em3RFN/khzqxiR+AyJjENEkaQi+s6LYIpK0WowMEzwIT4CRGmbK8oQjENV3F8y7Xf6bpdbIbAD0BMSG6lBUEZwkJM9X0nejrrLFBEKC9XZP1coBU/1NqgpeZYJJSbYrvql7qKUiUw0jNsNHAEUwY456vQW80LS8qCjLvChpHfchJCN6eqejUWRapt7v9awwxQR8QGXzowOErZFlQiHcATjMM/WwABf6QOuBrEUYhnHKFYdWTzUHi5OaQSO4HwK56kQ6LKTrutrv9y5qByNrpEeOBafrQ0iVo8VhXzcHXKqqcfVBmjZQIdIw1pzqMQc4vDUjji0dXLSQrrXiYyuODS2v77uE4BBEWOs7UXzTwzCOHE3D3Oh+LgGAyOJHhWD46oNHaX31Z0GgPQgvPa6mOA6dxZucMMIU+t9bj+NNsVN9UAfuIFZ/6KKsRnyIHnRr1OzNw//qin69fDr8Xf/iU+Y/v/EJFf9DTfsAAAAASUVORK5CYII=",
+  "DblInstallPutty": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUeHhudnQFgYBJaWl8eHh4mJkaystLe3gBXV+KMjJQjIx8kJCBvb4JdXV0mJs8iIohOTlaqqv/NzeR5eQAAAAAAANi5ubh4eHiIiIfHx8oUFBQAAAD7+/sBAeZWVlUDA5BFRUrW1tXp6eampqeUlJVnZ2kyMjH8/AD///8+Pj4qKip7e5AkJCcaGuAHB3IBAQE3N+cTExEAAKyYmKIJCQjJyQAFBQng4NdGRuhlZQxXVwkaGhYBAQFdXe1/f38AADMXb+S+AAAAQHRSTlPp/vjvnf7+///oHGz9BP/+qQP/vQD//v75/rQx/v/3/v7+/v7+/P3+AQSy/v7//k///P//sv7J///+/8Jw/wL/hEw3MwAAAj9JREFUeNqVltt6ojAURgOIVnuaAyRBIBwjSBmojFDRjr7/W02AqtgvIKwLLvz+xc5pR4DSyfrMza9AGUm3kC5vmCw/+4SjkhJ4Cy56K6S2Nm2lNc1Hyx4h1Il7g+MjtO2roGP41sKDCPdWYMLfJLO+yKyHIYJlXhkoqBVmxh7/BgummchjBFM9ndhjsGBmmzp/Xwj1eTXppIzrvNpM+nnRLSzmvqXKAmjyA4aU4mki5uXL7mHHeJ9WQpGmOl8IlUeRPonBfu46HxXOh4dwTDxUdFT49P2NEOwp9M74KCaGgbc84Rg+YizmQRmTlWyvvoip4WLKFX4qP2g5C0RAiSQRT2twWL4+sLwhHYQgCGa5kOei7bhGAzvgmC+k4ixomJVI0zxSgyBC2P7kCPr2tyiKJSuSr56gB3EzBwJxlQ9bgn6hsGUgBMLGptW7aQOhLL9uVTjgFiy/L9KFfktrp0Pl4GsXHEmYAXvScy+F6wi6zgVJEGKKI/aa7ovMdq83ChIE+w2jqPfmIzBh3Z5YSWLJ+/2rg+4L5xa2QJy9a0OEcz5RzeECy1eVBgtmdsqqkY0YUtOSYwS1JXTvQ/jMlvW7MLlT4fXPhZcdEzDQuwUd2M70epamvyDySSxJE86oakHyiau1cDxMYmh4UYcAoBcT2W6zYnlIuRXWylJjDYu/4RisJyO+AAwesGNlmRAZTuv/0m+AuF7ZI1dwr4LmbSrAivU8AvqRu6wFuwg50EPXPkwOSx7bsd8aPR8n6zHCf64H2ZoZCwrZAAAAAElFTkSuQmCC",
+  "DblInstallPython3": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX7720ka3Xs2l9MkMYzZo/QrzQ4cZ7zuTD/83EGEnBkZA82cJ8ubKv6+hImVXvs2mOtpVb11TtEhLWsnTBAe6pindlGhbfqxzqedyWxli3StEUAH4h/f//zsFsmJBT///8A//9LZKLUtDJUoK1/f39Beqb/AAA/gLS4qk3//5lCfaz/fwB///8AAP8Af/9Ghbaqxo0zmZk8Wh7//4HWuUGq/1VVOBwAAAA6dqf+207+5WpEhLYya5r+4Vf71TtAfa8F8yh8AAAAQHRSTlP2Dlj8XFmTCAkSDOwMAlGcHtmMKZYFzbEMS1UiAgkVAQERmQgCYwH/TAXHAgIBAn4JBRH/jAMJAPz9/fz9/vr9P+a/twAAAsNJREFUeNqNlml3ojAUhhMIOyhWC9pWbbXLtNPOPnNZDPz/f9WbBCFYofN+8Xh8n7tlk8BH0TsaovDjzI/k5PvN7cn3T4BLjE+ZvbhIEttmE/p5hrtF2SnLAgb0bRi4gYfSNE1prutM6MmG+0GA3m4SM2HsRQMEsR8EgJUlw0/Nj9oMZgjhwUzg9RIS9LfAYQJ0BBAZmB4/O7ARAEsqbVaXnT0LRoCfwHBCOKW6rDv/ALC/FMIMWjGyoAP28OP5+dmNdeD29cOKtn4ElNwOwP3Dvl8oLRa2lKwnEABzpihDyxACTcQKK7XbQjYgMji/CaqYRq4CvkHY2noDlQUJoJAiBjgCuN/uO7/es4rfAQVZYx8EdxzT/PVpfNFD48cUAgDvxRzzdyUVU9UD7exnCjocvC8KyHm+RIACNcfiZzZMhZ1znvM5RORebqDThlsgC1QCYc/5CnziwcLU/U91s15SgQ0xEf5ciP+BvyRsgGMDLLwW8oSuPQCMnzf+nE/BEYDWgO2B6xqaiGi28StgD3YXHwuYFkRXQVo7AiksiTjIdRM/uIsLUugiuj/PLZzSG67D8cDYQPp+OR1NYqy4cO0B8+JRe175anvbxzPsGf0EJ3a+g0htvvPAafiqsmAtt3cY1GeAvh39s3TpPoqSQpg0GaADeD9+JTSHpeqBwiQ4ydD3S/tsBV+1S4AyNmFgFO1OvkJZmlaAHbfXDN2qK8E4dsuJv/F/+VLHi8fvXWQUFStAVcN5U1ZlOZHjOOvHj1elK4Be9Zxj7Za4LM7erQLQR8NTw5qJ6f8vQPApscaANVz11moGkbupqhXMB4BH3O1cHz4aLT77tx18RbeYguuLtdvxSq3XwDsdgdWcGOmvCMEZRWMPuwtLI+2AneU3z8LgPwHR33JlpbM0tea+nMQ4AH4voht99l9DQbETRU7sn/vtHdVMrDq85Q7DAAAAAElFTkSuQmCC",
+  "DblInstallQbittorrent": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXY5OdkjaeiuNL/v/8ULVHc6uyIrd6xv8XP3+M9gNJxcXE3cL9VcY2uyeT/v7+Pj4kAHz8AAABnpulKh9I6dMRWk9vM6Pv0+fwxa71amuL///9CfMq01vaNuOjY8v1lmdno9vgybcBhnuPL19iqy++ZxfF1o9yx//+Rm5R/f/9///94su7T3NmqtLa84f3i7ey0wsfT5Ojc6/ReoehXc3Pj7PfK3POPpKz/AADM//8A//95h5HQ3eEaPE7MzP94h5Y7Q3b0AAAAQHRSTlOfExMEEMz/VHH/CfwJEwQnEAD+/v7+/P3+/gL+/v78/s7+/47///8DJAIC/UZb/8pScrD9CP//JgEFAS2hEQURQqv3CQAAA4pJREFUeNqdlglz0zoQxw205XwPZMkr2zosn0lz9S48oI/v/61YrSwnDinMsDOZtM7/J+3llRL2q5WXi0VZLhar8sSPybG4/P3/x8B/+Hn3cdveOnfbbpfvxkfPAZeMPW1asACw2+0A/2g3Z/T4JOB3v7mS0K/T0dY9yKubuV97AB++dlZPam9FkWrrXtOPx0DJXiRyLo+ITF7siWTSf3bWpCesyFJwnyciifpvEtDpI3FTkGWP8lskklG/dLsj8V0xWca1W44EAavyHwfHnqRdn476zBMvy9UEXLLv9hfX11KmJCbj9nuoR0IOXcsj7xvcAYFsD1TympxC4Gt5dqXvDtV3TdEEYNJnvHdP5VcC/mdv5g41DWYnQ6CJcjL7BqUIYMXO4wYhSEpmRjsEKX2J/vwHij2wkTExpu96g8U1DQEZN53uDB9NbghgrIUi6DX2p7W60Ra9T+VDCtLbw0B6odsQ9AfoC9KD1dgcBrQGAtBMOhikKgIM3CPwhS1t6kMoOlwb88hTfB3Qew9Ub1HHH6VWCCgOS/YlWbEtBIcA1hkGW3CDAPdA99aHKwaMBgmlYMtWyYJCwESuAUIa/RYN5ygbYrRyEAj4IBbJK3a7K1JMpbE6FjUC1QiANAI3EPqWvUpK5jTlfQ9kABUBYxnUIwJKqVo7VhKQnQKqCRAECFV3HkCXZgAKqghUwq+PwcoLBESNLv1LQVNTpl5Ga6YRuPCeY149KjyQYNA+rcEVbU0AejsCWvhs1kaC8oCgtFLhyBdjffq5LwMCqvKF9jKM/qL2G4TCMXYPuLJ3vrOg+17bXkOmRCWhkw9d94gFpPXzgVrDN5/moefNDrtvl3Ig4MGgM773aB8Exubz7Z3FDq6qDINEAPOOpRWqqipVB72ym/F9+HHeR8BnhY8AipSoa5LXucjNVXiB8L27sfzAsCuB+0KJyXI0ATfhFcUh8OR6sZeLEZjLczMNARoz1eSSCsBkddDz/ZihQQaT3gOWz5ZHfQ4HgwxH5UunRZAjoIZhdOh9HvXzUUnD2PeBotyIkJngTNB382Ecxr0WIZfR9wO9Ph734UABXk/Jieoa5fzEgTIeWUblh3qK+b05eWTRuXftABFctp4gZcBdnzwUp2NXD3x0J+eDts8fu+FgP9u0eK5r3XU4/8C2m0/PH+zx6nC/3LaJcwleHe7/cHX4i8vJ7Ppzeer68xNXW82r1SF0awAAAABJRU5ErkJggg==",
+  "DblInstallQownnotes": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUdNmwAAAAcKWNSeaYbIlo6VYkrOnBEVYszQ3g1OmVVVVVPZpIAAH9Ugaxmdpg7TINCTIYwM1kuLlIZHVczN2Q9YpJQcZlGVXseQHMgLmcAAFVVVap/f38nLEshMFxtfaFMYH7///8eKD0gL1wA//8eHkcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADBdrY2AAAAQHRSTlP+AP7//v7+/v2DA/4C//7+/FJQ/FL+//3+/wMDAy////0BGf8BGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkMbZsAAAAd5JREFUeNqVlutioyAQRuUq7RRp1xqT7abd6/u/4g5jJAOCtSf5kcTvOANosBNCPB4Gw534Iij8fjjMFYUn8a2HBn3B84N4jEKYWokinwTTgmWJHaHvTXH2zwRjtvmWUJycSftjCFtugutW7D4uCedzd4QknCNfEbqDtAVnpskYd1Rwk/IRNdnsd9kQHMbJUF65AwLm8QXGgCqMhnDyShnqxYHy8Klg8PxGLgGLNYJM+boA3k/rusvgPUi5pGVdsDhcdqmo2B4qlJe2VoEPNPaE31HpWoILGHEyjVJFPNhGhTgtiJHs6gUy6kKg1cU74T6RSDSwaEWI9ak4j9ulLagJk2ftrzMpaeAKLhUhHrB5mFKxp1NFsFxIzuVWgbf04tY1VirIEm2iYHT8mITlFserCI+4AsorWohFEOLq+oH4iO+TqhA0E36I12cYVk5QMZyWvMIv8ergLpQGGKtlJojvaNy6GuDP+3v+73XRWhZC7Cr0Q9wghnnU46jTFOmUzgTxhuNY9qFZ6zx1d7mwdMUEvYkjIxNornom6G0+F6irGcCNG2P9oRCoq/mnS4d1Ed8I1NXMBF3kNwJ1xQUWXSgF6op2mhvVHSh7kHgT15c9/m0eTv4eeTjJedpDCPEfaEYxn/Vsqw4AAAAASUVORK5CYII=",
+  "DblInstallQtox": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAlIyVUVFQlJCUbGxs/Pz9KSkpHR0csKywbHBt5eXk6OTooJihoaGggHiAdHR2WlpYYFxgvLy+KiopUVFQ0MzQhHiGqqqoQDhD////U1NSZspmysrJYZFgzMTM5Nzl1iXVAPEB/AH8jHyMhHyEgHSAfHh8fHR8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABL4obAAAAAQHRSTlMA/RrKCgQbJpFWDE+zEo9rDC56CyJ0rwkjAwYKChWAPQ0/AspzX7iRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA31hblAAAAYhJREFUeNq1lomSgyAMhjkUUKDi0fvae9//Ddega9VWSGd2/5nOFPp/hEBMJeSh0lbkv5QTsisM56Yo/SCuckN7bUqMf0VHWj3pRxCFt3FzuRjuv36E/Yk3qaa29qVRfpAEgW+wVAchGGPisI5tKiewDePADkRtYHuhs93BkpoN0jAOnW0GBnkDJIyzRXvqAT4GuAfSIDCKIPoIEUDbHhEMB3B2luOkl4F9B1AjnV+/O9YW2C/ccpIUfQUprbUUuQ9Ai/aHR0XEp1VHNXm9Tb1/Tt1vRM3s1Ow1D5RtNvfT9XyJ6f190ag291U92ZG5m0oCgJL2LBUeqJwVwm4rLMAZPEDthyMBdfKlIU8KCVR1B9QVNsKxA47YCLxhPocGmwNVEMA69cQ9wMNj8PegrpAC/uKUs7CnrUbmYPKukcn8igOGRia3CgVIMbQZjQH4vPPFgd8IAgnAJfeSuKRd3sm69RJAprU0aDId+it8pGmfKeNAGWtMwbYEecPrwqJWu794K0kDurl+AJq5EkMqN+MsAAAAAElFTkSuQmCC",
+  "DblInstallRclone": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAABAamo2fJi85Ptr0vJBgLNfqdg/equx4PZyyPA7dKaO1vU/dq1uyPA+ea645vpwzPKy4vg+d6tPjLtvyfE+eK224/mo3/g7dqpXotBvyvI+eK2q3/i25fo+eKs/ea1wyvJFg7a46Pyb3vtyzfY/eq5AfLBAfLFAfLJBfLJAfbNBfbJBfbNBfrNBfrRBfrVCfrNCfrRCfrVCf7RCf7VCf7ZDf7VDgLdCgbdDgbhDgblEgrlwyvJwy/N00Pq25vuIObTgAAAAJXRSTlMAAggMFRYXHBwkJi8xMTk+QVJgZnh5foKNt7e/y8vX8fL2+/v+2d+7WQAAAxpJREFUeNrVVmlzmzAQjbBdX7ERGAEjDUJlBJTaSWs3PZIC/v//qquDI4md9FunOxOPgX379u1b4dzc/A+B1l4YRlEUeou/SZ+6XpRk53OWZUnkuZP3qi88ld1FlrzHsggTKN2lK5Zw8W7+eRQKsUZv5g/Fu2/RVY7Js/5HOq5RrJNzZssnEJbkDQqvy0hCz3W9Xk/iXVEQWYLETL/rMDtfpkCu6Qh6njzTBIzuJRXIUwBoPOrdnWrO7HxZthMqlfAXDvdCzXAFgMJER+QiNIzBqr442DWMBu92O3+7dcYMAAgvAWb+jpA4Ziq2JmESmsEmnvNawS1haV5+LiGe8nilb7pJpwFvpi/yfZYWeVFVZVEUhyolyBAYH0JMafAMMSc8PR3zLopfbA5FXLtamYdFK8aIGeFPVT5E8TGeKeezrqOgbscIx+dFqTOrw/3xeHysmK9majcjCQNat1KKoHN0G+d3o/r5KSXOsIvnxA2EbOq2ptgSkLQsIK/cpywmOlZ2RpklaGVdN9CUmfYteyx0ZR5v546DHOu02j21WmusAbVsqVHh8wdVP+e+g17su1oVDzmBaKQGmJ4I3wPgkJLZqxPiuu4aqk4D0Ta6J307BsvyouDbfqtxALEcITGVikJSfcWUBVXKbrspYwoPRTDanw0VrZJtAT90R3Z/zNO2lXQzAJYKADosoICWPvUMCKYuG9kPsWdopKBWg7a504CCFugVP0bPNPQAwg+Q/zWN5/apkManvqllYCTYKfnspMaUczIfPdbPzaSmgS7R+7Bi37XTBY/hdPpkqxpoatg3QQO8wQFVLkBHkn4wTRNeaRV3OYfjmbKd9klxNIJSKhp9BfjAtriK0y/mHKiPMo2x6QGKNsMndNhpQluW7w1ivy+Lb5yAdYZDKkfUN7im2BleGKwyOgwP90GG3tAu4Iri8RmFd0B12lvMz3sGCCFV8aYxNGLkinnLxFxXL5XtQDHdwHDAcBUNbNaon+7F4ceMp/vfDzmcOx/2aqnmKeD06+kuL7z7VuBBDEH8+XjNIfD0+u+0g/75vyJ/AM1Hq1OYaawfAAAAAElFTkSuQmCC",
+  "DblInstallRdcman": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVcXWQVGyMcGx9pnt5dXV8fJjGTrtNgYKrO6u+Vl5sgp/xLS06g0+o2OkM1OkRVVVUpMDhWWcD/AABqagD//wB9gYI9QUfAu85/f/+Cf5qEfcOqqqoAAH8Af386QEsAAADX19j5+fnm5ubHx8uYmMqVlq+Hh6911P6lpaq1tbWnp8xXxP5Ju/2U5P62tsyVlpiH2/1oaHRoy/2n6vw1tP6Kich2dpEEBw16ea5/f3////+Hh5Cz8/5qach0eMhqaIuNp1NoAAAAQHRSTlPpWyD+pJf++/7l/2z+qtgD1/8BAgH9rP8C//8DAgLUAf7+/v7+/v7//f7+/v///f3++f////7+LP4CAfz//v7+1IdNvwAAA59JREFUeNqNlomWojoQhhM2ZVy6Z737JUKIISqbskm3vv9bTVUABW+fuf59sOk+/0cllapC4k300jQv3i9F7rfn8+3uKaCBi1qEWMZzEcC/sNwkiqRr0aciLEgioyBgjAWEen+PTf80zXlY5w2wWikjAIDwGRDNkIaX3z+MYCV3v7+JMupBtpph94axsBYj4Kz9cvD7G5aQYesGXViztg3DcnUDGm+RyIQQyXr/hsnyR2Wg1w2lVCAualL1QOPRVkYJec2i3r9hocgI/DNGqVDUdQ0A7QFYEK6fgILO70MoWB6YpWjLUoSOs3QEAN8Q0AvC/bYZSdgGn8/mYJahaP8A73J5PB7flksBiTh3e7C0n8FO2w7wgxYkXGd5nKPe3o6HtMjsASB9PlkU+R0QJ7CIFB781tmPh0NqXu2qAww3uOVTC7bgbNPDAZeihcDBvK4wTQRy5E79myAKnDxN05446gAA/EuNHmATP0tC5uZbAHSQzp9uzRnRgOdVLpv43SScS3PbEb0Q6A5CZ+nRHwYxANt0QOBmuzUvPXD2FvK+3yBJQs7j2My3HaKF9zdAH4Tf2yU8noNiZ5drpFee57sRUFkJZjaSSecvyt/4Hoh87N9drvatHyqrDLW4ttdlDMAOkV7wxw5PbgC+VKsMygbtosxKUYbKRGKk/d6crapRi9IVybKsxKsuri0A+/3IvT+d8CDuAFRJRem6DctaFEVGlHnaj3Q67c0poBu3IoxJzqEdM1V8OoF6N9qL+rqeAo1nQcsFEZwcbIJrQAvc/M/ZjKz70hjmiUcTHEqQXOhJwc1PWmB3+DvYX230jyN4BCbSANQdcModpwD7LHulxnSQQWdH/j3CBYF96vDi/fNnAKAZpkADfcTYCCjMfOkURXF517oS+jhbK9cfAYoX8BMH8FsDdUn+u6TgvqTYDwo1hyKOlbqgai5I9WU67imMpTkASQL+W3crVaAE5+WPYWrcqgNGn65ZwTaa8CGkipUuMa7EvbxvMVbZ97b9TsK5fweCGPwKgewBwIDUBhGhWxYuPBfYuFJxiID9AHjeV0hWVdnX2O+ESYjnOJGhU+rHJXXr+mr85Vki6O0AKNi51AFep7U02otBSshp54exrCRXvM7WdvUxgJVOrkIFaAfp10lJOv/HAMSwCXRqKF1sdOhasD8W30RnfLet8BWT4ccaSpt6vwK64qIg28ZPWn30XeNB3zxj1L1PAP//beY5/QSh5ygyTOsucQAAAABJRU5ErkJggg==",
+  "DblInstallRevo": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXX4eevzuPn5uWbnqCVnqaeqLBhYmJWWl0ZICWpqalltuHy6OJlZmfUrZyluMenuMd6w+ikucs9odZzjJreybN5hY/X0c9wnKEoXWqkfnx/f//Jt6+4xNBle4gAfcRbd4yq/////389PT3/AAD/v//KwLaSrstJS0tCNyw/QEEAAAAMicry9/rS5fL////V19e12O/F2+0lltEckc7k6u6zyNqztrnGx8moqqyJyuyouMezxNJKqNqVl5h/f3+70uQJgJNmAAAAQHRSTlPZ7qruZ5T8JxYP/2RVHe5u/6b+/RtXGRUSEQJNlf/4JQMCvgEETTaDF/wA/fv4Av319P7+98r7+/3+qbX+/QLaezPuYgAAA5ZJREFUeNqFlomyozgMRW0wAbJvb5veZqZ7NmODIQaSEML//9Vcm4SQfk2eqqhARQfpSkJAeGdxGHd25kNGBv+JPwBiHjrEudqn2RBBbv5ELQ8Xo1I7z/z8GJjQr9HNMqr/+mWMmwbnEGXZ1X0XfT3p8FdEB7yRcZRFY6oUpadot8si6vjh+XyOB4CtyKJdJJ3JZOKA3e2iU7+CcXi+A2I+k/DPpL1iFs4Em8J8/yWMb3XugIlCRifBPHdfFOKEi7WoR6Mvm81oNHI9xvyfIhjN0VjX+30xpxY4CTqfK3rYbDZuXRQuszE6wGo+CJqmMhVIyVwclMQVlVKmiiYuDzsg5v8Sk7YiCf6VwkTbCZHiHFUDlMok8XpAyCcSdclIUiZaCGWKdBAJLfb1l5HRsC/h39Ng+owAJ2FMoqhRNBZJsXeN92jjlrjLIo77ADQjwmm9XttuZwchVZqmOCSxtxELHvcb59heWdtlp4OEv8ncHlK3wO8dEPOthErMA26PzCRkpFe7+Mu/reYrMCFw3KE+rYClSJW6EQZIv/Hf+oDVTN4cIZaGkEI1TQNKNRegCvhrT4Pt89LBFLVNG4umgbfKc0ouwN0szWyfqfMHQ77mNINo1eTGSGpFfL4H2tn+xL9J2zbkpHH3CmZCANAL/qMDutme8VfMkTQFVoLm+dFYTogWZM74Sw+4zPaWB+iSNCKWACq4r44VIUKu5i93gLNsNXNeCS3Wlm4AeLAjIU4uScC/9wCrWU1wtgDQqk6RkgUqzyPCuS4EAGfu29mWBmDaDLdVbQAG81aoxKoHPKPPkLkmzzgNU9lON7XA0xNbqRRVYm2fLRDyLTFPjRPGJhhC2IdI0vzI4J5XDhH6id9tjbfZbLa1aoKjRqdwA0JpdcwpRUoApN9L6X7tQgQxy6yhmA3KfN8CKNK73Xr5eSKSpKqpzCjl8PcZA1ANvR9i7leaIAT8jWY/CKbss3N93N4DZ/6KRmFGKcV6mruua1rhaDYEcB6sHEKxzazN57SEkeQBwBdJ4fZsX2DzEJ8HAwDmqqxdt8bKRBgchtC3Ir0DQu7tsUnLpDOklLhBMASc+bQokjvTEltvEEBdi0TeAYjAhgHOfexRbcz67mu3Lsvpgxd77LvIwjz2SWl263+jGhIeAdz3SrtMk6K2u7h2p0Hw+NMhZB5JdAv8+c/0o2+N9kXrG7vcOfzo4yTuz/tPXzbDXzMD9j8in1f2qDTWKgAAAABJRU5ErkJggg==",
+  "DblInstallRoblox": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUxXf7+/v8AAAA1Yv4/f/8yXvwvWvXl6v/O2f9Rdv8AAP+4x/9lhv+Npv8AVao/P/+Cnf8rUttVVf8tVNEmR70jRbYcOpMAf/8A//93lP+nuf8gPJTb4/+asP9DbP9VVap/f/8/P78UKXwXRYsAAH8AVVUfO5hegf8XLosAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADqklW0AAAAQHRSTlP+/wD+BMO1////Af///wME/48DdWw1EQIB//82////AwIEDAsCAzj/CwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAq99kRgAAAfFJREFUeNqVlumWgyAMhSGpCi7VrlPtMvvy/k84lIomgPZ4//QczAcB0hsEOOXrbV2vIqrr7TofwsTj5+sET3T6osAa4OO836RGiaf72GZ//rBBDniB407grMTuaMJ64AUOiRmaFWJysIQBXuEgnoRbRBxMqAHy0zHBgcDpeEyOp9wAb7BDtjZOpYc7E2xS+uQT9VAU+TQp5fBDPqJSVemgcIkz5GINexyn19IoKyqNsexwD99iCxsCNLLXpWi18FfCDWzFO6QEKCSRupY3xmAK72I1AubkMsllsivJCinUHChlRFnRaHTAigOVnJCyV9sDicvQ2wIDHhEJB8QtmwIqe6MBUE7FyzIOXId9ektlGAOEUC6gwbZTBCj6GmNAXxdW9pJ1k/EtBEA7nomtovEadRzo3PfOHvo4wQUjgBm7uID2AfAJQkDTM7mnpNgEITDURdY8Ni29LfgArQvVtdjwuvCAsLTHy7s6L+HAs7oIgMnSzm4xgNSFr0IgB1J76KjmSzvyj9NNcZndQvAXNSO/VRH4AFKgJjbTu8mtvCoZlvZgM9TIBlPVbTdk1xDgbmTUKql7o9uSJsDdKrkZC5YdlpVS6JmxZ/dBdmy2Pwgbykxv6RsKb1mRVuW3rMVNcXnbXd7Ylz8dzFNm4eNkwfPnH5DPHLenUgENAAAAAElFTkSuQmCC",
+  "DblInstallRuby": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXXKSYpCSmVKhp9IBnBMytzIiLNNC0AAADIMiv/AACtKyV/AACtKyX/f3+wLCbGMSvDMSq/Pz+uKSV1HBiOJB2qVQCtAAD/VVX/NzdwGRe0LSeqVVW+MCn/fwD////MMzO+MCmyKSmVJSBXGhIxEwycJyKZMzN5IhaXJyIzBwdYBgqJIh69MCniOTHKMix7IRqRGhrALyu8MCm7LymWJSV/Pz9aFBS/PwD//wCXHx+JJB//VQB/f39/fwCcJyN/PwBNnMKOAAAAQHRSTlMhCBJBRhb9ANABUQJxAo+OsQQxLSoDAwMEFqwDrgIBBckLUwwQZwUWLQsLS3b/fDIKQ5DHGAQxBAEgYgMCAoIEKJ7ycQAAAspJREFUeNqNVtdi2zAMVJJW4NBelm15O05iZydN0/3/f1VwWBIpxi0ebJHCgQfwQMqD/7IypfrJczvwEh3oTA30/+xjwL7WD+/iJwXYPEcPAOFHgC8AYxZMJhEDSmEEwIjv+0kG3AlALnksPNACMWKJGvgM5kMAp7B/9lt7gDzpRhn8tAFIk/k9iyAn3WjJ7RUojJO+v98AbJtumFuAH1AQwx9XWAEE7TCAsg/4atIRdgmU91g2kPYAvBeqxwGwsJleOOkDRg5/ciZfTeG8GQBShz9yVnr4AxCrlKZeW5/10J+s4NeRrozXJU2h8F0LSFFxXk13nkh9DVwB+HxFHAvc1LtR2CsjORwBI4gcCxRHx7d8zYLb+D7JgXpKEMxJaBsTae3UVbvTDkITTIDcmXMaELoqSsbhakD0UQHeXQsUonkOVpCNBOxcGWRQYqixOfmiOm6kdtEIlYlOBqherLQEgMLZ0vYvVMNTK7lIAjhcW/7NDVRadE8WgCKggsz0vwXtj3/FQIuDFcg1dGqYg9GxTAKwer3ZaAOLTjy1WQ+GsTzRCW1Z41wfHvzIyRD9J8xKSUMebROGatvHycVYQBZ8KBoPN8dTVOH187moGf0meQkojLjYI2LsZmUcMyEvW3ZxsBVTizIy5aJz+N2CuvckuRTcir4esaQICFeJf/R/tCTOMuh3oARQQSPQxX+wNv3Ob4xzU1ISeREJSJ2d2loij3t93jE8KBFETgFiEdVLlVOCFawg908D8DbySk0DO6aG+38AaknpoJUYWlIb2L2Qmdf2IW7U9Ul/jLlTHRfpq8B5OhliTSWAqwYiQCenAQdxIYudBo+oAE635bJJYrRbtj9e7BRekdVd/Nb64KUeBIyxpywrNuY966lmh3F+GXwP1hd5fnX1eGNd3vOwrutF2vvW4HT4QTCbhdNpSbn1ru0HSitecQfSsr9TkVQrmzpP+wAAAABJRU5ErkJggg==",
+  "DblInstallRufus": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUXGR+goKCfn59eXl4Vf39sbW1kZGQbHR8aGhofJCZjY2M+Q0V+gIJVqqp5foFVVaqMjIw2PEE8P0Q7PkHAv8DBwcE+REVAPz8AAABQVlpXXWFFSk3IyMhbYmcyODzV1dW5ubhla2+oqKg2PUFVVVVwdHc6PDyGh4c9QkWZmZp/f3/l5eUoKSr19fUwNDcmJyswNTn///8wNTkxMzgwNTo1OjxDSEsnKiwUFBRFR0pDSU1GS01FS04kJil2dnYjIyP4F+NmAAAAQHRSTlMiFtVhAtEkRP+lslv/A/8Dt9awUv/VtP8A/f78/v76/v7+/fsD/wb5/f4C/v3/bytNAbIuj83QUAxHdI+ylakSjWSdUgAAAqFJREFUeNq1lmlz4jAMhgP07t6nHMeO7dwnFErv4///q5WcQGlxWDqzq8kM+fC8loxfyfHgneH9a0EMkL4/w0W8v6BdzltvU+TtLOfmF+d5LpeX3jP0tXm7+PSK8S7yZbvALDsFMSyu2CpI863dmSGGKWevg893CJBfg74NepsNCg5gxqRkhHW4wEezOaRuwUf4jvXUJ5ITSbzwdeJHjxB77vXPOTOBSXhd50zQ6r5IRC6Ph0q649yEQRCoQv+uJbP1ID+w6ZJ4RXyglDIZrzEJ8XLqFHyGe8uHNoUyxjCmteBSXpMVHRnu844nBQkKLYiPZsQ7BA85N7j2SqCM9onPW8tvCW6QJ84qbIaOjy77vngj8B6wfoQRDWyoNe/ohxS8K879IrAVdXzCLD93N9AUeXRMYigFSn6s+KXnEJCdeW9QXdA5hCqx9Ui5gHhLEMOM9zxZTmR41P360cIxBNIXvvMn8z+t+Nnm4FhnaF/zQghmefma7wXlxd2aZ539hS86vnUMshJu0cOMb/L08IgOIN4WxHCO29TaX/ejP8Sv9jCNImZN+aKw/NwrnbO1hFNeFInPdKK7LLhn5Jc3A8N4BLcFGbPQTCRUmbD7/ZpC6RSMYPTTdgv2ZML8RNt6ZDQdGPcljMZaq96i5gMWRn6Q04H7AdcfF3WdVbYDgiZkkmMDY0e6BRdwZBTas2nCBJ1dhYbVtH775ibZyDDG4qumabKTumhCc3haD/OA//OZRv+HVVWFyjSVGQMcPz5eD95xJRxmTJuQdhAS/9yd7cGQYARPQZBxVqAE688WVEoap7tu0ckXhRKeVZXJjt56x33St08GRyIz2eRvvBUc0e9ZZhLky/0udsK8+8OJvfb2/BJIV8L9Px3KPdb/Dx8nW/EHrMHxVf1d3LAAAAAASUVORK5CYII=",
+  "DblInstallRust": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALOy8QAAAAQHRSTlMB+yyxkNJMcQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9zLvIAAAAZ1JREFUeNrFVomuxCAI5BD5/z9ePGjFo81uXvJImrXVAYRxXID/MtUvFjMDILbfd88MhMjcHgJ+i8QogpfZ+CkKoWZfCeS4rBboBLjMEkn32xZAGbp7UUqYMyppj2JTK8aT4TqVahBzw57YGqJ59wn1QW5RloSoRuB94UoEotU9plOp1yDa8k+z6Y3Q7ZYXk7pOpm0r49mS+xtYIvhk2RMQGBHnIFwZFtYbb0qfyemQ/WsHkE0pCo1lo0K9CHBusX1uWfEAkFSiRID6m3lPoa/s9esA4WJyEbdPcGglAARKex+G9HjsspwAofT6DnAKEY70YD9VHZDULN1tsAlZ9jACaCySXAlxJPwCgJkaoQ9WaTPvrQ3p3lEK2Y0kmCinU8EInuial0Mij+vrnuSE2B2gvKQaZDa3tlDRj2Z9d/XRVZlat4lUJ4kjEyiSVQTiER7MKiq4kZkuZHYiJi0z1utOyFoQKSSbBJ0a72AvxmxKmmJGTLwX41vurX651CnrLd2ZXi6UaPR+ZY0dPF9ZX1+KP127X1/sP/11+Fv7AJOvCO4ldZRCAAAAAElFTkSuQmCC",
+  "DblInstallSharex": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX3JR4hj+76zgD6sAAzd/YKxyAFqSD8AwABbwnnVh7//wCiEQcNevYhVqqrEw4A+gScaQAYT6B2CQQFihlOa6olp0ykcQRhphn/eQABcRUGmCDWHRIAAP/HjwEUPacApBLkogApcdwsi4/eogK3iAB/cwIqYsmrqhIA//8YEQovfLDLGBGmNlupoASTQmQEFG5Vqv8Af3+8xRJxcf8SnU4pc3EAqv/BUhv///9gjw9VXcPBKUFVVap0MFUAAAAEtyELDdgLAAAAQHRSTlP8/v76+f74AxD+ARkHVlcCGxwJZff+Tv4CUJubAWsMFBOS/5JbBWruAQn+bv4N/wsDAv8CBaYDpgGp/P8GqAD96D0DEgAAAstJREFUeNqFltl6ozAMhQkYOwXSkIQ2a7M0e9p0n31GvP9bjWQbL5TM6CIfhPNzJCwLAqjF7DXrZa8zedymqF0P3JMsc0/MUbfdDLx/x595r0PRm5PBeDwYj0m9aAJQku1YSwdbdSZcx6DJARPorIxcxb0GSj6wJhrowfOqVQ/GbgzShrYLZNBjrYZgJxSXpSK6FrikJxNJlPijPQiYoZ6xC8BJAiV5dDUwe7moJ+JeEWU5kUkh8AK7fwHsJtbEAj4IyCBz9UVR1IATjyUSS4sA3q1B8RSoeCp8i1ghCyQwpTlTQBE48VhY4D5WRDwgYKYB9hj48WQApoGSU9HP0JH64FP8MQCvCFyJIJNAXT+9pn6pgBsLtIOerPmXJyc1iN/QUXoNIDFGQDp4+U+PqE5lx6xqwACBAwI/a7cXQnXmAZgtugIwVc+gD8LuQdg1AV/dBfjm6OH18MzMOlDRVAMKrq3+KkoSbxCs3BLwKXWpvaeOPgLXYk5P5GQy4m3ZrX3XILqF1BlSAI4Bdh8CAlJXH61h6eT0crAVcNVLfVPClQSibbK1wAd8MQWU5V5IBwuQProDWza2AjfychjlCKTw4GaEcdRAF7fLgMdlteE4FZg4DhoIVRULlB8nRi0NEBg5NVQO4S2cac4d6fY2uEw3RyCtA+EZ5eMJl+NIqznppQPUgRDjB43HshqTMiIFbL2Fiwwx5H4M1aUcBPXSw2eLcO8h+yiUl1JqDYHUZyAM3ypkuKfTaokCarapl1PoxNubPpBXlgoY1coOm8L0ALW3Y3GRkCUnQr8fhP+gLunlTlGA0+L0PC7oE/vK+g+Bf6B+5L4UU28b+QjJ1304+69dTO/BRTyD9Qb0/Z0XOxKpQaabdWTuf4fdnjd8Cchxl15T0BjI89vN3WaTkzRZNn+cCDtg3OHkTSr/a4ZWRKSirw63o/Nom9Q/j/4C9k/g2S/jiFUAAAAASUVORK5CYII=",
+  "DblInstallSideQuest": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADv7+/09PTy8vLx8fHz8/P19fXk5OQAAAABAQECAgIDAwMEBAQFBQUGBgYHBwcICAgJCQkKCgoLCwsMDAwNDQ0ODg4PDw8QEBARERESEhITExMUFBQVFRUXFxcYGBgZGRkbGxscHBwdHR0eHh4fHx8gICAhISEiIiIjIyMkJCQlJSUmJiYnJycoKCgpKSkqKiorKystLS0uLi4vLy8xMTEyMjIzMzM0NDQ1NTU2NjY3Nzc4ODg5OTk7Ozs9PT0n3X5eAAAACHRSTlMAEBgoOEB8/cuOz4kAAAHNSURBVHjarVbZVsIwEG2pbaZFUCi7oOBGBUSURSpq/v+vzNIlSemSc7wPbZrMzdxJJtMYBoPpOKgQjlMzBJRYR5zE3KxkT2Bx+xqqDKu6ngimpj2No4a0YOk5oC6yBCxDGTWyk4QgAZcSULObegMYFBFwZJXMikdYcSETosFJF6cde8gnvIEbC+FSpg+U9JlHwLB196y148FyObIokdCeJ4MtWJFn48Q+BpPzBGbs3rH2AVgHXwfJhUBgcjw+6H9HS4A90gia5whfdL41QCeee0dbcwjT1ZMImEdJUU8jxjz6JWQJM19MI9Ie07D9OEEWKkHd0ChiyORgTGg/KQl1iWXtCgFDb7V4SbHsU4WLEcon3IQHAeG0RXo3/VwC8ufKANvlfEn6QaPna2VZ7x/Jo0OX1CMbs87udLpxQx+w0EFegXcmNX6ohnd+DpieU5MdEZyTGiTvNmnyDfexizqV6xekN1+tI9dTnN6oN03GriCg239kH91Z7hEN4Ie1XuUjmlsEPpIi4DbqQ3oabmkov6VlpjcSOjbufxay6HD7WCiV49LautUtxiXlXvuHYukRbP2fomHqENj94ULPAYGtaV/1siHdZ+xSimNz0z+S9W+gSDbrPgAAAABJRU5ErkJggg==",
+  "DblInstallSignal": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUWI2EeTnYpYtU1bt9V//////8nTqoiO4gAPz9/v/8AfwA6dvAAAAA5de0rWbVCh/4yZ9IwZMw3c+gyZs9VVf8qV7EAAP89fPw1bdoiSJIxZtI2buM+gP8Af/8BATUZOXY4c+h/f/8A//86dvA2cd0qKmo/f78/v/8uXcEAf383bOAMI0QpV7QzZvkJFicbKm0ePIk4ceY2buEzmcwcRYwuXcMjQpAfX583cdsAEhIuOWg2beAAVVU/X99VVapVqv/t6LNIAAAAQHRSTlMVChPVAwEnHgQEAv4A0VD+klC1cQMXAQisMzrU/wIIFZkCAXnDDAQEVAI7FikGDxQQJLUFFyAaCL0NCHYDCAMDmZMUwwAAAlFJREFUeNqdVul64jAMTLv3euQjxCEJlLtAC4Xe5277/m9V2aGUMwnVDz471iBpZEkOsEuiYb0+jHYeBRv7eEMtiosBF/73VIcs+nTl014Ls0yHsMKLRajNbL+FszOgRkoNMJIyTeV4hIFSVMtPtgEnwDxRQhv7eWqNFiqZ+8NNQBf2CP1kwsv2uamxmPM2bybXfbQtH28AIvwkenAr02mIpguhKRod4748EE0RrQNOkJLSx2hJEmtCsoX/WlH64VWw0L8n9QLchWJLwilzoeh+gfCAbnRFitmQYqdIj7iKukvAGeqh3qsvBEeiwzr+beRhr763scJS3JslfeCY9gPEHZjyVi/2gBv2MAGuC/QFAQlHeeMAMS4bYlLkUO7URNAlKweckUzpGFQMIMRaGVZ2QbuVESXCKkrnQbfCgUWnDNCBHYSftLa/lQEat0tan+0ImSiVDH8s12AQQTMFplmm3zQYC40oqCNkQK3cQo2ZD1H3gLQaIP064CCXXNDjakFLHzS3LftWhdZzfPe0fiFxB1yNFhaXb3zI5at6vXtaZf56+wIKqhRQIy8gjLhENY4K9a9XShR/AbZoCwG+CcwWTWAI2UyKXVpvM6+QJDnfRQztaGRU+P+rrTLGrUx/7Ae4Zvyi6NeyGbs8uBCItLQXFdp9xCk0kRl/+FZhoLgUsrzJhPR8c2QFydbI+k2NIBvr1IVRaSg+k+BhqySkbLmx+/iUj105enpcjN3eah56mHK8JrvP92Z9sGcFgx2vwyB/JwQlT4eeH3Pxlx4n5c+fd4G3g27GsDJaAAAAAElFTkSuQmCC",
+  "DblInstallSignalrgb": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVjWXRVZJ8cIzGZwt/ghb57r+A2TWbJy8yCvulRPFtke8QhLUOWl5ldiacECA0AAAD9/f0GCxEQFBkECQ+DhIfa29yTZZlyaKo0OD61c6iwsrTIe7JQN1AqJDHnicTZgruLa6Zoh8h/gIIECQ2IVXpvmM9tSGovOkcXGyfl5udaZ66lbaOma52OW4Rddbb0kc51qNYDCA4jHCtKZY9RUlWpq602O2LZhsBDREdMToN8fYAGBgY1RWlOW3B6ZJ1hY2blXdSkAAAAQHRSTlP///////////////////4B/8P9s////////////////////3H/////////////////iP///////////yT/////imIfMAAAAjRJREFUeNq1lumWmkAQhUEze1JBRLCFRogobqAzjsu4vv9bTQHNIt0YzDm5v8Bzv+raPI30+05J/wgcBu3WTbUHV8A7gAp/0yAHWvEPKqcS0U4BjA/j/VOH005wBgIHfNxNFIEu5UQTAA+gQr9yKgODGGip8FOpB7QTAKAjBgopNaRuAVAZ0LvWupuFfnxoPvscoFWOwF8ul81fHCBBxRz8IQLPjwKgIv4Q9bDia+ho+z+5JImV4LupP+9ST9ylNUXTm4saroptVeFTDCidBsDKld3hqTQHWFcQawAZgVN5cACaeDkmY2iswiPwANDLXitoz8qKFlYFEVAW28dPZn87jq8A/s/DWs2Ao+uG4ztO2LyGoVuYNFw0Tk0lBzbyFIEjv60C7RDYGNPp9FWGOsAkih/5QxlqAVrkN4yp8QW1ABz0ixHpqzSHJ2E6Pdx3yyn4c4D63Ux+10/eolW99t+cQyzL0Z2zI91aDRVoMEqXx5rpus78jaoTLLO/9Yr+UfQ4lg1ZvBpW3zRNkjwS9M8S/xkrkUSA1UdgG5skMp/rJM7n4+xUAJaNgB37RyaZzZkfK0dAkJJlI2B7zE9mmR9LMShfdOT/sUj8fUKIGeR+h/JdiuMz/xYrT/1Rr3TKz4Hm8S0bW9WP/apOcj8D3pMXb5H6IUBgGyRhsFez1M8ulAPLaGEvvCw5W2eT1wmZ0+srKz3ihYyy8ude+vjhBbR0Kd5cP+G1m51R+2K//9Phf37NfAMenagOUrCXhwAAAABJRU5ErkJggg==",
+  "DblInstallSimplenote": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD29vZJk9X///86itHp7O5DjtB8fHxuptnk5OSJtd3W1taqyeXH2ura5e+cweKSvOHJycnFxcXHx8e60+i6urrJycmEhISqqqq5ubl4eHjV1dVnZ2fHx8eoqKhGRkbi4uJ+sNuWlpZin9S6urrc3Nzb29tubm7m5uaNjY0wMDAqKioYGBg/kNcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABGfKU3AAAAQHRSTlMA/v8B//n/Df/W/6v//////4tyTf9yqicDWyWNJTNHCaL/Pf+Oe8oXmRsVBhX/AAAAAAAAAAAAAAAAAAAAAAAAnMqUsgAAAlpJREFUeNqlVomS2yAM5TTgK3Ecx5tsju3eV///94pBYDB425m+mcwksp51S0EoAyruNARF/wJK13+tqYvxOnTdcB3FXyn64aWvsEfVX4xwXf36znEE/n5dpVAkHnAGDyLL0LIjXsExY0TnsMOr6HSmExNV6HkpCZGy9gFViUNfoX5DGNFgjJStY3zF9UG7QL8lHqzYgHAXhkFRH3pcMhJQJEj7gEGRCgMgEdiTFauZQNG9Ee03S48iG/eOIegZ3rzNEggrLeMMuaXoBVy3BCwTRmPkL96EiaApCNiu2YLw2z5QzsDFvlerQda3LG/iYkxADSbPmUt6rQsQEX5FtTjMfrhe4LUkkRnz4GBDuClfLZcPY7KWM6UwPqmbjTlIjXfKFsZTWG0EIiC4JxEDb5x46wkUnaJ+YDIa0iYinEzUIm4gRuqUEVhA6G1ZXj0GTRBIMXv6ZrPEXd18TnQV/OiY/LG9ceMWDOcmrq7mlOE8tfOgUjRAKy374Yl7E7aZBmgNO24yZUgXBYTQA+FDZXvUl6uFzlAftpfcwJHUhO05DJPlRk7QR2uZrfjEoZaPbptRWGLpGAChhWU2r40zx8takEXzYn7O7DHDKAB+0NJNRienuPWKOUZkgE8OhauP6kVgGI1kzKgXhd95k74S8e0SaHTLr9HDOYGEAagRieU9Ob369zV1Xe/DsXg9pReFou8OY54eEy3qvnNHa7pZKnd+1HHlLOqr9dkZCgcY9e4zd6+8EbSrArd4tUM/HWqE7vRn7Ifng8bz0I8g+gHLfySr3kT/N+jiy3/hD8RdGybNkTPLAAAAAElFTkSuQmCC",
+  "DblInstallSimplewall": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWgFwB2KQDZZADkNwCzowCyLgCqNgDfgAC4QACITAC/TADMMwDEuQAkEgBVVQC6RwAAAAD7agDtOAD+/QD+cQDwWAD/AADwRgB+AADXMwD/fwDlNwDTMgDZWAD/VQD6hQD4lgD//wDGLgCqVQDHLgD7yQC3KwC0KgD1ugDLMwByFwCUIwDLLQDcMwBSFQDZSAD74gD/PwCYIwD30wCbJADCLADJKwDzpgB/fwA5AgBVAACNGwDeYQCqqgCsJwCHHgAAY980AAAAQHRSTlMQGO2gZIpa/1c80AV1DgOoAP78/v/+Af0DzwLYrvwD//8BZwOP/25T/o8aKrHuEPn+BBf+T0cx/AILFCr+AzZFsJ2GuwAAAsJJREFUeNqVlml3ojAUhqO1nX0muZCwK1jFfamta6v9//9qsgIGzujkg+cIPNz3vUsCwtbyGf7nQg3XQv8/gOXnO/998e8FXnAO89G0OXJjBIYDgGByxMy/D3jGA1gARLlg7wF8/AZyxZtmoi5ppgCIZji8C3gH8IjHiWB6tySPECpUHbu3gS6eSICIIDnu3gJ4Y0Qa4ESwqScX2QH6XAt1JQEwqvtGloMNrxsQBVCYH25ICvEWhCLXdZWoWa0YtulYKdIEDGq2LWBqAijCi35lVo+UAOvyP7lyoAmXQp/lfd7DzRFYiB+EINdEcAnEeBItGWsCRls+PpEIUBI8s28BN3KoAyEvwAWPjGP1fgGI9Yb9GsBw7s2FIu2A9FJBeBIIKvUrJfGKccAzctK1qxqKeqLiPyyACTXw+FAqSp2UiDQB5bpinFlAKOyCyanQP3TGMk0gWmQxK1ygsufkDBDtt+c4UhOl0vqWD3sFYAzJfHqyyrLxho7j9IhKFXeSF+VGJqca0M/zAArQbTuxsxRLgHKAFAGEawPEFtDSU0D1JOwdK4INnALZpKQq6AqY25ImGlAPrBXglsCAXQHPYtCMX0LGTg3oF6/WaT3GMkJVkABcA1w2j7p2SPcqCsC8b2iAHhkWpqMAZxXA/1xOgaq7rnneeR1rVaJnzdxJ4DfeBbud2r7o3qmslGpgMdV7Gio2yNFc3qTDKrCnRO2zA9NMSG8AR1E6efe1CozFJW/BR4jZ8zCN6IrWIgiAB1hcioFAxVH1HslmpuMrDwn5WAHsyv0MlScJiilJkiStAu0kWUEwa5xpLvKpTT+SZF1RlCQe94tbjRuZn+HTpE2SL2UhPlbBoHW9V6LrMxejr39WbZWo9f7745OPi+FsPB+E1lbrqfOz0+l8O+GGr4jaoXh15GShf8/XDDucz+fskDV+CfwFmo2tTtj9sDcAAAAASUVORK5CYII=",
+  "DblInstallSlack": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXuIGARcWHpsCw40fvgqSvWHFUxw4UrrXYyueAabZOSDjmbaxgUp1+qAlIE//8MpqovvIEnnGz///9uEB55bgfToCeqogYurND//wD+wjL/AP+3F0p////0BHf/ABU0wurtry7NGVL//38QWy05ue0hLBAttXx//3//fwD/f39/AH8vu4Aljq2ieh63iCQAAP8A/wAOKkZA5///f/8A/39VqqpVqlX//6o3y+UAf/8AAAA1xe/utC4ttXzhHlrdHVh3PwkBAAAAQHRSTlP4H+/2mZn8nJsqMCwIBgEJ/FUBEwxNDFYB/wFZAgkCnQpHAhQXC9ICAgICnEZCUQEBEv8CAgMDA0UCAPv8+v331SRMZAAAAplJREFUeNqVlol6qjAQhRNB2XcUlbpct263vft2RHz/t7oTKDVsbT1f9RthfiaZnIQyNMS9nVfFts3d5n2GLhVpPztvtQBPXyUcVMTGNtA0/jbgQleOpAQuR3DyfX+kwe0Hbl7yj0cvvLVP/olExG0fQDN8yVd0QBudCvlwtz2AAePYBk4cvAfwwLsBu38OynUAx+frAOpgohwV5fh99Q7wxfAKGR6+7ZIk+bsLmwDnEvCr7YCbOsBvhLWkIXFDEhB6deArsL1UCMXAZSn6vlkhONCaB5RKgPvqB4mgqxIgbFW6xAV7bWVNSb1LB790CbFsB72dr9TbGlS20mAToHQAej/gvVfhsL0AAQzqEu+YA7WWl0k00wrwT1vRJdHVhmjOXOy40Wjka3uXAH8kJPrKxKIa+kqXtDLEtnTBNe0xAH7DftSEuNh7rDBpU//wevnPZrO5uLkEoupC6IZhETyIr7vWc+ISWCAaFloINKXAxByYwlLriukaAXOkTChnnyge5iJMsbjDczbLJNGPcTnp6MzOQgRgyHKK8twErCwb0F+lAqIxMYcKUEaeCyCi/CIcAmrt+aVUWGxJo8grwDxLQDs/G2DNTALOnUBnhTV7gElJYgo0OhkYt5+fPSEWXaKZCqWQgfv2mGYq9ZW6JAgqkMKUgR/Yq4NLk4TUch0KmbRky9qQFvEUe+vJukg6Zhz6zB9QB9pHz/pyzCwdp+AkYL4eC0VYx5NC1rR1VDrNts5m2WCMae8bqAFkpR2eC5N+GKBGYXNdBXKc1QtEXV6yeoFoCdauMMA07nuh3BdrTvm5cx9Oyv1Aftj0v9grX6WIpi/uU99oa2mS4TCNxNpPEI9VdfKxf04W3adGJ7A0l04VT9ZW3Lz/H6w1ntSfxVjbAAAAAElFTkSuQmCC",
+  "DblInstallSnappydriverinstallerorigin": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAFYiYDYKEXHBJdHwfqqAOSLgIENFUBkTeZp5l2XwGiZgHr6eoKRm/UmAJlJQKOLAEAcnr+yAQAXKQAqVKdbgIBjTcEpkEAdce3hQN2UgJvj5kENltdYVADX6eQalvPjQSRHgH/AAAFbBn//wAGlCXmfgGueQEAYKLXngO5hgKsnwMBjC25xcl5IgFbfJSoNwCjg3cAq0UA/3Gcw6sAYN1zIQJnhW8CfDC7hQJrQzgAAP+zv8kA///Gt7HCwL39i7y4AAAAQHRSTlMA+vX9/fD7/fr/GCH//aEUpQb+Xgphjf79bEz/E/8T/yxkARoBJhOWn1ClDVr/pP8E/1EC/wRr/6TR/wH/Af//ABd6KQAAAvJJREFUeNqtlml3qjAQhgcl1SRAXBpboYAi4lq73O53+///6s4kuCP9ct/jEYnvk5nJJCjAibrXR4L/r/XgSBOY1Lm7MG3fkNr2cnOzhmkd8APW6EXZd7wOcKxWA7JFHn/xuIW+yWliTOT2PO7Q5ynmWQugy+Fo5gZw2muoWdprzMhBvZQAqv1RX7Px7yIYYloXYOLsgKgEnMnPC3b1OIHBHrj33u0NQPKanLuVuTzblN75e8Rjp4xgHclZIDXebMbPzqmmyXzeT87mf+tcuSQkms2YkzBGE+dPGn4DNe939/14uyK5O8KJfT9G4adJv9Fq+Qa5vZ3flUBn70fiGmOUcqZ9f+tHotEtu34INA8I60fAL4G7QyDlT394fEiQv0kA9x4qAM+Luee5aHQ7U8f6W+Rv+Z4XVQJfbspdM/cGCWeNfgvcVwI4PU+pCEOID+OvA9w0RearrHeTGX8d8PTkutyLrd8dqwPg14UauOuVgDvG0e9SSvlf3A+mBvQrSGBbdCviVX3YdpqWFR5pe4JZVt+vbhz2LU3x5ZJf2g1tiIfoAV9RdApAmsax2Rqd3aa8A7uVKiPstpLNx+oVqjZfBuqgiA6Io0cnEtsIeCQOj1vHvTL+jG5XhhIZZdVokXnePzpxuWHe3I56zE6Pbr9RHtGke/TIKAAkrY6gJBcjKDKFt3KxAnL/Pntw5EIGs+UCcoN/ahgBzALQTF54KuWwZCpgUmmBCnFE6lmRhyEILaQWcJaqYkwMe0PFlp9B2AtgyDTTEPRGsseWveV5AMGYHKIxYHqhWACMgZliJFlA9ycSEJqvGQIAFMEAkoBeIOoBlRuAGFUDCANQSspEwNTYEi4C26I1TYvRAgh1qAFsDVVATskvWGFqEJTScIFNQ6DoBbICKPIRmy2HIBkLsV1UAErOmNYYGlegIgRoCZlEAb0FWoZsIQsh5AjESJ0TwlKlsM+zWVj/m54XxMgiAyG3h0KssmxV4MD3f1LkaiVFxfg/M6VL76zjUkgAAAAASUVORK5CYII=",
+  "DblInstallSpeedtest": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAASCRIPFD8eHykcHDEYGisbGi8ZGSwZGy8ZGy0ZGy0aGy4aGi0ZGi0aGy4ZGi0ZGiwZGi0YGi0ZGi0ZGi0aGy4aGy4ZGi4ZGy4ZGi0ZGi0ZGi0aGi0ZGy0aGi0aGi0ZGy4ZGi4ZGi0ZGy4ZGi4aGy4ZGi0aGy0aGy0aGy0ZGi0aGy4aGi4LDSEMDSENDiIPECQQESUZGi0cHTApKjsxMkNAQVFFRlZUVWNbXGp4eYSUlJ23uL3Z2dzu7u/+/v4Ad/B+AAAALXRSTlMAAwUNFyA8Qk9leoWar7G1t7e4vr/LzdDQ0dTV1dXW3uLj5Ofn6Ojp6uvv8/ZRWX2XAAAC6ElEQVR42r1WW3faMAwuC5ALhnRtYYdt7bq2lDZjjNjO1Xb2///VJBmKCYSePWw6PICtT/p0s7i4+M/S++D1g2g0vozjy/EoCvreh95ZgOePWDybP7wsly8P81nMRn7/nPowZIsVd+UHC32vUz1acMFbIvhjODwNCdjcWk83659r+GxS+rmas+CE+iC8Sch8KouqJqkKSRCRXIeDI/3oC6nLvKy1Ng2I0bouc0mQz1EbEd4mZD5TGnR/k8AXrTJyktwesvKCG7JfKNNYVWMsrDGqIB/XgRN5b8gSoqMM6mitMASlNWKMIloJG+5L6EVzdJDXDelDsAIEgidEU+foYh7tXQypWoWC60aV8q0WQpb2DFmtnoY7Ql5IBUI+wFi6ZZOFPaXIQ8+S6vkMbMrMkK3U1U95Sn5NBmYE8y3AGy0wALw40IcoMikAgYYwjMXIRtFnGEGp4bw84JPXEBCXJVjSJUbBbOf6EyQLGWq0qy8KbYzK4EobyBReTXxb5CmQLSCDuhYH4QJ31BOVBltIdhoSIALABlOuC5cPxqRzNFEgoNpw/mlEgPF3ztc1uFV7RjIHA5h/BEjAmmrN+cOYAB9fEQD3DiObmsIeCLoEwMslAeKlBRgHUBnks/Uo0D0ClnEnoFCaOugk4I2SEk6OqlzuAYeUxvec/0IOSvKT0g4a05qW7bQ60k6rLZxqFc4ped0qXEdr7BlhSdzWwOYTm+K4+bb6Vbv5PHjweHrc3tuRcNp7O6S7AdI0z20EzbXOhDNAuxGt98PoOKARramndiMKj8DTivoTG/AI0GwJ7R8BiCKcUVeWWpXtGEpokoyemdB5yQbsFUnKqsjagKyosqOHDBZPLPhZEVfB4ZII7pJz+slde0X0ozvR7UR8jY5WXT+IFx0IkVwFp1ajz2arU/odKwsiH4SPf7UU7dp9PvCyembd6rvFPplOvz0tl6/30+kEFrv37l8HP4zYeBJfjaPQf/evwz+QP1WyJd4ZkdTJAAAAAElFTkSuQmCC",
+  "DblInstallSpotify": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAA//8AAAAA/wAA/6on64kAqlUfv18U53MZ2EwX0Fwa31oV1FUi4HAh5Gkc218c4V0X0FwV1F8f1F8e1lsc22gd3GQd3WEi1WAa1l0e3F8h12Ae2mEf22Mf2mQe2l8e22Id22Qe2WIe2l8e2V8d2mEd2WEd2F8d2GEe2WAd118e2mEe2WAd2WEe2WAe2GEd12Ae12Ad2GAe2GEe12Ad12Ae12Ad12Ad12Ad2GAe2GAd1l8e2GAe12Ae2WEf3mM2xZdcAAAAPXRSTlMAAQEBAwMDCAgKCwwMDA8WFhYYGBkZHB8lJiotLi8/QEdPV1pqa31/mJmjprK5yMnP0dfc5Ovr7e7z9fj+8szy4QAAAyRJREFUeNrFVmt3ojAQdbe6be0eON16KmDBYAB5hoewKxCT//+vNi/Uqthvu/NJYW4yuXNzh8nk38eL5fphkqZJ6Lvmz6+yZyaMyz3GhAXu90UEzdmd9G+rIO+pSMYSRPs8sEbzdS8nlODDWWD2IPf02/l23FFyuApC22h1Kx+gW+kSgtbX+W41ls8RJbha/06+QFzsYaN7+aKqT+fQ41M+VnGJiF5P+Q9eTwSHhFLRBtEC/vMEI513AlgF5WtQ1tu6ylHGAhW7pu0xRykEReaQPw3YSgTXKAo2jvX+qmma/rb8WMMgyup26CXBwVQBDLYBxinQHy65+6E7flx2bG+xhaEUBDtyIDUYEcyT7Wd7Xhjp4Hep55gtQGtHvF1YtgMAWDu2oT8NmHeYMVYwjebir1kSTmZkW24Qpaja1Sx2JUrDYGNrErKMGc+kkDW5e04E6cu84aycBf5dJL79KJTwhx5II8v2MZGtEcHuTdt2/RHaVRF4nkw8fs7eF4BQtYeQtmJleBvXdaEXhFnViv6ROtp4BT81DgUgUTw3oWvp84Ha6cviw91mDYccmpbnYBKLV6kAMA606yv+BsIKUyIbgUnyCRA+Tmaa6bByPG8D7KUmGjv72FZKiQNgKGkXbLZpWTMF4Z6JKk+2rslb8eCkEjGUFKoFGD9SpIouSto8BNwA3E7ySLbntCpiCe5axitWyN+Jqz37vQQoWmXj+IO2ypIw8D0I/SBMUH3g+zRxuBt4BIM0JAfIc5bzk2WaIEgbDlFXApNcSmMeKdIC/u9RX1ory/gllLdwo/p4gxiPz/KCQnWmFABmw+yylQXKki3kKnoBaT9U3MHhAuVUrNDXdXeS32FfJXAxmXxUSjoULY9X9Cg/bsNHV6Vkn0Ed7Ihi3T8auSW3uOFGdI8qPJiAcdKM143YGPd8VVALz40sGjU+fDSyT9pcfWmV2cVcWZf3zbhwruy7vGf3xQ0TWiN6myumqMy55VirqB0bWSNzUfMQvh6KGEFtdI5aAbocu8g37w32qQGjounlhOibPILL2VcfA3ODaTZOknjrA2P+H75d/gKajSzzfeQh5QAAAABJRU5ErkJggg==",
+  "DblInstallSQLite": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAvVBMVEUAAAAAAAD///+GhoZmZmaqqqqwsLBISEgyMjJaWlrJyclLS0t3d3dERESEhIS+vr6jo6M8PDxQUFDIyMhFRUVoaGjc3NxJSUlfX1+1tbWurq5hYWFWVla7u7utra13d3ft7e1aWlrR0dFiYmLj4+NnZ2dra2t1dXV4eHh8fHyDg4OMjIyWlpabm5ufn5+pqamqqqqtra2zs7O3t7e4uLi5ubm6urrBwcHFxcXHx8fLy8vV1dXk5OTu7u729vbiqQZuAAAAJXRSTlMAAwMEBQYHBwkdJjM9T09RZnN3e5uhsba8vNLS1NbW2uT8/f7+59PAFgAAAyNJREFUeNq9lutyqjAQgLW2etSi9cqc6mgBuUMQkCTc+v6PdTbhrnL6r9sZO635TLL77eJg8NsxnQvCqgpBEOZ/+tdO5quteJQU3bRsFpZl6MpRFLer6eTJ8vn2KGk28iNCaRzHSQIvlBDsI0uVxNX8brkgSia6xXxVJzgaOLq0nbaWj9aSGcBq+MRnQeOEXvWj0ABryUmSntUlk1CrIV6PZhyTHyImmlgBYxtR+hNAiXsYlsDb59Un/0fg3QDVwOsnjYIQ/tl3aXgj8h3t+FrvQJKU3oKoeLMGafUHDjzHVKQWgImcZWkSBUEQYtzGcBT4nmubqqIoHSBJ8+/vPEtjEvj+9erDC/zyEHLAEV3VAJAeAYj8kiYk9D3kuq7DhTJ1Xdc0VW3vcKqBPEsohkPAR3PAAsAwGNDe4WVDAMjY+hJgZ3GdO0BZ12osPAoAv8SlAeod+JEUSaqNHYo6AJdewDBgvWqpjRpnh9KkBOSHI7ENDCckdl3p8ckLIO1wqgxyxC9dbsAAy7JdnyRxiFouQfKjwnzWZhErBUsUhMdaEFoFVNI7aiQYbCq0YT9V58S8BcENZKvdwqVgBgYxolKMslfBDRz6UG79mRp5xm4M5wmKYH5AyW3L5IVWnqmR5xc5IfzWLE0sT2Ud1LZLLTVyOSY33+9UmgFae4eXv0/UcO9cgjOJjRoBrYBLAzhdNZRGjcHWIE/U6MinKLpUyzc62CSWH9RwGzVUzULEOtR3OCFMSQy+QvvIZT/U/WMapo3gzBidJ3Vaw2tYzDeZzcuwTCvLq4u8gM/K6GofJi01CDejDsyjlIO54btmp3A0ZWbcbpi0JzflEx9k9ByY+W0A6nBhKQXLmBhhsQEOmR4emGSyut0BRaVZQ4AZV1QESy0rhNqt9NupqjRULpWrMVPVwXxQY/TZABk/Fu+eGjAqYFRVbonjcmr0uqQpamvMvGwgS1mfGsUOmrIetp5yyz2/dA8A+im7++fobPP1BUwxjmuA26GfD+v5kyf1eLbZ7/cyr5TPdYKcnne7nTAd9n8dGM9my+Xyg8VisXh/n/76l5fBPzzmMoetxr5dAAAAAElFTkSuQmCC",
+  "DblInstallSQLServer2022": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAA7P7+KAD+QgAd9QBb1wD+XAAAvf7/NwAArv//MyoAyf7+ZgD+agD+EDX+bwAAwf6sagBe2QAAvf7+HjJf2wBf1wAAr/8Aq///MyvzbwD/NwBv6wD/OwD+dwD+MioAqf5f2AAArP/4QyjyUCL+ugCEwgAAo+7+vQD+uQB/ugD+vgCCvwCGxgD1USOcvAL+chuAugAApO7/VSTyUCIApO8Aq/oAs/9/ugCFwwCMzAD7ogv/uQD8vgD/vgD/wgC0d1ipAAAANHRSTlMADhMXGic6Ojw8PD4+Pj4+Pj4+Pj9AQEBAQEBAQEBCQkJDREze3uXu7u7u7u7u9vf7/f3+EjZQ6AAAAMZJREFUeNrt1kcPgjAYgGHcEwdGxIE4UUBJFKQy+///laQaD/0KkYMclKdJb2/aJm1SjsvBzmRoC2cdOKkkMC0bsBTRcyH9GdiMYCq4d6AIiqAIPgzWXmJgWwzbmgrfqHchQVOeA3KFqy5E2lggQWMwAjqlstJjIMEVOQDaLH0WEhycG4AkPghxPEIcz29GahAFtEhLDiZdP1uQeQWpn3VLvP/lIPsZ+H88wy9cjWFawHiiq1mAIxp+BQyoVfePGs3Y5/GVeQCvAILIWUjh9QAAAABJRU5ErkJggg==",
+  "DblInstallStarshipshellprompt": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVmBGnloNvPGZunCZybCZzLXMmfCGneX7WjB27u0OsvACvPAXyYBpuvGbR/AP95CI+xCHeqG8QAAP92A6fY29jMAJnFB3mLi4uWCsGZAMzV29fcm8DAC3v/AFWxq66/f7+VC8DccrJaWloAAACyCrDJCpL+/f6mC8awALC7BZp8AX3/AP/FC6i2E7L02fGeC8b/AH/46fbPCorJEZexCrH////GN7TYd8y7KLiiCs3mmdTjqeSNCKn/AABxAlPRRbHVFdY9AAAAQHRSTlMf//mhWv8Y/lPwEfUM5QJaj+EBFFoFqhimBY+ccgNcBHKwEQD+/v7+A/wEAf7//vgC/sz+zwL////R//+OAQ3/cTC4PgAAAsJJREFUeNqVloly4jAMhp2Lm6XQbtvt3ivnckIK4SpH4f3fqopzWHYoM6thAon/L78lKw4M2jET0X2EHzG7MsiM8yTSz6PkNvCtuMQmJ2c/fT5NGKsufQYIgIF7GodNvJ7cgbx8FUjQ3V2jjNfyVzxM/5QjbeBLKeech8QCmf1EDppAAsLhhZy3kWehiBqIgK1reRvZ30OkAwkwbgRFwpBBQgGB9+c3CfQQChDJqK3XECRGiVAAOCmOz/mbh4erzGvoQAMk4FbDVqbLvSlxcWWpJDAoJzTeBYHl1RZzPj8GR2KyH1TACNxUKrwAw3qrb/+W4amcY2MxKoB3OI/TWrLcck0fZHOVyZjBDIEIDeJyErG3a/RzqS8s6uw5WkQyB6cCUKVqdAyCZR+BY1MvHp7KHM5xA5D6oH7Mp8uA1C3kqGbvwPwiUiqf8wOmj19WsCQLgw0yYwJ6fhkxBfoFwPEro8AEBIvA8duELNHRs0qsAU4QsY4CFLKrSoSxo4CDQAS5T4PzeNsPVGwpsL4C+HE3oGGZgDalQr8N9LgQopzSne5gXw5LChwNQJW18YhtkrRW16Ks9cLpzEEB2I8NwsrWaAM2nZRnAmYSGKvuIZM33+6szKtXJ3Vk80WtJErmsutbMYZt1/dPy/bGByhvqVdFIj4ebdXJ6VqgGKf0FX5cc1hVP9JUGYzKHBaD3FwK/Zz70mCwqHaNhZmFFWSHy0qrcxqjwUJtZI+2motfNlPW1QmykeFW2VGTGtbNZ2l6m26V6KWIplm1ROwO3Ywl4dtDDNtqeogkkfrGdg/wEz1su2uRB4Ho8475QpEe32kHLVUZfOcsC2S8FPHSA3k2D8NanvdA6c3XboM0GeTuZ69djA3Av4cXCVSLcNe78WKvEHh6+vXyd5g/3vXYGYpWu/nnZLP5vz8nFbT5vVh0IvF+ZfADzoA/ovqr0O0AAAAASUVORK5CYII=",
+  "DblInstallStartallback": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUBWXsCYKpnZ2cEU5Qna6BPm9kAeNYAcMcPgdxNTU0GOV5aV1Q9PT2iy+nCurSAf3/E3O6EgHxLQz08PDwYIx6Uo7DEwLxomb99f4EAP79mMzMAv/8AVf8Aa8EAqqoAAAD7/PsCeNRXV1dISEgAbdDO5PTo6Og4ODi8vLxmZWUAVap+fn5MS0sBabdtreMtitlQUFDY2Nh1tOeVxOmZmZkxkdsAAP9ZpeLKyso0MzMAf/+GhoYA//+21/CFvekAZsxOuT4aAAAAQHRSTlMcWwor/P/op/+hFt3////////9Thz/////BAUEA2QDAP/9/f3+//8E/v8D/2SR//+i//////8B//8yAv4B//8FOkKUcAAAAldJREFUeNqVlouWmjAQhkXAC+523VvvbcgFFGmxBBUVpe//Vg0hhAQJu/31HInM58xkZiIjoGq8MmgsTUaKNRjUuAuwL57nf1rN58pq/twQiofTAg1o0fEwBmOEsNme3TpxH62HOcJFGkqlEY6V1Q6jhQ6sEI59VREu1GWBaxcSOCH8QTUII/0H1hj9AqsWODPgNUsovb4P2IAXB0JICIGzJHgb+AnsKWxEYCaBdMe17gAXYMMJbEXKBojuMNdRBw5eYz4Tn/cCKOrSRKkGXEATzzXYCrDJ4cgVaiFtLraw3/p+TkRQA0l/A9OJBFwiLgWQcoWdpKczvjkc4BdMywg/+P4O3ebAXpWD/TUnPCR2wdPmQN8unQFPgVU4h8wDg4JqnUX4sb8OAshZwDSo3n4pgIf+pA/gpdpVkjS3snqHzbt0Fkknqr3YpWNcMMU7DfhSxwRJ3toTqrXGnd4aG1HpiihFHYIaeEURE4pDDTjIUu9z0X1Z0xr1hPo33WrJ1oYineF5OABbbW8q5yFcc6U3E/cdeA4fODZy7rWduBijKmmU9s00+kRdNy+X6kzHdWfgW8BwahhD4sD6f46ZPuDzMLB40kNaPD2q648V8FUBRo7j0kSKuo7jdNYWsCVQF4IogrC7nvwAfxVgBN+U1QEIDYJlYFLZA2T+gO77gWy7b7SlGpD1AzM1zfAdQLltRYdCAhWQD+WQEAZ4KsDqQI17FFBWB3A5KO1dnQTEXAP2z2QxI9WDHFNj2Ub6k8AFeNZvoyyPHS6dR4fz8MPJ+eZphi02Rkm7f4KiMgo7teGrAAAAAElFTkSuQmCC",
+  "DblInstallSteam": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUDFiUZa50iMVkAZatTb5QGTmLS2eGYoLJNVnF0j6wOZ5AQcJ0XN1sA//+MqcIiSHUHFTENJFAMMFsKGTTn5+f///+WlpYAf/8Tg7QTQnIRTHuBj6MAAP9RXn9+psOwsLAAAAD9/f0JGTYJGkYSVokPJFUSOGwTZZgTR3oTdKcACTIAf3/l6O2ttsUKGTUPLWIUg7cAAFUUTYEAAH8JFC0wSHQDBjLR2ePFytWOmKxtd5IsWoi5xtUAOTkLFy56gprco9uiAAAAQHRSTlMd5/QD/hP/////WpodAf/nqZ1RcqIDEQLAc6WUAbj/WAD+/f7+/v79/vz/Av//0P7+A/0CU/8M/v/+////BJT/j/LLQwAAAwBJREFUeNqFVomWojAQDMgh4jW6OzszeyUEAoLgBd6D//9X0wmoQNApHz7SXZXqhJCAcBtWW8CqNYUk7tOmJPjkIZTm4yQZ5ylCZeiZQ5o7FeTpNw7TxGkgmT4SQLWpRBeStFWwwdvceYB8C+mGYIVR4jxEgm7TdXNAzlOgpkNr/2HIr7D0qAg2URs/dLpmHJsXtVREm7sAj1v4XYMIzA8eb4+rJaUt/Isgz/n/XijSq+DPBkt0Gh6BGHdVtXvgClGUmFvEF8uUNvmOCrRjODIP3bALt5eQOnTK1xUvaZtAq44Q+j2EpqjHAcXcA0ayFQ4rnNImHGoA51gMOg7PhHRDCKf8+YIolwXqnMTOrhAQ9cjLg3BejAFJfI/XbdKSTzLe4gL6SEBpDJXQm4PGHTwIc/YKTz3JgFc/p5eCvw9jPgZPDGKDtnhMvZrEo6ogWpxIiKFmfJYgTL0XvEJ9/FdVQVIB3Rdda6FmxhcKE0AuBeMFf6Kf+Mf8kNGKhFrX0Zqq56m8sHOZUgsBn2vNu2poRu4o1xKTBFCqJWzgMkgDh6v3gpf0WgqgN7BZHM1djXyOoSNvcROswOH/Pb03yG5fcTBGnMfYosQEphXj11qXpsaOt3sG5CqQeNKvjZL32akoUVsw1ibAv3cNScZfmnMm8V/EWtLxJNDimsACC4uxoMEPJkDmDn2VsdOhMtZhRqxFIGHUL1ZrB7+vg4AF2q7ioDGJv34HqnCI0GgNYBo5C43BhuQk80fbqNxmNnjirl3XXe92Jy0+W4FGhoFbwxp+k+uuARb4Q0SVuaGd3NOQnF0ZH/i+80UDXRFBBV53WG7DFr6iD6L7zhfhvuIXceufpch0X+njqLp7/8J933d9v1D5DUCgD5Tadt/BuqL4D6AoOp/R+oESYd2ezXi2TvX92czWy3pqh6KOcU+ZtUDpiaR87EYDLlkuq+TlktMH0YNzGuKoZwPripndQxhHTw52PjRd79n225tt93S9DD35dBg08p3Bd18zorSOQNSW+wILdS127A1UEwAAAABJRU5ErkJggg==",
+  "DblInstallSublimetext": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVGRkb9mAAAAAA/Pz9GRkZRUFA8Qko/Pz/sigKXaik2PEVwWDfRhRNNRj24eBunciX/oACgbiViVEH///9/YTXGexQ+Pj4+Pj43Nzc5OTlJSUkvLy8tLS2fcCddUDsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5rubqAAAAQHRSTlP+/wAEwv//+///////////////Af//wLhAPrhAPv//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAh5Ex4QAAAVBJREFUeNrNltt2gyAQRQeMyEVBbe5J+/+f2UHjipoZxD71vGZvEDhRQGKKzEQW5M6A/JK3+yEr9xvCOMMVyszAFWco5KGEzJQHWfwHQUFf7hF6UwujlgI/tkMaE3IEpMNAY6YZgBXm9KaAPx6DFvMkBAWl8WIdXuhNLYhwQk/SQrSBFlRoaUE4oAVD0t68H3lDaIX2R1AqV6g7t6C3BVPCkt9eQ/3tdjzSywmOFTpmW7VjzsFxB9ex1XDdrmpAXKAj6mRsst4K1k5SGCY5aa1zBGWR9ojqMVuCaoyfID13GMG61fZPTssJnwc3Gv6H3lZLVUN707zbtCVE2lq2fCtBe4e0TdR7LsSOLsZOCvGvRtCMUJtIW/r1/CGc4iLJsUmhGRbZJD4Wk1C9DFRSeLUWcHAFGcIZqszAGQUpH5Cdx3jXeF7yrg6X598uJzuvP78mmBWIyKpPOQAAAABJRU5ErkJggg==",
+  "DblInstallSumatra": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUgHRZoYyEdHBufnSBnZVqnmQhoaGhdUgy1sAbc0AjMtAclJCCPj49jY2OJdguXklSqVQAyMjHErwXFxAVPT08rLk0AAP92aAsAAFX/////AABLPA8AAAD9+QD85wD72gACAgFGR0g3NzdmZm2spQQnJy///wCMhQk4OEWmmgFUVFTOtgFMRAJ4eHUWFRTNxAhZVgOGewsrKA+1qwY7NQJtYgQAAA1/fwBaW3YXFyVCQTW2pwZEPAXryQKMhVN7cgLrvUHBAAAAQHRSTlMa/1798GsHIJHi397+pFf/A5Oss27qAUEDAQERAP7+/v/+/v3+/gH+/f/+/f/8/v7+//11/v5xAv/++Yf/9P//UrLf/QAAAodJREFUeNrtlVubmjAQhgPiAQ+1ut12tyWBkCAHEZSVVl0P//9f7SThJOpFL9qr/ZQ8Ccw7kwmZgKy/FPoE/gOAUN3TQb8L6TpC6tkV0JN3dH02GmVZkjhOkmSxlvthyJegtGstGoC0BltPar9PtrnPU5tUsvFbE3gF3xODUtd1wdxb+ynBGEvDUuT9akq9yYpFrrQ/+GlhXPgugHkFwHQmqzFT7jVOmtYNYPhSR5iMlX/vwHHLvAGgCjBKe43cmNdZnH4poFf5d8E9eRjBPvUl0LO+lfYdrPQAsPvWTxEBsTGLRMIpvjeh2h6ABRIBwD891P5lCHwbzLZ/WH9EBINRSg8B2Ju+EoTqbHz4XUJClhupS2jbXySAogiAQAN30x1jux2jCTehx3Zs58XkDF1jx55jUgJUKBAvd8pWzICGZkPRO7PVau/D2Difp0ZYAjotA+AONbyQGFGUdSDskcA40M408oaQAPy71tcKSCUQRPsQawHNfLh1xDygXg7D0VAtVQ2oAFjzDnsOrZv58NaPOPTcfQ7DZHkDqCVdO4mTxVA6aw69LfahzWPRPcanakoy6bQAlGLCoRWA42ixureUQLFKgUYqIL7kIcYtYJ1vxJTUKlmjMgUJyO3dAHIBLDFpALMyBQmEYje0IxRJy63Rg6ybAAf/BUAu0F4agNx8kMQh4FcRCsDJ4Bqlxwqo6mFG70YQ2i5J1gaQpZdTSjnnsuKwHYJ4yGFTc+iomjaLmn61nhuloKqgWQ5YLVF9CEDa92tTWtX1RgblubRA7QiteAqvT76FNcDENM2np6eBVBf0VugdNJjPh6ZpNw/jfh+O85fvDz8L8AT10YMPyqKlz6/ovwc+AK9wC1PYLtWCAAAAAElFTkSuQmCC",
+  "DblInstallSunshine": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXfnhLQnQ+dKxRlGQ/eVh+gaRDmqw2loQKmLxf2pBvPVxzgZymsVxXMKR5hWQfjxwXSNRfXOB//qlUAMAC0kA7fwQXqYCC7jgwA/wD/amr/zAAAWwDx0gN7gwD//1XfOSAAtgAAAAD3mRz81gb0RSP//wD7pRv4ZSLxPSP5ygj/fwB+fwDwWCH6thL/AADulxr/VQCqVQD/PDzqmBl7AADtxwj/qgDuSSLTVh3/4wbtOSLqPSLzQiPmOiEwAg3nXCDc16KQAAAAQHRSTlOiYh4YniAXFFToXRZQUhmzI40DDVFi1IYBAgUOwyMDywcA/Pz7Af37+fkCA/f8Ac0DAwSNA9MDuI//ds3Trg/XXg7rKQAAAz1JREFUeNqFlmeDojAQhiF0xbb9+k0gSEfsurr+/391MwFdVNjLFxXeJ9MyExXoWsuSzefz2TK/fqy0iq9FIv4PsARgTLN1fbPZ6DZ7A3hIvragMdu2NcbGjE0Ovt/rAySdgEA9qj8f2Eff1zWIO4A1gOsaAPGyCqacIxL6J5fetAACtNdX661sPJrFMA791IXyHkB3VEW9C2lOxNSg19cABrZwTBDilpjBAAkW3wAJaMrKArMlbTN4D9OtDFxp6h3Ui7Y8l9KEAVoDSODDiSywOiqv/QmnOvQ/AdQr3q/2/XF9g0mYYjXyCyBA8dROPSZqjz71MZgaiFE/EiLpAtgjVm/aI11d316ABszOs85cDYEtOVLtb/DoZ7dDAH0dE4tR10Ejl6GBWTdgKnDwpydWAQm4PPKGN23TAqR1WgUUgRcZ3fKlcB3w/em0AmLo8WCndOtpx4KCPo0l8BuPXIZAZ8yWsAKVzkYVdA5GwbPdF1WjnAz3foppJWANZsCjLyygIHMejwhUhROgIuB1x4CiTKEWuhwNhYBV17Ew4Tlw1IEvyyArXTocAc9IWn36DmrGiyE2EMb8ILNkcAm0B2GBseJcZVSFXt0PJgKZhyZEeZcfAdYq4PwHGXjBrrhYwEp7ozsTeHpVL3MCGQEaKCsgKaRPkfd8PTAwpg/U86CgETA9aZe5hFlCE0io5ISVYCOJNaHqaJfhq2RCBlyox4ysQ2XCGzVmgPW08jzaCiOmFPUfagtr6HN+JjxFNYcAQ/NZwV8RPnYW4wPq0/M4RpfEkHziASkibxetRqMVfnpRRk+xEcJLxBVgVj5VuY3IDC0p544CxypDjXGfJB+FBHiQSXkURVm1RbBYbnx5TNd5436IzyZIIlf9nasfm1Ceifj6BhIys7crKCx2kAnSGu2u1C2yuCUCTOfeD6u2Wd7doliMooEEDl8MB+9+lZ+mvjFbDbUOgXL5ZGhHn9x/cSFuv9hNjcFfQ10slKfhIxuQHLffanSk24A8Z/ZE3w9sNtjvj2G1O0Z7s//1HdebhP55paneY9AyPT+BnM4ns+X/ha1r0CDst/R500J5bT5uHQs30yXPZ3P60xN3DuZ/fJkiRfHYUdEAAAAASUVORK5CYII=",
+  "DblInstallSysteminformer": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAGBwiCreKKuPDo9vwAAAAjKy+WprMmNEZDRkZWZW4uNjoSFRbP3eNKW2UAAAB9p9pneoWtur5lh7GKmaSAq953hY5KU1kcIynX5u43Q00+cKoVHCM3S2R5rOutucBxmMaUxf0AAABha3KEkZsAAADBzNE9UmxqdHtYdZi5xsyDjJMAAADL19xYfakBAQNMZoYnJzocMEifsL1skb1dcHv///8bFxfh7vN7sO+gqq1VqqpNhshVVVU9bqgAAABfRykIAAAAQHRSTlMB/P///sT+/v/+/f7+/v2U//z+//7//v7//P///v///v//q/7/cf///v///1H//yj/Df////0CEv///wP/A/8Ai/NfpwAAAthJREFUeNrFltl6ozgQhXPASCApLEYGwZBmtY3tOOm9Z6aX93+sKRx64m0+Mzfd50a2fH6rVFVC3N39XgWO8/h//I/wTDPVvAy+3C1V6Tlf7h6D2/bvgSocBylvldPAOM+3g+m5m2pO6mWvVfD1FtFIcmtPSkGMj+fzeC/UIOE8MszAJJw5h7nlaH+GYheC/ODLSKS+AOMCZphT40KNic4k6LeegwkoSIGWKxReEgn1kmNHRrk6ErmQtjyCKLx9B1+5PPENVC6YMwIC7vrhVWtX0Y57CESzrcqN5Jq7xXv4R0BV26+qK8B0O6Q5WgmfqpEDD99OgNgOB1lkX9AYb+CVDJ9yGF8iSfCwqf44A6zBHLvGP3yofaU72opIDXyKx7b/OgdC+2Ncr8GwsJ8Wlr2mOnQSQNFyzYrQenMO2DHFCZnAdeHaG7QfEl12EZUv0Vox+wIIIT1F3ROxQmBdwROAt+NaHEqxvgK4jHIZiY5TYTc1ree/VYqnyDcF+S9DqjfotKGgUy5B265o6i20LCjLT7a1OAM+Vi7yOWPbLEHUofBDm9KwId6lkVJ4vkK1Rtp1+HuWzaTkVK7KDskVP8UhuRdXgVYnmA8A49EAkGmoyGG8AsSGQlJyn3XoNTVaeDBS1a3rwMsOE0WFy6lzrJ//+6oLwMqHFhUpVSqlr4ubQIXcV3SAE5e1yO3wJjDkkFKbwBiwcEJIoR3HNTUTKP1X/FeAcGjvosjpUFihtThVuHjz4xVwP/08cXVtHx+9Ez1ByBGgU2/cW3pfkG0EWOpNUzEC/Wyi2hFoZ/vs/ljZSiolV6eTNC3+Bf48+6tM73Y6u1jBfwGWSm/ng8pyHMpyRRrG+ZG2nRofx0tM1PK/7oZ0Ptwk83Tq/Rb0h+1mfTDN/7lJstV+v8qS5vMk4F2zu9+uVtv7XfNu2hJOOctIs9KZdJkvA3oGH5QiWN5+EWicEzW//n3lHz9cTZT8roZkAAAAAElFTkSuQmCC",
+  "DblInstallTailscale": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALOy8QAAAAQHRSTlMC/FHSMK6RbAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8XvlLAAAALdJREFUeNrtk8sSwyAIRcNL/v+Pa8YIgXZK3LQb7+7oRUTwOLa2tn4uROQ7c1/4wkjQJb4tJ5NbEiMM0fTTtTAdmWGqDW4QTzCGwQrRwMbXkWSsfsERwJ8C2AMkZSwzSKjZ7uwGTozJgKkoia/ozxgfyaqa+3Zp6y23nkTUO6mdqd1YTo6zwHFWKt7qrRIi0uf+FhpdSyG3vlAevkpv411WvBqwnMH/LD0smhcT2LfHhVariP5rzF4oNwLztcuVhwAAAABJRU5ErkJggg==",
+  "DblInstallTcpview": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUCAgJgX1/cWzP6sTp3mEmJrFBQUlCJotV4jcn8xTj5y1AzMzP1rE7///9fX1+cmm7qyGPNW0nWp2LSOCqYmJKmqXFhbJj/AACeo+R2kVuta212hrimpqaWm59wiFrn5+epZl2gw2EAAP8UJGMaYnN1h7x1cRY4ODj98HwPAKeQkJCyV0zZzqV0h67/uHH/f39md63uzXrJZVaMqGXfn2z//wDv5Z5qm6x0H3RLS0vlx4VmmWYZ//+ar9O5TkstSzzwCy+iAAAAQHRSTlMBGP39+f1b+/v98F7zAZogouqa/RtjGAELnw6g525m/2H4AQ8O2wSQDQmbm/VzAwKRaaaicwEaHwfhWQUDu80RTfVXGQAAApVJREFUeNqtlod22kAQRWdAGvCqrRQJEKLZFBfAvcV24v//q8yogGyvYnJOHvJBwLs7ZZcxAAb1+304WFh5r64O8wO8oejt0AjD2e8wbLXC9Sw4ZH1vGP4oxMwMHrAW2VgtrMVaKlw8w1mAqxVKsJPPqefqhXt/6za9q9I6D9LAEOUZZq2aIsu20oRtmKSWFcPXoi7htuYPN7Zl2fyXK52bapiHO3u75W72drBSU0d3GbVFG7BFJTKBVwNyW/ldvjZ2HUBjZ9did122t91oYtcIGzxDRnHYCsPo/j5ixr2/O64BqaFHfRiuIeidn/P9WaSg9BcEwcq41dtlRzQevMfJB8BUgPeasbebE51fmBzXUxqYDjZ2WZ1SCMHdPsTEUHMPrutAovQjVzOZTIhobCpgAMvunsiioyOl9c3Ny8uN1u7iawSuqg5s1RFLlYpOTBlRARTEOAdytdtKw5kho223uyMg2tsZSAzbBl7WhR2S6Q+A8WhLk5YVQKru1/Bo2IUYsm0PcJx1mEhU5ZZzmPA5+6wFV13qKetc6zqgAmiYhIPeAuUM9Oa6MstXwx00TKVykDw9wIlWO6CtIsO5+NQwCGS7ZHnXVSo27MLXaIFWYtZRgIdM2HxyL3AO3+bCl0wuhGHAJ9S7vORBDk01IDh8gUPFS+eATBwgH04BfOIbBy+IeA1yMG6a3sBfFh8ch+h0NHX86chxfCHjhqRQYvxkACoATolf+43/T9ApUudKOZJkxkHlHQ/+k7iF0sV8QfQQY0QPireMdmr4iJoAX/aMc+f8iXDEXSXKS6DGpTAPQ3mxowveA36MGUcjgPK5XMQNFojvgS6mPq/S+DOA8p7K3CzEz2NsLrtxqX9qdYzf/Dj5u/4Afuws1WHWNfQAAAAASUVORK5CYII=",
+  "DblInstallTeams": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUnLmhcXaJsc89jZeVLUrVgZ9AmWX5RWbTf4PN5gehTWaI9Q5k1O4ltkPKorN9ia9d8hOI2RZMwM3E8QHwA//+Rkf80N4AZGTM5P6A5QIuq////AAA/f////wBERH9///8AAAB7g+tRWshOVrpDS7U9RK9ze+KDi/l/f39ZYcw/f79RWcb7+/1MVLw2On1jash/f/9yedsAAH8AAP9DSJj///9tdNbS1e5hZ7s/P78qKlZSV5w5PHaoq95VVaqqqv8WNCwaAAAAQHRSTlMaHGMYqaIUYv+p5/gvF//X3idC/QEHVx7/cwMBBAEaAgD9/fz9+/7+Av4Exv/KJvwC0gIB/QH+//4EFv7+/wMDeyTdwwAAAmJJREFUeNrFltl2okAQhrtlUydGTTL7VkAjECJrcGIy0fd/q6neABeOeDX/US6gPqqraP6CwJUifRciw4iuAPI9P+53QwG8NzUMiuAw4DdQq3DDwqJQDwFyGIWhiwpdB9SqyrIfiCrqNnKAV1MZAHXeB9QwaeLDOa0rqPDs594MO+gkcEMDZjmkVpIkTg9gwKgLjLCkpccVm8SQQBV1NYtG4QFQb9eeFEWYnOn1UQZIVXzsYH1iSdTmSrXuss0Gf5IwWsAzeQ0VUNM/kee/ZSuewMK2LtsMuCQKZhYLeY048ewjEC5mkNeVqa4tcc8gMI9VzGGKKT7oCRUbi0jCAd4lCkmsb9sFpqY1wYK3UfSAu8OxTOtGtKcB4kxLoN6nnl1MHgUQs/cnrQXjwNdX+xd55SKE8D8exZOWgMdux+MxRuNxI4DnadEoWUvhqr5rwPewTX+ebnXpCLihlBuuVPfmFjwqQEYhwHTVoq1KG93vRAJNg/qA1SGw7gDvCmDsKoCx4UCg4gcBTACM/W9g2wHGCLDhAGO6YMaC4MMlQMbp8EsA6yoIjoFN+1LvEDC9dik6vAdIoSQ/ITXbdejw4Mv99BQwS+V8KdG6u/+r9PzSAlmTwObAwWSavkn5fta6mXzpE/FSC6u0S6Vt5WxelJoEoWWuvbWFXlydmLFd2YW7EurYJQFyI258xr1/QNeJlbvWH4WrV2ftPj8m0CxrKCO7d8btD8ybu/f+wlDMgU5cPRQXzlH8uRmHvXMmxSp0C+6V9YCx+4BBxJgZeK2Ohn0J0G9yntLhHyfRzthFV33N9OkfFictgMx5k1oAAAAASUVORK5CYII=",
+  "DblInstallTeamspeak3": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUnq9lcYW9EYKWWnLAkLWBXoM2Qnrxka52YmqfPz95JaK86YZqtssbHyNZQcMM7VJG0tfZbbZd6hZ8iJyycrcrN0ugSZndvmKSussZ8fPkwQ3UAAP89VpUA//+UnbUikbh8iqvDw89////CvtG0//85Oazattq/f7+qVVX//wA/brL//6pVqv9/AP9VAKpmMzMAAACYpsfIytuvuNFKZrPX1+b///99fX6qqqqircpIZK68wdaKlrHi4vKNmreLm8KcoROUAAAAQHRSTlP+GJ9cFf3fFyXj8hifqvxnCFVdFNcOEBlWAk8BmgGW/59uAv8DBAcEAwH4AwMCAwUA+/z++fwBBQT4z/6T/7P44TV3sQAAA+VJREFUeNqVlod24joQht27AQOmJISU3b29jGzJxsTG7/9W+49sYAtJ7p2TQ4yYT9MlG/Q/xfhppTpUNx7fBA45f5q/5Hn+28C8DwREi8BuvQbitXawAFK9DeAnP/FEKUYphZessV6/AdRkJs2g7UH0QyMSWJ3dBKDPqsLLTNPXf/P9ku3sfTrcAiqCsieevnXSsbEmljZVPwMzahuvH/V9coIzwkauhHF1yBei7z0y4+k0poOZpPZGR2uehNfYZ68uQIX1vu9NWuwmUvrVLFddF6Ymbw3iYsO4BDCHvpjTYetbUkaOT7YqlFIb/q0VfRkM2b3G4IleeHTgVRA7uBCqAkh6AHESYjmYGAGHMujDgM/PjpTyjmjTFZAuDJAQVGWvwxiBNe+BTXRkW5pKaaFPtIlChbCKjDQBN9YZWHCJ5tDlhD2sInlEG6VsAkTKORci4YprwOGQIZZDtNIlQRRTomdVaEHkFXdBgDAYuCea9qVo+igCAvsxZYNPxQiEATI1pBbAAyGR6LLGdXWwJtdZA4twNNHZVMPE6Xd2qfKdSEYlBuDx0XAjEDX2OAKo6AzABJmeaHwNICd/uCXEHQiH4zhOdJrCs1NQfRIioxouwbyhgaJwH40I0caxJa1VFaSjAQA2EbrQprXxN91F0QAAcQ1XHomyCRfO7oozoRINJPSr8QUpdM9AWRoGVyDm3qCNugIpHOTKzowY8X0HRBFKZk1ghwt3iRrF9UbgBwsR13iqC2crpOkVooFgAHzaMfBpiGGpY6h8NoH6pyocgXSMITDuaYUsGW4B/U8w4KIAsV7MsCmAUgNDllo6IK0r9kk7tWR9udLtuJMoCCUhbwQAEz7nOlQG6oqcgNDiSl1hchCEdP6sZt0rA6qoqcYAmLpb19xqESNoJhT4weEt5BQGKFE6tA5l4F6qh/auKTti8KNI6par/mHgjk9alJr11eDRuVt5xJwMEyCPls9fH1D8yc68z9WgH6r0Xz7lBJ8DxjjSGII4hosvej6QVKvCOKhh/8LXE9bS58uIrvRs0sMwogtrsoN1W702JY/ohnKUWdQv9Y0byKEvW2uic7rvuCdU90w57blVX25eWZCjlOxegnMMDj1jxrVD21tXluPoc8zi1kPjhV1oY/9ANCfzc3UDqJy742SCalRkYn8VbvhwXaMEwQ9n60Xu/al1nPo5HApT2+SlDPp0Pu+NNy9k2x7+L9oSJ9wQwG1g9Vfsr+rxOljbomz96wX0jgW+hzattzyZ+jZ+F1g4ppnZ7f7plMzpnWv3m9ziErU3m7V+N/joXeM7yf2PX07G7Nbbw6H+T28zH8hXCmZsTmyIpZcAAAAASUVORK5CYII=",
+  "DblInstallTeamspeak6": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUnq9lcYW9EYKWWnLAkLWBXoM2Qnrxka52YmqfPz95JaK86YZqtssbHyNZQcMM7VJG0tfZbbZd6hZ8iJyycrcrN0ugSZndvmKSussZ8fPkwQ3UAAP89VpUA//+UnbUikbh8iqvDw89////CvtG0//85Oazattq/f7+qVVX//wA/brL//6pVqv9/AP9VAKpmMzMAAACYpsfIytuvuNFKZrPX1+b///99fX6qqqqircpIZK68wdaKlrHi4vKNmreLm8KcoROUAAAAQHRSTlP+GJ9cFf3fFyXj8hifqvxnCFVdFNcOEBlWAk8BmgGW/59uAv8DBAcEAwH4AwMCAwUA+/z++fwBBQT4z/6T/7P44TV3sQAAA+VJREFUeNqVlod24joQht27AQOmJISU3b29jGzJxsTG7/9W+49sYAtJ7p2TQ4yYT9MlG/Q/xfhppTpUNx7fBA45f5q/5Hn+28C8DwREi8BuvQbitXawAFK9DeAnP/FEKUYphZessV6/AdRkJs2g7UH0QyMSWJ3dBKDPqsLLTNPXf/P9ku3sfTrcAiqCsieevnXSsbEmljZVPwMzahuvH/V9coIzwkauhHF1yBei7z0y4+k0poOZpPZGR2uehNfYZ68uQIX1vu9NWuwmUvrVLFddF6Ymbw3iYsO4BDCHvpjTYetbUkaOT7YqlFIb/q0VfRkM2b3G4IleeHTgVRA7uBCqAkh6AHESYjmYGAGHMujDgM/PjpTyjmjTFZAuDJAQVGWvwxiBNe+BTXRkW5pKaaFPtIlChbCKjDQBN9YZWHCJ5tDlhD2sInlEG6VsAkTKORci4YprwOGQIZZDtNIlQRRTomdVaEHkFXdBgDAYuCea9qVo+igCAvsxZYNPxQiEATI1pBbAAyGR6LLGdXWwJtdZA4twNNHZVMPE6Xd2qfKdSEYlBuDx0XAjEDX2OAKo6AzABJmeaHwNICd/uCXEHQiH4zhOdJrCs1NQfRIioxouwbyhgaJwH40I0caxJa1VFaSjAQA2EbrQprXxN91F0QAAcQ1XHomyCRfO7oozoRINJPSr8QUpdM9AWRoGVyDm3qCNugIpHOTKzowY8X0HRBFKZk1ghwt3iRrF9UbgBwsR13iqC2crpOkVooFgAHzaMfBpiGGpY6h8NoH6pyocgXSMITDuaYUsGW4B/U8w4KIAsV7MsCmAUgNDllo6IK0r9kk7tWR9udLtuJMoCCUhbwQAEz7nOlQG6oqcgNDiSl1hchCEdP6sZt0rA6qoqcYAmLpb19xqESNoJhT4weEt5BQGKFE6tA5l4F6qh/auKTti8KNI6par/mHgjk9alJr11eDRuVt5xJwMEyCPls9fH1D8yc68z9WgH6r0Xz7lBJ8DxjjSGII4hosvej6QVKvCOKhh/8LXE9bS58uIrvRs0sMwogtrsoN1W702JY/ohnKUWdQv9Y0byKEvW2uic7rvuCdU90w57blVX25eWZCjlOxegnMMDj1jxrVD21tXluPoc8zi1kPjhV1oY/9ANCfzc3UDqJy742SCalRkYn8VbvhwXaMEwQ9n60Xu/al1nPo5HApT2+SlDPp0Pu+NNy9k2x7+L9oSJ9wQwG1g9Vfsr+rxOljbomz96wX0jgW+hzattzyZ+jZ+F1g4ppnZ7f7plMzpnWv3m9ziErU3m7V+N/joXeM7yf2PX07G7Nbbw6H+T28zH8hXCmZsTmyIpZcAAAAASUVORK5CYII=",
+  "DblInstallTeamviewer": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAEClIECVEAADwAAH0DCEoAAVICBTcECEcEB0YECUwAAKoCBjsAAP8DCEEFBj4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXf+9qAAAAQHRSTlMA/cUFApQHMjRvsANmAVNRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8f23tAAAAU1JREFUeNqlltkWhCAIQAkBs/X//3aonFxameGhU+kVRBYBNhH3IAKZELwSyl4844OwzwjpmhfSRatoFGxeCcq46eial9JtKvxhJeQwDEG3VY/oPsABlz95Sn6Z6jGd7qBYh9vFCSJE+tDXtkCwBlB19i5pcL1ajNcAq8+qQ1y++QrgqyPmc4BhPJ8/7kQBIJCcA0JpTgb4u7jzR4DvYpaiUTngd4COAU1RRQYw9GlS3Iskot9UZMAM+3k5jtvxnP7BXAKYTAiIrnci+kAMyS6sAFndB7N+he+6QQdmPYdlrAK2MIR2TY3QRglrErSwDnIBDIsGzxd54xcNoQLA3SRep9qHf4Ebk/jEJPOmb91KJ241H1wzPYXG9G/waXiLKbztCWROUXsRMJcZeyFb67+pVNqL8ctyb2wo5pZlb4o/tF1jY//l6mC9nJiuPx8CKg5eLmrauwAAAABJRU5ErkJggg==",
+  "DblInstallTelegram": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUolccabZgfcpsrnNCY0u0YgLUOLDV/f39/f/9VqqpRsN8Aqv9V//8ahrvc8PgdjsoZZn8Zhr0Zf7UAAAAupdwjmtYyq+H8/f4dl9U3tevI2ekA///X6PIAf38km9YAf/8TVnUAAP+v2u8wl8sAqqqvyNl1w+cjiro/v/9QsuEWW36Nyeg1sOYpmc5Vqv8hnuEdk9AwpdoDHjMXaJQ/v78nirZJq9wwlsK94vQ1rOHl7fRutNkci8VoveUaeap///+DJ21zAAAAQHRSTlNfIFyh/44RAgID/wMDE//hFEaOAP7+/v/9/v8B/wLPAgwB/wcD//+PBP8n/9SsA//IzRAkBFD/jv/J//+o/1ICOVtWdQAAAqdJREFUeNqNloeWojAUhgM6ve5eEgGlir23cZyxvP9bbSoJKLr3HI+S/N8tkuQGwbklwXTd76+nQXJhEpWem9Pi87R5HWjTT2zZ29puV9vaq1gOVQEBwBJtHS83Z4vu+fBFoEmjowWTOUQYQxdIzJwDEcBm7HlEqQVCPG+84ZNloAmftbJcIbVPaJaBKVhj70ytMhtbMC0CTbBIlZ4RxFIxkMy/2n8eI9LAw6m9u6ZnxK59esiBACZU71wxSkzE+0C8gA2p1hMiCLLhZVAgOd0vrrqX4OL+lHCgDci7ouse5C8PsXWFIIG4OkA3bTS+FRpaVIzgqSKA6wzqrQa11NEhnnjRvXMAO4MRV1MbuQroiaJjTM4T/+ZazhwUQHDMgSEppXJIheuWiPGl/QwpEIFNLiROzfcFZgS2IUIZ9IiWy1SYzpdg6mqgBxnqw0QBz/V3Jf/xlb7RNYAJrCmg3oKbNrT7XN8YYA2E0KdAmKek/hvf0L+bfx4D1jol7Lrs1VK5/5MHM0oQKbGidVDKjAp6swTMiw7Apu8VS6OVPBv5sBJcNUllNgQogWEuF+Op3/F1+YY37Awh4UujQLijVqfT+clLMFzJpcGKMIEvnwK/XbXy9AwRiy8DVAAwTqmeci1RggFsmJhtoLAY4rfzS2UurlPAyJaEMd9AbIuWQnwJt+6hVchIblGAx2VYBNz829DjcPkoj5kIjvg/7MjPPnmQ7cktOdnrgwyC17fwBkHCt1cNUHYVXgfClexc+rjHs2r5DJeOe4AXGoO4l+Uuof5fyi0rgrhG584YNlKLdZMrNMXjnAmKhvH8eLEpyrY7n80MBs9m88q2Kxv7n7sPDXz8Rcvqxp5fHYb23X4+39/Zw1tXB5ZXVnzOblxO5PUns6LIyi5ef/4BbtLK199sEUIAAAAASUVORK5CYII=",
+  "DblInstallTerminal": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAABEREQ6OjpnZ2eYmJjKysrZ2dk/Pz+mpqYqKio3Nzfm5uZVVVUnJydFRUU5OTl/f3+1tbVzc3PU1NSZmZlVVVXLy8tlZWWFhYX///9kZGT29vbJycmqqqq/v781NTWlpaW1tbWysrJ9fX3KysplZWVWVlZZWVlZWVlBQUFAQEDR0dE2NjYqKiouLi4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACWUZ3CAAAAQHRSTlMA/v79/f3+BP4GgP/+/8PDBP/+BoAGgID/AsT/xAYEe4BeeIB+fsN4XoB+gF54XgAAAAAAAAAAAAAAAAAAAAAADtI5RQAAAV9JREFUeNrlltl6gyAQRmEQpAFTtUto0yzd977/4xU06ozBpb3NufT7z8zAJyhjJ8r2ArPJEZv8CpHX+Zv5pQ/R+8+n6479JeZx1fK8equlB4UxhcY4UTYIIV5Z7oU7JTE6wYRYx60Xtn8V+h0UFVxMIA1kQjvYvpCyF0vgIyx9PGVLPhNohENRO62ckw4w1QCoYN1UngpWrouJPBGsNP6tGI0TAcq1GjYAjgQO2oQ3T8NIngqDBiDwogcMgCEBGTAQ7wmNoboeMC5wyLSSShoH8fixwF0RDAvx+NFI1p8Xb9jMrwKmBbBaJ87pkB+CbKvPh9PJ6/zkSFXeG3ykPhaA1/l6Hq8XDf5p4SJCWIBu5udZuTYtysjYSKKtXwmmvQr9zVNEOkAmkm5/UIfq9owJPQS+8tpKjRDZxIzQ7wBzCULOdmOHjPLNqo/Q1/vHYga7xc9/P4rp2UzSU/1t+AUw0CUzjX1IagAAAABJRU5ErkJggg==",
+  "DblInstallThorium": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD8/f8QHC4aX7saZ9Iac+gcfPodfv5fmfRnn/pooPtlof9poPpoof1pofxoof9oov9po/9ro/9spf9tpv92p/Bwqv+MufyZvvqXwP+kxfuox/mox/qoyPupyPqqyPqqyfqryfqsyfqryvqsyvquy/uvzPuvzPywzfqwzfyxzfqwzf2xzfuyzfqwzv6yzvqzzvqxz/60z/qw0f+z0P220Pu20Py30Pu00f610/+20/+11P+21P+21f631f+41/9FgGb4AAAAAnRSTlMA/MKYcw8AAAHbSURBVHja1ZVtV9pAEIVhX8JsG1u1romIUDBBRJGW1qZay/z/f+VsNgl52QT80J7jPQdOPtxn78xmstvr/Qf136D3AyAuwvAywcMADEBkAp3sBbBwG3EBm25Ai4YAOwAQDsmkDUAp3Jq1AG1+ITZOAES70AGU+zVZshTIwQGU7ZwzxrkOdCFsAKFX+MltBVv8ZXWfNACl8hKYWd3UQQ+zP1Gc6msdmINvm5ZkE54nJf0ImX23wAhrQADKl1k9kuypBpxxtEC0qgE+AWALErmfUhgLXywxqQIISqUErbnzS49T43MLYBNQIGuApI5+36TA2AVQBFUkq8Dyrh2grW0C8UMH4EOl5xT42Zlw1miaPzt76CtLfKKI0vq0rXprt3XcfHF5BBuUAtjfW/vi4howzADl0yR5aVWe8YdPcamiEoBZTeoIzPAZwAyfxqhlloqa1LEqxpvBj4X1X68b453vk1IfziFFOHy+WMeVgMoXFxaEOvli/k8/6sU8m7xH1yGgd0SmYRYwmzhPjaLvTBB8swHRFbYcZBUC/OHSrr/z149K9KESYL/mCXYcxgHkCOjIbOl0lOw57jVYBsJNHI1HKzzgQvGJAR1PxzHigVfWahhuEd/1tbsH+Md6BTQPQyyDznS7AAAAAElFTkSuQmCC",
+  "DblInstallThoriumAVX": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD8/f8QHC4aX7saZ9Iac+gcfPodfv5fmfRnn/pooPtlof9poPpoof1pofxoof9oov9po/9ro/9spf9tpv92p/Bwqv+MufyZvvqXwP+kxfuox/mox/qoyPupyPqqyPqqyfqryfqsyfqryvqsyvquy/uvzPuvzPywzfqwzfyxzfqwzf2xzfuyzfqwzv6yzvqzzvqxz/60z/qw0f+z0P220Pu20Py30Pu00f610/+20/+11P+21P+21f631f+41/9FgGb4AAAAAnRSTlMA/MKYcw8AAAHbSURBVHja1ZVtV9pAEIVhX8JsG1u1romIUDBBRJGW1qZay/z/f+VsNgl52QT80J7jPQdOPtxn78xmstvr/Qf136D3AyAuwvAywcMADEBkAp3sBbBwG3EBm25Ai4YAOwAQDsmkDUAp3Jq1AG1+ITZOAES70AGU+zVZshTIwQGU7ZwzxrkOdCFsAKFX+MltBVv8ZXWfNACl8hKYWd3UQQ+zP1Gc6msdmINvm5ZkE54nJf0ImX23wAhrQADKl1k9kuypBpxxtEC0qgE+AWALErmfUhgLXywxqQIISqUErbnzS49T43MLYBNQIGuApI5+36TA2AVQBFUkq8Dyrh2grW0C8UMH4EOl5xT42Zlw1miaPzt76CtLfKKI0vq0rXprt3XcfHF5BBuUAtjfW/vi4howzADl0yR5aVWe8YdPcamiEoBZTeoIzPAZwAyfxqhlloqa1LEqxpvBj4X1X68b453vk1IfziFFOHy+WMeVgMoXFxaEOvli/k8/6sU8m7xH1yGgd0SmYRYwmzhPjaLvTBB8swHRFbYcZBUC/OHSrr/z149K9KESYL/mCXYcxgHkCOjIbOl0lOw57jVYBsJNHI1HKzzgQvGJAR1PxzHigVfWahhuEd/1tbsH+Md6BTQPQyyDznS7AAAAAElFTkSuQmCC",
+  "DblInstallThunderbird": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWdzPUoieUHW6JToOVabNwEI2sBcngMVaCcWdsBc/cMWqomdNUA//8LWq0WdM4AAP8EGCwNqPsRbsRbUap0dP8PP7cXgt52S7Lg7vqgTMnsABVqdH9hGl7/f/9nXcv/AP//AGaOru5+wPS1PrtgNoiZTrKITr2OQrGnP7SqVf+OHmEHM1cMQXZFWr5qULd/AP90PZeZM8zn5eP///8AAAARddb0+f4MW7IUg+UNa8rK5v0PY7lwtvCJuOwSfeGw2frtxmJBAAAAQHRSTlP+9xb//BMGYO0FoewB1Z0BDgRaCQIFtFb/oAYWIQOgAQX//x8zHXiNXQMiQGX/kgJPBbEBAP3+/P79/v3///7/ZrbYLwAAA0FJREFUeNqVltl6ozAMhW2DMVv2btN2unf2feRghyXv/1YjGUMgybRfddFSen4fWSAZBm8M9sL/bp/f+6uT1e3rwKpVX97dXTrm6hXgM8D88dPHd3Ec3vw4f0bo9CXgBOCJtGHGueGcZ9nN9YHDItmlA5LkZhA8m8oDh9z//glPcZwN5Y3mfKpIwHbipYDW4wpWcagxdnqjv+5VaQZwxgVEdP0YxbFmm6Dp9Q06tBn1QAQiM1zkSPyGX7EN1useIL1uTKNEPuuBRZ4YbaawgL9wHse4ST4ywJiiR94DOaRGcy2woB9iKtBQ7vSNhPkuJQnC7VIBrR9mGqvCR3rdZCLfARFM3d0UAAuqtcVo69TpkVhSFZlTL0D5u8k16nlQ1awKOKl6PVpEWBPWbkB0d8WXMGBrH9tADwMtBAErOYfU3cE05LyXO4TbAZCCK+sii4Tt4urPehQXfGBhT90eIrOUtMsSI9us1y8Q+LCZANWk3zSKg6As2PogmOV1txcFgi2woLR2GXIWBOsjEVSs8kCKgIAzXWI6YcjrensM2NYD4JQlwJ1DaAjYHOo3O8BO0MED3z2wT2w2h8CZLigjwxkBY2QzBigleouKsmgBthkT7k/WAlbbIgWJgDJFMQI6pL1mA0BBxGYgTOkBnxPGRScnAw/YopAwwyctje6BzmIX2xqBwDqDIqJXI4epKSceqLdsyxgjI3dBtzBIjvrUNVACS7TIwoaz6qGqt30gt3XympO+LKxCMaPuzIwtssZUFEOildeUEBlMBIpxD2jR6DLjDR8QJLy/p59V4N57rKTyLTpL5lnbvoEjKkarI4niChu100/mkex62nW08UlV+HoyIpxc+3zIIOqmBg4las+mJ4LqAQvk5LZ9AlSiWT8qIyEntA7OQ58VdgyeDLQ86kvSFyLJd7NVgHAtikjQhnu0VnfLo96P9n6QidI1tbWjyeJX7zYwmN7oMXEEMbadOb2a9GL/FE1App4o9qJMu3xGRxbWWFFaKNhDFHT5jM+4KId5OhkmgiyWU0Kfz/6hSL4qLaz3wQKlCuX57P+fDrSUUCqdYKRKCRitfuxgl353UnpT+frHSST8eZ0n0du+Zo7GP66flq/0tavSAAAAAElFTkSuQmCC",
+  "DblInstallTightvnc": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAABrsUsEcTkbiUoTdkRscGuLxWRckWeEul8Ld3VqnGEKdBVdmmP8+fyjp58A/wAvc1Kfp2R6wU+FqmkOqmIqcE6GtGoJhj0thFl6/3r/B/+m4KD//wAA/3lPeWCp6G85hWCk0Yz0pu8A//8YWTiVbpN0uS+NsZlbnZ0mqyZHdl92IGYWTDWkyItqeB3/f/8Aqqqdz3X//3//H7SktpVV/6p4o4+NHDi/P/+IRGYkAG3//6r/AH9InD4AAP9NemHleZpBAAAAQHRSTlMA+fv29w/tX+AEFwScAhwBYRL+WQWPoPudAgEXAQJPBGLzBwFpEwP+CwSjCJ1fHwMDjgIDSgNOCQQPBwMC+QH60zxLDQAAAxtJREFUeNqtVdeSqzAMlY1tjEMJJGEJpG7K9n57/f+/urJND5Pdh6thhgGfoy4Z4IzE6ng8LuCjUiOjD8GDOfBU+DJVOYQfwKPWiSBJkhBCOATv4ufqMiW1hBC/5w9AC0+IAv4OPncN0F/ZN3rlncFz/uQbmKs/CHFQzjFGAD75bfCKjyD0NcEx/4f131xW+m/0J9Ida2M+jB+hfjxHvAVw4JlzccarXCu8cNy6XOiK41BGmcrng/4gWuM/1z89+Jo5lFK00e+SHfpT4uedNHzXjIss3/UIU8hKfN9dnjFGT8KYGv0U8cs+HjiaYH6HEI1gjOghvNY1Zow5nWIsNR7trvD0RDzYI95pW5hqPNX6B/DwHBC0MAPVGoC90e8OtUDkYXRIaPQHEebH4q8Hqr+EW6alPXo+tfhaCX8N4jiOFqbUe3SWslU1ejiDFr8abkk103g6bk7zrIy3zucRXCF8P31UPAx/jOH+ntba/ijsH+tPnZ/gCVcAIYl+pPQnKLzO0DW4Rv8KnhsvwvZIJ4kQQk7KwfZgyqx+1U4M4iSRxkxiWaIM2TQE7fdbKAkR35TirpsKwyOkOntjiN/086MJ9cdEW0jrpGoDXzzeXTSukFu1UBHnazAJkCHkDYG5UcejR53VLddhRhafHpqFiWVhGXQYIUy2QihckVxp74j8VK9LDzZ2NtrzWsADEh4sKNYWRAjr0qPdtdkJ43bYBRRImIC6OyApJpYRVCNuCsdmwajpPEyT1KtyInWFC2OjaKKwozbueCWJswowXsxOYbxKJOe8GraNZtDsrdor+f6KUHZXyMTkU4HSdWmWjx1PHMHc80z/39MrB9s5UtJWAONFGzJozfi4jHw59eAXJnpLWYDUinHQF0x6ueivAGQA3N0y+veKhjxAF7hhxGli8tRcXbyKY7ZxZ/i69Uemm9egRNnkwu1vHrtmHFwPlHEou1/bMP0tXVicLDfjFdN2YFnVBLtDikRXcX26Dl1z1+iF1ZoO7KgX/+XT0GXN4bCZofDucCyq4g/skzqerqL1689i+EbceREKh/8o/wAx6ir5VqjRnwAAAABJRU5ErkJggg==",
+  "DblInstallTor": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVxJJjHm96UZKyjVso5CFJOCm6NHMVzCaZLDGpMDWplEY6DGrYmAzs5CVA9Alt/AP+mgriyALKLF8W5lM6EFrlVGnM6CVOeAN1tEZkAAP98RZgrBzyCFreqVf8AAABpE5NNC254FamOGciDF7hWEXj78/706PxdEYNmCJR1CKp/AH/r2vdbBoW0h8zax+hUAFT/AP/XuudODW+MGMTNudtVAKpBC13hyfCHNLG0e9GSVrE9AHt5FKuKRK0AAH9oEpTSx5b3AAAAQHRSTlPx////Hhr/E5lbo/USYvcC/wOw/1bmnARtAf9DlgMA/v7+/v7+///+//8C//7//wMB/8zS/wP8/////wSK/wJKTyzOJgAAA2VJREFUeNqVlgt7ojgUhoOAomjHmbY7t90kFBJuAmq1Wqvj//9X+53oFLl09tnzPCKE7z23QALjPZZtR7Bt1nePta6Xn5fNy+9/Br7i57rn4xfY8exW16GPAMrh4fj89G7Px4frcB+wRDIPN+qLfQGSLfuAT5yfIQ/DizAcwi5hzrdBWK13/67lT8N7y7LtpwtzdGriN7Dlo+daDqBUSumdNfRNkBEEDQD+ob/N3SpzDSYnJHx6dinlGsiM/0axQTi0rR2Y3PYRGTGyGsi+jvzbfKjmIAzTNLRXWusixT1/9M+yBvgRHpuWmoE0fNVaWUQc+fffwCd+Dtv6cL+nCEBs1PJKZ2eTFDMdYh3A3+Q7yyYkHeZa2zhhplMAPvNvYdACAt+01doTYWud+1B8g9REcBGgY4dipZXObdSSviqUEYQT10TYUgVdS5LgZGlKBhelyn38j1AuRZj06AMRBGmKFuX7NEBSqJtyWhJQsaA/Ag4gLAqxUysc2dTU4JK3jg3sAEhiKX1KgqRQGpECFMEyPu4FSrXyoTxpVeDvoJWdiGDMM7ZFCaJrwSZXKzpZqVKIZJ+DI6Bib/2A2OhcHRKR3KucJYLtlAVgwrdIaSI+AuA0eUX2iRAlAWLC3/4/8PYH4LAQi0tKwqQkPAAV93rkiaCiE1M0ak8Ywi2EoC6hrb0A2grPC2or4qCtAwAz/gsT5/QCg0MCxWKFiQOAiWO4dMxMO0zEHSKWEkdZ4NGAHiWscHysLo+3J+KuRWAW0OfwLAfISMZUgnm8xyLq6KWU8WmDx/skxSIuwck4dunlRARnHUctk9GAXiCVw3EsC6UKBPCcpUlpxMddIL68okxGsTxovRM4oYxMhIqvI9kwRNjkm4LhLJI/kNgAQ2teXVeNX3ws2xY9ssjIyb8ivXQgfF9bvUh2jeTRHPo5hfTqhQw7mbPuI1B6qUw+UbR2suXtYuyuO+7ZoCjRqN0Pymft3i7GVMa0SUT31+V+Hhn9tL2hVJiNBmDauhk83pHem5oONbasjE+9W2B+Px8waeTS490tywzNKMjLiyHuYC+mUWuHm4Z292mMjj2DkNF8k/fZrbz9JYDGObPHOrG7mdPa19ufDm90mP6c/QWb/Zy+D338ccKr5sdJ9V9fM1eqmk6rqvfWv5fpIgDVlRdWAAAAAElFTkSuQmCC",
+  "DblInstallTotalcommander": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUYI2cYJFd/f/9TaqRSYYg7U5UzQnwZI1NFUXzVvbhaXKKjlqQRF1OsssUJDjLw49y7xNNaXWWNnKMAAP86SXdfb5eRkZEeNoJyhLSWMSYzMzMAVVU1S4XAMxHVg22laGV4JyAAAAAuRov3+/zq2dYZJm0kNnomO4Liw7y4uLjIyMizMxfq6elDVJDZwLroy8V/AAAAAH8WAACSJw+qIgPY19TNfm2Tma2rqbAXI1icobOqqqpQZZumpqZ/f38Af3+wnHAQAAAAQHRSTlP7RgL7Sv7+kEL/DP8k/1f//wkJAUKJTP///QoDov////EA/v///f7+//7//f/+//8CAizl/v///v5E/wP5dgMCkbLtoQAAAipJREFUeNqd1nl7mkAQBvChCFS8qok5eu/q7kYq2DS1YErJ9/9WmT1YQWWNfT2eBefHDMs/AsFUcTwlKtXf41Tql2msK4BcGAmq3nzeIySuqtnNv+PczGbT2bQ3r0FMYj/wqfe5LMs0z1aHyfLS90s/DSISK/CO9FKKCeTXYFUU8r0qVnlIg7CUC2oSYa0GPh5xdS7v2yvn8kwpF6Y+oEPyyQBugR0pK0IN+jlN73xfDuCRFzMSHINEgwzvgfojvIkW2HdITHkNcCHBnV+2AG2ABE0iAbcgKFO1L7saBG2gY8Aoea53ad8BAVdA5Nu6fmsASgt2TrBSYIvyAnDbBcQpgE+a+ifBewtu88lWZ7k0i+2kEKZeWEAFFXqX0vz5KKUGogWEuYrgohFuPjoHwJw8FUEPQI+qy3AO/HTAtNGgwg5clqfdUQWCNwAejRbrziwGTAKPPFrA6dqRxYjpDnsAdL3ojAa80QE4hP2HrCv9zYDxFmCchUtHJoUE0AJ04cqHFrgWCHj/oTOZHAlftoN4y0iMWXDNGZwdCQ4BjtQ5lNwl1gCeAq6RlkUDvEjAWHhmpCPAs033NrVGQiBv6O0jPSoAZ0aCFsA18I0jy0EL7BRwPzgFdk3gHik5AADA/zjy9RtWgAWePIDfrjzBmIwRDGuAM/1w5R7BcA+w3A2+3EMURXakoRwQnlz5rh7cUAHMGPn4lzNYEXkf//e/BrmSn5/OXJmyyzu8AjsySeoffzN3AAAAAElFTkSuQmCC",
+  "DblInstallTranslucenttb": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWdzFUdqtpqrJz1hGVet9Xuc1FQobtVqv9jdiFlw+NYsM3eb1KKtUiSxT7zaGZxmTRtmjmItEikrFL/mWb09PgMfrcGkLx16//QcFZocXWr6mViqVOEnqt5vLyVw1D//3gqVRkrNBgA9P+Pu0y/v78Jm8yFtD0Bdn7//wB9qjblYTx//3+GtzsftLShtzyCtjhmMzORttoA/wCZzDOMwT2yUjz//6qcxOvfXz8yfZp+pUI7r6qNTTgAAACWx01StNSR/c5CAAAAQHRSTlP6/f7z+feYAw/+lYao+QVfG1MMBQINnANmCQQL+wOYAgkNAtYIlacJAY/1AskDGlsFBwEFqVADDQhHe/8kAP39niih9wAAAhNJREFUeNqVlulioyAQgNHqLsliJa5pGm1rTLY5Nmm79z3m/d9qQQ4FMdrvVwLzMcCgggDg/u0g8x1IELwSJizfjOA3yBzoHqaTYFITSM5dJgEs2sKF0Jrg/Erh7BZ6Yj2GS2gifGTg+z6TtPAkhPaQloBQVSEfIG8ytFFCZYII1XWYT9sEXKi6IERh6ar0dOIWmFFiLCq9WCw+px846c+UrUgJegXy7wwyZwYtbB4YhFTKJ6tmSrdXiruzEhAWfQmRKTYUjlLAV43g6Qw4y7PsB+veSCOBRAplqOLDO8/TQt33JYOZbMi18OmCwIKkwKaEbSF0CUchIAKpXHQK/25rQjNDgpOkYEFECDFQe1vfGcJKNFIid7Vd6eV1DRP8RiAzzp+6dKia8QmZGd6DKbQrTTAv84DQZhuXwhgrIH5a0yHBOHv88BUDAuFsGuN5X1wUxDO2orHahO3AlLDqKB+aFksIuxnYWQYsJxVD7hQqK0MKcogt4EsZOgJbBB2TARdNBkO4tgSKGXnyXEDsXoMtlKpDxkf2LtkCiTkHtadRdRoQVIH1jxgKtxA5XnxRhA78CRonRBFrOqz2+67w0SGwaMTn03mAegR2xKNvLwB7h/C9Fv62Bz+dDvELrU+U68O+/PXoSW5wzgsnXx1fe24Ca9DCo25Mk6NxE+gV1j1XhzY72N1I5qOEUZcTi6e5YO0W/gOyc4AleIbVHQAAAABJRU5ErkJggg==",
+  "DblInstallTreesizefree": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAvlUAAAAAxFj6/fwAu1QAf38AqlQA/wDC8NcAvz8A/38Ao0mv68oAw1gtx2wAtFAAiT1r2JgAq00AbTEAij4AmUQALA5X0ooAcTTY9eUA//8Xw2EAslAAcRwAdjcAmWYArk4AzGYAs1AAZjYArU2V5Lig5r5936q/8NUA/6oAWjsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADv4FUyAAAAQHRSTlP+AP7/ygIFAf8EAo//1P+wI/9GJ1xSEf8Q/wH/cwktBXIFmhGh/////wMIAAAAAAAAAAAAAAAAAAAAAAAAAAAAsiWcVQAAAfVJREFUeNqdlodywyAMQBEzsZ04e7kjbTP7/x9YYfAAlDYud74zoKcBQsCAaEqPsWlFzbGob3TY1+Z34AO/3XKVl1KW+Wq580OPAPRhs8gZbxvLF5t6mATMAeBFWrG2YUe+ABwMBWQA64mT9oj755N1PRkDGew+a/GeAdfh/HPXEQ2gYTYJRANsMgMdAhm8ofoHBE7wt8YG88tj9YfR8oBAG6oD1EHLh/o9IfVBdQCcIvlrUVwj4gQtYGAd6x8JMYptrMF4INvI2J2bELfYLbnJHPAOx8T9xIIljiiKgIEv+Rwgv1CY4Y4s0vWhAMYXKGxjyNMlJQAUyl0Mr+xZC+wVAQNLYs/IGBhfgmEKVs8DK1BM2xCSOQsQwzloNoaSSKJCiIJIqRLGCMS7gHk6FdimjMczkgKwNxd1m0fHrwECl/B/WgjfimmI1C6FQbfq93vCSB10f1mt9079hfNLbMQva2/jOvVb291GRvzG9VOjUV+5M12dWyO91OiSjzMnsG1KGBqpB85+2idfm96ocl/r42FI+6rxyaV3d4A4aoyWxUa1beT9AQqOaJWWyio+omER4GmOJkWAKjNUKevKDFHICPleIQN1f6ZU3tUvxTiRD4vx8HI//EIZfmUNvxSHX7vDL/bm6fDdPR2+/3g6/ONx8vfz5wcfeBmGL0IRFgAAAABJRU5ErkJggg==",
+  "DblInstallTtaskbar": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD/qqrDdzu/f3+Gljv1jGlouNqup2eku1CUwUmUyElcttVKttgcqNqit0kPoteVw0lVs9Fkt8hqsMiWx0yUxEqZxVLsh2OVxkyUx0qqsU9nuNRPs9Xtfl6Ux0jwgmTmcVCbylKUyEeql27Ihnigjo72gmJYtr0Epd4SqNwsrb83rsw5sOH0cExPtNVSt79OtdpXtcpluMBYu9tovtuUx0aVyEiYx1GwvkqVxmibyVKhyUueyVuhzEed0FCi01DchnT4AAAAKHRSTlMAAgQEBgwSFRcfICssMTc5SU5aZ2lpc3iUnrXC1djY3d/t9fr7+/z+WHQGWQAAAfFJREFUeNrd1dty2jAQBmATi8MkVJAJpVZIlNrTaUjjujbU0iBAev+3qk4+yJXBuc0/cLefdy1ZoyD4PLm7v5K5Ww82f53sW8lV9hvggMnmv+LMSf408QL3sXWy99QH9vtKZFnxqvNHJcvS1AOaoYss351aORx2u+Ip9IxUT5/vji3A2PF4OMDuKunSojCv2AHyx+Ovbou7+Xyu/jKbvA2YDT+t+jbxS5bWQAhrKBXxrFMY2tzXIH5E6DFmklBKGV+79fDF5kdqgYgAAOPZLVINZAvkgm8/bSxgJ1E9EvEBQM5dA3gFvBtwagE1k4hcsFTzP780HRqwEuqlE9hZpREIQ/nqGpzbI0Hsa1DlWY30qoAcGsoso5hTwjkC3vobC/RCmnBOCEHLnm2ugKllZpMJoXh5MwToEBXOMewFbxXgNkpQ4RcavBnAcCSDEOaMkLIUeOoD33/XoFrW8TqR9VKsvB1qQOqNC9aqQ8nRpQ5y7AZMsQIEDwYB5grEHhB6waS/gx+sVYMBQH9uoym0q9Q9ow3YGkASJINxop9fkgReBKpECCE3ujQR0egCKLshHM2CDwCeROOgD2wtICbns9zn3vMQaPBLfp2UJjoYY7SCoPe2m8KHrRQqD+qEwtvxtQtysbVZDLxRPwzAwgYEnzP/AGiQt+7E3f92AAAAAElFTkSuQmCC",
+  "DblInstallUbisoft": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD29vdiYytfIF8fWI8aZ2NhLS4fIGGen6IYJi8sMIgqWy6HXSwthVVfZFxdYZETF2drbg8GbW5dhDRVI4Wss8dwlJlnGhpxDHGOamNlkGe1yc2Qc5BeXyatxbMtaiwhLnReHGaEMzlwXCUXYmnFtMjHx7kKWKbCr6wAAP9UG1kcaWN/f38cTIyFK0ZpMSkA/wA5OawA//+ClXk8hDxVqlUlYTM4czEfMnyhXRmHXScegIIug0Y3hD7/////AP89odUJAAAAQHRSTlMA//v8+vz9////9//5+f//EAkJ+Pf//xID/////1X/DluY9ZJX//8D/wFXkwKe8VsBBAH//QNcjZYEr+6urwEBv22kGwAAAw5JREFUeNqNlolW4kAQRZsOnXQIdBBMkMCACOKCI7jrOMv//9XUlk7Yjj4PyJF3u15VtahSB3QmUt/QzdnNNvuF/wGfurez2Wkwm91+iXThcTsLTkkBiqDBsTQQ5txbvQD5d+z48xbad4AgWB/M1YWvVguIINoF7meDfQL8LVQUBam9bIAu7dgT93uE95/aRk2XQyEuBtutiz9qbdkZCYMgDC+2iRvxp+TJxime6sZMj0PURThQf2sF3r0/SyMURxnjT66ZqO2jC/Ms/Sm7BQkDWxFrT9wpahj9UZTaTEYUE4JFLIcCo9wfKoA+6YJlCQmH8HKIRHvtI6Efa9PhNbkYBhTiOwRojnSlzptSgJS6iLbXKE8OKZTWuv1DnRDy3sQSYqcZxaAA9+0QcPBCIzCXRE1Q1Gxw09R2hj3HWAQzhddYC4B2HcjF73dtHRI0oCGOFvxtbKIHLSAw4jz1tsexhNKUCYA1NHGlfiKAibIo2p6SdVJi2Wi0EZirD1gzAq0mFcA8cqGYEAC+DxH4Bct+UFQgLddmLC0gjssdQiIPtCFSBYywgdwghGONpX29A3AkBDL04rRsTIswAmi9FalqOsMHtuFiFvmXuONrAeZQQcaKZqhiMZYAjvuOASjHyneDFmdgD5Amxwp5TE1M+AKCH9AlXo22/EIQkPN5tHETJ0nCFZYJOHG6uroaaoUA36WRMfQMBRKakks4kasu35VaUAleleFLZS0P9alWoLre3ASXsEbCiT/RiSsLaElUlmCjMcaN2D5x6MdAZYEPJnrcthmVhHG5tQXYQXg+jghUfggAsEC/kdXCi8TrSZYNKjsgYkWA1Mg9UCy9vz+v/OpR9biEkQs3yYuikEFZ9uuT+odxT/U+P4nIdz+NC/b3T9QuYTqGkVHlnrB9309ERwjTKewEZIsiSY75iVh5pGwaoqN9Pt33I6EWhpCOqGA7zPOQH2b1yEip5+d+n+2bzZG/1FBELVaeee7rN7AfPr6GqOnr6nen8+ftdaq+sHvEa3O3+c6/NL2XKehleui9/xOqP3xNT09xAAAAAElFTkSuQmCC",
+  "DblInstallUngoogled": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWVreRejduNqtpYb6gYI2w7XqtjoOc6Z6ZKbLGDnchgick2YckdNTsxS3VZoqna5PSqqqpEbshPesNei+Nxh7Ou0v9Rds5UfdBLY39AZrQ6Xb8Af/+Wo+Sq//9V//9/AH8A/wAAAABlm/Wjw/lMivJDctg6a9T8+/aYt/FwpPlCbNA+cNhak/SNquf///9/f/9qhc4Af388gfTM2fAAAP+ewPdGeOTk6vVVVaoA//9/f39///97ldc7Z8g2VpI8ceL1aZV8AAAAQHRSTlP3qKQmCmUTEmBoX+wFEgv/A65t5Fv/2SYSgv8CGgMDAgEA/v7+/v7//f7+/v3+AQL8Av/+Afz//wMBAgL+rzD/kNrj5QAAAvhJREFUeNqNlodyqzAQRQUY23GJ0/srK4GEMMYFXOPy/3/1VqIJmyTvzsQzhD3c3dUKQaBB6XyDmqdN98j5P6bTr68agE6MP8OO676+um5niBdx5xsgbQM43Vu/1MF1ANrpF0A6B8Do1cr3x+NwzDkfn1b84AK8p00Ahh8xvHr8WDF8NT4c9c1zQD3eDM8A7cNdgyiAKbRua+GFg9Lp0IJpHWhB6+ks3gD4qY8BJjAH5yLeBJDowLYCtp3B7Sr8DlBZtf+WwBxcP/we4CcX3gsAEwqV/EvEZI66DAV8guVxk+CNOuhOEdXRnqQhL004n01YkjAy8/3Z06zU/gEcDcQDS0rvLcwJfs9EroTM9ihCyAQV2INYAW1oS0qln1vwvRBrJiWVbC0E2WfBGgjacIOAzohKilmqeCIEizytCK2IjszErrBcTCm18HFo8YYEvxci8AotAkUEJWBvdQ0dDFcWoQKYYF6lBRNJUAHBCwJbcFQ8El4/5DOxjgzAi9aC6eAlU3IgJjvoZgBFiz6pGeQWLNeSPcCObOAuB6TH+0zIOiDFqAQYVr0h12AVDtLvJ4LWAI9ijyvZcFMDKP8PoEpJWTSltKyAHqaERdMSiIKGopf1ordwpJXkWVs9bKsh1Va1cIYSwRY1g5ERrxcuG41CkcTRWJijUYUv89HIhq8kVIy3QAb/mBnPgsds+NrwbOakCBxvmo33JDBLyMZbbyCTkEm5gSitognLN5DKidY8Ityho1HCcEnM5+NgTMuXgDxDIvzBqmsJ2RBXrxnaJI/WDK7jP8WLbGqMhxFvGgRZQjkQfwysCyIyDZaPdutXXL2MY3i+lxcGxMiHtHUF5uv+nPAmxhqTYXGkVAfKsJ5VrWJ7iK28PLLuakBQrJdaANg1H4oW7rrIMFgqysah3jUeu9i2OyuSWYsCpjbOY2D3MN/0q4P9N8Bzz0IPT+rm21cf2MLtj58OR7dr2Q9d50V13Pnp4+TTvIo/f/ya0antNtc317tt071/8bo4/dUtHFgAAAAASUVORK5CYII=",
+  "DblInstallUnigetui": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVk2OAamq4kWmonzttdnq0Rp6kjV2cjboL///9Wrq4fT13Tzs0ErsCkxMchVmWBucEbZ5cwuuEqrLeSsbkVJ04VLy9qampq2NxgxMR1ucO/v79x191tJEhdu700ytksr7sAAADMzMwmV2Y20+EDjKU0jaImZncExdAld4sxhpoFucdo6vB18/cabIFH2+ZW4+3Z0dC9w8UHla000d4YZnoccYY///83fn4AVVUmV2aF+vs20uAA//8/P39///8Af3+Lj1qOAAAAQHRSTlPa+gvv/wbV/gIEadf/557/BhJp/wYYAp1t/wQtB2K4hAD+/v78/vv7/vr+/v7+/v7//v788f8EBQXD/MMBBAMG8c9JeAAAAhBJREFUeNrN1tt2ojAUgGECKIpFa8/tnBJUCFTKoaUwDHXe/60mCQESDpXezX9TXWt/7mRxURTYlH/UZU8L0lP2kfHydkqpP5Tw08ouKOGtuf5dZ61IVvV5Pp+vzdtGNBtMu81BEQk59CPPlDfcSfO2HSNSXHMaNuGpBTlU7TPAwCrMG1DC9Tng4HV1DX6H+Xkwz4U7qOeB4aj/D7AHwM1XN+RvrMAwDExjAHnYa8JOBwSkNE3ZOPYqcPAObbgLGMESoL/cAIBv+qCzQZw/AK+/oT0SmgpwBwh3OHjZ4Aa2hQNyacEMAhx413oqHEm/1r1xEOAAxxHS02aDjsjXcWCweYR0jCK2gc4T4Q0CciI+T0bo3yjWmYtiAAC9jgj+gj0NREiq+hppvusTcimCfcKE3hFsXnFJmj8IhoTiu0yA70OgJyLF58Af3NAVdJ4DdzYMJMHmuRgF+8eonb+YAJJkw0VkVfNcjINks6LzKwtc+GMbwF6I79iQJywSEVwmUgA8xpYinceXwUzbaa9NO9ILKQzDZ9qR9OK6WxmwsabufFGE/mwCCGtAxKv6tQ3F83LqhlqI4G4CUARQwl+a1gPSmY7FPVw0YAm3u08uUa34BpftkU7wigrhSUgrCCkeqgX1P8WSCiEtZCnHuh/1q0D76qBe/dT+tClC9w8Z//3pLyeL3tsMeRjb924n3rKd+gdlFkByVMPLtgAAAABJRU5ErkJggg==",
+  "DblInstallUnity": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALOy8QAAAAQHRSTlMB/MyML7BvTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACGpTmwAAASZJREFUeNrFlosOwiAMRdcH8P9/LArTlj7AxEQSTdh64ELpZdf1n9b6j8/DuWD/J2iH8QQwACgns1SENwBAW/HPcAEA1Fz8CJIAYMvEO0C4lKnGAVxdrYj3Y0hJYA3VCNFsB7mHh2B6KVNusRiflgVWvTD71CyueEC8IYywA6B8EsXqRQR0xCrNgaFL7dAO6Ikq9pkBnKABRwCPYlhazxeGgFX3OhEZoA/QPFYpILfnTuIGuAPWfgLQEvAz4IqA4gKiEsg9/7qPbAoWl7IoMqA6FY6LS4g+80zAnEcBhLOY2bU9Yg2Mg9cy26sCeCfdmJ+q3dvUlLnVzPm8mgguhqDRzr2dmsjvB/Csduv5BzeQNSPis1t0K97dYqxffAnggfhFF1//ag9RIwZ+b43x7QAAAABJRU5ErkJggg==",
+  "DblInstallUv": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUtFzzX/WQAAADj/2n//3/W/2TQ7mFBM0G80V4jCTo1Iz60xlxSSURsbkupvln//1X//6rj/2nX/2RvckyFiFCLl1JWUkY8LUChqViZqFUfBDo/MUHC218AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABu1rnDAAAAQHRSTlP//QD+BMP///////////8DA8OV/////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASSgdkwAAALlJREFUeNrtltsOwiAMhkvZRgvTnXDz9P7PKZkX0xE3mhiNZl+4Ivn4E0hpAbHKkqkQAYVAjW2TJ9K0WEOGuU4mx2wUVCIfF4rXqCIW/GAWGLpIsAwLMNBMKAwsYqUCbMIPCAe3D7hTqsB0ry9lBQkurKPd3uHNArNMMN6XLBC417oTCaVSO6Gg/0FYu6ULzxPOawlTuVjoQ8LTRvQZK3I04a7hiMcNooSWpb/ZFEWNXTw6iIcT6fhzA3pwFR4Y4CY2AAAAAElFTkSuQmCC",
+  "DblInstallVagrant": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVgdJlrlKouY7hVjOs3deZMbqZahtNEcbtQhuWZl5VYZelEd8tzrPE1ZbI7du4jZttcX2tHetWXpcxKetEAf39///88c9QAAH8/f782Y6m0pniKeGr/AAD/fwB/VQBKdbv//wCgdA9th7P//38zmf8/P7//qgD/v3/lspl/AH+ZAAAAfwAAAAAVY/4PTbEUWM8UUrgRXvR/f/8qc/kA//////9Vqv8Af/99fXxVVaoAAP8kbfUiW7dTdK4rZMQ0d+7rzcs2AAAAQHRSTlMnGdrSrWRmm5QYC94RpQTwF6cjXQICcAIEYAYWAQIGzAELQwIFBAMECgIFAgD+/v79/AL0AQMDAgQDAfLtTvPUOJzmdwAAAtNJREFUeNqNlod2qzAMhg0hCRk0q3vdrrsFmDDDSN7/ra6MbbAhtFc95QTQ59+ShWwC3A638IlFFwf5k7BLnrJrmg247yN2nbcA0r+czQzgvMoFelmTJ0gTAezhqTpSWo5nkEQ9d1TfXoduaC0BkhqIgGyoh3Y0K3x/qblnOMLk5Ab4V9hbuEJgD5Nj7Y9GFwbAsjubAr3RAje0Y7xfwsj1uTv+l1OiKRh26Da2GknADaSG55uT+yY7fDbCfOq1QH0rbDGTQMpfSfcGsMUjMa8F6QMBf/mNATdAiqB9ShWFKBqpY3mrO1wyNtxC6lIGrBqFK6EgZ2vO2BpgRezCQBmJErF6BhiFCvjTOs2QAVm1CmgOpodZ8sNWH3ulwYqIsNWxXXWu5RtkdVKFgADoVJQGHHJSqIDP36RwLZZYlEEVZ6Ja9036+FimUU/qQYTGI/PMn015X0KlzIl6/ji+wenuxBqIkMdx2nxA8B7qEo+Y01dLW4SS8FwQXjTXWti0yucgAxMCjvjkauAASzFfob+A+aMuQMfwvQUgiS1dgnRy6pl/cqUJoNqkUEPEzO54TluBgwrA1fNJC7t8sJRbzOlaazPs89ZXm061nFIHOgDAWlYgl/DVcvSOb6K+FCDeaBK+mlPqbNOuwhzmUkIBfLnK7cDyx9/oWcusr+U02+e9GC5k7fBAfTWnvHw7QBatw0bC13JakjjvAziIDDsItKqom8UZgGXWVSyQfedYNTntAO+W4i+Hx5C3A0ACTftQ/emdErIGRDA7nREo19F6IIYPsFd9wMEGNQAYsA17ABb27yEAY7N6gHmvb2EakO3HRaD3ciyjm2EAEbmDSIUjUXPaA7A5j0JVATeLHD5TAHipTmwD9Ovtaxz3tuEugK3+dbJiCrSczliH/QJgjROMTRhQhwAcAL4GIP6ozwovkJw7fJBzp4tLsSfC/wJ4grg1Bo42/wC0LH5YGz/3iwAAAABJRU5ErkJggg==",
+  "DblInstallvc2015_32": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD+/f5oIXpvJYJkG3ZdEXBVAFVoIHl/P39hGXOabKbu5vB/AH92N4eme7BUG29aDG1VAHF+QI3k2OfOt9OMVpqth7fEqMtWGmaDSZH/AP9jHnO1kr5eHW8/AD/Yxt1ZG2eecam8nMReHG9JFVhIFVQ8FExhHnIxETVnIHlkIHVhHnMAAH9vIoJxHFVIJG3fz+O/ocbf0eP/f/9TGWCqVf+TYJ9fH1+qAKqqVap/P78fHz8AAAAAAAAAAAAAAAA9CeefAAAAQHRSTlMA//3+/PwDxAQ7//8C/v8J/Qn////+//90/gGu/6cG/1n//5ROMBmIFrSTzgLDCQf///8CPQP/CAMDBAgAAAAAgfBrIAAAAf1JREFUeNqVlgmbojAMhtsklR0KyA63uqMzzrX3ff///7UpIBRcoH6PPgp8b5OmaVWIJa0CcZE2/A6CS/zl4UaI7ytH/y9RArw9PAjx2ylKIEoEAoQ39212i/kYv1KE4N0/u/gBVK7vMmY4TLl2yEflkpXsMuLMrsRw7uNKlEh0J1slFY2AoH6d9G7z98j+Qna6VTZQL81Dj/D1K/anvV/6FhD8EeKm9PCJP05DsB9svw2w6bEEJIWvH+tbwcb4cS8nAPH85CHFVabQ+8ZZ1X4VJnICWB3N6FWhZa4IDuKrENtzvwV8IKCqKUcBhMfaX2k5CfwECk93P4UKt+zPev++GAMvga67x9qPEWO/Hzil21lAypxsP1/lU0DiN3kUUWdPshhUNAVoykbzTFHBHBDGQyLnDp0HwK6OSQcWAML4R+cHhUsAt6fVbznQcoRBf+5DtRhh0M9SZ2oWSLDx6y92nTCejtD0f3JtBUpDomi+NVIgeytzb/0PqDrDzizWYPNHZ8CaZ/a5a/q6lNbxwkHOAN5AKtxpc/Y0i2tqs5veQGuzQHwC5GlT+JbI5wGDEIElFS0AZ7L3kRMwIhyAQbdbZ+s0APZp4xKhJ5IiA3ABwJyAuvCRf7bcACb80LjBMUK9Pu03R6BX33zoqBb4uPXc9P5KXPhH5aQXrjLmf86BJzr/ZbBDAAAAAElFTkSuQmCC",
+  "DblInstallvc2015_64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD+/f5oIXpvJYJkG3ZdEXBVAFVoIHl/P39hGXOabKbu5vB/AH92N4eme7BUG29aDG1VAHF+QI3k2OfOt9OMVpqth7fEqMtWGmaDSZH/AP9jHnO1kr5eHW8/AD/Yxt1ZG2eecam8nMReHG9JFVhIFVQ8FExhHnIxETVnIHlkIHVhHnMAAH9vIoJxHFVIJG3fz+O/ocbf0eP/f/9TGWCqVf+TYJ9fH1+qAKqqVap/P78fHz8AAAAAAAAAAAAAAAA9CeefAAAAQHRSTlMA//3+/PwDxAQ7//8C/v8J/Qn////+//90/gGu/6cG/1n//5ROMBmIFrSTzgLDCQf///8CPQP/CAMDBAgAAAAAgfBrIAAAAf1JREFUeNqVlgmbojAMhtsklR0KyA63uqMzzrX3ff///7UpIBRcoH6PPgp8b5OmaVWIJa0CcZE2/A6CS/zl4UaI7ytH/y9RArw9PAjx2ylKIEoEAoQ39212i/kYv1KE4N0/u/gBVK7vMmY4TLl2yEflkpXsMuLMrsRw7uNKlEh0J1slFY2AoH6d9G7z98j+Qna6VTZQL81Dj/D1K/anvV/6FhD8EeKm9PCJP05DsB9svw2w6bEEJIWvH+tbwcb4cS8nAPH85CHFVabQ+8ZZ1X4VJnICWB3N6FWhZa4IDuKrENtzvwV8IKCqKUcBhMfaX2k5CfwECk93P4UKt+zPev++GAMvga67x9qPEWO/Hzil21lAypxsP1/lU0DiN3kUUWdPshhUNAVoykbzTFHBHBDGQyLnDp0HwK6OSQcWAML4R+cHhUsAt6fVbznQcoRBf+5DtRhh0M9SZ2oWSLDx6y92nTCejtD0f3JtBUpDomi+NVIgeytzb/0PqDrDzizWYPNHZ8CaZ/a5a/q6lNbxwkHOAN5AKtxpc/Y0i2tqs5veQGuzQHwC5GlT+JbI5wGDEIElFS0AZ7L3kRMwIhyAQbdbZ+s0APZp4xKhJ5IiA3ABwJyAuvCRf7bcACb80LjBMUK9Pu03R6BX33zoqBb4uPXc9P5KXPhH5aQXrjLmf86BJzr/ZbBDAAAAAElFTkSuQmCC",
+  "DblInstallVentoy": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUHGCpgpdSq0udMbZQiYJmRudRpbG9ijasGJ0yXqbPS4uYcSHpNa48KLmU6g7tnlqFZYpwAFjd///+erO6OutGYxt1/f/9wk6wRJkI+XoV6wOkAAP8bY2YzU3mKtsoA//9WbopBWnl1osRXKQmqqqofQWgbPml/VSp/AH8AVapnkbiBorUBPoAA/wA+hsAAAADq6egNSomt2PARVZXI5fYwd7L19PLV2dkuV4sKN3FRl8qRyOolaqj///8pSXhoqNTdX9LlAAAAQHRSTlMd+/f2+/wQ+lr///+m/P4gFUICEpWhAlwxqvwBCZVrAWNqsgsDe4UGAgOjU/8B/wD//v7+/f7///3+/v79Af7+Q2m2GAAAAx5JREFUeNrFluuSojAQhckFYgDF9TKOM6M7971vQJSAoLz/W213gg44WlO7f/aUliV9vnR30qCO+ks57y/tQO3PD4Dnjmn3/AGAa96Nl8vJdDpZLsfX9spFAIPRlK78Ris6jU6RNhAZO123RA0SnQeulDehdLXuaEXp5E6NzgEjFVFanviBKCmNWsQR8NB/s4IiulqvbpAYnwKeGtKSlKszKgmlHhhOM7glIWfs0MUNKal3kmGsJuA/A2TZGgBCJ4einMY/c2vSqQiqj40/W8NKpPzREAb4uhsSUpPaLd9E15lVnK0w6EY77wiM1Ixsa0xx6o8hhc4oAOXM7q0tyXustyaxexD44zg27yymGHz0Wj149RZVH/0+Lh5baVdgkLwBQzXbEksQo1pneh1Tbf1C2NgMhscCkfpOBAEEG0HROBauFjT23wCyfTRDiMBnJchGmLWR2Lrgotr1tYYcMB0DjAy2RO0s4ClHbDYDIwIruRqstPFLGcvNbxMijrprAI9trAabgRBg9H1BpdCxRj+Hy/giZqAsUFXV5iAKgBQuhZ597IQfAqIF8JQ3RIWl+FLgAUjh++zgr/gRuFVPPEl4hWm4jLU2NUH5QkvON5UV5+wJrGaXdgqAFJJUqWgOC04NmhEpP9pTHsJ2Hg4uTAyRsvXBr5n0WcIbpaAqBKMF7tRDXiCRajMOMHSUSTdIjLFRwu7NXdfMEgJJ4trxyTLJXBGkHeWsNXy3ap4UyU9x9AuXFV1/ymwLFrhSw7woCk5tu1LKoLN+kuacDc3sWeDX1Zd50i+KAOcTTlcESZq0lPKchc6odT98gy4AQIJKKCfpKOc5dhC1nxpDdc+B6AeSyn3Xnxr/vdnTzoMsDAzBiuKdHQqyDbQfZDtvHvQRKYIgOBZjxUJvdPv+6e2E+z4iRgjlR/+F3wcgCkMEwZ7zxr1Hv3MWcBz1wPa4/P5NOWMPDuoscO30QhbssbI+ugPGWNgDnQXgIsZe56yl+WvvIoAZTLT3sliEoMXixX7vXSjJJHGurx3n00HW2/af/E5DwHkvdWGX/vm/xv8G/gDmFlmntCuRwAAAAABJRU5ErkJggg==",
+  "DblInstallVesktop": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXbb4/pkqzn1NqkX25jT1aoWnGenJ7VaorSa4n9q67oYZ7/AADhucRnVFenp6cgJyS0X3laOUVEMjnQ0NAlJygqLS2xYqdyI2Guqqo/QEEwMTL/AP//f/9OHiLaVmG2cIbbmq3jH3HDw8PVkaM/P19/gIB/g4NCQjcAAADsc5br6uv4+fkSFhckJicdICEFDAzpa5A0NTb8fKLX19f////qdZerqqtHSEkcHyD/f3/Hxsd4d3iWlpf/f79/f39mZmfDnwQOAAAAQHRSTlOd/vQe/f7+6F4GFQH+EA0UWv7+mtBeCgxk/qcBAhIRT68PWVYI/zoXAP3+/v7+/v7+/v7+Acz+/v8C/v7+BAL+4m3I/gAAA91JREFUeNp9Vol22koMHS+Y1axJaJImfe3bZvXYGDCxwfz/X1WahZqQROeAPVjXupKuZiD0A2sfTmjDt/HtM/L+h7fvV8vt6GtAe4KvNCJkB0bmUQrL6AvAKzweELZhrM828M12A4gw/AzQUroG703eWyqplj0AAJbMgecNYDtt8TIwL1dSZ/CRBoGQqIMwgNn9k7p7mg136AD+xbEMy7NUzNucDscdwOxOomWxebiQVSkEF7xwIdDIJQYx/tW+Ts5SLuBRT2a14GhVBwCI7xfAvSy4ANtL9Ij12fiLUsk+6yDaB8OKzOiTTqxLolXOFvpoV/tODjYPw4qk9Ek2loNhrWRgAY2OrwAsouMOJeNz1Mu+VKVdVLp3DbBpYJXuPAuuJNTowxQsqcgC7g+FpST+lUo3H6cAHSQv27EB/H8nj/61mb+9SQFsREemD5DFowvRyEP9SQoQYkC3CBjR+VLvrVvtCmBTyPMcHd0FVLM2OQCqp22qXMSFT2EJbsEk5DwMJwHLfWUJ+Ke7fiZ98y4pLIIJCoAbFYQWMqcpoQ90hIKIXQh3qXQC90lTFUUVJyVCcmxFRCCFwYZBiIlrty0XFEsklXSWnaGbQb7Z0ZMDXDTnAEdg2EipVAam1EErqErAOoCelHUHUQsRw9hlB/DODvAtJSL6fwCg0m4IzNq6AyEIc4BrIkIDiOhoYwbHqY57ZSAZ8C4yjfcKO/QXHeLsRXY0ddMJ8SgVEqn2Ja8ThYsMSH2jU0Kf6YywdyEggKFxxkYIURYQQwHgP9raTiMntvQhwOdsPCohoMlBCIqRBw2STqnV0sBICwp1xK6KuhQV0oY0J6CPnEHERxXXYmUHqKWp1VYsZbyvJw28ClhnmCW2l+UBN8z431atsHcSj9BaSohdGsCj4Pb3PEANTnY/6U8DaOncKb4XL1Wx6PHQRXAAhsJlbEBPdkSfXWEvg2KqCjnUhlKeBwGKdZe+tfSakn9f6KoUo36gStzoe2A2JgvYXQMC12gok5kHDnWDLm/dVrmmLzcAXljEuea8PMIChPSP31tPtg/XnI7aKFvKokBBSaOLrQUMXaevQoC6jfoyo1ZQSYNC8gcKeb+h5DB+lYbBMfOAMocN2wOeKe3fbFksFDzWl4nLdFGK1Oew/UOJ9DsIcVR+piXM9OpSJRgIqBIcyxHstRHZMQuHTYYncQFWNTCx4O8BuO3/+DHzx+RsQDAQ9DcMzb6EG9Pq29Upas6ioT2SzCm+foii6PVl+msFmHD1a0otn8s5PY6itX/F8+vVyT+dpuYc//TPif1P8IbWtpa2Y/8V4Av7DR9xXBdINbP6AAAAAElFTkSuQmCC",
+  "DblInstallViber": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVoV9ptWNsrJmRVSa5zc3M8NYodHSpdTcRdTsf/f/+1ePJWFZ9SRaz/AP9yGeX//wBMPJyAa/9aTL9FOX8A//8/f78AAAB2Y/dwXe1+fv8AAP9uXOZuXOf///9TRbBVVapkU9J0YPFlVNNnVtlVVf9oV9duW+aqqv9HO5VVRrNtWuZdTcJnVNV/P79/AH9IOJWZZv8wKW4/P79MRphsWuaqVf9mZv91YepmVdZ0YfEAAH9bS8QKBi9ROqp/P/9LPaHqBbt3AAAAQHRSTlNYDRYeAhgNocUCBARaAQMBQ/+uFgEEAPv1AgGu0AEtA47Qb68DUI0DLkx4VDMEAhcFFQQQNQMFq8ePAiwNEAQw0AsHJAAAA9xJREFUeNqVVol2ozgQBBwnk2Nmd2d3G5DEDTb4vuIjtuP//6uplrANTjZvVsnzA0ml7q6ubmHR7RB+PvYx3se5//Zhlazmi+9/3HA72QAsAvzMp+VLnEmlpMzil3L6jLlg/CnglSgsYuW6rufWAw9eXOyJHsUHAOxWu8vO1vBkoddbAJ8caZZVnBZWMVpZVlFY2iBDQuq3AHdU6RVZLQ/tkJcvWcIrQ3puAALq8GSvW9OS5/l4nOdnfgYK0Qzp8Qrwu+x9hYfJ9ey+Hem0LIg6EohREJ0BPsXYX1IfM3l96r0mTpMjbCIEmF1ccijEARa9Gy6E/n/I5O50Jieiuee5J55nwIx6CNcP3rA8j1PDx8q24u2FHJ9SUKVf2KV7GLQw+Z1KuJaaYzu8mKSkHY9E6LnJwbh0R/xyH2BfCMqZDyC6P7cbi5xNDfcRhVfRvwzwqYBHiEBQplWhnO9Q6XRlbeUhSgqNWNMAtMN7DUjZIza91erBwrsgf0S0U4dSLdnCmCqeD0wMIPVP+sdExgA1pwWFD1lBvR7FMcvyjRzFxAoNyDgJOJP2nst/8shJnVvbglTZSfhcjAS+ImAAFlDYVOcW/MKEvK9zPdjQw46yit0NAPD2OBQAG5uOvOGZaXJdnTii93z1ICxgemRztQAwugKmdX5imOj6dbl0QrIkpTsmpw+Au4KtGrCsy2IOCzHlFwV2l1R8Cjie62gIRGh0if7Bv8eQXewbl24tCH+tdRno/vIa+JdafmwEHV1iYL4PilPK6b0zE6IWPGgtDQAJBkCcnYKyEAaPAkqqBY5V5ap7mjQT10So6qjLXNUCj8hBQo1aA1ZERZfiRDa4hr3MY+l6qU70oqGlnNWa0bW7ob6k3utqtWuBz4xa10atXA/U6KB4TPVe3fwSdiq4wxlDGAJABKRfGg0U/HRl3Sp1LfrC5iJjvxH0E5uT9PRHs+WjcxqIdjznEpCsc9OXugkXpt1qeegho9hDzLmgH3QCtDp3DUTJlbOn9kWQ4+Rlh3ShlAmTKhqtkltbcXuVMES3yyG319AcaJk8OtymZXmmabZez2ZPpic5pXS1Q36re88Vz2ZzEk0bzqioO36lI77eDz/QCphEtguXe4PBoLfrZcoz5G7CurCvNxAO3qfKO3EDP6j2DRSPyDTA1h3H1J+2I1o80eaveqenEhWXS2rsb96i4+DvbyvoQLrpgEc6DJ2ars+v3Qkdv40i5LRsrL9G4j8v9glNYcEC4ba9BrH2OJp8+SXAALsDjfTpi9H8dAgc8Jiyhn8TgMpQ1tfn33ycGF39H4D49HumNX4Bb3/jdYLHwwAAAAAASUVORK5CYII=",
+  "DblInstallVirtualdesktopstreamer": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAsdbcA//8vfMIobKonaaUAf38AAP8hWIwwgckqcbEVNlQbSXMZRm0kYpoAf/8LGSwiW5AgVIUlZJ0YPWQQLEp///8AAH8OJjUmaKMdUX3///8QK0UeVIMeVYQVNlMqcK9Vqv8OFQ4jYJYAVaopb69VVaoAqqolZ6IgUIEAVf8kX5QMDCR/f/8ZUHMYQlsYPGE/f78nZ58HHzciTnoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALXNLBAAAAQHRSTlMA9QH+zLACAW//1itJN5ECFYVZqjEkAgIXklIBG1JsF7UDD3ED6AMDeT8DoRUCMyoVBMEgNAAAAAAAAAAAAAAAaCGflgAAAnZJREFUeNq1lte2mzAQRUdCvdFsbNxi35re///bMgJTnBjj+xC9ILHOloQ0MweA/9GkSOm92tXTj6rt2bsmbjtrv1clU+tpJaXdFjL/GAJ/JjrRxIG4Ihbpadv2lk4Fzkiik4QYfP4LSNHNi9qaG4JKQkxQG59ZpokdAf0WwBb1MWpRybgq/PL8+i8gtp0vgjEkNhaU66RxNgreaJOB7F5lLvBWarhyy6yfJE3FKiLgiWbQASk8otLwoHw2zCqEHHYMjiR8NOTMdlIqrlwqhT1JyjGQx2f1RYjrF0OhICSMhkzRV3njzikoQnIY1mYKbkYXAgkZa1gxC2hyeAMAEDTZdBoJn9kG5CzgOmAFa+bngDICZ43AQPk9B3BN/AAscAWYBRYD4O8C+hxNwbHFjD5DYDkABXs3A+wwHXrNC6hZAPOH7bpBBY8/H+4A+qKxhbqcqTcNkA0AnwUWRvPxmfHbgIgJN56U1RVNhWjSdxIIw3rAhmSCbYqJT6mUF8Am5k8f69YYtceyMlk7X+l+BMQjIOdmjDnykKuNcwtrd+usO+4DwYQbnbJTWEaPbRVLtE46nPES8YNy/DJD+/ZgXaHqmnPOYmWNTeuk5S8ArFr0ks+WodVFGGny7K6tgBaSVqeqqfc+FuTEYFBn1nrnJjwn3oZciaePWN0iQKYDX7ycqvHYkWZPPGamlFM18duHTZxyh+bT6PGjOWwnInj/vkaHIix+ZjSqxijK/OvUlvL2CpLoaUl3k+rXdEh+997lra2cCTROllsxU4Bs452mdaNQDBZz5Uzl4M6Lw6dS3eH9WDdF60CZ9TF4U3Hn30gDUfmmP5gJ9R+BlBxBZ3vQ6wAAAABJRU5ErkJggg==",
+  "DblInstallVisualstudio2022": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVpTJ6XZ81ySaGcZ9mDU7qFWLlSL3N0SKcgEi5iNpG0jN+EWrQAAP+gXuVjN5d5S69eMZJnN6AlIlrPn/uVb6xVUFy4KriqnvG+kfP/Vf+qqqqkgcz/qv9/RsAAVVUAAAC5h/KNWMqWZc6FVrzClfZ3RLKyfPC6iPFlOJe/f/9/P7//AP////++kfKETcRtPKRsQ5vCiv+qVap/f///f/9kOpVkOJbAkvJ/f3+jc9tsQ5u/v/+UZMp/AH95SLIwF02kob2kAAAAQHRSTlMbn1vm5JockBEjnmwBHWvU56MI9SgJAxLDAwNBA/8DAP79/f3+/f3K+wQEAQH9/fz8/wMCAojDzAL+wgTMAqkQYBzR8gAAAoVJREFUeNqN1otyojAUBmCQi6LWa93u/ZAAVgVxBd3Krsr7v1VPSICogJzOdMbx/0xM4gkKPKso8uWXypP4Kft/aA1O0BuorwDB93YgBuVME7f/hsRvAQ4B5h3qzrd9HAWC4dMRejrVKXVdd+5mpBn4h9SglI3Aq/+jGfgv0MV0AbZIIGgA36BDHULKEXBifXgTIHo93e8XyyMgEnA/4L9SbEtwt6Asj1UBMLkw1A5fNVFfME/qALwYNEmSAfjFtBag8Dgrur0BCn5WgqtHEwNpPn/FqQUbGHtjmomzCRt+gEy9zBOydbe83K8Z+Of9cYRQ+BjpWMqrvY9HIIRGOwCzAK5Svgvw4dq83HdYCyAEpSoO0C3zDi5eJfCOAy0DS1Up88SxIK4BXVA1MS3i5XndhMMFYF4J4lxQSnRM6w65mrjh+Lt5t+/BauUd8YCotBSeQzrZL7oC/OVAgd65HCPEfHCBJmANYXbOx6BjU5z8KrDLQaoXQFPwgDQDnNI4zLeDUDoAuNSD3RHWcA09j9yIuBqsGIhnLM8EEUVV9j1ksJcBdLO8F+qlOFvZxlWC6Ujkr6ZRClxbPBpVYLXzeI3we5aCsN2rAhMpvzjdCOMRTPL8L9ytbPFTowRU7T2AyYp//DQtfqIakcq+Ab9hJOZzBLG5rAnUA3zfmu6y6fsXuc3UA2xk6WhqyfcSa2QlWIr80hYjxPkpk+qnJPL80tY4YF1/4981Y2mMZV4SqG7392CvFu2+6kKJsN/IwLbVxgsFr6zZlYT4l8exKw6fXYoqCTOwx37Fr5BGEAeWxkbgcb7uTy92jWA3xMms/VaPDhf26MAmE7V9OMlOS9D+4YQloqH88hPbXSW3R1GIQgAAAABJRU5ErkJggg==",
+  "DblInstallVisualstudio2026": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWeUupcLLH0m9rca+9nMqt1S+T8fPwfEXBTK5tzCnu3dPv/AP9zb/T///9WJ6gAAP9pSdaPSNmzaK4dFTRnRMrWmLZZUqVmNMY7KJnRaNZ/P/+WRsl7XnC1PP9rNsXblKqSYXFrPcCVVbjShrdKKzQ7Fpj/f3+pY6qEM8CDPaeqAKrlkdg/JImdbKW8iJk2GW3Lcr3Peb7NY9WBO7AAAABsOMtVJq2PU/OtV/TTZ/JpKLTrde54Uu9wRNfwheTIWvbrx5e6AAAAQHRSTlPx7ffnGPkDD1oKAwEJAZ8Bp6QJEW2ICu8fkwRTEQSnHiNq/WQT+gJUu5EDp0yIZ0ZZhlxRAP39/v7+/f79/f3+SXrF6AAAAt9JREFUeNqVlgmbqiAYhcEwMU1tb2aafbv7+uFu/f9/dT9A0JpuT51qSjgvB4QBCVwocrra9y4CpDv0zgd8RNA+Hp4JBMAjSiOOP8fTMwAfeKrkPG/wcngceLvf2ABP+ylxnMU9Fkw/AMOx/mo7FJUt4aC+Psue7QFveLn5sXifycECA75KewDq90a2ZQEMvF+oiim2FMczKkodQbcoR75/YY0G/BjgYdG25PhTP4RICEERKTWg9aAT4lHPjg1dYTQXWiVNRbWtlL3CmqlOWH43diyuqj/AVsIIAaPtAIYEb4cX0TR9svZqMHiJxDGgUgDMopRS+vrkGDuq84vVAeCZCaVka+zFIO8RfCBL9QcBBpGy40vbCyVi/XdgyooWoDogff1cFaZqtzN+CmAKD4HUu6qMfbcznWJHADWhlKbroQrfaelOcZxcCxR9ACMYvFv7LldEBP0EBEYdkKYsgCsD5Ci8pZ5cif8HIJgNrD3PCQ5gGUiAKHVAaYBbuCny1o6awAgXAhCjghwCI4h6/pz4ga+A3CAGKFtALtLOn2HE0FdA28AHgAmaEutHzeVdsiU9QBEsvBO4DIm1oxicANbcxaVARWfPMsLGEshaogMkwRu1eLBTnZ8kmGCu9gAkRKOXGyWd33V5B2QEbskX3H80IEjTEsIa3KZpvH0AN1wNlHibG4VQ2hg/AoJmPeBa/k/7tPVLRGX8nKh6VwHiAADck/inbjLVGg1ldS39RwCIA3i5IblF7tgtzLO6VgENFbVRlgDT+5Kcnr92yfgQhpDoDuEQqAVqDn67twZyy76ZYEpOHmEJIbC6HUELuG5dJ3ZvVfvrUCKTCVNHG4N5rQJWNiGZ4x69dz5c66+R+jv2TI+oKwMSdng+yNFjSBDq32Ng2p9S2fhMHqinz7gQ5q4C3CQ07tOnaAiPLnaIr/dO61PndAwz/k2dBvGZTwJLM0dnP2t4a+/Ch5OLn2Y+6h+0I347eKkaOwAAAABJRU5ErkJggg==",
+  "DblInstallVivaldi": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXtODj+/f0AAADVNDTTJyfqKyvVMjK/Pz/lNTX65+f/Pz/ud3f/AAD42NjqaGj/VVV/AADoV1f2ycnvpqbslpbHLi7siIiMJCTSMDCzKSnXRkbbV1ftRkaqAADRMjL/f3/xt7dwFBTRMTGqVVWLIiLaaGiZJCToNzfKHBzdfHyqHBymJyfPMzPLKyuIHh7DLS1cFxf////QLy++FRWNHBy8LCxcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABMa17/AAAAQHRSTlP9/wD+//+nBLX/BP8B//8DAv////+O/xmYbP///wNYAv8McAMu/0jb//8JViIgLXcLAaX/CYMLAAAAAAAAAAAA7437UgAAAnpJREFUeNqVlomSoyAQhpFuTYxX1DGa25yTzOxce73/oy0gChhMZrvKKqX+z4am6YZQ3cLp+pCMNEsO62loSEj7Mt3SO7ad9oEJe17K4+u8qCqvs6oq5q/H8kUKDA/lxiODVm1KGmoA87d/JnfteS9krYfdmDy08WfrIUxu9S6zG2KXhAJI6L4nJmnMbEV60J5JGRDSH4acBHXkO8z8KI+JgbwxMaFbutHlMyFuLQp0YMPEfNEqnm4cOT3LUuXEaxZdKv2TY7FAETsGhPTY6XPHarOOONKQAee7/zd8nOmUrOlc6gNn0FIJzJmHAy2aj5VYb+SbUl+MZhL4oGuS0EpNyD8BGBN7Ajj5alIVTchIRnXFx6+/AC+10tcXhMuMO5ZZS0dkQkUiuXzYWSAALrT48O8lf4vdZiMUkPHhExMAqknlHBDByAUwppMWEDNyMgGAWjh3KX4VoQm4aSO4CuLaASfEWROtRQ+Qm+CDILIWWOLCb9+sgJi1XCefCGCbLukAwP6krTu4LLvNRrADNQcYwWaSxYj1EJBq6xQELJeAGHcpwuN1G9Zm3sIQOdidp4h/6YCbGdsroZm2hYQBXj81lHehX6gdjFmQGsBIPi20HFAnMIIu+Yz01kMLmGpnTmQGKehBO0DKRdYAallZd+LW9iMadFkqN8FVR9RaBNi6UfNoFAF7mfHz2reUmfdeIcMHhQx2tFcq8Tul0ijGCDfFWP1fFmOj3POsGyz30JR7s6GItAN7Q/loGkqvZfGk5KmKNz3L+5Qty2yKAJaGyAe9vwNtl3t42HYfNHYoWGP/Gro6FEV7cfjpFcWf+fm9/G27Ovzv5eTb159/IBkrds+nRNoAAAAASUVORK5CYII=",
+  "DblInstallVlc": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEWanqDMVQNtFQSlOADemFj2dAChWgGnTQKmUyLKspnM2uX//wCZOAEnGxx3cALmkST/CQBlZmbOZgGvu8SOMAG5SAH/pQDgmQJhY2V0Kgevr6+ui3H////ZjAQmWFjIw7uNMgHUdQJwc3iSmZ2hoV19hYmsbkZ2fYL/qqp///+/vwCadmKMcmd7f4N7dHD/zQAAAADvdgH3hwHoaADFys3+qADQVwH7mADO1Ne/PwCytrnZZQP+uADETQG7w8e3RACr+yHxAAAAQHRSTlP35w36/wUSYu7//wGZEgbwAWKs/mK0A5waXAP9AVoX/x1yl5ME1v2fAwIEtW9GyvwA/v7+/v79/f4E/v38wP78K2tEEgAAAp1JREFUeNqdlgebojAQhpMgbS1gW71ze71+QzEocPD//9VNJrAi6wp332MN8/JNJpMog1Py9/v95OQVYPCPOgUM4W45m9n43tdB8CAIszswewMZAoHdF7BgFCjA6TsHEzgBUvQDBAipgQWIPsAT/Bh4YRh6g+/wpQ9wBY8XO1RcsF4p3cAN25EKNoV1N/AZfqYxAXH6iN86gSt4jWuAjXtViel4BazfW7wH1gcgncLXLmAND/MaKObPfmdKT+C48QUJU3JEFyBgXGbcGyh5gSw/vVvsFnAHC5lFQRRRc2RyhK14FjBhJLG3VXioAKMjJWw8J0OADMIgOpETa22FBT8C+Aj8c8BQZXQMjDuqZDSBQHJDtKbdAm6cBoB7iDvT1s5mx506ZRuuqkp1DYLshb2eS+kKGJsXrjuo5KYpa3fsAZiYwhozlhbxxa7aQQXGs+lEmJOP5jAlQGmnXgrl8PCRg436dQJ4/rRY2KIN+GBhbSTGa2B3AJhj8MiGyTFwCTPVCJs3h/gIkNxsOQzxtIuk4bD5vAGkKPZiIICnoN8ELJ2RUcpNWuh0lEExTzeOQYBdLzirMrrHzikNKWXmDVzXvY1vb9V6ZJKXCoh4veAE+MPxDDuHAMnf1hlNIykRwNFoUk2b6W1jYnwglXeWRZWIUECJY+F1ZcH0lO8TdZmXCDTjCSgz7MNkVf2C6Tn4sySk7pQNgpoQB1TfhkliaYuqSgkBmFeEWXEeNWwwGMOT/BpLUwEC7G1CCjRUB9Odg5Au5atDlS5hVQFkHmo3FawHtkr51jrMYezlNLitQ5vS8ds8t2jaTBX1Oq+1raxqUaTW7xV8q4H7pLrNOeUelYnR6TVaLpd/GuKc45M+0QM1W+oz7T//nIh9D+ld9xf1SZDrNN3DMgAAAABJRU5ErkJggg==",
+  "DblInstallVP9": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAf38TOk4gQGkYTYQfv/9U4fYLVZ0s1fwcquwKWKMgPWYXTIMozf4jvP4UTIgJVZ8iPGQNfsUszvwTVJIhPWYmxvwVUIwOtfshPWYKa7cTUpEKXqldXlAFm+MKNHENNXALNnMUOW4fPWgTRYAfSm8sRmcaS4AjTHwVUYkQVpgKYK1eVFl3Sk4Kbbg1a1YGfsy4UjiLaENXizbpTiOceS3+UBb/UBVyrhF+pxfKoBa8rBCOygDomRH6xAP/wwC1vqM5AAAAH3RSTlMAAgYVGiAhJS01P1RffICBiJaam66xzdLo6PX3+vr76MVvCgAAAnlJREFUeNrNlVuTmjAUgFfXrpaCd0UFrApJCHIR7+Pstv//X/XkgkIIfetMvwcHkvOdE08IvL39x7RarW86YLxB+OhZVl/FsnofDQbET+Z1JszQC9p4buiX1LPYpAokmTQJMGd9V4Esc0tZUqfbNYA+TPUNlf58IUe7nbYUDXM4HAOLxWI8LDMAxuv1ejxlN6bRaQvBHE9XwAGmDiv3ic2BYRh0HNuemoYUhqtVChwYqWQvcPcwnqZuFEWOPTTehTBepSr7KkyInKmpCOUISVQChI4QpisRzSKK4FIcpRR+4couC0XhalbHYeGAAw7VCE4oYUHykghFL4RxwonByE6cLCOBMEqCK/9CFCf5GcjByE53zqkQqEagcX6+3a63a86FT8Y9Q0FQF0RzQLjegGuegPCpCKQquG5R4aarQKqCbH5jBUK0QlQV7hWB1ISIC2dOXu6SFIgisI2lOElyIElwiLJM7sNTmJUF/iTQEOOYgUNCECgAQoWAXkIkC7AHQJiUIIxZPMa4UWDx4hil+4hg78jxYiGEYUlwRIGAuuyYspO6J97lwbl4eLsNEKoLDgj7wxreBAsQQu/xm/M4CgFVBF6AvIS1TvBnxRGtC2qFHQhIEWhzhc125/uqAEcRmqGvsNn6dYE9vgGJii65yLt8/QK+mAAFwNAIsKZiH1B8vHCOHt5xAfuVLkE8CITKjQ58jD1OjP2CcgVWgBlIZNNTEqgQCHrN7nbbn4zNM8Ny9kMKA9shEtbupyF4xi9HhWAObPJCvL4Qp7Se5XL2fN13zZGtCtIQCuYLen1Q2sxYyhUpiVlqDsS/t4uPHBiD0eyvjMzia/Lv+QOs6+e1ZkEmswAAAABJRU5ErkJggg==",
+  "DblInstallVscodium": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUpYqQeTXMwZaQUJ24hfvJYl+IycLk1d8k5rP9NcKtVqqo4eccPHTJCd7ZPis87gNVWl+JRZet0dHRemNxCfcVDer09gtWq//8SnbA/P7//AP9V//+qqv9Gf8AtfuEycr1UhLsAAABTluVIitoze9I7gdZSkt1lpfAA//8AAP9DjOT///85huNNh85Vqv9ineRMiNEtZ65Ki9ctV41doPAAf38zeMp/f/9Ohshak9dVVap///9/v/85crZXktkxaq+MxZc4AAAAQHRSTlMQGVELBtOWowQjA2kRW1eNEQQClVOTzQMFBAEDA5j/wGoA/Pv6/Pv+AQH9Af6QA/uwcM8x/gLPAnOyAwIEbIkyx1nbVQAAA31JREFUeNqtlul24jgQRiUv7JCk0+l9lpIlrxiMDWYJhPd/q6kq2RC6nZ7MOaMfHGzqqrZPJQR0rw/HUfcPAv7j6gY+wHSfAyTt42Hze2ABu2UUFRDTQ7Kgz0MHsImbL7jxPlJhtEOzmF5Kx+3w8BngeHnYR6FSSgJmXhV+EKgdbH/xgLs8229bmK3Rfp3D0c3xSxiooILNDZDAo+/PWvYZ9ipEH0NZqMCuVWPaACP424+i6BEymw4IFapwnf+xJmMVqFKC+xoYwmO0XC6jF+CaYH3yNRJKsXnplxXENzl8gV20jJjgPEbJEEMPwyAIg7xqSneb9GRPLlQ0A8/mnROA6TrcmfjnsuIGL0iopS8Tj9+fMSSMp4DPh05pYEp5pLhdz7ZQvsJ41Cl7fktLGfVXUT1YC/GJM/7IvBgMNr8AI7gnF0o0McoGWADEnR6+ZW65xnZVbcWxoNZDBtXd2LXYa7VSTAg4my/3xyP+8ETACbaj5GxU+kkmLRAvFoktVEEeHIv/AEpC9SAbwF1q9NxhNYkmQPyQFAQCE/djnj9OARwLwHfop8YYqyaBgQz3ueRjMyM5hCUpW6kZjBFIESAPWreAC0NUnS/Ay+CJARYQdWx2BeYINCEd29N1D27IagiDBrh66N8APlYfRXdvJU32FFF65qQRyDIL2IYKwf1loGAAzf3iaYX6r1METpjbpDZa6wuQWyBD8bA8y509EhIDM+kYBvEZ7U3PZRkLHEGoh3WBp93un2OfvdH2K6zQ3pgzyn2FEWEbrKoSqCjkcAg7ti8n4CVc5BLt03rigdC0HCGaTg99crGDFwam8EDvPXCoWekdeq51s/rYX2rcLqLji0BADmLafzOATwQY52FlWns9X1HOC+DjqwqaKMq3c+No1WD0X/pqr3UNnqBoi+uEKCF7IGTM9sxc158rOAias4JcNAOLtVrZ/c3N9lr3OAcipiq8EL3Tqc8Ftfbzua77K0dKeakSzZRpOxFZF+klGmP6Y9kxBAQ44RW5Rm9qijATYpP8dKa3IHM/UOo1QXKYoFZl55ihykzzEs+9aRNAe4CH5M07jqewd0KJtvZ9GCS/uxRdQTeQ65h5U30Jyb/doskBL6bq4iB+17Xr8fli4bwPEPG4BbbvAmR21nOcW/r8TgDXuVfXvaor5W7A46PemcEbHrzYYv/Lv5l/ABU6LHRDsjFSAAAAAElFTkSuQmCC",
+  "DblInstallWargaming": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADfGxrhHx7hFBPlSkrnTEznTUzmTk3nT07lUE/nVVTnVVXnVlXmWVnnWlrnXFznXV3oXl3pYmHoZWTpZWTpZmXoZ2fpZ2bqZ2bpaGjpaWnqamroa2vpa2vra2vrbGzpbW3qbWzrbW7rb27qcHDrcXHscXHrcnHqd3bsd3breHjrenrsenntf3/tf4DsgYDsg4Ptg4PthITthYXthobuh4buiIfuiIjuiYjuiYnviYjtioruionvjo3vjo798fF6MHfaAAAAA3RSTlMAT/g+8e06AAABpElEQVR42u1V13ICMQw8S04P6YX0RnpvpBH7//8qKjYDd/Zx4RkNA4LZlbSS0BXFxMY2Q/YPMACSATQiGRAsGzumARyOnBdzezCKQngIaLUfqGUYxFZAushrIZoa/KOA51X0kpDOswyqp8sIS9ipaWuJZfn7XaYqwrc5PMERtCyi/tLnWpoBEu+L8biuBC7smxyKkBTgAsb6iOdZ6K8mkWBOYiF+Clri8vRAZEFCAWFuUCJ630EGCQXfOEVFhZFIEPBUgxUwhhRQqQlwUXA6L2Dl9NoVJ1kT4KH3J7gq+GPdPordZcKT9+0ygSR8cBwfE0BoEKeY8f66LEI125fQT02wTf4Dynx6acKKJuhoAhuy1RCCaYN0PfwB4myiJBJ92ido+wH3ebu3EG8ToomwMEwIKVBHWW2riSX0M2iNmBvcoAiZVvhK7mtyNcLyxcYMbmx6+cJ6a5dgM7ouv95FbPyQXeF7JoGouKwQ7D29beT+1IjOJ6yXPU1pxnP9Ydop45dr8MIYPpUORh9XtBfxGJ/ZpvcbgA5fo3M/xgNljEfWxCr2B2IZeK1dwHsOAAAAAElFTkSuQmCC",
+  "DblInstallWaterfox": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXV2+BwkqhUV1obIiucoaVVcIZdYmWsrK0uVZEiOl0nJzSqzN+Or8NPXWtudJw8SlsgKDMAeXlMWmcREnCQnKXa2ts4SmArMzwA//9yjpQrOUyVpbIAAP+0//+fjXEpNUXloaH//wA8TFra2tq+wL+/v/9mMzNveoF3pMAAAAAWJDYQGioXKUWQp7d1lamUtsqGmqu0xdEmOEtvhpmqucVQZXgtSWsyRVc5VXFGWWnL1NtVdo8cMlR+f3////8FDBZGCm4UAAAAQHRSTlP0/Rr06PzxEf/yEP/2UA5VqwKeCVqdmWQBHqKkAQMKdQQB0Af/BAVH/wD+/f7+/v///v7+/v7+/f39/f7+AwL9PQxKKwAABClJREFUeNqVlgt3ojoQxxMgUNRqW7t9bffu4z4DJJCEAAHF7/+tdiZgu9bennv/7dEjzi/zyGQi4R9qf/aE8P+pj4HgcvHfgHEc/fu37m4NUT3v/x24Dn51EHTN5k0ep8B+DS9/rdePQZLswXDTpE/jA7+8eaVOgASjvmOqJz2J3I+74C7dtcHDmOo1vz4H4FFw88OxmpBe2Rald0Wx5RvdbnhwBnzh/JawblB9r+RQCevcbgfAU9B27f319i2w54tICcoErG+GoawGmzagVDet1fd88QbY81tWCTYMAEgjARnS5gLUgL0Nw+CYBDmm+7cSbhiMlEJIKkFdeuGBNG1cnmeb2ccEjDwQqlZoSSkVQlAqu4sJgDSK3BMPL8B+TFZKkR7NRYmigzfWOgPzLEelwauHPf8M6/d9DfGguYgbH0yhQw32WR6Ch+zOl5b4gG7ruq4gFOntlQt3TYolzTL49wB4SoPtC7CqVS2GqqY+nqU57PwWZLCuD8cD2SXmDcCf6EAyAxlPDtTShrh0fhRGBLl85VsPjPxz7To2UElnQEFQBy9vj28IXH2/RiDhj4Jph4AUK4xILZckiuMW/sJDiILQEPjN57CGPS468ACbRlc+iVIRQqgUlVKRjQ3THsjCqUp7ful0gyFhTDMB/SdlWRrLOusKX6si0wEUFqt00wJgfUwzoYgitVRLUxyV50V+DjBEVqt/SoIyzrY7PRcYKvwC/I4nxSdhsesoVd6e1N0Odw17I3MGqzsDo82c62wnS0uRqL1535MaOrDVYaazWAjtgdEDcaa1MU6VDlqVyn4WIUpVbBCmslZU7pBffZtb40YXuhRmWTrG6CBfzaEjhaih26uqsgBM3frANy5zy1IsS2s7OHI9RoTbrbAlpTeXCNxPvfTIL6Wzy2oFTmzHrFCzalTFhGAGwzrkmLPfuMeokqWBja2gpToDgczWdRQJK4RpoRb2EB4PEDRfZYTF3mg6KG99VATRC4fxOwNJ3/vxBwA0k2GDbhprWiTMtLY3F6IzkAbLXHb1OjVGTpsGNrTtdAtAZwfra4PlAc/CsDY/hMH++QhA+8FMhA6AQ9xM6ioxVbOicavxKC34L0OAL3CIFgW8tO0RqLwkNQ6aO1ycTu8knQHYcz+E7WQPjVIZnWVwdE5G5TP/upu6GACvdrIGc5f5Jjr1ADui8ZRA209E0Urft9Ti4AiDsxtoOz75AYRfg3TmpKHUUIvmVwEP3gLwyJvjDPWE8ZItfI7fvUW3/D6f5pAHrUR7cBC2UU8+Je9citf8BucVzjgEKNjDNHMx7LhHxrNLcSTRPLxgbg2GsSHMYxQQhCQv1+gRGHnyiVQWDmQYtrGLZ4H1H3ClJnx879oFhEReR2Nc3Kfw/Z2LffzgN8f4/i+BMRkT1P4o/PBlTE6W+gnX/FpO3+KG7wAAAABJRU5ErkJggg==",
+  "DblInstallWhatsappdesktop": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUcqlIerV4UXyQfuloK6Fghx2ASoCpq/2oAKyYizmMAAP8SYU4ZiD4//z9VqlUA/6oAAAAl1mcn4m0jzWIAf38A/wAk1GYCqVQA/34jymEjy2IA//8Uezocp1EAfwAQejkalkgetFc6/3Uhw10Zk0dV/6oLaDEguFg8vn0jyWExymUKWC0hw15///8DOA8hwl0YikMgu1odqVEUgz4/vz8hu1kViEMAvz8es1b///8HKBEk0mQUfUUUiEUhw10jwl01oJtFAAAAQHRSTlNhGROsDGgIAgmIAQVFBAMDAPr+9AIB0gQCsM4BKUwCE1GLBKovAwxvBJQGEMwCCm5IlSw0BE0uBHEBFbIVGItHqRz83wAAA69JREFUeNp9Vol24jAMDFfbvWXnwknIQbhaKLT0ovf//9WOlKOBZNfvtS/YHksajWRb1DEc/346XfmO27Fmnfx2/fDotx//H3CFv0WUZsbzTGZFi3LqXwAXp/eyQNXDzh7W8PAfAHdMtDNKK9uu9iutgx1R6HQBMDmrDrc3g8GmgnkThNIGYH9WrJs0Obsg2p4lN7nHZpR5p/EpYEyJgTPaG70cxbgrZmc0PAbElHgaZ30kRPe1x/ET/h3EyGNlwyr96fH+AN5exac8RwGWvAohgO+ri5z3RzQ+zZNwZxjRmzs1ICSLo10zGXFLD87z9lXbekANwCPTE9ETB3+cJzFCxHxPxClLGDKIa8L7u4dDEQDBxXkBuKeJUvqW8eEWIjp8kU416UuEsaSpAOZ0qZXqhT5OyvHl0XXLxO81nAoSsXBGMxi4BK7PpsTZ3iliSkssWGDFgrkHHDtznzD7DV9Km7YJCtee0lkZdMZuwO9r8Q1j345iRTl8WghgjczfYqYC2HrUUGc5+i6nKhHAGzhNmf3apavnDm4jbPtJseXKV8TZmRdBw7DTAXiXqMeWQzcAJCXdnFHTjoDHGTzPyAcgLZwTDaQFrfcdgCTgUJ9KwFulmlsW5pZKBTY70w/hZmiFcKmyQM7cD8CSaRRx7Z4PwAAuFUE/lmeO6U4ViKlDfyidUY19w7kgE7QmEn5JjM8e2jrYc65AWt6rnL0ryATgx4aZmdcupFLEH33WGD5eH+iZD+KeIpkO6aAhjbAqTp+DQgtTr0WL0ps+1q7J4xAY4Iv4LPpVRTdE2cvZ5TBbnMJFqZewb6HDgBnMnn+v+SCIWVcQvYNm5vShWZQsb5GQXVZsXcT728pA3nNwB+yBzFn2ADhO3yuk2ywYWqQoV48bKzMx0KUCuB7OwYCt3o+rWO6Vl8LeSko6l3bJgDm6htq0ewUzfe0wC6Li96++9OIxA2FbcNLVepyQqi0xQDKKKhvy9TZ2Wx1G2iLq2a9665Qr02bV0GJ90o1XSPKO9+f98ihxCfV9ifvn09oEEpPPrrixjzqnieGyzRs3kE97pCgfGVvzktltGxYejOR8+dVxuS99atUc3mt2E2HcWAZkFJdc2LAQUqZFBZCg5+mmiopZ6Pb86BZdQEpa22aUguBRwIfyxcs43LqXfTpqChZXhtocPoUlrpbhclDZyA+foC05fgmElKYio+cpVmJ5KCRJdHcXRdIZpk7n0yH0na7XSdh6mzAg7uhzLkb3bfQXlHmyLOuIlrIAAAAASUVORK5CYII=",
+  "DblInstallWingetUI": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVk2OAamq4kWmonzttdnq0Rp6kjV2cjboL///9Wrq4fT13Tzs0ErsCkxMchVmWBucEbZ5cwuuEqrLeSsbkVJ04VLy9qampq2NxgxMR1ucO/v79x191tJEhdu700ytksr7sAAADMzMwmV2Y20+EDjKU0jaImZncExdAld4sxhpoFucdo6vB18/cabIFH2+ZW4+3Z0dC9w8UHla000d4YZnoccYY///83fn4AVVUmV2aF+vs20uAA//8/P39///8Af3+Lj1qOAAAAQHRSTlPa+gvv/wbV/gIEadf/557/BhJp/wYYAp1t/wQtB2K4hAD+/v78/vv7/vr+/v7+/v7//v788f8EBQXD/MMBBAMG8c9JeAAAAhBJREFUeNrN1tt2ojAUgGECKIpFa8/tnBJUCFTKoaUwDHXe/60mCQESDpXezX9TXWt/7mRxURTYlH/UZU8L0lP2kfHydkqpP5Tw08ouKOGtuf5dZ61IVvV5Pp+vzdtGNBtMu81BEQk59CPPlDfcSfO2HSNSXHMaNuGpBTlU7TPAwCrMG1DC9Tng4HV1DX6H+Xkwz4U7qOeB4aj/D7AHwM1XN+RvrMAwDExjAHnYa8JOBwSkNE3ZOPYqcPAObbgLGMESoL/cAIBv+qCzQZw/AK+/oT0SmgpwBwh3OHjZ4Aa2hQNyacEMAhx413oqHEm/1r1xEOAAxxHS02aDjsjXcWCweYR0jCK2gc4T4Q0CciI+T0bo3yjWmYtiAAC9jgj+gj0NREiq+hppvusTcimCfcKE3hFsXnFJmj8IhoTiu0yA70OgJyLF58Af3NAVdJ4DdzYMJMHmuRgF+8eonb+YAJJkw0VkVfNcjINks6LzKwtc+GMbwF6I79iQJywSEVwmUgA8xpYinceXwUzbaa9NO9ILKQzDZ9qR9OK6WxmwsabufFGE/mwCCGtAxKv6tQ3F83LqhlqI4G4CUARQwl+a1gPSmY7FPVw0YAm3u08uUa34BpftkU7wigrhSUgrCCkeqgX1P8WSCiEtZCnHuh/1q0D76qBe/dT+tClC9w8Z//3pLyeL3tsMeRjb924n3rKd+gdlFkByVMPLtgAAAABJRU5ErkJggg==",
+  "DblInstallWinmerge": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD+zAH+zAT+zAP+ywH+zwH+ywP+ywD+xQD+zgD+ygD+yQL9zAb8zAL4ywL6ywL9ywrvyhbadxfbeDZknc/cjWHinheYq63lnym+sV+At+Oxr4yWstTinnqmt7nkuwqMwOfjqJfKtpPmvyDts1nyxwKXyPbwwET/ywGmzOntzDX/zgGm0Pb1ylz0y17Izsjlx7/h1ZT402fw1Xa/2Om82fvD3vXi3cTN5vv75of664bZ6vn378Xn8/3s8/f5/P6x6W7FAAAAEnRSTlMA3t7u7u7u7u7u7u74+fn7/f23k+KMAAACk0lEQVR42r2W25KiMBBAZ1Z0dC2L4KCi4g1RE4OCIsisgv//V9tJCAKCj3NKKChy6O7QBj4+foHPpiJpdtrtdrfFaDBgryit1pe8/MmFHs1ACNECpfMeFxSKcyCEVcbzPDvEVCkLYlzhphjhNwLeaOsCGgj0naBZrntJIYTMLS2fb1VKp8cjjuPb7RZFYUBMclpDlrKMOiERAjcCdw+jVcqrqxGShMcAAYylc91vZOk1glB4kEtoToLrUcO1woYLMgg4F113Qn8Dl6oEKgVQhBFGS10n0YlNlloRYaFJIUsr1HWTBNa6umjbzgSRVnyLJjqZm+Zoxx5hoySo/tV6PF5ihISYo7kGQuslQuJ5cU6JxQQHDjHNMQhdLjRYG/MUVfvuee49uT+53q+A67pkDI9DCAqii53A8jxvdbpXAgIWKXUpXa88zooxs/9VAIKaFySzGdt+KmAptWQN61nGgG81gpxWEAZF7HMZENRUYBEG3wX6/V2ZM6uhkwkwpIB9OBwzDsDRBwE1nxEMznA47MOvb58LAtv5U0gpjYDQ2jYMqRhG/+j7pQp8/wcEnDYfptpQYOy1vfEN4yt4Ch3KVi/eGruzpo1h4eBci0zhSZe6larHszYmThCEsARE0Kms+eJEdOJ0g5FSFg57GE8cUIIwlEq9ALWMp86WbFNDKklSF4EuFh4IDhd4jEikldREUBG1nOWWKy9pVaakImu7XILiyChpEMgKBPyyCCAQtjCeCzkDlHphMuExuJSv5I3AlbSUbLaYkPZSrgbKUtrWppR2a35tReNRiXnKlP3jXgSMFvUg/LLyiTJyp+l7URziCoEyAamVsFsp5Rf7O9g7vlf+dPjbFd8NkkaOZkdp/vmNT5n/HmEjsCBDE+AAAAAASUVORK5CYII=",
+  "DblInstallWinrar": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAwEQXyKWHSOoUhcoLmppGhgxM49XWtffmijVLVQYkjXLbRsfs0cHMhLidJni5eruXIdUVLEWLRP68E6cnKL/f38HYxRmCxoRFV9aJwppWmJvUyL/+QXFITv/1FXhqkqaamDcVGK/f3/7ykj55DMhJV0OXCMAamrgua6ih2ijC1NIOF52h5Hkw7pfozI5PKMlwEteDRglKWyWncSgFh6uKkwhIZMA/wCilyOZGCx3gcal40S4xdIAAP/JJENVVarSg6ulAAAAQHRSTlMA/f7//v39/f78/v/9drL////+/P8EDhITr//+Af4G+/XyBID/YJQC//8M/////2H+YaD/ClgOAf+L////AYoDzTspRQAAAm5JREFUeNrlk9lW2zAQQEeSt8Smrh1nqY3JQghNSSgEaClQ+P+/6mi0WHLgpS996D0+cY5mrjQayQD/gjMFnJ1+lDFejeVDwMqNrGBsWK0+XOEczhH5fp/pJ5/5yLLwI1r49tmHhDn9LpZeZKmEh+VgOVoOLEkynycKPvCZyvnhYTCYrx0hTQyCt75wT8IrTrruIrwTUs7btr8CwGuLObzlBk/oaFveqpJ+YY4bEipZEobcQwr3UhDCGbUrSMFXpDCFWx5yIQMUxf+pmj4VItTIZPnbE0xJadoTuCug4teJ9clcwq1I/tVXI/QRHWXpRW6VMIuCAB+LSKgc6lLgcQG/AZ9ZHBdVERuKrWxQGCa496uoG5fMcP5L+B7H1aiyg3d0kQSdxvbJy49/UEkk2JmediKxJ1dXx8IbClCti1gpRbETqe1SXRVRQajwjAQoom2CgQjBV6WTsb+8vsN+aIoY+yN7BIcoWiRXdvxFnQCmo/AimxNZlHCBgjCjQZGTsKvlBaty3VBfCKJa6JOIgiqnPeQLT9BBc3AomJJcIUWhtgt0AkQud7ncdZPXTdPUOQk2dtDCwV23yolKv6H0rsalzJ8MXTLM3O+/InvUtozQMZr+J0yyDJ4hM7CG2+tZUqqJ3GQ0P8BN9ry+tkKmjw0/q5DmzjphQpcPsiGgYIvqvh/hlCPFoRI2WNza2YVzl0rm7YGECWwYe0zYkBlEao2yZB2YYYXrxAm4K3gGY3rTjDWPnmC2zcueoYQTFIQz2ugmyba+I4BcgTWuwO1B9CpyBHa8Aj8WNlo48fnS0QvJe/FXTPoDp4Ze3gT+U/4A3ABDgviIf0AAAAAASUVORK5CYII=",
+  "DblInstallWinscp": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUBAQFeX16dnp0NaOgXpBdsamwj0iMwMDDY2Nde4FyPkY9lZmdbklr///9lm+4IWrB/v/9Wdqhr12tHR0eRx4k0NDQDTJKlpKNiltiMcHUOZstvsm9khKtox2VdbZSRsYqJ04UHJVEA/wCCz3wLa3EAAP8xeTAAM2KB5X5moK/QUNAUTHj/AP9/f/92rnIugueLaotpRi//AACq/6qBq+SQseAzZjOCtH4AS75/hIZAjD9df8cA//9EP0RVIgCq//9eXUTYAAAAQHRSTlMA+Pvz/Qn9/f3rkpz8AcaXBFUEcF9abA6qFrQLX6klY5IdAZkOAf9N4woIRwMDb+gSHAED0qEFe/26/0oB/Q8D2crtewAAAelJREFUeNq9ltl6mzAQRmcIwhES0NgJYLw7dpq9Sfe97/9WFcIICSSgNz13/vwfzYgZ8xlAcLx7eqN4gkF+wr9BYJ3Hinx5N5CP4Ed8pvHuE/zpN9ZnBvlaq23hIISv2vnx3GzXcoML/fz4dcY8AZbMyob7hY8k9M4lntQsNQyhyD0Vdhm6UBSJp8cFDDK3UCQJlnk2kzC0lmgEkZcC1l9dlSWunILIp6kUDqQCsFdIaoHt6hE4KizlfJdFmqZvpQC7Wjh3CvlvWCbpw0mAQSF/PR7eX6Q7q9CddZzPRRdHIA+A5VONskhAstMdsq5BVFmtAjgrqKUk7JucbihhTK6V+EQsKyh/SAyx2lLEejPknmxcAk4mqIRKEgJ6oV2AtqDKjBGq3tTGwrDQ3ARxvICGEEVjBM65uIPjheYW5NnbRWvoFoFLQtiTPVzfbuFDV5h0hO8+fy7PpwFtj1wI7Rqc+wL+nG2pT+lLa9WlYBp+Bb+lfkDpfEi4uTkJfuAHXYEooZa4EkTeKTT8Qj1vaYlhG48bAmkJZMYqwoYmbxFsfOkVOi/qxf1K5S13aPMI96tAFwZaiuBx1TQkhGvLhhv5FyMf0EuY9hWYQrYKNESBAfYA2eWJzWZDRvxHMDv+PMJYCKYVCwL/ib9DqiV+eanaMAAAAABJRU5ErkJggg==",
+  "DblInstallWireguard": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUxFRVbCAioV1mfSUzCe3yLMTKDExa/AD+ZOjycPkHfwMGIFxoAAAD9/PyCCg1/AAB8AwaQJyrq1tby5ubat7jCiYrTqKm5eHmwZmf/AADIlZZTAQLix8eFFhl3FBaDFRinVFatAAB0ExZ0ExWLHSCXNDdRDA6iSUy/Pz84BARSExNqDhFUBwiDFhm+gYJ6FBdwEhR/Pz92BAeeQkX/AH/Nn6D/AFVTJClvCw5jDhK9foCOLC4uFw57Exd/VVXu3+AuxcSqAAAAQHRSTlMXX+G5/6FnBMH///4A/v4C/v7+/v/+/v/+Af4H/tCOs/4DTnD+/yr/BBMSI02Q/qk2BKz/Av8DEYtN/7YLwgz/zsA3KgAAAxxJREFUeNp9Vgeb2yAM9fW6sbHB8R5xHI/sm73d9v//q4JkG/Clx5cJepb09ARY9vvhZu5ms7lZZe6ZRWtmm8zWk5X7AcDdiI9d91zevn66fH26ODzK5Y37P0AmXnVJCGHV5zTkecRoUdY7WDgDEMFsy0KYE89jcZo7jsMjSkhx3Arf7wFiag3mhEVR1Z4cGCfSCDdrDaE87JYEB1s4w+Dil+9XtFnuJ4Q1Pn9bkHF4qaMgizyUc7W9mnlQ9sSLJoD/k8c4OSIQ8LBaKvs+H4zj/q6vIjZMdxiVhQGtlT0JwpADgHmEUm+cXtrJBEg6zZ4IG0zC7ylp1PwagrLAwZIYo48i8OHIOqiRJQjY2temvaicR5DbBdMgpXRhyRIfjYgoq+K4pUgV1xDFTgRjiffesK/w2TyOffjWspDUWuJd64BwqsEihkRSqsWESZeafe6okUc+sKtiesSktXhCRx8h0FspFx0AVBFoj+EHceAjrfIjnmpHLuzEcu3DzMFC0sogNsDFVKtdZmWaLBoOMdOGNF4rAS8S0CvAle1aKy1nJtdDikQKdvPATFroybU0XdDWVzTK8EAgCzoHqE5gfzUD3wmghJ80QDEDoIBiT4iUBvkJ/uV6VWchja2W3hGPBSkK9k4X7DxpwvggipRjIXROQRsmrUJ5wP5Ub99sCHIQHvRKi9BjZ8hVmocpDw0ESiMz2rOKFqP5i/wV6Ig3ALi/J3MS5Wkw6KmNEdjP5a22DNoKAQXYBAJMWtCTVrixga41jjg4+AUC9disH/bQovb9UAkqQw6BoRaeyryT0Q9H+wFzwB6lP3hQtVBsbrA89UOXZNiiCbpgYsOg4CY/CyjhYMG9tZv1EO4tjRdoIRVvajNOVLVRTmbSdKBIbcYCURo9IWml1KD1q/3NPB8mBG7EPB0VhYVb24l5oKioGm5sNYGMrqjnR5ZEdEM5Wh0BDbvcnjsUxVQNEMpMeR+fzx67eFJfr69gQ5NnkJ8HzLuq97r5/OoAx29Xl7e3xffLL08H64+YuM8+uJy8v8Ak7oe3mfH6496I+8/Z688/3/OLZHOFTlcAAAAASUVORK5CYII=",
+  "DblInstallWireshark": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVnlNoUa9iNqd9Sa7AvUKQmi/ZWap4A//8bZHtXn+cneNUFBf9UesYRfP9ub3dXldeQmKwwUpo1bq1fc6COl692efgdqPlkh7U3XpqfxfZpjqkzd8gxhd7/AABtgq1VcaJnHAYTOZZanOAqKn+qqqqRdIqbdG5///97GmGRqcU6hdT//wD/VQCOsdmqqv8AqqqRSAD/AP8AfwB3h7l0Xz8AAAAIV8oJZtgHR7YPdeUFPKUuh+r///9PmOlsp+0FNptCTmuyAAAAQHRSTlP89v78/PwaARMRpAH9AhFcgY4Mb28FCnFT/xdppAOOgQvtrQMDDRECClxYAQOeAwMHAQL5GAD+/v78/v0B/P3+QIF98AAAAqBJREFUeNqdlgmXmjAUhRMWEShQF3DXGdvpbN3bxzIR/P//qi8haIhxOu3loBzOd3n3PQJK4B9F3gKFw3Tp+773JoM3zrzT8d8Nqc8/N7HvJ0/JkjteMRwEfDNL1mvKmMvc9TL98YqB44PZ3uVoJeT6ML5qiPHayb6pO5iLLr34iiHCPSGEsErBqxU/bzRkABPSNB1OuQpKv2dXpjSGwZ5gmhNdFAUtqjkMjQY8m9TIt3TRidKD+U5jt2u34ekVGoUFIpPhAHfI8zg9HDWA1GDA+LTlNZwGm8gQKYUl56mOF3mxAoMhhE+UNaTP50JFDIMLwybdBIyPX6dR9Ca8fB4iCFw+z0s8zwNsTzfcQ+LW2IABz/ORTKQYnmFQMRyQkc/b29wzZIfAxQaoCaf5GPQeQniqzoH6fF7mQ90QhakSqHf1EpUP9beGhxOqaxlIoQWOhrFm+OnxjonGd3hZOgPN4ENQ1TKQEr28ZhjDuUA/fKuXUush+yw66BVQ+AvDN1jyEdFrvDCoY/VgpRdQ86DQ8EGNdEcZ6Rfo4aje0niAeXWtQIsfX3qLLxI3jRp4iR+54RwphAfKanWmvesfhW7lE8oNGay6RIYCLX50foNiCPoFcjWQMDiOM5eZCM4Un3y57C4KdLhjT8T7nxtSyBgTifDd0JpOw0S6dGzEbWf07ElDBCuZiBKpdyhHXJdLHsX8LdqONRCJGLEahC2rM6m0bS2m8FEaYvwFo6SxrAY362QQu42bZePJX/aoXU0kxJVNazzVEEVow02K8Eq3tnzdD2HOGpUWJbAJfnxKhZmsGLiFfIUvi4Vl8b1BWWcR9Xth2VvRBInhMUkep7PJDLXdbXej0Wi3277vNOWacE3f/l9D+3NyuD+c5MndqP+r8AdJsI0fxSEJVQAAAABJRU5ErkJggg==",
+  "DblInstallWiseprogramuninstallerwisecleaner": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEU0VJ1HcLsPGDZsoNo1U49LcKVGbK4aJVaFq94tR25aiMM8YrZYg7srQ3V///8/P78UTZoAfwAA/wC/1u9VgLZVqv8zM8wAf/8AAABLd8VYhs5Cab1ml9g8Yrn6+/w5XLVwp+Ntot1EbcKyxubO2O2Mp9lekdU1WKrl6/UAf3////9kicwA//8AAP89ZcMyVKMsR49/f/9VVaqmuuAkO2sAAH/Y4fIQGCtEaaR/f3+jtdwiOXeZsdwXKFDCzuhlmuGNSgG6AAAAQHRSTlOT4RjoXWmXHf4yr9uYSQIEIAIB/nEDBQIA/Pz9/fz9+/79/f39/fzM/QIB/QEB/a9vAgP+NAL9EXoC/U79KP7+3pf7UQAAA0FJREFUeNrNloly2jAQho0xkJC0TW9JtmRbvgDb2NxXIO//Vt2VfOA0adqZTqfKDAnwf/vvSqt1DPKHy/j3QH5YLGazxXL6W8Bs1nmXvQEcUH47GOyHw/3eWsObr5tfAUtUj9nTk+PEjDE6tM6ETF8FcpCP+96TEutFe0P1+YsARPrieJ6jVqWH1bNeddjdo9zXRFwDVBovAgcyGns+Lqf1oHoZJPv0HMgWBPWe79VIm5MNxPvnwIxAPnoB0yVs2y5J1gUOZIDxa6QpogIkX5OP18A0I30P9f1+A7QOEojiygKA92QA2+PVhK7iGuDcIh9aYEPMvgeAQyVTDj6kwfQ+cZtDDRwsZi0wQwPH928uYaT0cRRetD5dhRFFB/eBLK6KvvcUIMRE7awTChEpIBJihQ7uvOwAY2g3x3M+gw5TiyZCBApYCZFyiUB73kZORn3dDgHEAyf2KMArBT0LRYhlcJcnuwaYEovpdvAmIoTcEBQCiqDORKzUJrmuu26AJRnAligLyB1/hyIIxVGX4HCth7PbNMAe0o2rnB4dBjI/ECFkhK8VMF/PvnUABh4x7FPIoIQtSEVKU8xIVg7lVUoW1RcmhiInaRqIAJOJ5g68oAECblKUzS6969V3EgLfQKU3lG3FhR7FNq0ywqTcYof3FTbYbAAfknDExKE0ADEUb9sNAEixy/TBDVmVFATeHrFeyGlyhIxcBHiVFZ53pnppj21Z5wSnTBkWjKeHrQdMVQhPTHSYknV1e9XOQ1z8G85EhHa7uDrvE9moJhnSGoHA2xRvAfbHIxhIG++1JrhbkiXeOHJbAzQKLspAsiA4pnbzudQeJXkw1Awwmm/sOahs/X2rV3ebY0pT3bdmj0o1VFQ0WeVN673Qd5VL7FlDz8lbCCpBiT/N0vo41gRY6G3Vg9u6VmKBDUAZDh20KEie17MVGoTLVq0Jpb87JQyHCEzZEcnaYfydrBNZi93agdHiTEYlh/CJtetOb7jkxl3bOEBIat9Bi8JEMkfnEUg23ScQPCFMI3Hnc2Uyl5Inpfp4o8feIf/pGYeT5GQURQKrKIwTeeGJ1X2KbvR8M89ns4nwxnM6b0Nm0/w/+dfhrwM/AIfJ+DehUrdZAAAAAElFTkSuQmCC",
+  "DblInstallWiztree": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXeqmVVJxbUsJwfGAyjj3C2nY7z0XSdbF/t2NYjEgntz5ifXx1kYWFrUjR2WlzOaQQlHQrijC////9ILABmMzO+hztHQTttP0PFwMFLRUiQPAcAAAD+9MT357H7hQEJBQEAAAD714/7x3D8tlH7pTQKCAJJOQ0vGwXHuZRrWVX5/Vr57MT2fAHt2qw+Pj77lBX8+vbx6uzNwZvbfAEtGgD+8rtqRg76myXWyaRIQRr29mn645f5rES2qIUFAQEXFwdRAWJTAAAAQHRSTlP++v8V+vn///Hw/voL/f//nv8BtAX/q/+7Vf8A/v7+KU3+/v7+ibIN+/7//v7+BP7+/P7/qf7E/v6s///+9XAgeQBZ0QAAAp1JREFUeNrNlmt3mkAQhpf7TVDT9KoLrJEUUaKQkhAU+v//VWeXiwtUa3pOz+n7AZV9n5nZWQ4jWrxT6L8Fvg8k/QHwRroOeMGPgYLKuwJ4gfA8kGX40mXAn7l7t6+9FfgL6XfbAsDzH92xXgJ/IO8a8Dx1rZe+HiFnH9i17p27E6w96BW0pjo9gOzA64AdyJ0KUzDDF/AbU2o/m0Gr1Yw2ggEfdkyC8W1K0+wsQXher3m7ugK90W2cARdSCJo2d+eaLFuv/eBMjx3QbtrS0lIEFaI2tpMxsHc1tTjqehGJqLWj2q0S0ACgbUFhFBVFVMQiH1xldkLeeKDu4lo8RqAi0RHsE52DE3LEPFD3HMrWYwpEx1yR0Url7aA3/2cH1D1Higj1MERVPtto1biZPeMBZn+Ya2XtL4gaKoJh2KgNDv4lD7AmzgUHqUTHUYQTXZE1TUZNcJxl2bIPnE4PHw0Dzk3UdTUyxeTQepl9ScUD0PSTZVsIQWPEvAg3zuEQk7aWRjzAHRERFVFB9iY5cMHHAGrsJuxSc5wQM4JzDwDUuQnBSBDCDG+A2F4EznYSY2wbMTRxRPQA82zHmWxjuj4kMPdo1EfadHGJw9owIDD3tDJ7HHdNxCZebodED2DmOM3pB47zNIeihkQPaKrJwzTNU5C55KrKxgANTCPF4A0BSnMTbm3bHHRp2wPwFlZpKWGnNM+hzoagq1sA6teM5M9SlpJtALA8N808bmt3nGYfafteWniVUIalotShS1mWS3qR4ZZSKqUBOWIwGJXXzYcquKxZYDhJ8qlqRkY9gSTvgnx2DTaH5OtC4mfc5IlX82syeWKm+0W1OeiTxd3NU1TiiNvGbk08vWNO308q5wtLcftgl/75X4fJ3d9l+AX2NRlzMoaHwwAAAABJRU5ErkJggg==",
+  "DblInstallWPS": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD+5+O1AAC5AAC9AAXBAADFAATLAADMAQbTAADWAADnAAHwAwDzBQH/AA3/AA7/AwH/BAL+EgDNMAD/FgP/GQD/HAD/IAD/IQD/JQD/JgD/JwD/KQD/KwD/LgD+MAD/MQD/MgD/NQD/NQH/NgD/NwD/OAD/OQD/OQH+OgD/OgD/OwD+PAL/PQL/PwD/PwL/QAD+QQD/QQD+QwD/QwD+QwP/QwL/RAP/TQD/TgD/UwD/WwD/XQD/agD/eQP//v+k+mOAAAAAAnRSTlMA/bWfQ5kAAAFnSURBVHja7ZRbV4JAFIXb3dPQ0lFBHYymixk0ZdIgDIf//68aIF9agvZgT+wH1pm15ttnzblwdPQPyv6gBmiAvQCkuhQhP4GIdGJUHLcAYN0fdbqU5depf3xydnHV6mMrQB22UbcLaKLk9Pyy1Wpb7e0ACsCxHfMVSJM07Ru125ZlVQBjZveQi90Aq3hNeZxa7DqpeDTdOoyKgIE+I1X4hj1moapKjA15WSDIaFWwsGymKvtAjPeojD7WsvBVA85QCWA0dUSRIlChLpO6tqrpNNlikAPkq5fCV4/FCDUAXJebt8KXgYZpMLg7juuAjCZigoxmoWeKawJHjFE7fOCCa0jfV0iHKYTwVD2QpV7gx4GcAl4QxHPJsWO8MZPySc4V4JogFGoXkGkvDMN7M636wQR3tHOB4H+pZe6LV6XefyXYunHJW/SY+yJeRs+0x4oiWJS+WCzW2GensVlJEJofWQMcFDiwvgElo63sBeiz3AAAAABJRU5ErkJggg==",
+  "DblInstallXemu": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAADv7+/19fWmuKcAFQAAFwAAGgAAIAABHwMCIwQCJAQDJQUDJQYDJgUEJwYEKAYEKAcDKQcFKAcFKAgEKQYGKAgFKQcFKQgGKQgGKQkFKgcFKggGKggGKgkHKgkHKgoGKwoHKwkHKwoGLAkIKwoHLAkHLAoILAsHLQoILQsHLgsJLQsJLQwILgoILgsHLwsJLgsJLgwILwsKLgwJLwwKLwwKLw0KMAwKMA0KMA4LMA0LMA4KMQwLMQwLMQ4MMQ5KjMhnAAAABHRSTlMAEG38y+1uNwAAAcFJREFUeNqVlolawjAQhNNGxQtEUESl1aKoFRWRwwrKvP9bkW1a6bGhZD7OdH52c3QXIWI5bqUckZG7k/7tjrujHEt/SriuHeFaySohHaI8JpWgRO9MiLIdGZURwdhTRn/ZCkjtem93g8BvjfQ3aQboKh79TUbdCYqEKPq7yOmsSIi8/36JgiZ/eULk/A8oa5knsoDEigFA82AA8vtg1cwSWaAFgyYMQAGGJuAqs4FZYIskA6CnLiyGiGaYNz2s+v1OhDcsZ2r4qwzQtoJW6QjoqB8cJBFnaU4lQCKEesSp6Rc65bIGWQeuFZQHyDJVo8fKt0dGekIDDSBggbEaPVHWA32s9VT3DUCS0nOaEmVU0zEoJY8B4klHwCFwrm+dJ2BEn1TkS24f0Fam7zmiV4Q3t1hFtAbji86PGg65fZC/lhsnkzVnFDBHQ02CloPXwHBa44VldMcebwrxUTmDwi2KOmf3DLdonNRp2d+DoQho4qUwj/7CXGaSwtSYb+zD1tZClpbKRdv/nE5D36sslXrmm/od22VVuUfaG3Yq90lDSQNwDcXQsjhv0uRsm6JdV3QsG7srLDu75Z8Nx/LvjLauAWt+vcV4G5EGAAAAAElFTkSuQmCC",
+  "DblInstallXournal": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXd2NakjyGdkFdaWlvynWOmp6OkpKP8dBxxcXHty7RljbonJSZjYl6cttLLy8vbxS/mki2/vz+PeFyzs7RQdqaqnV6NczOZmZnOzs7Nzc18oci6unaqnXHeuKC6ydt9binWzaRxYitycnLX1K7//3+HdzK/fz/TxpHBtHX/qqr//wCAd1Y+baQAAADo6Oj29vb9ZQO3t7fY2NibmpjHx8j///+oqKh+fn6KqMrOtyx0mcKMh22IiIdli7j5lVLyt5De+K78AAAAQHRSTlPu+u0Z/OQV//D//xWk/5r9/gTkmv+n3VlpFv8DV///b104TSoCYASMuwMBvP8A/v7//P7+/gH9A//+//7+////XwqUrwAAA0xJREFUeNqVlolyozgQhiWZw0DsYGMnduJcM7MzeyEQCMzt93+rbUkcwvHM1HbSVVj8H92tblSgcLDnzXP4ffNX9rz5Fm425wz8G/h585yB/z3IUPg/rQeO2fFPvLf2+Ie1J++LPTl9JeT0Tsj7iRhfT2RvZdlVBA+X2MP3ZIHLPVz/8VGWb/uyPL2V5cdbiT/mEaxDsMf3+A7fP2x7v/PL7UMpHP/zcI+3wdrSgDNLGACmcmLikhAfvPTBsUlgmSc64JlciFNwIsTgtQSw8BqWa8YWGrBgAGCS9k7Aa4xr4aT3KyB38rROU+EEvB69acDrbd2wfA4k9IYh+EcUJQlCCc29GUCj3xmbAezX4tcVjdjUhyxcDwAyDAONOqezDQiNqqpFEQu8CUC8lxhxHI/ExY7tjkavbrUCgCMvPI9AMmgAiDtVkGPHse1Eq9atKlcAQqlq8EaAihCxMV4atGjd4qktaJSMgIgzAFBELJ+rgoHedYtCBNCATAcU4SOZUIeKnftUVKvVLwCpjA3H1/TFq0hRB0y9byIX2xa7Vexa0FcFdIFKILwJoE4UHvtO8W9bQf472FMKgDls6xVAVVLxZbXbgb5qWx7JyWKPPwNk3fHWbcUfR0jpbwEyVaq697BrC+jZazTObj4HxvUIQUb+VuifCjTNepR/GYGFBsiaO96Cvmp4pAGQktUDa65FgIT8l8oF/RY6ob1OHFkQQgCeBsgtMgqlF73QgbMEICPEp7eyg5Fmu2pVmWoOdWAhgfMMgITsCzfdqqBiOqAdE2CeB8AcAbFDHWeJWcAP+UJMZXB+hKoVMJwZsmWGkTO14Pi2rUXg1ifAkVNkvCg6SZwXniTDTc4+AWrsOgcuQccH65lkBLwBEAFUDlLOlA1Ikl8DsgJdnwuTiAIW4UIByx54sfvezgHeA6kCwhGg6HJRmygrYGyWU0KbKYI2SqMlk/UrjaciZEFz8+ymczkAX/rho3D4p7831vD+1AiWbEr458aXwXBULnNlswdqC8NtVXQWWsGdsjRtwJaawU/QL9Xt4KhqGO14OKzX62BN+zoTigJYOBys60+HTFm/ZD0+rhHY+nFUZpNi9nEyMuF8Nfv8cTIzK7PUA60bD/gPHpRk4cKhGNEAAAAASUVORK5CYII=",
+  "DblInstallYarn": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUrjboAAAAwkLwulcQahLXy+PpztNEAf3/S5vBVpMg6f7kri7hGnMORxNsA//+11+cohK4ZVXEtlMMAf/8leqEAVaoaWHQidJpmrc0ohbAAqqoAAP8bSmYngqnC3uujzeELfLAgZYMzmcwA/wBVqqrh7vUskb5/f/8eZYZ///+Fvdcld50zmZkPKjIpiLMgao0dZYQPHi4nf6gcVVUOKkYeYX8leZ8PHx8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACy3k7YAAAAQHRSTlP+AP7+////Av//B8n//wH/pyrTAosDDlP/cQMBDkb///9WBQED/9ICIgL/fgUQnCZVEEcJEiKAEAAAAAAAAAAAxfAZpQAAAsBJREFUeNqtVoly2jAQlVZaW8I2xtwknE0ICWnOXv//Z11J2F4Zks603RkGjPftrbcS8oKkkx7JJL2+8E50nvu38fNt/3PAF/pMq93jIMsGj7tqevrrI0Aq5dNqLBQoL6DEePXL/30R0Cfvi4z0RCOEzBbhzTlgJOXsTinREaWGM/+yCxjJ6fO5eoA8T1tEDbiSL8NYnUWmhi+kEAH6suqa19wJVLLPAam879gX+RyYEzW8PxXLA9KH3p2Kw7GIhoel7noPaQuQAxWpa21KwCJKfSAbwEjOIvsakhLzbYGYcB8zXyoHODxliptPENdkXR1L5C6yp0MAfJWLKKANFt4ubHO03MWCVAlwLZetAxA54lyffsM+0QyQLUlZUEdWzIEueXEMBwj1TsouhzEDAHKdfQwYhxy+RVOA8/YRKDo+u4LOh7ihoeA1NUWt47qXx2NYyRuRylceEdU0P7kAXWA8LvAqUzGRj7wJwjCrWPCIyMNPORG9aCx0icAcQOdkDGSPAKwLLqCTUZdBEjugTnQAFFDJU950z14ANCG5NtvGKGgbV/UUEkvaRcTLrjd7/03SdG7Cy9oF1A51fVphR2WNGucGqdNFofPkaFnjiBqbOiZooz7pdbm1ayTx8wJiKePhM5soSaDRLdDMYbsxbPja8YZO4UEbpAHfajDGpaFWfrzZATrr1DEhekoM+nGpD1B7RClkb0hx+sjXWNroiDYk4IfBjVDwA16dcrChrJB9P5zRzL7YahHoSJPavHRMI0LfGM20RFZgWRi0ALm1ydGlTDnAGZExqkxKU/rCk5hNrmt1IldOlS0Zk4YWNkmszcHxNzRk/IOTsad7CIkLCPGLOvaLdB8vlHY8Gdlf/evKCktx+NFSnPyPtRsW+9t7u9iVW+xvHy/2+uqwrHZjd3UY76rlH64Of3E58XL92fXnN2UBJxtEZOG8AAAAAElFTkSuQmCC",
+  "DblInstallYtdlp": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAnJycnJycoKCgoKCgnJycnJycYGBgcHBwdHR0eHh4fHx8ZIiIgICAhISEiIiIiIyMjIyMNLS0OLS0kJCQUKysSLCwTLCwWKysaKioYKysbKioZKysXLCwkJycdKiogKSkeKiohKSkfKiogKiohKiooKCgoKSkwJiYrKys/JCRdHh4xMjJ0GRmJFRWZExOoEBDACwvSCAhGRkbgBgbsAwPtAwPuAwPvAwP9AABkZWWBgYGysrLKysro6Oj6+vqvHoSZAAAAB3RSTlMAbubq7u7x0Pf2EwAAAZBJREFUeNrtlltTgzAQhb20VVtLrdZ6qcaaaoBNAyENyoKF//+v3OCM41CdoQ/6oJ7hBWa/ZE9yIOzs/IB29zrdVurs7dbAfui3VLhfAz1ftJTfq4Fue6D7D/xCgHEhOGftgQACp9YA01ZFqTUw/wKYeB/L+SwwKJVFC3Pqi/MNgC1X/fH76AwCSDM5VZgIH0AAsCYwLMoiPHqzyEScWo02mMaoL8CYJLWKN4Bxvq7W+bgmZgoxSTG5FwlGp5JuDJomIIZhUVaFM8J8jfGdRn1NPtQZtTWTaFgTYAeDolp79Jw7vzON0SVkGdxGGJ8StDHDxPW0cr65q2M0+FSiFX6C6pygJuAVFbkeOHQBmAWQIVwpat21RV7UQwMY5S+rQ2/QJx1TsaEdkOYJUctntAZTeNxoaeRNlnmtMLJGm1gaSyuq0MapkfyzaHh5WZVltV6eQCDoojSBiGjvIJh/mqX3GZhLA6Oscn5Dy8vv+RfhmxwdkgYfQ7WgDC6++Y1j/5+ZPwtsfexufbBv/evwzXoFxsgQP/hShywAAAAASUVORK5CYII=",
+  "DblInstallZed": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALOy8QAAAAQHRSTlMC+k1xLsetjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPxWmQwAAATlJREFUeNq9lkkCAyEIBEdo5f8/TlxQcRtzCecqWaJMnuc/wcFfBCkO7+5CjVvecanHuUCgc6QqUBPQe5e2IvzC1wzgbUjPq8B3E6oCrvkipFnxNB0mHvkm0Hu/VuAVLxM/ZICNBW8Ff+53EnDBT0KoseZHIRzmcxZkw++E3fk7YXv+RjjwoyDnetZ36cgvBHabi7URIi/PvWDOB14Fcz6yYDUr2PpBnYBnsZfSgwwi8t0V+ZF2wmKR6erwPoQoLYXQFlldNVHIeZJAmwypX32cfZsqoHwcAs7zhxaGl33SCZiFVD+bXabVURbICGJevk9dx7bjfJlK61jzvsOzwInMeRovdbtPRZVZNUHO9/kZBb7im0CxbgyTGSLxKozfHq9da9/anf5KNLBruvFfI3QhI6dDw5/+x3wA2dMLeYI6tAkAAAAASUVORK5CYII=",
+  "DblInstallZenbrowser": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX39egAAADw7uEWFhfr6dz///8mJibx8OMICAnX1ss3NzXo5di6ua///77i4uKXlo5oaGNWVlNJSUZ4d3KKiYPGxLqko5utq6LOzcKDgnx/f3piYl3c29FBQD7m5tmgn5eqqqq8uq5ra2sgHx/Ix7y/v7/S0siRjYeVlYrh39PV2sqZmY6Af3r//9/U1M3T073h4dW5uari4sZgX1zZ2c1VVVXBv7TBv7XExLcgHyDQzsYfICDNzcAAAAAAAAAAAAApkhpVAAAAQHRSTlP+AP3//gP/w////7P/Awn//////////////wj/r//K/wNsE/+HBHYnGP8xMv8ISCM9Mwn/nAx1/yf/g/8pAAAAGDpTywAAA15JREFUeNqVVoeW4ygQbAFiBWZOgKLDpM35cr7//66rBstGnt2Z3X7PsgRddCoaqMpS3726ekRe1Ue9irJ69bTU9RmA1zf3m8fkcL+rqt0CqKsfD/SUiNe/J0eI9X/C91oUpPjENNHhLSMIvv1HpIqllPjCK6scqt0uuXQo9AW/KuPc5Ob0KgrEa5gA4A2Vg6RGb7WEaLu/VYVxuPYcLl1VL08AeKq2Vhaityr5n6fpvrqjutqcliBySV1fB+/DdbJjJ1oWFLSprgB4dhzAc8sqsU3ek5rbyN8dnRSeVfUZgIdvNFYsMiNgUTeeFo0SAE876HvFar0PYd87DtkD0eU41gBFo9RsnqYomyQyjsRu6qZNuVoBBBn9Qvq0ZKN9O02t100y2EmtTdZZATqEi7SGRm5NjsBsdROBQOj+EsAGtHRE+0a7VGvDTjjbBKIBvs5J6QxQnNFfidqk/67TEA9DA/tPnnOrSoBIdh0py/ODtq1zrWWLbWMNOdQvVfwEUDRrHrtt8DAcO4tnRyKnCNUYmIcFYJJyz5XriUJkkjJtY2QTIfk0XgBaKT+Sum4cDLjMUIVoZ/xgtJeyXwEEx9wiU9LQpNXCBKVHzp7h5bpVDCcAJsczQNj2q4Bk9J2VA7kXZgEY5HiWXwKoPESxQWya3eVGQC2MTVzsju2vg0aqkZKOqdxyNrlVGBhF4rBQSEVaucSpNkjJ3zPoIZmlyDQSapgweDD91lwKHAQFzjrzMwSbuJ4G4G9goysuTan8hncL1u33vp8zdGDrXLcLtgqMbtmPZm9OTSdVmDPIVLrcD7zhBsJfY/uBN+fc20a2md1py60BHMW/mhkdsTltjBYbNYKvxnIED3ZcKhNMD9z6goYyAh+x7Ax9rKMethlwDQjdps3ppsmlUG65m/2Z2XgByAgt43TqpsoFDOgjex8AMGxSq7Pd6IbBjV3qm9Es/fgBgCd6fezCy38vTv17AWyK1sg1K9q35Y5TtM4NAHfVH8UQb0wxoFPGGHzulcUkvQQAh6MQ5eEn6Gtfij6kM676pzzizkcbTsbVMB9yDNjVz29IkVhjxNpSzsj7us7H7l839C3yOR+7jHj7G4knznW6+Xk52NPVof70w6PyS328keTLya76lttJcZv5DvkfvCIvpGguHF4AAAAASUVORK5CYII=",
+  "DblInstallZoom": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUhlvMAAAD8/v4XkfFRrfUAf/8sofoglvAAqv8cg9IA//8QjPDR6vwSWZAAAP93vvgchtY/v/8Xaq4VVnIejecNWJUZecG02/sAf39/f/8XZaQOLEl///8zmf8zmcw/f78fj+Yei+EeiNwfiNsahtYUcq56wPgAHktXsPaJx/gfkuUbeb8cf80AHz8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBbJ1+AAAAQHRSTlP+AP/9/wL/zgORAff/KQH/RgRcCLASUv8CAiARAgUFBM1zoXITJv8R///IVJAQAAAAAAAAAAAAAAAAAAAAAAAAm17NPgAAAadJREFUeNqdlomWgyAMRZMiIFqte7eZ6b7N8v+/N4jaYhUtfee0KuRKkJAA2FVIXRrH8i/s6YSnZ89tP7veMPApf2mQiIzzTCRBWjeZgAXiJRI+3OWL6KKaewFPjr7jjIEmxr53VU8XoIgFhx7xH9X5DFDMBRgk8gfRAC6eODMBjJ/QbQMeBjCoAD0doLjiwwBf1V4pgH4cR+wlcfygDwD3bAxge7wDFAsgYwCBQhESCJfrUYeUU+tlqIAvPMBLOkhTCYSYb5thn6T5U2qbS2OQKxI1M3auji5G7ubqjkXSuJz0b/Oi6aStmbLznalToaKadAomYCINCdwmk3oskiogMAMznzhlY+NcIAGKiRk4+2d1bYAEKbgohkaYtwCBLmwwex3IcAMx8tcBjrE9YO3SyKTPnUkPftYZaa9D+Vm1hSPz7ggyIG/thdNCg8C8C+ixVIfGYxLSgZau1ZubaK2DTwtv446ornV4axtoRPUGst6i9knAOs3YJzL7VGmdjO3TvX1BsS9ZQ0Wx6C2KprLLjWW3Kux/FoX9jaPDG4eT6vizGDj+/AMiaxsEOlmq6gAAAABJRU5ErkJggg==",
+  "DblInstallZotero": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXr3N7uZmDmmqJrleDiLTjoO0TJZ46wrbLW1tng4OB4d3i4VYVziOiMmde4tar/fz+mpqnxhlHiajx/f//Mq1y8XXlZqdtnetqfn6LYy5ktLS9VqqoZWWj/cXG8rG/IWpGmVXy/X5/ZvsHQXzUAAP/feUejS3ZqarS7u8Cqqv++wM6rV4DdeUvoglAuLkXcyH2XPGe/P3///39///+/v8Rjc8dddIfc3NwA///5+foAAADr6u7tSE/////0VVnJys4R5iocAAAAQHRSTlP1/Pny///ssq5ME+Sr9fUEFrHlBP8HLOFi/xIDEQL/B3YI/5sBoJgDvQP/oXN7C/9xBAICcUBEOwH+AP3/Av/+oZDYuwAAAipJREFUeNqllumWmzAMhQUZEkIaSlsyJWnSdLZO933DC37/txrJECzAJOmZ+4PDgftJlm1kQPyn4FHA9/3qaoW6Wu33ZwBavJkupo3engHskhZYTD9qLi+QafFt0aqbQXsAfJbNQqd5q78ZR6C1z2Mo/ZLx3BFthrg8JshEwoBE6+N+S2gHaDEvy5NEPVn1kJLytOZC397WQCKKM4DY1aBZxRK6ku7NxguEVWBV1VKVIyYvJ0/E+xoADlROqlJh+2pJwL0HcPEJCLrAiwGgGquyF6XgBOCKDjC8ityIRgCeSlXcfwIIaThRwHagXE4aYKd3AwDs+NmccoBWo7+hbQGsYPQfgB/i092N7AGBHVDY8R+Ap+JZ8ByGBQ/8RwBPwST0/9b/PAAo1V0xeQAuxSsxBGRdwHXfT8C9Dwgi9F+EpWReEoxkCCPPBJEMAT8HgPUrNa2bEzbBEL0IgbHAZR9oClYXTkA70qQG/my3tMZdoEnQKCLJEshvoG5MBOQ8gzWxBIH1XxuQydYCK/H57obVEDBV+PnhB2Je5wbbQcJapa+r1nNj4+ch+h2gRxql9UuKn6/RzzJkYuYPT8tF/vwrpeJ9KYExwqRpuF6vESgE662bVPr9kKYfcEbpNmMApjDgT2BofqiYGW/3eF8sKU5vu4HBpxYo4y9ad4+sIsXV7AtsEJyqYnAoIl7M+noX1/q18ZyiydEfhsx3sGd6xK11Mvpzoj165N/MA28cqbQxb6jOAAAAAElFTkSuQmCC"
+}
+'@ | ConvertFrom-Json
 # Embedded from tweaks.json
 $tweaks = @'
 {
@@ -300,13 +584,6 @@ $tweaks = @'
         "Type": "DWord"
       },
       {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-        "OriginalValue": "1",
-        "Name": "ShowTaskViewButton",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
         "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
         "Name": "Start_TrackProgs",
         "Value": "0",
@@ -324,13 +601,6 @@ $tweaks = @'
         "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
         "OriginalValue": "1",
         "Name": "LaunchTo",
-        "Value": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
-        "OriginalValue": "0",
-        "Name": "LongPathsEnabled",
         "Value": "1",
         "Type": "DWord"
       },
@@ -360,13 +630,6 @@ $tweaks = @'
         "Path": "HKCU:\\Control Panel\\Desktop",
         "OriginalValue": "1",
         "Name": "MenuShowDelay",
-        "Value": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\Control Panel\\Desktop",
-        "OriginalValue": "1",
-        "Name": "AutoEndTasks",
         "Value": "1",
         "Type": "DWord"
       },
@@ -428,32 +691,10 @@ $tweaks = @'
       }
     ],
     "InvokeScript": [
-      "\n            # Disable Defender Auto Sample Submission\n            Set-MpPreference -SubmitSamplesConsent 2\n\n            # Disable (Connected User Experiences and Telemetry) Service\n            Set-Service -Name diagtrack -StartupType Disabled\n\n            # Disable (Windows Error Reporting Manager) Service\n            Set-Service -Name wermgr -StartupType Disabled\n\n            # Disable PowerShell 7 telemetry\n            [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'Machine')\n\n            Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Siuf\\Rules\" -Name PeriodInNanoSeconds\n            "
+      "\n            # Disable Defender Auto Sample Submission\n            Set-MpPreference -SubmitSamplesConsent 2\n\n            # Disable (Connected User Experiences and Telemetry) Service\n            Set-Service -Name diagtrack -StartupType Disabled\n\n            # Disable (Windows Error Reporting) Service\n            Set-Service -Name WerSvc -StartupType Disabled\n\n            # Disable PowerShell 7 telemetry\n            [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'Machine')\n\n            Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Siuf\\Rules\" -Name PeriodInNanoSeconds\n            "
     ],
     "UndoScript": [
-      "\n            # Enable Defender Auto Sample Submission\n            Set-MpPreference -SubmitSamplesConsent 1\n\n            # Enable (Connected User Experiences and Telemetry) Service\n            Set-Service -Name diagtrack -StartupType Automatic\n\n            # Enable (Windows Error Reporting Manager) Service\n            Set-Service -Name wermgr -StartupType Automatic\n\n            # Enable PowerShell 7 telemetry\n            [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '', 'Machine')\n            "
-    ]
-  },
-  "DblWifi": {
-    "Type": "CheckBox",
-    "Content": "Disable WiFi Sense",
-    "Description": "Disables automatic connection to open hotspots and Wi-Fi reporting.",
-    "DisableMessage": "Disabling Wi-Fi Sense...",
-    "registry": [
-      {
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\default\\WiFi\\AllowWiFiHotSpotReporting",
-        "Name": "Value",
-        "Value": 0,
-        "OriginalValue": 1,
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\default\\WiFi\\AllowAutoConnectToWiFiSenseHotspots",
-        "Name": "Value",
-        "Value": 0,
-        "OriginalValue": 1,
-        "Type": "DWord"
-      }
+      "\n            # Enable Defender Auto Sample Submission\n            Set-MpPreference -SubmitSamplesConsent 1\n\n            # Enable (Connected User Experiences and Telemetry) Service\n            Set-Service -Name diagtrack -StartupType Automatic\n\n            # Enable (Windows Error Reporting) Service, Manual is its Windows default\n            Set-Service -Name WerSvc -StartupType Manual\n\n            # Enable PowerShell 7 telemetry\n            [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '', 'Machine')\n            "
     ]
   },
   "DblAH": {
@@ -528,13 +769,6 @@ $tweaks = @'
         "Type": "DWord",
         "Value": "0",
         "OriginalValue": "<RemoveEntry>"
-      },
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CI\\Policy",
-        "Name": "VerifiedAndReputablePolicyState",
-        "Type": "DWord",
-        "Value": "0",
-        "OriginalValue": "<RemoveEntry>"
       }
     ],
     "InvokeScript": [
@@ -581,6 +815,18 @@ $tweaks = @'
       "\n            icacls \"$Env:SystemRoot\\Installer\\Razer\" /remove:d Everyone\n            "
     ]
   },
+  "DblLogitech": {
+    "Type": "CheckBox",
+    "Content": "Disable Logitech Download Assistant Auto-Install",
+    "Description": "Blocks the Logi Download Assistant that Windows Update keeps reinstalling with Logitech device drivers. Logitech hardware keeps working without it.",
+    "DisableMessage": "Disabling Logitech Download Assistant Auto-Install...",
+    "InvokeScript": [
+      "\n            Stop-Process -Name \"logi_download_assistant\" -Force -ErrorAction SilentlyContinue\n\n            $ProgramFiles64 = if ($Env:ProgramW6432) { $Env:ProgramW6432 } else { $Env:ProgramFiles }\n            $LogiPath = \"$ProgramFiles64\\LogiDownloadAssistant\"\n\n            if (Test-Path $LogiPath) {\n                Remove-Item \"$LogiPath\\*\" -Recurse -Force\n            } else {\n                New-Item -Path $LogiPath -ItemType Directory | Out-Null\n            }\n\n            icacls $LogiPath /deny \"*S-1-1-0:(W)\"\n            if ($LASTEXITCODE -ne 0) { throw \"icacls failed to deny write access on $LogiPath (exit code $LASTEXITCODE)\" }\n            "
+    ],
+    "UndoScript": [
+      "\n            $ProgramFiles64 = if ($Env:ProgramW6432) { $Env:ProgramW6432 } else { $Env:ProgramFiles }\n            $LogiPath = \"$ProgramFiles64\\LogiDownloadAssistant\"\n\n            if (Test-Path $LogiPath) {\n                icacls $LogiPath /remove:d \"*S-1-1-0\"\n                if ($LASTEXITCODE -ne 0) { throw \"icacls failed to remove the write-deny rule on $LogiPath (exit code $LASTEXITCODE)\" }\n            }\n            "
+    ]
+  },
   "DblWarningForUnsignedRdp": {
     "Type": "CheckBox",
     "Content": "Disable RDP Unsigned File Warnings",
@@ -625,7 +871,7 @@ $tweaks = @'
       }
     ],
     "InvokeScript": [
-      "\n            $Appx = (Get-AppxPackage MicrosoftWindows.Client.CoreAI).PackageFullName\n            $Sid = (Get-LocalUser $Env:UserName).Sid.Value\n\n            New-Item \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Appx\\AppxAllUserStore\\EndOfLife\\$Sid\\$Appx\" -Force\n\n            Get-AppxPackage -AllUsers \"*Copilot*\" | Remove-AppxPackage -AllUsers\n            winget uninstall -e --name \"Copilot\" --silent --force --accept-source-agreements 2>$null\n            Get-AppxPackage -AllUsers Microsoft.MicrosoftOfficeHub | Remove-AppxPackage -AllUsers\n\n            if ($Appx) {\n                Remove-AppxPackage $Appx\n            }\n\n            Set-Service -Name WSAIFabricSvc -StartupType Disabled\n            Disable-WindowsOptionalFeature -FeatureName Recall -Online -NoRestart\n\n            Write-Host \"Windows AI Disabled\"\n            "
+      "\n            $Appx = (Get-AppxPackage MicrosoftWindows.Client.CoreAI).PackageFullName\n            $Sid = (Get-LocalUser $Env:UserName).Sid.Value\n\n            New-Item \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Appx\\AppxAllUserStore\\EndOfLife\\$Sid\\$Appx\" -Force | Out-Null\n\n            Get-AppxPackage -AllUsers \"*Copilot*\" | Remove-AppxPackage -AllUsers\n            # winget is missing on some systems (LTSC, fresh installs); a missing command aborts the rest of this script\n            if (Get-Command winget -ErrorAction SilentlyContinue) {\n                winget uninstall -e --name \"Copilot\" --silent --force --accept-source-agreements 2>$null\n            }\n            Get-AppxPackage -AllUsers Microsoft.MicrosoftOfficeHub | Remove-AppxPackage -AllUsers\n\n            if ($Appx) {\n                Remove-AppxPackage $Appx\n            }\n\n            # WSAIFabricSvc only exists on some Windows 11 builds\n            if (Get-Service -Name WSAIFabricSvc -ErrorAction SilentlyContinue) {\n                Set-Service -Name WSAIFabricSvc -StartupType Disabled\n            }\n\n            # Disable Recall in Windows PowerShell 5.1: in the Store/MSIX build of PowerShell 7, DISM can hang or fail COM activation.\n            # The child reports its own error as output, because a 5.1 parent drops its error records.\n            $RecallCommand = {\n                try { Disable-WindowsOptionalFeature -FeatureName Recall -Online -NoRestart -ErrorAction Stop | Out-Null }\n                catch { Write-Output $_.Exception.Message; exit 1 }\n            }\n            $RecallOutput = powershell.exe -NoProfile -NonInteractive -Command $RecallCommand 2>&1\n            if ($LASTEXITCODE -ne 0) {\n                throw \"Failed to disable Recall (exit code $LASTEXITCODE): $(($RecallOutput | Out-String).Trim())\"\n            }\n            $RecallOutput | ForEach-Object { Write-Host $_ }\n\n            Write-Host \"Windows AI Disabled\"\n            "
     ]
   },
   "DblLaptopHibernation": {
@@ -863,11 +1109,14 @@ $tweaks = @'
     "Content": "Disable Storage Sense",
     "Description": "Storage Sense deletes temp files automatically.",
     "DisableMessage": "Disable Storage Sense...",
-    "InvokeScript": [
-      "Set-RegistryValue -Path \"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy\" -Name \"01\" -Value 0 -Type \"Dword\""
-    ],
-    "UndoScript": [
-      "Set-RegistryValue -Path \"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy\" -Name \"01\" -Value 1 -Type \"Dword\""
+    "registry": [
+      {
+        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+        "Name": "01",
+        "Value": "0",
+        "OriginalValue": "<RemoveEntry>",
+        "Type": "DWord"
+      }
     ]
   },
   "DblHiber": {
@@ -898,49 +1147,6 @@ $tweaks = @'
       "powercfg.exe /hibernate on"
     ]
   },
-  "DblDVR": {
-    "Type": "CheckBox",
-    "Content": "Disable GameDVR",
-    "Description": "GameDVR is a Windows App that is a dependency for some Store Games. I've never met someone that likes it, but it's there for the XBOX crowd.",
-    "DisableMessage": "Disabling GameDVR...",
-    "registry": [
-      {
-        "Path": "HKCU:\\System\\GameConfigStore",
-        "Name": "GameDVR_FSEBehavior",
-        "Value": "2",
-        "OriginalValue": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\System\\GameConfigStore",
-        "Name": "GameDVR_Enabled",
-        "Value": "0",
-        "OriginalValue": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\System\\GameConfigStore",
-        "Name": "GameDVR_HonorUserFSEBehaviorMode",
-        "Value": "1",
-        "OriginalValue": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\System\\GameConfigStore",
-        "Name": "GameDVR_EFSEFeatureFlags",
-        "Value": "0",
-        "OriginalValue": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
-        "Name": "AllowGameDVR",
-        "Value": "0",
-        "OriginalValue": "1",
-        "Type": "DWord"
-      }
-    ]
-  },
   "DblAutoAdjustVolume": {
     "Type": "CheckBox",
     "Content": "Disable Auto Adjust Volume",
@@ -951,21 +1157,51 @@ $tweaks = @'
         "Path": "HKCU:\\Software\\Microsoft\\Multimedia\\Audio",
         "Name": "UserDuckingPreference",
         "Value": "3",
-        "OriginalValue": "",
+        "OriginalValue": "<RemoveEntry>",
         "Type": "DWord"
       }
     ]
   },
   "DblSearchIndexer": {
     "Type": "CheckBox",
-    "Content": "Disable Search Indexer",
+    "Content": "Disable Windows Search Indexer",
     "Description": "Disables the Windows Search Indexer, which can improve performance but may slow down file searches.",
-    "DisableMessage": "Disable Search Indexer...",
+    "DisableMessage": "Disable Windows Search Indexer...",
     "service": [
       {
         "Name": "wsearch",
         "StartupType": "Disabled",
-        "OriginalType": "Manual"
+        "OriginalType": "Automatic"
+      }
+    ]
+  },
+  "DblDeviceMetadata": {
+    "Type": "CheckBox",
+    "Content": "Prevent Device Companion Apps",
+    "Description": "Stops Windows from downloading device metadata and companion apps from the internet when you plug in a device (e.g. ads when you plug in a monitor).",
+    "DisableMessage": "Preventing Device Companion Apps...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+        "Name": "PreventDeviceMetadataFromNetwork",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "DblWPBT": {
+    "Type": "CheckBox",
+    "Content": "Disable Windows Platform Binary Table (WPBT)",
+    "Description": "Stops Windows from running programs that your PC vendor stores in the firmware (WPBT) at boot, such as anti-theft software, drivers or software installed without your consent. WPBT is a potential security risk.",
+    "DisableMessage": "Disabling Windows Platform Binary Table (WPBT)...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+        "Name": "DisableWpbtExecution",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
       }
     ]
   },
@@ -1008,42 +1244,6 @@ $tweaks = @'
       "\n            # Define the local path of the HOSTS file\n            $localHostsPath = \"C:\\Windows\\System32\\drivers\\etc\\hosts\"\n\n            # Load the content of the HOSTS file\n            try {\n                $hostsContent = Get-Content $localHostsPath -ErrorAction Stop\n            } catch {\n                Write-Error \"Failed to load the HOSTS file. Error: $_\"\n                return\n            }\n\n            # Initialize flags and buffer for new content\n            $recording = $true\n            $newContent = @()\n\n            # Iterate over each line of the HOSTS file\n            foreach ($line in $hostsContent) {\n                if ($line -match \"#AdobeNetBlock-start\") {\n                    $recording = $false\n                }\n                if ($recording) {\n                    $newContent += $line\n                }\n                if ($line -match \"#AdobeNetBlock-end\") {\n                    $recording = $true\n                }\n            }\n\n            # Write the filtered content back to the HOSTS file\n            try {\n                $newContent | Set-Content $localHostsPath -Encoding ASCII\n                Write-Output \"Successfully removed the AdobeNetBlock section from the HOSTS file.\"\n            } catch {\n                Write-Error \"Failed to write back to the HOSTS file. Error: $_\"\n            }\n\n            # Flush the DNS resolver cache\n            try {\n                & ipconfig /flushdns\n                Write-Output \"DNS cache flushed successfully.\"\n            } catch {\n                Write-Error \"Failed to flush DNS cache. Error: $_\"\n            }\n            "
     ]
   },
-  "DblIPv6": {
-    "Type": "CheckBox",
-    "Content": "Disable IPv6",
-    "Description": "Disables IPv6 protocol on the system.",
-    "DisableMessage": "Disable IPv6...",
-    "registry": [
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
-        "Name": "DisabledComponents",
-        "Value": "255",
-        "OriginalValue": "0",
-        "Type": "DWord"
-      }
-    ],
-    "InvokeScript": [
-      "Disable-NetAdapterBinding -Name \"*\" -ComponentID ms_tcpip6"
-    ],
-    "UndoScript": [
-      "Enable-NetAdapterBinding -Name \"*\" -ComponentID ms_tcpip6"
-    ]
-  },
-  "DblIPv46": {
-    "Type": "CheckBox",
-    "Content": "Prefer IPv4 over IPv6",
-    "Description": "To set the IPv4 preference can have latency and security benefits on private networks where IPv6 is not configured.",
-    "EnableMessage": "Setting IPv4 preference over IPv6...",
-    "registry": [
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
-        "Name": "DisabledComponents",
-        "Value": "32",
-        "OriginalValue": "0",
-        "Type": "DWord"
-      }
-    ]
-  },
   "DblDisableTeredo": {
     "Type": "CheckBox",
     "Content": "Disable Teredo",
@@ -1063,6 +1263,43 @@ $tweaks = @'
     ],
     "UndoScript": [
       "netsh interface teredo set state default"
+    ]
+  },
+  "DblIPv46": {
+    "Type": "CheckBox",
+    "Content": "Prefer IPv4 over IPv6",
+    "Description": "To set the IPv4 preference can have latency and security benefits on private networks where IPv6 is not configured.",
+    "EnableMessage": "Setting IPv4 preference over IPv6...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+        "Name": "DisabledComponents",
+        "Value": "32",
+        "OriginalValue": "0",
+        "Type": "DWord"
+      }
+    ]
+  },
+  "DblIPv6": {
+    "Type": "CheckBox",
+    "Content": "Disable IPv6",
+    "Description": "Disables IPv6 protocol on the system.",
+    "DisableMessage": "Disable IPv6...",
+    "registry": [
+      {
+        "_Comment": "Keep this tweak after DblDisableTeredo and DblIPv46: all three write DisabledComponents, tweaks run in file order, and 255 (all of IPv6 off) must win",
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+        "Name": "DisabledComponents",
+        "Value": "255",
+        "OriginalValue": "0",
+        "Type": "DWord"
+      }
+    ],
+    "InvokeScript": [
+      "Disable-NetAdapterBinding -Name \"*\" -ComponentID ms_tcpip6"
+    ],
+    "UndoScript": [
+      "Enable-NetAdapterBinding -Name \"*\" -ComponentID ms_tcpip6"
     ]
   },
   "DblRightClickMenu": {
@@ -1228,16 +1465,132 @@ $tweaks = @'
       }
     ]
   },
-  "DblOneDrive": {
+  "DblDebloatBrave": {
     "Type": "CheckBox",
-    "Content": "Remove OneDrive ??",
-    "Description": "Moves OneDrive files to Default Home Folders and Uninstalls it. Recomended on fresh installs!",
-    "DisableMessage": "Removing OneDrive...",
+    "Content": "Debloat Brave Browser",
+    "Description": "Disables Brave Rewards, Leo AI, Crypto Wallet, VPN, News, Talk and Tor windows, and turns off Brave's usage statistics and telemetry.",
+    "EnableMessage": "Debloating Brave Browser...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveRewardsDisabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveWalletDisabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveVPNDisabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveAIChatEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveStatsPingEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveNewsDisabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveTalkDisabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "TorDisabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "BraveP3AEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "UrlKeyedAnonymizedDataCollectionEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "SafeBrowsingExtendedReportingEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+        "Name": "MetricsReportingEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "DblReservedStorage": {
+    "Type": "CheckBox",
+    "Content": "Disable Reserved Storage",
+    "Description": "Disables Windows Reserved Storage (7-10 GB held for updates and temporary files). Recommended only on small drives. Re-enable it before major Windows feature updates to avoid installation failures.",
+    "DisableMessage": "Disabling Reserved Storage...",
     "InvokeScript": [
-      "\n                $OneDrivePath = $($env:OneDrive)\n                Write-Host \"Removing OneDrive\"\n                $regPath = \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\OneDriveSetup.exe\"\n                if (Test-Path $regPath) {\n                    $OneDriveUninstallString = Get-ItemPropertyValue \"$regPath\" -Name \"UninstallString\"\n                    $OneDriveExe, $OneDriveArgs = $OneDriveUninstallString.Split(\" \")\n                    Start-Process -FilePath $OneDriveExe -ArgumentList \"$OneDriveArgs /silent\" -NoNewWindow -Wait\n                } else {\n                    Write-Host \"Onedrive dosn't seem to be installed anymore\" -ForegroundColor Red\n                    return\n                }\n                # Check if OneDrive got Uninstalled\n                if (-not (Test-Path $regPath)) {\n                Write-Host \"Copy downloaded Files from the OneDrive Folder to Root UserProfile\"\n                Start-Process -FilePath powershell -ArgumentList \"robocopy '$($OneDrivePath)' '$($env:USERPROFILE.TrimEnd())\\' /mov /e /xj\" -NoNewWindow -Wait\n\n                Write-Host \"Removing OneDrive leftovers\"\n                Remove-Item -Recurse -Force -ErrorAction SilentlyContinue \"$env:localappdata\\Microsoft\\OneDrive\"\n                Remove-Item -Recurse -Force -ErrorAction SilentlyContinue \"$env:localappdata\\OneDrive\"\n                Remove-Item -Recurse -Force -ErrorAction SilentlyContinue \"$env:programdata\\Microsoft OneDrive\"\n                Remove-Item -Recurse -Force -ErrorAction SilentlyContinue \"$env:systemdrive\\OneDriveTemp\"\n                reg delete \"HKEY_CURRENT_USER\\Software\\Microsoft\\OneDrive\" -f\n                # check if directory is empty before removing:\n                If ((Get-ChildItem \"$OneDrivePath\" -Recurse | Measure-Object).Count -eq 0) {\n                    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue \"$OneDrivePath\"\n                }\n\n                Write-Host \"Remove Onedrive from explorer sidebar\"\n                Set-ItemProperty -Path \"HKCR:\\CLSID\\{018D5C66-4533-4307-9B53-224DE2ED1FE6}\" -Name \"System.IsPinnedToNameSpaceTree\" -Value 0\n                Set-ItemProperty -Path \"HKCR:\\Wow6432Node\\CLSID\\{018D5C66-4533-4307-9B53-224DE2ED1FE6}\" -Name \"System.IsPinnedToNameSpaceTree\" -Value 0\n\n                Write-Host \"Removing run hook for new users\"\n                reg load \"hku\\Default\" \"C:\\Users\\Default\\NTUSER.DAT\"\n                reg delete \"HKEY_USERS\\Default\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"OneDriveSetup\" /f\n                reg unload \"hku\\Default\"\n\n                Write-Host \"Removing startmenu entry\"\n                Remove-Item -Force -ErrorAction SilentlyContinue \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\OneDrive.lnk\"\n\n                Write-Host \"Removing scheduled task\"\n                Get-ScheduledTask -TaskPath '\\' -TaskName 'OneDrive*' -ea SilentlyContinue | Unregister-ScheduledTask -Confirm:$false\n\n                # Add Shell folders restoring default locations\n                Write-Host \"Shell Fixing\"\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"AppData\" -Value \"$env:userprofile\\AppData\\Roaming\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Cache\" -Value \"$env:userprofile\\AppData\\Local\\Microsoft\\Windows\\INetCache\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Cookies\" -Value \"$env:userprofile\\AppData\\Local\\Microsoft\\Windows\\INetCookies\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Favorites\" -Value \"$env:userprofile\\Favorites\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"History\" -Value \"$env:userprofile\\AppData\\Local\\Microsoft\\Windows\\History\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Local AppData\" -Value \"$env:userprofile\\AppData\\Local\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"My Music\" -Value \"$env:userprofile\\Music\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"My Video\" -Value \"$env:userprofile\\Videos\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"NetHood\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Network Shortcuts\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"PrintHood\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Printer Shortcuts\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Programs\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Recent\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Recent\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"SendTo\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\SendTo\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Start Menu\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Startup\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Templates\" -Value \"$env:userprofile\\AppData\\Roaming\\Microsoft\\Windows\\Templates\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"{374DE290-123F-4565-9164-39C4925E467B}\" -Value \"$env:userprofile\\Downloads\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Desktop\" -Value \"$env:userprofile\\Desktop\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"My Pictures\" -Value \"$env:userprofile\\Pictures\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"Personal\" -Value \"$env:userprofile\\Documents\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"{F42EE2D3-909F-4907-8871-4C22FC0BF756}\" -Value \"$env:userprofile\\Documents\" -Type ExpandString\n                Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" -Name \"{0DDD015D-B06C-45D5-8C4C-F59713854639}\" -Value \"$env:userprofile\\Pictures\" -Type ExpandString\n                Write-Host \"Restarting explorer\"\n                taskkill.exe /F /IM \"explorer.exe\"\n                Start-Process \"explorer.exe\"\n\n                Write-Host \"Waiting for explorer to complete loading\"\n                Write-Host \"Please Note - The OneDrive folder at $OneDrivePath may still have items in it. You must manually delete it, but all the files should already be copied to the base user folder.\"\n                Write-Host \"If there are Files missing afterwards, please Login to Onedrive.com and Download them manually\" -ForegroundColor Yellow\n                Start-Sleep 5\n                } else {\n                Write-Host \"Something went Wrong during the Unistallation of OneDrive\" -ForegroundColor Red\n                }\n            "
+      "DISM /Online /Set-ReservedStorageState /State:Disabled"
     ],
     "UndoScript": [
-      "\n                Write-Host \"Install OneDrive\"\n                Start-Process -FilePath winget -ArgumentList \"install -e --accept-source-agreements --accept-package-agreements --silent Microsoft.OneDrive \" -NoNewWindow -Wait\n            "
+      "DISM /Online /Set-ReservedStorageState /State:Enabled"
+    ]
+  },
+  "DblSvcHostSplit": {
+    "Type": "CheckBox",
+    "Content": "Disable svchost.exe Splitting",
+    "Description": "Disables service-host splitting to reduce the number of svchost.exe processes and modestly lower memory overhead. Recommended for low-performance systems with 12 GB of RAM or less. Can interfere with Xbox services. Restart Windows after changing this setting.",
+    "DisableMessage": "Disabling svchost.exe Splitting...",
+    "InvokeScript": [
+      "\n            # A threshold at or above the installed memory turns svchost service splitting off\n            $Memory = [int]((Get-CimInstance Win32_PhysicalMemory | Measure-Object Capacity -Sum).Sum / 1KB)\n            if ($Memory -gt 0) {\n                Set-RegistryValue -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name \"SvcHostSplitThresholdInKB\" -Value $Memory -Type \"DWord\"\n            } else {\n                Write-Warning \"Could not read the installed memory, svchost.exe splitting was not changed.\"\n            }\n            "
+    ],
+    "UndoScript": [
+      "\n            # Windows client default (0x380000, 3.5 GB): splitting back on\n            Set-RegistryValue -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name \"SvcHostSplitThresholdInKB\" -Value 3670016 -Type \"DWord\"\n            "
+    ]
+  },
+  "DblOneDrive": {
+    "Type": "CheckBox",
+    "Content": "Remove OneDrive",
+    "Description": "Denies permission to remove OneDrive user files, then uses its own uninstaller to remove it and restores the original permission afterward.",
+    "DisableMessage": "Removing OneDrive...",
+    "InvokeScript": [
+      "\n            $OneDrivePath = $Env:OneDrive\n            $OneDriveFolderExists = -not [string]::IsNullOrWhiteSpace($OneDrivePath) -and (Test-Path -LiteralPath $OneDrivePath -PathType Container -ErrorAction Stop)\n\n            if ($OneDriveFolderExists) {\n                $OneDriveAcl = Get-Acl -LiteralPath $OneDrivePath -ErrorAction Stop\n            } else {\n                Write-Host \"OneDrive folder is already absent; skipping folder permissions and cleanup.\"\n            }\n\n            # OneDrive's own uninstaller: the system copy, or else the per-user one that OneDrive registers\n            # (not every Windows 11 build keeps the system copy)\n            $OneDriveSetup = Join-Path $Env:SystemRoot \"System32\\OneDriveSetup.exe\"\n            $OneDriveSetupArgs = '/uninstall'\n            if (-not (Test-Path -LiteralPath $OneDriveSetup)) {\n                $OneDriveSetup = $null\n                $UninstallKey = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\OneDriveSetup.exe'\n                if (Test-Path -LiteralPath $UninstallKey) {\n                    $UninstallString = Get-ItemPropertyValue -LiteralPath $UninstallKey -Name UninstallString -ErrorAction Stop\n                    if ($UninstallString -match '^\"?(.+?\\.exe)\"?\\s*(.*)$') {\n                        $OneDriveSetup = $Matches[1]\n                        $OneDriveSetupArgs = $Matches[2]\n                    }\n                }\n            }\n\n            try {\n                if ($OneDriveFolderExists) {\n                    # Protect user files while the uninstaller runs.\n                    icacls $OneDrivePath /deny \"*S-1-5-32-544:(D,DC)\"\n                    if ($LASTEXITCODE -ne 0) { throw \"Unable to protect the OneDrive folder (icacls exit code $LASTEXITCODE).\" }\n                }\n\n                if ($OneDriveSetup) {\n                    Write-Host \"Uninstalling OneDrive...\"\n                    Start-Process -FilePath $OneDriveSetup -ArgumentList $OneDriveSetupArgs -Wait -ErrorAction Stop\n                } else {\n                    Write-Host \"OneDrive's uninstaller was not found; OneDrive seems to be removed already.\"\n                }\n\n                # Some of OneDrive files use explorer, and OneDrive uses FileCoAuth\n                Write-Host \"Removing leftover OneDrive Files...\"\n\n                # Only this session: as administrator, Get-Process also lists the processes of other signed-in users\n                $SessionId = (Get-Process -Id $PID -ErrorAction Stop).SessionId\n                Get-Process -ErrorAction Stop | Where-Object { $_.ProcessName -eq 'FileCoAuth' -and $_.SessionId -eq $SessionId } | Stop-Process -ErrorAction Stop\n\n                # Restart Explorer (this session only, unelevated), so it lets go of the OneDrive shell extension\n                Invoke-ExplorerUpdate\n\n                $OneDriveLeftovers = @(\"$Env:LocalAppData\\Microsoft\\OneDrive\", \"$Env:ProgramData\\Microsoft OneDrive\")\n                foreach ($LeftoverPath in $OneDriveLeftovers) {\n                    if (Test-Path -LiteralPath $LeftoverPath -ErrorAction Stop) {\n                        Remove-Item -LiteralPath $LeftoverPath -Recurse -Force -ErrorAction Stop\n                    }\n                }\n            } finally {\n                if ($OneDriveFolderExists) {\n                    # Restore access even when uninstall or leftover cleanup fails.\n                    Set-Acl -LiteralPath $OneDrivePath -AclObject $OneDriveAcl -ErrorAction Stop\n                }\n            }\n\n            if ($OneDriveFolderExists -and -not (Get-ChildItem -LiteralPath $OneDrivePath -Force -ErrorAction Stop)) {\n                # Refuse to delete if files appeared after the emptiness check.\n                [System.IO.Directory]::Delete($OneDrivePath, $false)\n                [Environment]::SetEnvironmentVariable('OneDrive', $null, 'User')\n            }\n\n            # OneSyncSvc is a per-user template; Get-Service only exposes user instances.\n            # Skip the operation if this Windows installation has no template.\n            if (Test-Path -LiteralPath 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\OneSyncSvc') {\n                Set-Service -Name OneSyncSvc -StartupType Disabled\n            }\n            "
+    ],
+    "UndoScript": [
+      "\n            Write-Host \"Installing OneDrive\"\n            # winget is missing on some systems (LTSC, fresh installs)\n            if (Get-Command winget -ErrorAction SilentlyContinue) {\n                winget install -e --id Microsoft.OneDrive --source winget --accept-source-agreements --accept-package-agreements --silent\n            } else {\n                Write-Warning \"winget is not available. Install OneDrive from https://www.microsoft.com/microsoft-365/onedrive/download\"\n            }\n\n            # Enable OneSyncSvc when the per-user service template exists\n            if (Test-Path -LiteralPath 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\OneSyncSvc') {\n                Set-Service -Name OneSyncSvc -StartupType Automatic\n            }\n            "
     ]
   },
   "DblPower": {
@@ -1264,7 +1617,7 @@ $tweaks = @'
   },
   "DblDisplay": {
     "Type": "CheckBox",
-    "Content": "Set Display for Performance",
+    "Content": "Visual Effects - Set to Best Performance",
     "Description": "Turns off animations, fades and shadows, like 'Adjust for best performance' in Performance Options, but keeps smooth screen fonts and thumbnails. Also hides the Chat and Task View buttons on the taskbar.",
     "EnableMessage": "Adjusting visual effects for best performance...",
     "registry": [
@@ -1372,7 +1725,7 @@ $tweaks = @'
         "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
         "Name": "ConsentPromptBehaviorAdmin",
         "Value": 0,
-        "OriginalValue": 1,
+        "OriginalValue": 5,
         "Type": "DWord"
       }
     ]
@@ -1394,7 +1747,7 @@ $tweaks = @'
   },
   "DblDisableNotifications": {
     "Type": "CheckBox",
-    "Content": "Disable Notifications & Calendar",
+    "Content": "Disable System Tray Notifications and Calendar",
     "Description": "Disables all Notifications INCLUDING Calendar",
     "DisableMessage": "Disabling Notifications Tray/Calendar...",
     "registry": [
@@ -1417,30 +1770,15 @@ $tweaks = @'
   "DblClassicAltTab": {
     "Type": "CheckBox",
     "Content": "Classic Alt+Tab",
-    "Description": "Reverts the Alt-Tab behavior to the classic style, showing only open windows without thumbnails.",
+    "Description": "Reverts Alt+Tab to the classic behavior: it shows only open windows, without Microsoft Edge tabs.",
     "EnableMessage": "Enabling Classic Alt+Tab...",
     "registry": [
       {
         "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
         "Name": "MultiTaskingAltTabFilter",
         "Value": "3",
-        "OriginalValue": "0",
+        "OriginalValue": "<RemoveEntry>",
         "Type": "DWord"
-      }
-    ]
-  },
-  "DblGameMode": {
-    "Type": "CheckBox",
-    "Content": "Enable Game Mode",
-    "Description": "Enables Game Mode, which optimizes system resources for gaming.",
-    "EnableMessage": "Enabling Game Mode...",
-    "registry": [
-      {
-        "Path": "HKCU:\\Software\\Microsoft\\GameBar",
-        "Name": "AllowAutoGameMode",
-        "Type": "DWord",
-        "Value": 3,
-        "OriginalValue": 0
       }
     ]
   },
@@ -2234,20 +2572,42 @@ $tweaks = @'
       }
     ]
   },
-  "ToggleMultiplaneOverlay": {
-    "Type": "Toggle",
-    "Content": "Disable Multiplane Overlay",
-    "Description": "Disable the Multiplane Overlay which can sometimes cause issues with Graphics Cards.",
-    "EnableMessage": "Disable Multiplane Overlay...",
-    "DisableMessage": "Enable Multiplane Overlay...",
+  "ComboMultiplaneOverlay": {
+    "Type": "ComboBox",
+    "Content": "Multiplane Overlay",
+    "Description": "Multiplane Overlay (MPO) composes multiple image layers, which can sometimes cause issues with graphics cards. Your choice applies as soon as you pick it; restart Windows for it to take effect.",
+    "ComboItems": [
+      "Enabled",
+      "Disabled (Compatibility)",
+      "Fully Disabled"
+    ],
+    "ComboDescriptions": {
+      "Enabled": "Uses Windows' default overlay behavior.",
+      "Disabled (Compatibility)": "Disables MPO using OverlayTestMode=5, the less aggressive compatibility method.",
+      "Fully Disabled": "Disables MPO using OverlayTestMode=5 and DisableOverlays=1, the more aggressive method."
+    },
     "registry": [
       {
         "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Dwm",
         "Name": "OverlayTestMode",
-        "Value": "5",
-        "OriginalValue": "<RemoveEntry>",
         "Type": "DWord",
-        "DefaultState": "false"
+        "DefaultValue": "0",
+        "Values": {
+          "Enabled": "<RemoveEntry>",
+          "Disabled (Compatibility)": "5",
+          "Fully Disabled": "5"
+        }
+      },
+      {
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+        "Name": "DisableOverlays",
+        "Type": "DWord",
+        "DefaultValue": "0",
+        "Values": {
+          "Enabled": "<RemoveEntry>",
+          "Disabled (Compatibility)": "<RemoveEntry>",
+          "Fully Disabled": "1"
+        }
       }
     ]
   },
@@ -2428,6 +2788,64 @@ $tweaks = @'
       }
     ]
   },
+  "ToggleLongPaths": {
+    "Type": "Toggle",
+    "Content": "Enable Long Paths",
+    "Description": "Lets apps that support it use file paths longer than 260 characters. File Explorer and older apps still keep the 260-character limit.",
+    "EnableMessage": "Enable Long Paths...",
+    "DisableMessage": "Disable Long Paths...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "Name": "LongPathsEnabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "0",
+        "DefaultState": "false"
+      }
+    ]
+  },
+  "ToggleGameMode": {
+    "Type": "Toggle",
+    "Content": "Game Mode",
+    "Description": "Turns Game Mode on or off. Game Mode optimizes system resources for gaming. Windows turns it on by default.",
+    "EnableMessage": "Enable Game Mode...",
+    "DisableMessage": "Disable Game Mode...",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\GameBar",
+        "Name": "AutoGameModeEnabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "0",
+        "DefaultState": "true"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\GameBar",
+        "Name": "AllowAutoGameMode",
+        "Value": "3",
+        "Type": "DWord",
+        "OriginalValue": "0"
+      }
+    ]
+  },
+  "ToggleLockScreen": {
+    "Type": "Toggle",
+    "Content": "Disable Lock Screen",
+    "Description": "Skips the lock screen entirely and goes directly to the sign-in screen on boot and wake.",
+    "EnableMessage": "Disable Lock Screen...",
+    "DisableMessage": "Enable Lock Screen...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+        "Name": "NoLockScreen",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>",
+        "DefaultState": "false"
+      }
+    ]
+  },
   "DblServicesSmart": {
     "Type": "CheckBox",
     "Content": "Services - Smart Startup",
@@ -2494,11 +2912,6 @@ $tweaks = @'
         "Name": "diagnosticshub.standardcollector.service",
         "StartupType": "Manual",
         "OriginalType": "Manual"
-      },
-      {
-        "Name": "DiagTrack",
-        "StartupType": "Automatic",
-        "OriginalType": "Automatic"
       },
       {
         "Name": "dmwappushservice",
@@ -2731,11 +3144,6 @@ $tweaks = @'
         "OriginalType": "Manual"
       },
       {
-        "Name": "WerSvc",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
-      },
-      {
         "Name": "wisvc",
         "StartupType": "Manual",
         "OriginalType": "Manual"
@@ -2757,11 +3165,6 @@ $tweaks = @'
       },
       {
         "Name": "WpnService",
-        "StartupType": "Automatic",
-        "OriginalType": "Automatic"
-      },
-      {
-        "Name": "WSearch",
         "StartupType": "Automatic",
         "OriginalType": "Automatic"
       },
@@ -3116,52 +3519,198 @@ $tweaks = @'
 # Embedded from preset.json
 $preset = @'
 {
+    "fastPresetButton": [
+        "DblDisableDeliveryOptimization",
+        "DblTelemetry",
+        "DblAH",
+        "DblExplorerAutoDiscovery",
+        "DblRecallOff",
+        "DblDeleteTempFiles",
+        "DblRecycleBin",
+        "DblDiskCleanup",
+        "DblLocTrack",
+        "DblAutoAdjustVolume",
+        "DblWPBT",
+        "DblConsumerFeatures",
+        "DblClassicAltTab",
+        "DblServicesManual"
+    ],
     "megaPresetButton": [
         "DblDisableDeliveryOptimization",
         "DblTelemetry",
-        "DblConsumerFeatures",
-        "DblWifi",
         "DblAH",
         "DblExplorerAutoDiscovery",
+        "DblPowershell7",
+        "DblRecallOff",
+        "DblDeleteTempFiles",
+        "DblRecycleBin",
+        "DblDiskCleanup",
+        "DblLocTrack",
+        "DblHiber",
+        "DblAutoAdjustVolume",
+        "DblWPBT",
+        "DblPS7Telemetry",
+        "DblConsumerFeatures",
+        "DblRightClickMenu",
+        "DblRemoveHome",
+        "DblRemoveGallery",
+        "DblOneDrive",
+        "DblDisplay",
+        "DblDisableUAC",
+        "DblClassicAltTab",
+        "DblWindowsSound",
+        "DblModernCursorLight",
+        "DblServicesManual"
+    ],
+    "ultraPresetButton": [
+        "DblDisableDeliveryOptimization",
+        "DblTelemetry",
+        "DblAH",
+        "DblExplorerAutoDiscovery",
+        "DblPowershell7",
+        "DblRecallOff",
+        "DblWarningForUnsignedRdp",
         "DblStoreSearch",
         "DblDebloatEdge",
         "DblDeleteTempFiles",
         "DblRecycleBin",
         "DblDiskCleanup",
-        "DblPS7Telemetry",
-        "DblRecallOff",
         "DblLocTrack",
-        "DblStorage",
         "DblHiber",
-        "DblDVR",
-        "DblSearchIndexer",
         "DblAutoAdjustVolume",
+        "DblSearchIndexer",
+        "DblDeviceMetadata",
+        "DblWPBT",
+        "DblPS7Telemetry",
+        "DblConsumerFeatures",
+        "DblDisableTeredo",
+        "DblIPv6",
+        "DblRightClickMenu",
+        "DblUTC",
+        "DblToggleCopilot",
+        "DblRemoveHome",
+        "DblRemoveGallery",
+        "DblDebloatBrave",
+        "DblOneDrive",
         "DblDisplay",
         "DblDisableUAC",
-        "DblCoreIsolation",
         "DblDisableNotifications",
         "DblClassicAltTab",
-        "DblModernCursorLight"
-    ],
-    "fastPresetButton": [
-        "DblDisableDeliveryOptimization",
-        "DblTelemetry", 
-        "DblConsumerFeatures",
-        "DblWifi", 
-        "DblAH", 
-        "DblExplorerAutoDiscovery",
-        "DblDeleteTempFiles", 
-        "DblRecycleBin", 
-        "DblLocTrack", 
-        "DblStorage",
-        "DblDVR",
-        "DblAutoAdjustVolume",
-        "DblDisableUAC", 
-        "DblClassicAltTab", 
-        "DblModernCursorLight"
+        "DblGameBar",
+        "DblWindowsSound",
+        "DblModernCursorLight",
+        "DblServicesManual"
     ]
 }
 
+'@ | ConvertFrom-Json
+
+# Embedded from appPreset.json
+$appPreset = @'
+{
+    "litePresetButton": [
+        "DblInstallGit",
+        "DblInstallJava8",
+        "DblInstallOhmyposh",
+        "DblInstallCode",
+        "DblInstallPowershell",
+        "DblInstallvc2015_64",
+        "DblInstallvc2015_32",
+        "DblInstallTerminal",
+        "DblInstallThorium",
+        "DblInstallDiscord",
+        "DblInstallSteam",
+        "DblInstallGreenshot",
+        "DblInstallImageglass",
+        "DblInstallKlite",
+        "DblInstallSpotify",
+        "DblInstallVlc",
+        "DblInstallNotepadplus",
+        "DblInstallSumatra",
+        "DblInstall7zip",
+        "DblInstallCpuz",
+        "DblInstallClasicMixer",
+        "DblInstallHwinfo",
+        "DblInstallJdownloader",
+        "DblInstallMsiafterburner",
+        "DblInstallQbittorrent",
+        "DblInstallTtaskbar"
+    ],
+    "devPresetButton": [
+        "DblInstallGit",
+        "DblInstallGithubdesktop",
+        "DblInstallNodemanager",
+        "DblInstallJava8",
+        "DblInstallOhmyposh",
+        "DblInstallPython3",
+        "DblInstallPostman",
+        "DblInstallRuby",
+        "DblInstallVisualstudio2022",
+        "DblInstallCode",
+        "DblInstallDotnet6",
+        "DblInstallDotnet7",
+        "DblInstallDotnet8",
+        "DblInstallDotnet9",
+        "DblInstallDotnet10",
+        "DblInstallPowershell",
+        "DblInstallvc2015_64",
+        "DblInstallvc2015_32",
+        "DblInstallTerminal",
+        "DblInstallThorium",
+        "DblInstallDiscord",
+        "DblInstallSlack",
+        "DblInstallTeams",
+        "DblInstallZoom",
+        "DblInstallSteam",
+        "DblInstallGreenshot",
+        "DblInstallImageglass",
+        "DblInstallKlite",
+        "DblInstallSpotify",
+        "DblInstallVlc",
+        "DblInstallNotepadplus",
+        "DblInstall7zip",
+        "DblInstallCpuz",
+        "DblInstallClasicMixer",
+        "DblInstallDrawio",
+        "DblInstallHwinfo",
+        "DblInstallJdownloader",
+        "DblInstallMsiafterburner",
+        "DblInstallOVirtualBox",
+        "DblInstallQbittorrent",
+        "DblInstallTtaskbar",
+        "DblInstallWinrar",
+        "DblInstallSumatra"
+    ],
+    "gamingPresetButton": [
+        "DblInstallDotnet6",
+        "DblInstallDotnet7",
+        "DblInstallDotnet8",
+        "DblInstallDotnet9",
+        "DblInstallDotnet10",
+        "DblInstallGit",
+        "DblInstallvc2015_64",
+        "DblInstallvc2015_32",
+        "DblInstallThorium",
+        "DblInstallDiscord",
+        "DblInstallEaapp",
+        "DblInstallEpicgames",
+        "DblInstallSteam",
+        "DblInstallUbisoft",
+        "DblInstallGreenshot",
+        "DblInstallImageglass",
+        "DblInstallObs",
+        "DblInstallSpotify",
+        "DblInstallVlc",
+        "DblInstallNotepadplus",
+        "DblInstallSumatra",
+        "DblInstall7zip",
+        "DblInstallCpuz",
+        "DblInstallClasicMixer",
+        "DblInstallHwinfo",
+        "DblInstallMsiafterburner",
+        "DblInstallQbittorrent"
+    ]
+}
 
 '@ | ConvertFrom-Json
 
@@ -3524,7 +4073,7 @@ $configuration = @'
         "Type": "Button",
         "Category": "config_p02",
         "Content": "Run Microsoft Activation Scripts (MAS)",
-        "Description": "A Windows and Office activator using HWID / Ohook / KMS38 / Online KMS activation methods, with a focus on open-source code and fewer antivirus detections."
+        "Description": "A Windows and Office activator using HWID / Ohook / KMS38 / Online KMS activation methods, with a focus on open-source code and fewer antivirus detections. Some antivirus programs may still flag it as a threat; this is a false positive."
     }
 }
 '@ | ConvertFrom-Json
@@ -3536,6 +4085,7 @@ $applications = @'
         "id":  "DblInstallDotnet6",
         "category":  "Microsoft Tools",
         "content":  ".NET Desktop Runtime 6",
+        "link":  "https://dotnet.microsoft.com/",
         "winget":  "Microsoft.DotNet.DesktopRuntime.6",
         "choco":  "dotnet-6.0-runtime",
         "description":  ".NET Desktop Runtime 6 is a runtime environment required for running applications developed with .NET 6."
@@ -3544,6 +4094,7 @@ $applications = @'
         "id":  "DblInstallDotnet7",
         "category":  "Microsoft Tools",
         "content":  ".NET 7 Desktop Runtime",
+        "link":  "https://dotnet.microsoft.com/",
         "winget":  "Microsoft.DotNet.DesktopRuntime.7",
         "choco":  "dotnet-7.0-runtime",
         "description":  ".NET Desktop Runtime 7 is a runtime environment required for running applications developed with .NET 7."
@@ -3552,6 +4103,7 @@ $applications = @'
         "id":  "DblInstallDotnet8",
         "category":  "Microsoft Tools",
         "content":  ".NET 8 Desktop Runtime",
+        "link":  "https://dotnet.microsoft.com/",
         "winget":  "Microsoft.DotNet.DesktopRuntime.8",
         "choco":  "dotnet-8.0-runtime",
         "description":  ".NET Desktop Runtime 8 is a runtime environment required for running applications developed with .NET 8."
@@ -3560,6 +4112,7 @@ $applications = @'
         "id":  "DblInstallDotnet9",
         "category":  "Microsoft Tools",
         "content":  ".NET 9 Desktop Runtime",
+        "link":  "https://dotnet.microsoft.com/",
         "winget":  "Microsoft.DotNet.DesktopRuntime.9",
         "choco":  "dotnet-9.0-runtime",
         "description":  ".NET Desktop Runtime 9 is a runtime environment required for running applications developed with .NET 9."
@@ -3568,6 +4121,7 @@ $applications = @'
         "id":  "DblInstallDotnet10",
         "category":  "Microsoft Tools",
         "content":  ".NET 10 Desktop Runtime",
+        "link":  "https://dotnet.microsoft.com/",
         "winget":  "Microsoft.DotNet.DesktopRuntime.10",
         "choco":  "dotnet-10.0-runtime",
         "description":  ".NET Desktop Runtime 10 is a runtime environment required for running applications developed with .NET 10."
@@ -3576,6 +4130,7 @@ $applications = @'
         "id":  "DblInstall1Password",
         "category":  "Utilities",
         "content":  "1Password",
+        "link":  "https://1password.com/",
         "winget":  "AgileBits.1Password",
         "choco":  "1password",
         "description":  "1Password is a password manager that allows you to store and manage your passwords securely."
@@ -3584,6 +4139,7 @@ $applications = @'
         "id":  "DblInstall7zip",
         "category":  "Utilities",
         "content":  "7-zip",
+        "link":  "https://7-zip.org/",
         "winget":  "7zip.7zip",
         "choco":  "7zip",
         "description":  "7-Zip is a free and open-source file archiver utility. It supports several compression formats and provides a high compression ratio, making it a popular choice for file compression."
@@ -3592,6 +4148,7 @@ $applications = @'
         "id":  "DblInstallAdobe",
         "category":  "Document",
         "content":  "Adobe",
+        "link":  "https://www.adobe.com/acrobat/pdf-reader.html",
         "winget":  "Adobe.Acrobat.Reader.64-bit",
         "choco":  "adobereader",
         "description":  "Adobe Acrobat Reader is a free PDF viewer with essential features for viewing, printing, and annotating PDF documents."
@@ -3600,6 +4157,7 @@ $applications = @'
         "id":  "DblInstallAdvancedipscanner",
         "category":  "Pro Tools",
         "content":  "Advanced IP Scanner",
+        "link":  "https://www.advanced-ip-scanner.com/",
         "winget":  "Famatech.AdvancedIPScanner",
         "choco":  "advanced-ip-scanner",
         "description":  "Advanced IP Scanner is a fast and easy-to-use network scanner. It is designed to analyze LAN networks and provides information about connected devices."
@@ -3608,6 +4166,7 @@ $applications = @'
         "id":  "DblInstallMsiafterburner",
         "category":  "Utilities",
         "content":  "Afterburner",
+        "link":  "https://www.msi.com/Landing/afterburner/graphics-cards",
         "winget":  "Guru3D.Afterburner",
         "choco":  "msiafterburner",
         "description":  "MSI Afterburner is a graphics card overclocking utility with advanced features."
@@ -3616,6 +4175,7 @@ $applications = @'
         "id":  "DblInstallAimpmusicplayer",
         "category":  "Multimedia Tools",
         "content":  "AIMP (Music Player)",
+        "link":  "https://www.aimp.ru/",
         "winget":  "AIMP.AIMP",
         "choco":  "aimp",
         "description":  "AIMP is a feature-rich music player with support for various audio formats, playlists, and customizable user interface."
@@ -3624,6 +4184,7 @@ $applications = @'
         "id":  "DblInstallAlacritty",
         "category":  "Utilities",
         "content":  "Alacritty",
+        "link":  "https://alacritty.org/",
         "winget":  "Alacritty.Alacritty",
         "choco":  "alacritty",
         "description":  "Alacritty is a fast, cross-platform, GPU-accelerated terminal emulator."
@@ -3632,6 +4193,7 @@ $applications = @'
         "id":  "DblInstallAmazoncorretto21lts",
         "category":  "Development",
         "content":  "Amazon Corretto 21 (LTS)",
+        "link":  "https://aws.amazon.com/corretto/",
         "winget":  "Amazon.Corretto.21.JDK",
         "choco":  "corretto21jdk",
         "description":  "Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK)."
@@ -3640,6 +4202,7 @@ $applications = @'
         "id":  "DblInstallAmazoncorretto25lts",
         "category":  "Development",
         "content":  "Amazon Corretto 25 (LTS)",
+        "link":  "https://aws.amazon.com/corretto/",
         "winget":  "Amazon.Corretto.25.JDK",
         "choco":  "corretto25jdk",
         "description":  "Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK)."
@@ -3648,6 +4211,7 @@ $applications = @'
         "id":  "DblInstallAmazoncorretto8lts",
         "category":  "Development",
         "content":  "Amazon Corretto 8 (LTS)",
+        "link":  "https://aws.amazon.com/corretto/",
         "winget":  "Amazon.Corretto.8.JDK",
         "choco":  "corretto8jdk",
         "description":  "Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK)."
@@ -3656,6 +4220,7 @@ $applications = @'
         "id":  "DblInstallADB",
         "category":  "Utilities",
         "content":  "Android Debug Bridge",
+        "link":  "https://developer.android.com/tools/releases/platform-tools",
         "winget":  "Google.PlatformTools",
         "choco":  "googleplatformtools",
         "description":  "Android Debug Bridge (ADB) is a versatile command-line tool that lets you communicate with a device."
@@ -3664,6 +4229,7 @@ $applications = @'
         "id":  "DblInstallAngryipscanner",
         "category":  "Pro Tools",
         "content":  "Angry IP Scanner",
+        "link":  "https://angryip.org/",
         "winget":  "angryziber.AngryIPScanner",
         "choco":  "angryip",
         "description":  "Angry IP Scanner is an open-source and cross-platform network scanner. It is used to scan IP addresses and ports, providing information about network connectivity."
@@ -3672,6 +4238,7 @@ $applications = @'
         "id":  "DblInstallAnki",
         "category":  "Document",
         "content":  "Anki",
+        "link":  "https://apps.ankiweb.net/",
         "winget":  "Anki.Anki",
         "choco":  "anki",
         "description":  "Anki is a spaced repetition flashcard program that makes memorization more efficient."
@@ -3680,6 +4247,7 @@ $applications = @'
         "id":  "DblInstallAnydesk",
         "category":  "Utilities",
         "content":  "AnyDesk",
+        "link":  "https://anydesk.com/",
         "winget":  "AnyDesk.AnyDesk",
         "choco":  "anydesk",
         "description":  "AnyDesk is a remote desktop software that enables users to access and control computers remotely. It is known for its fast connection and low latency."
@@ -3688,6 +4256,7 @@ $applications = @'
         "id":  "DblInstallAnydo",
         "category":  "Utilities",
         "content":  "Anydo",
+        "link":  "https://www.any.do/",
         "winget":  "Anydo.Anydo",
         "choco":  "anydo",
         "description":  "Any.do is a task management and to-do list application that helps users organize their tasks, set reminders, and collaborate with others."
@@ -3696,6 +4265,7 @@ $applications = @'
         "id":  "DblInstallAudacity",
         "category":  "Multimedia Tools",
         "content":  "Audacity",
+        "link":  "https://www.audacityteam.org/",
         "winget":  "Audacity.Audacity",
         "choco":  "Audacity",
         "description":  "Audacity is a free and open-source audio editing software known for its powerful recording and editing capabilities."
@@ -3704,6 +4274,7 @@ $applications = @'
         "id":  "DblInstallAutohotkey",
         "category":  "Utilities",
         "content":  "AutoHotkey",
+        "link":  "https://www.autohotkey.com/",
         "winget":  "autohotkey",
         "choco":  "autohotkey",
         "description":  "AutoHotkey is a scripting language for Windows that allows users to create custom automation scripts and macros. It is often used for automating repetitive tasks and customizing keyboard shortcuts."
@@ -3712,6 +4283,7 @@ $applications = @'
         "id":  "DblInstallAutoruns",
         "category":  "Microsoft Tools",
         "content":  "Autoruns",
+        "link":  "https://learn.microsoft.com/sysinternals/downloads/autoruns",
         "winget":  "Microsoft.Sysinternals.Autoruns",
         "choco":  "autoruns",
         "description":  "This utility shows you what programs are configured to run during system bootup or login."
@@ -3720,6 +4292,7 @@ $applications = @'
         "id":  "DblInstallAV1",
         "category":  "Multimedia Tools",
         "content":  "AV1 Video Extension",
+        "link":  "https://apps.microsoft.com/detail/9mvzqvxjbq9v",
         "winget":  "9MVZQVXJBQ9V",
         "choco":  null,
         "description":  "AV1 Video Extension provides support for the AV1 video codec in Windows."
@@ -3728,6 +4301,7 @@ $applications = @'
         "id":  "DblInstallBattlenet",
         "category":  "Games",
         "content":  "Battle.net",
+        "link":  "https://download.battle.net/en-us/desktop",
         "winget":  "Blizzard.BattleNet",
         "choco":  null,
         "description":  "Battle.net is a launcher for games created and developed by Activision Blizzard"
@@ -3736,6 +4310,7 @@ $applications = @'
         "id":  "DblInstallBetterbird",
         "category":  "Communications",
         "content":  "Betterbird",
+        "link":  "https://www.betterbird.eu/",
         "winget":  "Betterbird.Betterbird",
         "choco":  "betterbird",
         "description":  "Betterbird is a fork of Mozilla Thunderbird with additional features and bugfixes."
@@ -3744,6 +4319,7 @@ $applications = @'
         "id":  "DblInstallBitwarden",
         "category":  "Utilities",
         "content":  "Bitwarden",
+        "link":  "https://bitwarden.com/",
         "winget":  "Bitwarden.Bitwarden",
         "choco":  "bitwarden",
         "description":  "Bitwarden is an open-source password management solution. It allows users to store and manage their passwords in a secure and encrypted vault, accessible across multiple devices."
@@ -3752,6 +4328,7 @@ $applications = @'
         "id":  "DblInstallBlender",
         "category":  "Multimedia Tools",
         "content":  "Blender",
+        "link":  "https://www.blender.org/",
         "winget":  "BlenderFoundation.Blender",
         "choco":  "blender",
         "description":  "Blender is a powerful open-source 3D creation suite, offering modeling, sculpting, animation, and rendering tools."
@@ -3760,6 +4337,7 @@ $applications = @'
         "id":  "DblInstallBluestacks",
         "category":  "Gaming Launchers",
         "content":  "Bluestacks",
+        "link":  "https://www.bluestacks.com/",
         "winget":  "BlueStack.BlueStacks",
         "choco":  "bluestacks",
         "description":  "BlueStacks is an Android emulator that lets you run Android apps and games on Windows."
@@ -3768,6 +4346,7 @@ $applications = @'
         "id":  "DblInstallBlurautoclicker",
         "category":  "Utilities",
         "content":  "BlurAutoClicker",
+        "link":  "https://github.com/Blur009/Blur-AutoClicker",
         "winget":  "Blur009.BlurAutoClicker",
         "choco":  null,
         "description":  "An Auto-clicker with a few advanced features and generally better performance than popular alternatives."
@@ -3776,6 +4355,7 @@ $applications = @'
         "id":  "DblInstallBrave",
         "category":  "Browsers",
         "content":  "Brave",
+        "link":  "https://brave.com/",
         "winget":  "Brave.Brave",
         "choco":  "brave",
         "description":  "Brave is a privacy-focused web browser that blocks ads and trackers, offering a faster and safer browsing experience."
@@ -3784,6 +4364,7 @@ $applications = @'
         "id":  "DblInstallBruno",
         "category":  "Development",
         "content":  "Bruno",
+        "link":  "https://www.usebruno.com/",
         "winget":  "Bruno.Bruno",
         "choco":  "bruno",
         "description":  "Bruno is a local-first API client that stores collections as plain text files for version control and collaboration."
@@ -3792,6 +4373,7 @@ $applications = @'
         "id":  "DblInstallBulkcrapuninstaller",
         "category":  "Utilities",
         "content":  "Bulk Crap Uninstaller",
+        "link":  "https://www.bcuninstaller.com/",
         "winget":  "Klocman.BulkCrapUninstaller",
         "choco":  "bulk-crap-uninstaller",
         "description":  "Bulk Crap Uninstaller is a free and open-source uninstaller utility for Windows. It helps users remove unwanted programs and clean up their system by uninstalling multiple applications at once."
@@ -3800,6 +4382,7 @@ $applications = @'
         "id":  "DblInstallCalibre",
         "category":  "Multimedia Tools",
         "content":  "Calibre",
+        "link":  "https://calibre-ebook.com/",
         "winget":  "calibre.calibre",
         "choco":  "calibre",
         "description":  "Calibre is a powerful and easy-to-use e-book manager, viewer, and converter."
@@ -3808,6 +4391,7 @@ $applications = @'
         "id":  "DblInstallCemu",
         "category":  "Gaming Launchers",
         "content":  "Cemu",
+        "link":  "https://cemu.info/",
         "winget":  "Cemu.Cemu",
         "choco":  "cemu",
         "description":  "Cemu is a highly experimental software to emulate Wii U applications on PC."
@@ -3816,6 +4400,7 @@ $applications = @'
         "id":  "DblInstallChatgptdesktop",
         "category":  "Development",
         "content":  "ChatGPT Desktop",
+        "link":  "https://chatgpt.com/",
         "winget":  "msstore:9NT1R1C2HH7J",
         "choco":  null,
         "description":  "The official ChatGPT desktop app for Windows, distributed through the Microsoft Store."
@@ -3824,6 +4409,7 @@ $applications = @'
         "id":  "DblInstallChatterino",
         "category":  "Utilities",
         "content":  "Chatterino",
+        "link":  "https://chatterino.com/",
         "winget":  "ChatterinoTeam.Chatterino",
         "choco":  "chatterino",
         "description":  "Chatterino is a chat client for Twitch chat that offers a clean and customizable interface for a better streaming experience."
@@ -3832,6 +4418,7 @@ $applications = @'
         "id":  "DblInstallChromium",
         "category":  "Browsers",
         "content":  "Chromium",
+        "link":  "https://github.com/ungoogled-software/ungoogled-chromium",
         "winget":  "eloston.ungoogled-chromium",
         "choco":  "chromium",
         "description":  "Chromium is the open-source project that serves as the foundation for various web browsers, including Chrome."
@@ -3840,6 +4427,7 @@ $applications = @'
         "id":  "DblInstallCider",
         "category":  "Multimedia Tools",
         "content":  "Cider",
+        "link":  "https://cider.sh/",
         "winget":  "CiderCollective.Cider",
         "choco":  null,
         "description":  "Cider is an open-source Apple Music client for Windows."
@@ -3848,6 +4436,7 @@ $applications = @'
         "id":  "DblInstallCinebenchr23",
         "category":  "Pro Tools",
         "content":  "Cinebench R23",
+        "link":  "https://www.maxon.net/en/cinebench",
         "winget":  "Maxon.CinebenchR23",
         "choco":  null,
         "description":  "Cinebench R23 is a benchmark tool for comparing CPU rendering performance across systems."
@@ -3856,6 +4445,7 @@ $applications = @'
         "id":  "DblInstallClasicMixer",
         "category":  "Utilities",
         "content":  "ClassicVolumeMixer",
+        "link":  "https://github.com/popeen/Classic-Volume-Mixer",
         "winget":  "PopeenCom.ClassicVolumeMixer",
         "choco":  null,
         "description":  "Classic Volume Mixer provides quick access to the classic volume mixer in Windows."
@@ -3864,6 +4454,7 @@ $applications = @'
         "id":  "DblInstallClaudecode",
         "category":  "Development",
         "content":  "Claude Code",
+        "link":  "https://claude.com/product/claude-code",
         "winget":  "Anthropic.ClaudeCode",
         "choco":  "claude-code",
         "description":  "Anthropics agentic coding tool for terminal and IDE development workflows."
@@ -3872,6 +4463,7 @@ $applications = @'
         "id":  "DblInstallClaudedesktop",
         "category":  "Development",
         "content":  "Claude Desktop",
+        "link":  "https://claude.ai/download",
         "winget":  "Anthropic.Claude",
         "choco":  "claude",
         "description":  "Anthropics Claude desktop application for focused AI-assisted work and chat."
@@ -3880,6 +4472,7 @@ $applications = @'
         "id":  "DblInstallCloudflarewarp",
         "category":  "Utilities",
         "content":  "Cloudflare WARP",
+        "link":  "https://one.one.one.one/",
         "winget":  "Cloudflare.Warp",
         "choco":  "warp",
         "description":  "WARP is a freemium VPN service provided by Cloudflare. Includes usage of Cloudflares DNS"
@@ -3888,6 +4481,7 @@ $applications = @'
         "id":  "DblInstallCmake",
         "category":  "Development",
         "content":  "CMake",
+        "link":  "https://cmake.org/",
         "winget":  "Kitware.CMake",
         "choco":  "cmake",
         "description":  "CMake is an open-source, cross-platform family of tools designed to build, test and package software."
@@ -3896,6 +4490,7 @@ $applications = @'
         "id":  "DblInstallCodex",
         "category":  "Development",
         "content":  "Codex",
+        "link":  "https://openai.com/codex/",
         "winget":  "OpenAI.Codex",
         "choco":  "codex",
         "description":  "Codex CLI is an OpenAI coding agent that runs locally in your terminal."
@@ -3904,6 +4499,7 @@ $applications = @'
         "id":  "DblInstallCpuz",
         "category":  "Pro Tools",
         "content":  "CPU-Z",
+        "link":  "https://www.cpuid.com/softwares/cpu-z.html",
         "winget":  "CPUID.CPU-Z",
         "choco":  "cpu-z",
         "description":  "CPU-Z is a system monitoring and diagnostic tool for Windows. It provides detailed information about the computers hardware components, including the CPU, memory, and motherboard."
@@ -3912,6 +4508,7 @@ $applications = @'
         "id":  "DblInstallCryptomator",
         "category":  "Utilities",
         "content":  "Cryptomator",
+        "link":  "https://cryptomator.org/",
         "winget":  "Cryptomator.Cryptomator",
         "choco":  "cryptomator",
         "description":  "Cryptomator is a free and open-source tool for encrypting cloud storage files."
@@ -3920,6 +4517,7 @@ $applications = @'
         "id":  "DblInstallCrystaldiskinfo",
         "category":  "Utilities",
         "content":  "Crystal Disk Info",
+        "link":  "https://crystalmark.info/en/software/crystaldiskinfo/",
         "winget":  "CrystalDewWorld.CrystalDiskInfo",
         "choco":  "crystaldiskinfo",
         "description":  "Crystal Disk Info is a disk health monitoring tool that provides information about the status and performance of hard drives. It helps users anticipate potential issues and monitor drive health."
@@ -3928,6 +4526,7 @@ $applications = @'
         "id":  "DblInstallCrystaldiskmark",
         "category":  "Utilities",
         "content":  "Crystal Disk Mark",
+        "link":  "https://crystalmark.info/en/software/crystaldiskmark/",
         "winget":  "CrystalDewWorld.CrystalDiskMark",
         "choco":  "crystaldiskmark",
         "description":  "Crystal Disk Mark is a disk benchmarking tool that measures the read and write speeds of storage devices. It helps users assess the performance of their hard drives and SSDs."
@@ -3936,6 +4535,7 @@ $applications = @'
         "id":  "DblInstallCursor",
         "category":  "Development",
         "content":  "Cursor",
+        "link":  "https://cursor.com/",
         "winget":  "Anysphere.Cursor",
         "choco":  "cursoride",
         "description":  "AI-powered code editor (VS Code-based) with agentic coding features and integrated AI assistance for development workflows."
@@ -3944,6 +4544,7 @@ $applications = @'
         "id":  "DblInstallDeskflow",
         "category":  "Utilities",
         "content":  "Deskflow",
+        "link":  "https://github.com/deskflow/deskflow",
         "winget":  "Deskflow.Deskflow",
         "choco":  "deskflow",
         "description":  "Deskflow is a free and open-source software KVM that lets you share a single keyboard and mouse across multiple computers."
@@ -3952,6 +4553,7 @@ $applications = @'
         "id":  "DblInstallDiscord",
         "category":  "Communications",
         "content":  "Discord",
+        "link":  "https://discord.com/",
         "winget":  "Discord.Discord",
         "choco":  "discord",
         "description":  "Discord is a popular communication platform with voice, video, and text chat, designed for gamers but used by a wide range of communities."
@@ -3960,6 +4562,7 @@ $applications = @'
         "id":  "DblInstallDismtools",
         "category":  "Microsoft Tools",
         "content":  "DISMTools",
+        "link":  "https://github.com/CodingWonders/DISMTools",
         "winget":  "CodingWondersSoftware.DISMTools.Stable",
         "choco":  "dismtools",
         "description":  "DISMTools is a fast, customizable GUI for the DISM utility, supporting Windows images from Windows 7 onward. It handles installations on any drive, offers project support, and lets users tweak settings like color modes, language, and DISM versions; powered by both native DISM and a managed DISM API."
@@ -3968,6 +4571,7 @@ $applications = @'
         "id":  "DblInstallDdu",
         "category":  "Pro Tools",
         "content":  "Display Driver Uninstaller",
+        "link":  "https://www.wagnardsoft.com/display-driver-uninstaller-ddu",
         "winget":  "Wagnardsoft.DisplayDriverUninstaller",
         "choco":  "ddu",
         "description":  "Display Driver Uninstaller (DDU) is a tool for completely uninstalling graphics drivers from NVIDIA, AMD, and Intel. It is useful for troubleshooting graphics driver-related issues."
@@ -3976,6 +4580,7 @@ $applications = @'
         "id":  "DblInstallDockerdesktop",
         "category":  "Development",
         "content":  "Docker Desktop",
+        "link":  "https://www.docker.com/products/docker-desktop/",
         "winget":  "Docker.DockerDesktop",
         "choco":  "docker-desktop",
         "description":  "Docker Desktop provides a local environment for building, running, and testing containerized applications on Windows."
@@ -3984,6 +4589,7 @@ $applications = @'
         "id":  "DblInstallDorion",
         "category":  "Communications",
         "content":  "Dorion",
+        "link":  "https://github.com/SpikeHD/Dorion",
         "winget":  "SpikeHD.Dorion",
         "choco":  "dorion",
         "description":  "Tiny alternative Discord client with a smaller footprint, snappier startup, themes, plugins and more!"
@@ -3992,6 +4598,7 @@ $applications = @'
         "id":  "DblInstallDrawio",
         "category":  "Utilities",
         "content":  "Draw.io",
+        "link":  "https://www.drawio.com/",
         "winget":  "JGraph.Draw",
         "choco":  "drawio",
         "description":  "draw.io is a free online diagramming tool for creating flowcharts, mind maps, and more."
@@ -4000,6 +4607,7 @@ $applications = @'
         "id":  "DblInstallDropbox",
         "category":  "Utilities",
         "content":  "Dropbox",
+        "link":  "https://www.dropbox.com/",
         "winget":  "Dropbox.Dropbox",
         "choco":  "dropbox",
         "description":  "Dropbox is a cloud storage client for syncing files, sharing content, and keeping documents available across devices."
@@ -4008,6 +4616,7 @@ $applications = @'
         "id":  "DblInstallEaapp",
         "category":  "Gaming Launchers",
         "content":  "EA Desktop App",
+        "link":  "https://www.ea.com/ea-app",
         "winget":  "ElectronicArts.EADesktop",
         "choco":  "ea-app",
         "description":  "EA App is a platform for accessing and playing Electronic Arts games."
@@ -4016,6 +4625,7 @@ $applications = @'
         "id":  "DblInstallEartrumpetaudio",
         "category":  "Multimedia Tools",
         "content":  "EarTrumpet (Audio)",
+        "link":  "https://eartrumpet.app/",
         "winget":  "File-New-Project.EarTrumpet",
         "choco":  "eartrumpet",
         "description":  "EarTrumpet is an audio control app for Windows, providing a simple and intuitive interface for managing sound settings."
@@ -4024,6 +4634,7 @@ $applications = @'
         "id":  "DblInstallEdge",
         "category":  "Browsers",
         "content":  "Edge",
+        "link":  "https://www.microsoft.com/edge",
         "winget":  "Microsoft.Edge",
         "choco":  "microsoft-edge",
         "description":  "Microsoft Edge is a modern web browser built on Chromium, offering performance, security, and integration with Microsoft services."
@@ -4032,6 +4643,7 @@ $applications = @'
         "id":  "DblInstallMatrix",
         "category":  "Communications",
         "content":  "Element (Matrix)",
+        "link":  "https://element.io/",
         "winget":  "Element.Element",
         "choco":  "element-desktop",
         "description":  "Element is a client for Matrix; an open network for secure, decentralized communication."
@@ -4040,6 +4652,7 @@ $applications = @'
         "id":  "DblInstallEmulationstation",
         "category":  "Gaming Launchers",
         "content":  "EmulationStation Desktop Edition",
+        "link":  "https://es-de.org/",
         "winget":  "ES-DE.EmulationStation-DE",
         "choco":  null,
         "description":  "EmulationStation Desktop Edition is a frontend for browsing and launching games from your multi-platform game collection."
@@ -4048,6 +4661,7 @@ $applications = @'
         "id":  "DblInstallEnteauth",
         "category":  "Utilities",
         "content":  "Ente Auth",
+        "link":  "https://ente.io/auth/",
         "winget":  "ente-io.auth-desktop",
         "choco":  "ente-auth",
         "description":  "Ente Auth is a free, cross-platform, end-to-end encrypted authenticator app."
@@ -4056,6 +4670,7 @@ $applications = @'
         "id":  "DblInstallEpicgames",
         "category":  "Gaming Launchers",
         "content":  "Epic Games Store",
+        "link":  "https://store.epicgames.com/",
         "winget":  "EpicGames.EpicGamesLauncher",
         "choco":  "epicgameslauncher",
         "description":  "Epic Games Launcher is the client for accessing and playing games from the Epic Games Store."
@@ -4064,6 +4679,7 @@ $applications = @'
         "id":  "DblInstallEsearch",
         "category":  "Utilities",
         "content":  "Everything",
+        "link":  "https://www.voidtools.com/",
         "winget":  "oidtools.Everything",
         "choco":  "everything",
         "description":  "Everything is a search engine that locates files and folders by filename instantly for Windows. Unlike Windows search Everything initially displays every file and folder on your computer (hence the name Everything). You type in a search filter to limit what files and folders are displayed."
@@ -4072,6 +4688,7 @@ $applications = @'
         "id":  "DblInstallFlux",
         "category":  "Utilities",
         "content":  "F.lux",
+        "link":  "https://justgetflux.com/",
         "winget":  "flux.flux",
         "choco":  "flux",
         "description":  "f.lux adjusts the color temperature of your screen to reduce eye strain during nighttime use."
@@ -4080,6 +4697,7 @@ $applications = @'
         "id":  "DblInstallFastnodemanager",
         "category":  "Development",
         "content":  "Fast Node Manager",
+        "link":  "https://github.com/Schniz/fnm",
         "winget":  "Schniz.fnm",
         "choco":  "fnm",
         "description":  "Fast Node Manager (fnm) is a fast, cross-platform tool for installing and switching between Node.js versions."
@@ -4088,6 +4706,7 @@ $applications = @'
         "id":  "DblInstallFFmpeg",
         "category":  "Multimedia Tools",
         "content":  "FFmpeg",
+        "link":  "https://ffmpeg.org/",
         "winget":  "Gyan.FFmpeg",
         "choco":  "ffmpeg",
         "description":  "FFmpeg is a complete, cross-platform solution for recording, converting, and streaming audio and video."
@@ -4096,6 +4715,7 @@ $applications = @'
         "id":  "DblInstallFigma",
         "category":  "Multimedia Tools",
         "content":  "Figma",
+        "link":  "https://www.figma.com/",
         "winget":  "Figma.Figma",
         "choco":  "figma",
         "description":  "Figma is a web-based vector graphics editor and prototyping tool for collaborative design."
@@ -4104,6 +4724,7 @@ $applications = @'
         "id":  "DblInstallFiles",
         "category":  "Utilities",
         "content":  "Files",
+        "link":  "https://files.community/",
         "winget":  "FilesCommunity.Files",
         "choco":  "files",
         "description":  "Alternative file explorer."
@@ -4112,6 +4733,7 @@ $applications = @'
         "id":  "DblInstallFirefoxesr",
         "category":  "Browsers",
         "content":  "Firefox ESR",
+        "link":  "https://www.mozilla.org/firefox/enterprise/",
         "winget":  "Mozilla.Firefox.ESR",
         "choco":  "FirefoxESR",
         "description":  "Mozilla Firefox is an open-source web browser known for its customization options, privacy features, and extensions. Firefox ESR (Extended Support Release) receives major updates every 42 weeks with minor updates such as crash fixes, security fixes and policy updates as needed, but at least every four weeks."
@@ -4120,6 +4742,7 @@ $applications = @'
         "id":  "DblInstallFloorp",
         "category":  "Browsers",
         "content":  "Floorp",
+        "link":  "https://floorp.app/",
         "winget":  "Ablaze.Floorp",
         "choco":  "floorp",
         "description":  "Floorp is an open-source web browser project that aims to provide a simple and fast browsing experience."
@@ -4128,6 +4751,7 @@ $applications = @'
         "id":  "DblInstallFoobar2000musicplayer",
         "category":  "Multimedia Tools",
         "content":  "foobar2000 (Music Player)",
+        "link":  "https://www.foobar2000.org/",
         "winget":  "PeterPawlowski.foobar2000",
         "choco":  "foobar2000",
         "description":  "foobar2000 is a highly customizable and extensible music player for Windows, known for its modular design and advanced features."
@@ -4136,6 +4760,7 @@ $applications = @'
         "id":  "DblInstallFoxitpdfreader",
         "category":  "Document",
         "content":  "Foxit PDF Reader",
+        "link":  "https://www.foxit.com/pdf-reader/",
         "winget":  "Foxit.FoxitReader",
         "choco":  "foxitreader",
         "description":  "Foxit PDF Reader is a free PDF viewer with a familiar ribbon-style interface."
@@ -4144,6 +4769,7 @@ $applications = @'
         "id":  "DblInstallGimpimageeditor",
         "category":  "Multimedia Tools",
         "content":  "GIMP (Image Editor)",
+        "link":  "https://www.gimp.org/",
         "winget":  "GIMP.GIMP.3",
         "choco":  "gimp",
         "description":  "GIMP is a versatile open-source raster graphics editor used for tasks such as photo retouching, image editing, and image composition."
@@ -4152,6 +4778,7 @@ $applications = @'
         "id":  "DblInstallGit",
         "category":  "Development",
         "content":  "Git",
+        "link":  "https://git-scm.com/",
         "winget":  "Git.Git",
         "choco":  "git",
         "description":  "Git is a distributed version control system widely used for tracking changes in source code during software development."
@@ -4160,6 +4787,7 @@ $applications = @'
         "id":  "DblInstallGitextensions",
         "category":  "Development",
         "content":  "Git Extensions",
+        "link":  "https://gitextensions.github.io/",
         "winget":  "GitExtensionsTeam.GitExtensions",
         "choco":  "gitextensions",
         "description":  "Git Extensions is a graphical Git client for Windows with repository, history, and commit management tools."
@@ -4168,6 +4796,7 @@ $applications = @'
         "id":  "DblInstallGithubcli",
         "category":  "Development",
         "content":  "GitHub CLI",
+        "link":  "https://cli.github.com/",
         "winget":  "GitHub.cli",
         "choco":  "gh",
         "description":  "GitHub CLI brings pull requests, issues, releases, and other GitHub workflows to the terminal."
@@ -4176,6 +4805,7 @@ $applications = @'
         "id":  "DblInstallGithubdesktop",
         "category":  "Development",
         "content":  "GitHub Desktop",
+        "link":  "https://desktop.github.com/",
         "winget":  "GitHub.GitHubDesktop",
         "choco":  "git;github-desktop",
         "description":  "GitHub Desktop is a visual Git client that simplifies collaboration on GitHub repositories with an easy-to-use interface."
@@ -4184,6 +4814,7 @@ $applications = @'
         "id":  "DblInstallGlazewm",
         "category":  "Utilities",
         "content":  "GlazeWM",
+        "link":  "https://github.com/glzr-io/glazewm",
         "winget":  "glzr-io.glazewm",
         "choco":  "glazewm",
         "description":  "GlazeWM is a tiling window manager for Windows inspired by i3 and Polybar."
@@ -4192,6 +4823,7 @@ $applications = @'
         "id":  "DblInstallGolang",
         "category":  "Development",
         "content":  "Go Programming Language",
+        "link":  "https://go.dev/",
         "winget":  "GoLang.Go",
         "choco":  "golang",
         "description":  "Go (or Golang) is a statically typed, compiled programming language designed for simplicity, reliability, and efficiency."
@@ -4200,6 +4832,7 @@ $applications = @'
         "id":  "DblInstallGodotEngine",
         "category":  "Development",
         "content":  "Godot Engine",
+        "link":  "https://godotengine.org/",
         "winget":  "GodotEngine.GodotEngine",
         "choco":  "godot --pre",
         "description":  "Godot Engine is a free and open-source game engine for 2D and 3D game development."
@@ -4208,6 +4841,7 @@ $applications = @'
         "id":  "DblInstallGog",
         "category":  "Gaming Launchers",
         "content":  "GOG Galaxy",
+        "link":  "https://www.gog.com/galaxy",
         "winget":  "GOG.Galaxy",
         "choco":  "goggalaxy",
         "description":  "GOG Galaxy is a gaming client that offers DRM-free games, additional content, and more."
@@ -4216,6 +4850,7 @@ $applications = @'
         "id":  "DblInstallChrome",
         "category":  "Browsers",
         "content":  "Google Chrome",
+        "link":  "https://www.google.com/chrome/",
         "winget":  "Google.Chrome",
         "choco":  "googlechrome",
         "description":  "Google Chrome is a widely used web browser known for its speed, simplicity, and seamless integration with Google services."
@@ -4224,6 +4859,7 @@ $applications = @'
         "id":  "DblInstallGoogleDrive",
         "category":  "Utilities",
         "content":  "Google Drive",
+        "link":  "https://www.google.com/drive/",
         "winget":  "Google.GoogleDrive",
         "choco":  "googledrive",
         "description":  "File syncing across devices all tied to your Google account."
@@ -4232,6 +4868,7 @@ $applications = @'
         "id":  "DblInstallGpuz",
         "category":  "Pro Tools",
         "content":  "GPU-Z",
+        "link":  "https://www.techpowerup.com/gpuz/",
         "winget":  "TechPowerUp.GPU-Z",
         "choco":  "gpu-z",
         "description":  "GPU-Z provides detailed information about your graphics card and GPU."
@@ -4240,6 +4877,7 @@ $applications = @'
         "id":  "DblInstallGreenshot",
         "category":  "Multimedia Tools",
         "content":  "Greenshot",
+        "link":  "https://getgreenshot.org/",
         "winget":  "Greenshot.Greenshot",
         "choco":  "greenshot",
         "description":  "Greenshot is a free and open-source screenshot tool for Windows."
@@ -4248,6 +4886,7 @@ $applications = @'
         "id":  "DblInstallGsudo",
         "category":  "Pro Tools",
         "content":  "gsudo",
+        "link":  "https://gerardog.github.io/gsudo/",
         "winget":  "gerardog.gsudo",
         "choco":  "gsudo",
         "description":  "gsudo is a sudo equivalent for Windows. It allows you to run commands with elevated administrative privileges directly within the current console window."
@@ -4256,6 +4895,7 @@ $applications = @'
         "id":  "DblInstallHandbrake",
         "category":  "Multimedia Tools",
         "content":  "Handbrake",
+        "link":  "https://handbrake.fr/",
         "winget":  "HandBrake.HandBrake",
         "choco":  "handbrake",
         "description":  "HandBrake is an open-source video transcoder, allowing you to convert video from nearly any format to a selection of widely supported codecs."
@@ -4264,6 +4904,7 @@ $applications = @'
         "id":  "DblInstallHeidisql",
         "category":  "Development",
         "content":  "HeidiSQL",
+        "link":  "https://www.heidisql.com/",
         "winget":  "HeidiSQL.HeidiSQL",
         "choco":  "heidisql",
         "description":  "HeidiSQL is a free and open-source database management tool for MySQL, MariaDB, and more."
@@ -4272,6 +4913,7 @@ $applications = @'
         "id":  "DblInstallHelium",
         "category":  "Browsers",
         "content":  "Helium",
+        "link":  "https://helium.computer/",
         "winget":  "ImputNet.Helium",
         "choco":  "helium",
         "description":  "Private, fast, and honest web browser."
@@ -4280,6 +4922,7 @@ $applications = @'
         "id":  "DblInstallHeroic",
         "category":  "Gaming Launchers",
         "content":  "Heroic Games Launcher",
+        "link":  "https://heroicgameslauncher.com/",
         "winget":  "HeroicGamesLauncher.HeroicGamesLauncher",
         "choco":  "heroic-games-launcher",
         "description":  "Heroic Games Launcher is an open-source alternative game launcher for Epic Games Store."
@@ -4288,6 +4931,7 @@ $applications = @'
         "id":  "DblInstallHugo",
         "category":  "Utilities",
         "content":  "Hugo",
+        "link":  "https://gohugo.io/",
         "winget":  "Hugo.Hugo.Extended",
         "choco":  "hugo-extended",
         "description":  "The worlds fastest framework for building websites."
@@ -4296,6 +4940,7 @@ $applications = @'
         "id":  "DblInstallHwinfo",
         "category":  "Pro Tools",
         "content":  "HWiNFO",
+        "link":  "https://www.hwinfo.com/",
         "winget":  "REALiX.HWiNFO",
         "choco":  "hwinfo",
         "description":  "HWiNFO provides comprehensive hardware information and diagnostics for Windows."
@@ -4304,6 +4949,7 @@ $applications = @'
         "id":  "DblInstallHwmonitor",
         "category":  "Pro Tools",
         "content":  "HWMonitor",
+        "link":  "https://www.cpuid.com/softwares/hwmonitor.html",
         "winget":  "CPUID.HWMonitor",
         "choco":  "hwmonitor",
         "description":  "HWMonitor is a hardware monitoring program that reads PC systems main health sensors."
@@ -4312,6 +4958,7 @@ $applications = @'
         "id":  "DblInstallHxD",
         "category":  "Microsoft Tools",
         "content":  "HxD Hex Editor",
+        "link":  "https://mh-nexus.de/en/hxd/",
         "winget":  "MHNexus.HxD",
         "choco":  "HxD",
         "description":  "HxD is a free hex editor that allows you to edit, view, search, and analyze binary files."
@@ -4320,6 +4967,7 @@ $applications = @'
         "id":  "DblInstallNGENUITY",
         "category":  "Utilities",
         "content":  "HyperX NGENUITY",
+        "link":  "https://hyperx.com/pages/ngenuity",
         "winget":  "9P1TBXR6QDCX",
         "choco":  null,
         "description":  "HyperX NGENUITY is a configuration software for HyperX peripherals."
@@ -4328,6 +4976,7 @@ $applications = @'
         "id":  "DblInstallImageglass",
         "category":  "Multimedia Tools",
         "content":  "ImageGlass",
+        "link":  "https://imageglass.org/",
         "winget":  "DuongDieuPhap.ImageGlass",
         "choco":  "imageglass",
         "description":  "ImageGlass is a versatile image viewer with support for various image formats and a focus on simplicity and speed."
@@ -4336,6 +4985,7 @@ $applications = @'
         "id":  "DblInstallInternetdownloadmanager",
         "category":  "Utilities",
         "content":  "Internet Download Manager",
+        "link":  "https://www.internetdownloadmanager.com/",
         "winget":  "Tonec.InternetDownloadManager",
         "choco":  "internet-download-manager",
         "description":  "Internet Download Manager is a download manager for accelerating, resuming, and scheduling file downloads."
@@ -4344,6 +4994,7 @@ $applications = @'
         "id":  "DblInstallIrfanview",
         "category":  "Multimedia Tools",
         "content":  "IrfanView",
+        "link":  "https://www.irfanview.com/",
         "winget":  "IrfanSkiljan.IrfanView",
         "choco":  "irfanview",
         "description":  "IrfanView is a lightweight, fast, and free image viewer and editor. Supports multiple formats, batch processing, and powerful plugins."
@@ -4352,6 +5003,7 @@ $applications = @'
         "id":  "DblInstallItch",
         "category":  "Gaming Launchers",
         "content":  "itch.io",
+        "link":  "https://itch.io/app",
         "winget":  "ItchIo.Itch",
         "choco":  "itch",
         "description":  "Itch.io is a digital distribution platform for indie games and creative projects."
@@ -4360,6 +5012,7 @@ $applications = @'
         "id":  "DblInstallItunes",
         "category":  "Multimedia Tools",
         "content":  "iTunes",
+        "link":  "https://www.apple.com/itunes/",
         "winget":  "Apple.iTunes",
         "choco":  "itunes",
         "description":  "iTunes is a media player, media library, and online radio broadcaster application developed by Apple Inc."
@@ -4368,6 +5021,7 @@ $applications = @'
         "id":  "DblInstallJava11",
         "category":  "Development",
         "content":  "Java 11",
+        "link":  "https://adoptium.net/",
         "winget":  "EclipseAdoptium.Temurin.11.JRE",
         "choco":  null,
         "description":  "Java 11 is a long-term support release of the Java Development Kit."
@@ -4376,6 +5030,7 @@ $applications = @'
         "id":  "DblInstallJava8",
         "category":  "Development",
         "content":  "Amazon Corretto 8 (LTS)",
+        "link":  "https://aws.amazon.com/corretto/",
         "winget":  "Amazon.Corretto.8.JDK",
         "choco":  "corretto8jdk",
         "description":  "Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK)."
@@ -4384,6 +5039,7 @@ $applications = @'
         "id":  "DblInstallJava21",
         "category":  "Development",
         "content":  "Amazon Corretto 21 (LTS)",
+        "link":  "https://aws.amazon.com/corretto/",
         "winget":  "Amazon.Corretto.21.JDK",
         "choco":  "corretto21jdk",
         "description":  "Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK)."
@@ -4392,6 +5048,7 @@ $applications = @'
         "id":  "DblInstallJava25",
         "category":  "Development",
         "content":  "Amazon Corretto 25 (LTS)",
+        "link":  "https://aws.amazon.com/corretto/",
         "winget":  "Amazon.Corretto.25.JDK",
         "choco":  "corretto25jdk",
         "description":  "Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK)."
@@ -4400,6 +5057,7 @@ $applications = @'
         "id":  "DblInstallJdownloader",
         "category":  "Utilities",
         "content":  "JDownloader",
+        "link":  "https://jdownloader.org/",
         "winget":  "AppWork.JDownloader",
         "choco":  "jdownloader",
         "description":  "JDownloader is a free, open-source download manager that simplifies downloading files from hosting sites."
@@ -4408,6 +5066,7 @@ $applications = @'
         "id":  "DblInstallJellyfinmediaplayer",
         "category":  "Selfhosted Tools",
         "content":  "Jellyfin Media Player",
+        "link":  "https://jellyfin.org/",
         "winget":  "Jellyfin.JellyfinMediaPlayer",
         "choco":  "jellyfin-media-player",
         "description":  "Jellyfin Media Player is a client application for the Jellyfin media server, providing access to your media library."
@@ -4416,6 +5075,7 @@ $applications = @'
         "id":  "DblInstallJellyfinserver",
         "category":  "Selfhosted Tools",
         "content":  "Jellyfin Server",
+        "link":  "https://jellyfin.org/",
         "winget":  "Jellyfin.Server",
         "choco":  "jellyfin",
         "description":  "Jellyfin Server is an open-source media server software, allowing you to organize and stream your media library."
@@ -4424,6 +5084,7 @@ $applications = @'
         "id":  "DblInstallJetbrainstoolbox",
         "category":  "Development",
         "content":  "Jetbrains Toolbox",
+        "link":  "https://www.jetbrains.com/toolbox-app/",
         "winget":  "JetBrains.Toolbox",
         "choco":  "jetbrainstoolbox",
         "description":  "Jetbrains Toolbox is a platform for easy installation and management of JetBrains developer tools."
@@ -4432,6 +5093,7 @@ $applications = @'
         "id":  "DblInstallJoplin",
         "category":  "Document",
         "content":  "Joplin",
+        "link":  "https://joplinapp.org/",
         "winget":  "Joplin.Joplin",
         "choco":  "joplin",
         "description":  "Joplin is an open-source note-taking and to-do application with synchronization capabilities."
@@ -4440,6 +5102,7 @@ $applications = @'
         "id":  "DblInstallJpegview",
         "category":  "Utilities",
         "content":  "JPEG View",
+        "link":  "https://github.com/sylikc/jpegview",
         "winget":  "sylikc.JPEGView",
         "choco":  "jpegview",
         "description":  "JPEGView is a lean, fast and highly configurable viewer/editor for JPEG, BMP, PNG, WEBP, TGA, GIF, JXL, HEIC, HEIF, AVIF, and TIFF images with a minimal GUI."
@@ -4448,6 +5111,7 @@ $applications = @'
         "id":  "DblInstallKlite",
         "category":  "Multimedia Tools",
         "content":  "K-Lite Codec Pack",
+        "link":  "https://codecguide.com/",
         "winget":  "CodecGuide.K-LiteCodecPack.Standard",
         "choco":  "k-litecodecpackstandard",
         "description":  "K-Lite Codec Pack Standard is a collection of audio and video codecs and related tools, providing essential components for media playback."
@@ -4456,6 +5120,7 @@ $applications = @'
         "id":  "DblInstallKDEConnect",
         "category":  "Utilities",
         "content":  "KDE Connect",
+        "link":  "https://kdeconnect.kde.org/",
         "winget":  "KDE.KDEConnect",
         "choco":  "kdeconnect",
         "description":  "KDE Connect is a tool that enables communication between your Linux desktop and Android device."
@@ -4464,6 +5129,7 @@ $applications = @'
         "id":  "DblInstallKeepass",
         "category":  "Utilities",
         "content":  "KeePassXC",
+        "link":  "https://keepassxc.org/",
         "winget":  "KeePassXCTeam.KeePassXC",
         "choco":  "keepassxc",
         "description":  "KeePassXC is a modern, secure, and open-source password manager that stores and manages your most sensitive information. You can run KeePassXC on Windows, macOS, and Linux systems. KeePassXC is for people with extremely high demands of secure personal data management. It saves many different types of information, such as usernames, passwords, URLs, attachments, and notes in an offline, encrypted file that can be stored in any location, including private and public cloud solutions. For easy identification and management, user-defined titles and icons can be specified for entries. In addition, entries are sorted into customizable groups. An integrated search function allows you to use advanced patterns to easily find any entry in your database. A customizable, fast, and easy-to-use password generator utility allows you to create passwords with any combination of characters or easy to remember passphrases."
@@ -4472,6 +5138,7 @@ $applications = @'
         "id":  "DblInstallKodi",
         "category":  "Selfhosted Tools",
         "content":  "Kodi",
+        "link":  "https://kodi.tv/",
         "winget":  "XBMCFoundation.Kodi",
         "choco":  "kodi",
         "description":  "Kodi is an open-source media center application that allows you to play and view most videos, music, podcasts, and other digital media files."
@@ -4480,6 +5147,7 @@ $applications = @'
         "id":  "DblInstallLazygit",
         "category":  "Development",
         "content":  "Lazygit",
+        "link":  "https://github.com/jesseduffield/lazygit",
         "winget":  "JesseDuffield.lazygit",
         "choco":  "lazygit",
         "description":  "Simple terminal UI for git commands."
@@ -4488,6 +5156,7 @@ $applications = @'
         "id":  "DblInstallLibreoffice",
         "category":  "Document",
         "content":  "LibreOffice",
+        "link":  "https://www.libreoffice.org/",
         "winget":  "TheDocumentFoundation.LibreOffice",
         "choco":  "libreoffice-fresh",
         "description":  "LibreOffice is a powerful and free office suite, compatible with other major office suites."
@@ -4496,6 +5165,7 @@ $applications = @'
         "id":  "DblInstallLibrewolf",
         "category":  "Browsers",
         "content":  "Librewolf",
+        "link":  "https://librewolf.net/",
         "winget":  "Librewolf.Librewolf",
         "choco":  "librewolf",
         "description":  "LibreWolf is a privacy-focused web browser based on Firefox, with additional privacy and security enhancements."
@@ -4504,6 +5174,7 @@ $applications = @'
         "id":  "DblInstallLocalsend",
         "category":  "Selfhosted Tools",
         "content":  "LocalSend",
+        "link":  "https://localsend.org/",
         "winget":  "LocalSend.LocalSend",
         "choco":  "localsend.install",
         "description":  "An open-source cross-platform alternative to AirDrop."
@@ -4512,6 +5183,7 @@ $applications = @'
         "id":  "DblInstallLua",
         "category":  "Development",
         "content":  "Lua",
+        "link":  "https://github.com/rjpcomputing/luaforwindows",
         "winget":  "rjpcomputing.luaforwindows",
         "choco":  "lua",
         "description":  "A batteries included environment for the Lua scripting language on Windows."
@@ -4520,6 +5192,7 @@ $applications = @'
         "id":  "DblInstallMedal",
         "category":  "Gaming Launchers",
         "content":  "Medal",
+        "link":  "https://medal.tv/",
         "winget":  "MedalB.V.Medal",
         "choco":  null,
         "description":  "Medal is a screen recording and sharing app for gamers."
@@ -4528,6 +5201,7 @@ $applications = @'
         "id":  "DblInstallMediaplayerclassichomecinema",
         "category":  "Multimedia Tools",
         "content":  "Media Player Classic - Home Cinema",
+        "link":  "https://github.com/clsid2/mpc-hc",
         "winget":  "clsid2.mpc-hc",
         "choco":  "mpc-hc-clsid2",
         "description":  "Media Player Classic - Home Cinema (MPC-HC) is a free and open-source video and audio player for Windows. MPC-HC is based on the original Guliverkli project and contains many additional features and bug fixes."
@@ -4536,6 +5210,7 @@ $applications = @'
         "id":  "DblInstallMediaInfo",
         "category":  "Multimedia Tools",
         "content":  "MediaInfo",
+        "link":  "https://mediaarea.net/MediaInfo",
         "winget":  "MediaArea.MediaInfo.GUI",
         "choco":  "mediainfo",
         "description":  "MediaInfo is a tool that provides detailed information about video and audio files."
@@ -4544,6 +5219,7 @@ $applications = @'
         "id":  "DblInstallTeams",
         "category":  "Communications",
         "content":  "Microsoft Teams",
+        "link":  "https://www.microsoft.com/microsoft-teams/",
         "winget":  "Microsoft.Teams",
         "choco":  "teams",
         "description":  "Microsoft Teams is a collaboration platform that integrates with Office 365 and offers chat, video conferencing, file sharing, and more."
@@ -4552,6 +5228,7 @@ $applications = @'
         "id":  "DblInstallMinitoolpartitionwizard",
         "category":  "Utilities",
         "content":  "MiniTool Partition Wizard",
+        "link":  "https://www.partitionwizard.com/",
         "winget":  "MiniTool.PartitionWizard.Free",
         "choco":  "minitoolpartitionwizard",
         "description":  "Comprehensive free partition manager that performs advanced operations Windows natively cannot, such as merging partitions, converting file systems, and organizing disk capacity."
@@ -4560,6 +5237,7 @@ $applications = @'
         "id":  "DblInstallMKVToolNix",
         "category":  "Multimedia Tools",
         "content":  "MKVToolNix",
+        "link":  "https://mkvtoolnix.download/",
         "winget":  "MoritzBunkus.MKVToolNix",
         "choco":  "mkvtoolnix",
         "description":  "MKVToolNix is a set of tools for creating, altering, and inspecting Matroska (MKV) files."
@@ -4568,6 +5246,7 @@ $applications = @'
         "id":  "DblInstallModrinthapp",
         "category":  "Games",
         "content":  "Modrinth App",
+        "link":  "https://modrinth.com/app",
         "winget":  "Modrinth.ModrinthApp",
         "choco":  "modrinth-app",
         "description":  "Modrinth App is a desktop application for managing Minecraft mods and modpacks."
@@ -4576,6 +5255,7 @@ $applications = @'
         "id":  "DblInstallMoonlight",
         "category":  "Selfhosted Tools",
         "content":  "Moonlight Stream Client",
+        "link":  "https://moonlight-stream.org/",
         "winget":  "MoonlightGameStreamingProject.Moonlight",
         "choco":  "moonlight-qt",
         "description":  "Moonlight/GameStream Client allows you to stream PC games to other devices over your local network."
@@ -4584,6 +5264,7 @@ $applications = @'
         "id":  "DblInstallFirefox",
         "category":  "Browsers",
         "content":  "Mozilla Firefox",
+        "link":  "https://www.mozilla.org/firefox/",
         "winget":  "Mozilla.Firefox",
         "choco":  "firefox",
         "description":  "Mozilla Firefox is an open-source web browser known for its customization options, privacy features, and extensions."
@@ -4592,6 +5273,7 @@ $applications = @'
         "id":  "DblInstallMpcqt",
         "category":  "Multimedia Tools",
         "content":  "mpc-qt",
+        "link":  "https://github.com/mpc-qt/mpc-qt",
         "winget":  "mpc-qt.mpc-qt",
         "choco":  "mediainfo",
         "description":  "Media Player Classic Qute Theater"
@@ -4600,6 +5282,7 @@ $applications = @'
         "id":  "DblInstallMpv",
         "category":  "Multimedia Tools",
         "content":  "mpv",
+        "link":  "https://mpv.io/",
         "winget":  "shinchiro.mpv",
         "choco":  "mpvio",
         "description":  "mpv is a free, open source, and cross-platform media player supporting a wide variety of media formats, codecs, and subtitle types."
@@ -4608,6 +5291,7 @@ $applications = @'
         "id":  "DblInstallMsedgeredirect",
         "category":  "Utilities",
         "content":  "MSEdgeRedirect",
+        "link":  "https://github.com/rcmaehl/MSEdgeRedirect",
         "winget":  "rcmaehl.MSEdgeRedirect",
         "choco":  "msedgeredirect",
         "description":  "A Tool to Redirect News, Search, Widgets, Weather, and More to your default browser."
@@ -4616,6 +5300,7 @@ $applications = @'
         "id":  "DblInstallMullvad",
         "category":  "Browsers",
         "content":  "Mullvad Browser",
+        "link":  "https://mullvad.net/browser",
         "winget":  "MullvadVPN.MullvadBrowser",
         "choco":  "null",
         "description":  "Mullvad Browser is a privacy-focused web browser, developed in partnership with the Tor Project."
@@ -4624,6 +5309,7 @@ $applications = @'
         "id":  "DblInstallMullvadvpn",
         "category":  "Pro Tools",
         "content":  "Mullvad VPN",
+        "link":  "https://mullvad.net/",
         "winget":  "MullvadVPN.MullvadVPN",
         "choco":  "mullvad-app",
         "description":  "This is the VPN client software for the Mullvad VPN service."
@@ -4632,6 +5318,7 @@ $applications = @'
         "id":  "DblInstallMySQL",
         "category":  "Development",
         "content":  "MySQL",
+        "link":  "https://www.mysql.com/",
         "winget":  "Oracle.MySQL",
         "choco":  "mysql",
         "description":  "MySQL is a popular open-source relational database management system."
@@ -4640,6 +5327,7 @@ $applications = @'
         "id":  "DblInstallNanazip",
         "category":  "Utilities",
         "content":  "NanaZip",
+        "link":  "https://github.com/M2Team/NanaZip",
         "winget":  "M2Team.NanaZip",
         "choco":  "nanazip",
         "description":  "NanaZip is a fast and efficient file compression and decompression tool."
@@ -4648,6 +5336,7 @@ $applications = @'
         "id":  "DblInstallNaps2scanner",
         "category":  "Document",
         "content":  "NAPS2 (Scanner)",
+        "link":  "https://www.naps2.com/",
         "winget":  "Cyanfish.NAPS2",
         "choco":  "naps2",
         "description":  "NAPS2 is a document scanning application that simplifies the process of creating electronic documents."
@@ -4656,6 +5345,7 @@ $applications = @'
         "id":  "DblInstallNeovim",
         "category":  "Document",
         "content":  "Neovim",
+        "link":  "https://neovim.io/",
         "winget":  "Neovim.Neovim",
         "choco":  "neovim",
         "description":  "Neovim is a highly extensible text editor and an improvement over the original Vim editor."
@@ -4664,6 +5354,7 @@ $applications = @'
         "id":  "DblInstallNeovim",
         "category":  "Document",
         "content":  "Neovim",
+        "link":  "https://neovim.io/",
         "winget":  "Neovim.Neovim",
         "choco":  "neovim",
         "description":  "Neovim Nightly is the bleeding-edge build of the Neovim text editor."
@@ -4672,6 +5363,7 @@ $applications = @'
         "id":  "DblInstallNetbird",
         "category":  "Selfhosted Tools",
         "content":  "NetBird",
+        "link":  "https://netbird.io/",
         "winget":  "Netbird.Netbird",
         "choco":  "netbird",
         "description":  "NetBird is an open-source alternative comparable to TailScale that can be connected to a self-hosted server."
@@ -4680,6 +5372,7 @@ $applications = @'
         "id":  "DblInstallNextclouddesktop",
         "category":  "Selfhosted Tools",
         "content":  "Nextcloud Desktop",
+        "link":  "https://nextcloud.com/",
         "winget":  "Nextcloud.NextcloudDesktop",
         "choco":  "nextcloud-client",
         "description":  "Nextcloud Desktop is the official desktop client for the Nextcloud file synchronization and sharing platform."
@@ -4688,6 +5381,7 @@ $applications = @'
         "id":  "DblInstallNilesoftshell",
         "category":  "Utilities",
         "content":  "Nilesoft Shell",
+        "link":  "https://nilesoft.org/",
         "winget":  "Nilesoft.Shell",
         "choco":  "nilesoft-shell",
         "description":  "Shell is an expanded context menu tool that adds extra functionality and customization options to the Windows context menu."
@@ -4696,6 +5390,7 @@ $applications = @'
         "id":  "DblInstallNmap",
         "category":  "Pro Tools",
         "content":  "Nmap",
+        "link":  "https://nmap.org",
         "winget":  "Insecure.Nmap",
         "choco":  "nmap",
         "description":  "Nmap (Network Mapper) is an open-source tool for network exploration and security auditing. It discovers devices on a network and provides information about their ports and services."
@@ -4704,6 +5399,7 @@ $applications = @'
         "id":  "DblInstallNodemanager",
         "category":  "Development",
         "content":  "Node Version Manager (NVM)",
+        "link":  "https://github.com/coreybutler/nvm-windows",
         "winget":  "CoreyButler.NVMforWindows",
         "choco":  "nvm.install",
         "description":  "Node Version Manager (NVM) allows you to install and switch between multiple Node.js versions."
@@ -4712,6 +5408,7 @@ $applications = @'
         "id":  "DblInstallNodejs",
         "category":  "Development",
         "content":  "Node.js",
+        "link":  "https://nodejs.org/",
         "winget":  "OpenJS.NodeJS",
         "choco":  "nodejs",
         "description":  "NodeJS is a JavaScript runtime built on Chromes V8 JavaScript engine for building server-side and networking applications."
@@ -4720,6 +5417,7 @@ $applications = @'
         "id":  "DblInstallNodejslts",
         "category":  "Development",
         "content":  "Node.js LTS",
+        "link":  "https://nodejs.org/",
         "winget":  "OpenJS.NodeJS.LTS",
         "choco":  "nodejs-lts",
         "description":  "NodeJS LTS provides Long-Term Support releases for stable and reliable server-side JavaScript development."
@@ -4728,6 +5426,7 @@ $applications = @'
         "id":  "DblInstallNomacs",
         "category":  "Multimedia Tools",
         "content":  "nomacs",
+        "link":  "https://nomacs.org/",
         "winget":  "nomacs.nomacs",
         "choco":  "nomacs",
         "description":  "nomacs is a free, open-source image viewer, which supports multiple platforms. You can use it for viewing all common image formats, including RAW and .psd images."
@@ -4736,6 +5435,7 @@ $applications = @'
         "id":  "DblInstallNotepadplus",
         "category":  "Document",
         "content":  "Notepad",
+        "link":  "https://notepad-plus-plus.org/",
         "winget":  "Notepad++.Notepad++",
         "choco":  "notepadplusplus",
         "description":  "Notepad++ is a free, open-source code editor and Notepad replacement with support for multiple languages."
@@ -4744,6 +5444,7 @@ $applications = @'
         "id":  "DblInstallNotepadsApp",
         "category":  "Document",
         "content":  "Notepads",
+        "link":  "https://www.notepadsapp.com/",
         "winget":  "JackieLiu.NotepadsApp",
         "choco":  null,
         "description":  "Notepads is a modern, lightweight text editor for Windows."
@@ -4752,6 +5453,7 @@ $applications = @'
         "id":  "DblInstallNotion",
         "category":  "Document",
         "content":  "Notion",
+        "link":  "https://www.notion.com/",
         "winget":  "Notion.Notion",
         "choco":  "notion",
         "description":  "Notion is an all-in-one workspace for notes, tasks, wikis, and databases."
@@ -4760,6 +5462,7 @@ $applications = @'
         "id":  "DblInstallNtlite",
         "category":  "Microsoft Tools",
         "content":  "NTLite",
+        "link":  "https://www.ntlite.com/",
         "winget":  "Nlitesoft.NTLite",
         "choco":  "ntlite-free",
         "description":  "Integrate updates, drivers, automate Windows and application setup, speedup Windows deployment process and have it all set for the next time."
@@ -4768,6 +5471,7 @@ $applications = @'
         "id":  "DblInstallNTop",
         "category":  "Utilities",
         "content":  "NTop",
+        "link":  "https://github.com/gsass1/NTop",
         "winget":  "gsass1.NTop",
         "choco":  "ntop",
         "description":  "NTop is a network monitoring tool that provides real-time traffic analysis."
@@ -4776,6 +5480,7 @@ $applications = @'
         "id":  "DblInstallNuget",
         "category":  "Microsoft Tools",
         "content":  "NuGet",
+        "link":  "https://www.nuget.org/",
         "winget":  "Microsoft.NuGet",
         "choco":  "nuget.commandline",
         "description":  "NuGet is a package manager for the .NET framework, enabling developers to manage and share libraries in their .NET applications."
@@ -4784,6 +5489,7 @@ $applications = @'
         "id":  "DblInstallNvclean",
         "category":  "Utilities",
         "content":  "NVCleanstall",
+        "link":  "https://www.techpowerup.com/nvcleanstall/",
         "winget":  "TechPowerUp.NVCleanstall",
         "choco":  null,
         "description":  "NVCleanstall is a tool designed to customize NVIDIA driver installations, allowing advanced users to control more aspects of the installation process."
@@ -4792,6 +5498,7 @@ $applications = @'
         "id":  "DblInstallGeforcenow",
         "category":  "Gaming Launchers",
         "content":  "NVIDIA GeForce NOW",
+        "link":  "https://www.nvidia.com/geforce-now/",
         "winget":  "Nvidia.GeforceNOW",
         "choco":  "nvidia-geforce-now",
         "description":  "GeForce NOW is a cloud gaming service that allows you to play high-quality PC games on your device."
@@ -4800,6 +5507,7 @@ $applications = @'
         "id":  "DblInstallObs",
         "category":  "Multimedia Tools",
         "content":  "OBS Studio",
+        "link":  "https://obsproject.com/",
         "winget":  "OBSProject.OBSStudio",
         "choco":  "obs-studio",
         "description":  "OBS Studio is a free and open-source software for video recording and live streaming. It supports real-time video/audio capturing and mixing, making it popular among content creators."
@@ -4808,6 +5516,7 @@ $applications = @'
         "id":  "DblInstallObsidian",
         "category":  "Document",
         "content":  "Obsidian",
+        "link":  "https://obsidian.md/",
         "winget":  "Obsidian.Obsidian",
         "choco":  "obsidian",
         "description":  "Obsidian is a powerful note-taking and knowledge management application."
@@ -4816,6 +5525,7 @@ $applications = @'
         "id":  "DblInstallOfgbohfrickgoback",
         "category":  "Utilities",
         "content":  "OFGB (Oh Frick Go Back)",
+        "link":  "https://github.com/xM4ddy/OFGB",
         "winget":  "xM4ddy.OFGB",
         "choco":  "ofgb",
         "description":  "GUI Tool to remove ads from various places around Windows 11"
@@ -4824,6 +5534,7 @@ $applications = @'
         "id":  "DblInstallOhmyposh",
         "category":  "Development",
         "content":  "Oh My Posh (Prompt)",
+        "link":  "https://ohmyposh.dev/",
         "winget":  "JanDeDobbeleer.OhMyPosh",
         "choco":  "oh-my-posh",
         "description":  "Oh My Posh is a cross-platform prompt theme engine for any shell."
@@ -4832,6 +5543,7 @@ $applications = @'
         "id":  "DblInstallOkular",
         "category":  "Document",
         "content":  "Okular",
+        "link":  "https://okular.kde.org/",
         "winget":  "KDE.Okular",
         "choco":  "okular",
         "description":  "Okular is a versatile document viewer with advanced features."
@@ -4840,6 +5552,7 @@ $applications = @'
         "id":  "DblInstallOnedrive",
         "category":  "Microsoft Tools",
         "content":  "OneDrive",
+        "link":  "https://www.microsoft.com/microsoft-365/onedrive/",
         "winget":  "Microsoft.OneDrive",
         "choco":  "onedrive",
         "description":  "OneDrive is a cloud storage service provided by Microsoft, allowing users to store and share files securely across devices."
@@ -4848,6 +5561,7 @@ $applications = @'
         "id":  "DblInstallOnlyoffice",
         "category":  "Document",
         "content":  "OnlyOffice Desktop",
+        "link":  "https://www.onlyoffice.com/desktop.aspx",
         "winget":  "ONLYOFFICE.DesktopEditors",
         "choco":  "onlyoffice",
         "description":  "ONLYOFFICE Desktop is a comprehensive office suite for document editing and collaboration."
@@ -4856,6 +5570,7 @@ $applications = @'
         "id":  "DblInstallOpautoclicker",
         "category":  "Utilities",
         "content":  "OPAutoClicker",
+        "link":  "https://www.opautoclicker.com/",
         "winget":  "OPAutoClicker.OPAutoClicker",
         "choco":  "autoclicker",
         "description":  "A full-fledged autoclicker with two modes of autoclicking, at your dynamic cursor location or at a prespecified location."
@@ -4864,6 +5579,7 @@ $applications = @'
         "id":  "DblInstallOpenrgb",
         "category":  "Utilities",
         "content":  "OpenRGB",
+        "link":  "https://openrgb.org/",
         "winget":  "CalcProgrammer1.OpenRGB",
         "choco":  "openrgb",
         "description":  "OpenRGB is an open-source RGB lighting control software designed to manage and control RGB lighting for various components and peripherals."
@@ -4872,6 +5588,7 @@ $applications = @'
         "id":  "DblInstallOpenvpnconnect",
         "category":  "Pro Tools",
         "content":  "OpenVPN Connect",
+        "link":  "https://openvpn.net/client/",
         "winget":  "OpenVPNTechnologies.OpenVPNConnect",
         "choco":  "openvpn-connect",
         "description":  "OpenVPN Connect is a VPN client that allows you to connect securely to a VPN server. It provides a secure and encrypted connection for protecting your online privacy."
@@ -4880,6 +5597,7 @@ $applications = @'
         "id":  "DblInstallOverwolf",
         "category":  "Games",
         "content":  "Overwolf",
+        "link":  "https://www.curseforge.com/",
         "winget":  "Overwolf.CurseForge",
         "choco":  "overwolf",
         "description":  "Popular platform for game overlays and companion apps (mod managers, trackers, etc.), widely used by gamers."
@@ -4888,6 +5606,7 @@ $applications = @'
         "id":  "DblInstallPaintnet",
         "category":  "Multimedia Tools",
         "content":  "Paint.NET",
+        "link":  "https://www.getpaint.net/",
         "winget":  "dotPDN.PaintDotNet",
         "choco":  "paint.net",
         "description":  "Paint.NET is a free image and photo editing software for Windows. It features an intuitive user interface and supports a wide range of powerful editing tools."
@@ -4896,6 +5615,7 @@ $applications = @'
         "id":  "DblInstallParsec",
         "category":  "Utilities",
         "content":  "Parsec",
+        "link":  "https://parsec.app/",
         "winget":  "Parsec.Parsec",
         "choco":  "parsec",
         "description":  "Parsec is a low-latency, high-quality remote desktop sharing application for collaborating and gaming across devices."
@@ -4904,6 +5624,7 @@ $applications = @'
         "id":  "DblInstallPdfxchangeeditor",
         "category":  "Document",
         "content":  "PDF-XChange Editor",
+        "link":  "https://www.pdf-xchange.com/product/pdf-xchange-editor",
         "winget":  "TrackerSoftware.PDF-XChangeEditor",
         "choco":  "pdfxchangeeditor",
         "description":  "A comprehensive Windows-based software suite and editor for creating, viewing, editing, annotating, and signing PDF files."
@@ -4912,6 +5633,7 @@ $applications = @'
         "id":  "DblInstallPdf24creator",
         "category":  "Document",
         "content":  "PDF24 Creator",
+        "link":  "https://www.pdf24.org/",
         "winget":  "geeksoftwareGmbH.PDF24Creator",
         "choco":  "pdf24",
         "description":  "Free and easy-to-use online/desktop PDF tools that make you more productive"
@@ -4920,6 +5642,7 @@ $applications = @'
         "id":  "DblInstallPdfgear",
         "category":  "Document",
         "content":  "PDFgear",
+        "link":  "https://www.pdfgear.com/",
         "winget":  "PDFgear.PDFgear",
         "choco":  "pdfgear",
         "description":  "PDFgear is a piece of full-featured PDF management software for Windows, macOS, and mobile, and its completely free to use."
@@ -4928,6 +5651,7 @@ $applications = @'
         "id":  "DblInstallPdfsambasic",
         "category":  "Document",
         "content":  "PDFsam Basic",
+        "link":  "https://pdfsam.org/",
         "winget":  "PDFsam.PDFsam",
         "choco":  "pdfsam",
         "description":  "PDFsam Basic is a free and open-source tool for splitting, merging, and rotating PDF files."
@@ -4936,6 +5660,7 @@ $applications = @'
         "id":  "DblInstallPeazip",
         "category":  "Utilities",
         "content":  "PeaZip",
+        "link":  "https://peazip.github.io/",
         "winget":  "Giorgiotani.Peazip",
         "choco":  "peazip",
         "description":  "PeaZip is a free, open-source file archiver utility that supports multiple archive formats and provides encryption features."
@@ -4944,6 +5669,7 @@ $applications = @'
         "id":  "DblInstallPlaynite",
         "category":  "Gaming Launchers",
         "content":  "Playnite",
+        "link":  "https://playnite.link/",
         "winget":  "Playnite.Playnite",
         "choco":  "playnite",
         "description":  "Playnite is an open-source video game library manager with one simple goal: To provide a unified interface for all of your games."
@@ -4952,6 +5678,7 @@ $applications = @'
         "id":  "DblInstallPlex",
         "category":  "Selfhosted Tools",
         "content":  "Plex Desktop",
+        "link":  "https://www.plex.tv/",
         "winget":  "Plex.Plex",
         "choco":  "plex",
         "description":  "Plex Desktop for Windows is the front end for Plex Media Server."
@@ -4960,6 +5687,7 @@ $applications = @'
         "id":  "DblInstallPlexServer",
         "category":  "Selfhosted Tools",
         "content":  "Plex Media Server",
+        "link":  "https://www.plex.tv/",
         "winget":  "Plex.PlexMediaServer",
         "choco":  "plexmediaserver",
         "description":  "Plex Media Server is a media server software that allows you to organize and stream your media library. It supports various media formats and offers a wide range of features."
@@ -4968,6 +5696,7 @@ $applications = @'
         "id":  "DblInstallPnpm",
         "category":  "Development",
         "content":  "pnpm",
+        "link":  "https://pnpm.io/",
         "winget":  "pnpm.pnpm",
         "choco":  "pnpm",
         "description":  "pnpm is a fast and disk space efficient package manager for JavaScript and Node.js applications."
@@ -4976,6 +5705,7 @@ $applications = @'
         "id":  "DblInstallPodman",
         "category":  "Development",
         "content":  "Podman",
+        "link":  "https://podman.io/",
         "winget":  "RedHat.Podman",
         "choco":  null,
         "description":  "Podman is a daemonless container engine for developing, managing, and running containers."
@@ -4984,6 +5714,7 @@ $applications = @'
         "id":  "DblInstallPolicyplus",
         "category":  "Utilities",
         "content":  "Policy Plus",
+        "link":  "https://github.com/Fleex255/PolicyPlus",
         "winget":  "Fleex255.PolicyPlus",
         "choco":  null,
         "description":  "Local Group Policy Editor plus more, for all Windows editions."
@@ -4992,6 +5723,7 @@ $applications = @'
         "id":  "DblInstallPostbox",
         "category":  "Utilities",
         "content":  "Postbox",
+        "link":  "https://www.postbox-inc.com/",
         "winget":  "Postbox.Postbox",
         "choco":  null,
         "description":  "Postbox is a powerful email client for professionals and enthusiasts."
@@ -5000,6 +5732,7 @@ $applications = @'
         "id":  "DblInstallPostman",
         "category":  "Development",
         "content":  "Postman",
+        "link":  "https://www.postman.com/",
         "winget":  "Postman.Postman",
         "choco":  "postman",
         "description":  "Postman is an API platform and desktop client for designing, testing, documenting, and collaborating on APIs."
@@ -5008,6 +5741,7 @@ $applications = @'
         "id":  "DblInstallPowershell",
         "category":  "Microsoft Tools",
         "content":  "PowerShell",
+        "link":  "https://github.com/PowerShell/PowerShell",
         "winget":  "Microsoft.PowerShell",
         "choco":  "powershell-core",
         "description":  "PowerShell is a task automation framework and scripting language designed for system administrators, offering powerful command-line capabilities."
@@ -5016,6 +5750,7 @@ $applications = @'
         "id":  "DblInstallPowertoys",
         "category":  "Microsoft Tools",
         "content":  "PowerToys",
+        "link":  "https://github.com/microsoft/PowerToys",
         "winget":  "Microsoft.PowerToys",
         "choco":  "powertoys",
         "description":  "PowerToys is a set of utilities for power users to enhance productivity, featuring tools like FancyZones, PowerRename, and more."
@@ -5024,6 +5759,7 @@ $applications = @'
         "id":  "DblInstallPrism",
         "category":  "Gaming Launchers",
         "content":  "Prism Launcher",
+        "link":  "https://prismlauncher.org/",
         "winget":  "PrismLauncher.PrismLauncher",
         "choco":  "prismlauncher",
         "description":  "Prism Launcher is an open-source Minecraft launcher with the ability to manage multiple instances, accounts, and mods."
@@ -5032,6 +5768,7 @@ $applications = @'
         "id":  "DblInstallProcessExplorer",
         "category":  "Microsoft Tools",
         "content":  "Process Explorer",
+        "link":  "https://learn.microsoft.com/sysinternals/downloads/process-explorer",
         "winget":  "Microsoft.Sysinternals.ProcessExplorer",
         "choco":  "procexp",
         "description":  "Process Explorer is a task manager and system monitor."
@@ -5040,6 +5777,7 @@ $applications = @'
         "id":  "DblInstallProcesslasso",
         "category":  "Utilities",
         "content":  "Process Lasso",
+        "link":  "https://bitsum.com/",
         "winget":  "BitSum.ProcessLasso",
         "choco":  "processlasso",
         "description":  "Process Lasso is a system optimization and automation tool that improves system responsiveness and stability by adjusting process priorities and CPU affinities."
@@ -5048,6 +5786,7 @@ $applications = @'
         "id":  "DblInstallProcessmonitor",
         "category":  "Microsoft Tools",
         "content":  "Process Monitor",
+        "link":  "https://learn.microsoft.com/sysinternals/downloads/procmon",
         "winget":  "Microsoft.Sysinternals.ProcessMonitor",
         "choco":  "procexp",
         "description":  "SysInternals Process Monitor is an advanced monitoring tool that shows real-time file system, registry, and process/thread activity."
@@ -5056,6 +5795,7 @@ $applications = @'
         "id":  "DblInstallProtonauthenticator",
         "category":  "Utilities",
         "content":  "Proton Authenticator",
+        "link":  "https://proton.me/authenticator",
         "winget":  "Proton.ProtonAuthenticator",
         "choco":  "protonauth",
         "description":  "2FA app from Proton to securely sync and backup 2FA codes."
@@ -5064,6 +5804,7 @@ $applications = @'
         "id":  "DblInstallProtondrive",
         "category":  "Utilities",
         "content":  "Proton Drive",
+        "link":  "https://proton.me/drive",
         "winget":  "Proton.ProtonDrive",
         "choco":  "protondrive",
         "description":  "Proton Drive is an end-to-end encrypted Swiss vault for your files that protects your data."
@@ -5072,6 +5813,7 @@ $applications = @'
         "id":  "DblInstallProtonmail",
         "category":  "Communications",
         "content":  "Proton Mail",
+        "link":  "https://proton.me/mail",
         "winget":  "Proton.ProtonMail",
         "choco":  "protonmail",
         "description":  "Proton Mail is an end-to-end encrypted email service by Proton, protecting your privacy with zero-access encryption."
@@ -5080,6 +5822,7 @@ $applications = @'
         "id":  "DblInstallProtonpass",
         "category":  "Utilities",
         "content":  "Proton Pass",
+        "link":  "https://proton.me/pass",
         "winget":  "Proton.ProtonPass",
         "choco":  "protonpass",
         "description":  "Proton Pass is a cloud-based password manager with end-to-end encryption and unique email aliases."
@@ -5088,6 +5831,7 @@ $applications = @'
         "id":  "DblInstallProtonvpn",
         "category":  "Pro Tools",
         "content":  "Proton VPN",
+        "link":  "https://protonvpn.com/",
         "winget":  "Proton.ProtonVPN",
         "choco":  "protonvpn",
         "description":  "Proton VPN is a no-logs VPN service that protects your privacy online with features like Secure Core and Tor over VPN."
@@ -5096,6 +5840,7 @@ $applications = @'
         "id":  "DblInstallProxyman",
         "category":  "Utilities",
         "content":  "Proxyman",
+        "link":  "https://proxyman.com/",
         "winget":  "ProxymanLLC.Proxyman",
         "choco":  "proxyman",
         "description":  "Proxyman is a native, high-performance macOS proxy server app for capturing and inspecting HTTP/HTTPS traffic."
@@ -5104,6 +5849,7 @@ $applications = @'
         "id":  "DblInstallPutty",
         "category":  "Pro Tools",
         "content":  "PuTTY",
+        "link":  "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
         "winget":  "PuTTY.PuTTY",
         "choco":  "putty",
         "description":  "PuTTY is a free and open-source terminal emulator, serial console, and network file transfer application. It supports various network protocols such as SSH, Telnet, and SCP."
@@ -5112,6 +5858,7 @@ $applications = @'
         "id":  "DblInstallPython3",
         "category":  "Development",
         "content":  "Python3",
+        "link":  "https://www.python.org/",
         "winget":  "Python.Python.3.14",
         "choco":  "python",
         "description":  "Python is a versatile programming language used for web development, data analysis, artificial intelligence, and more."
@@ -5120,6 +5867,7 @@ $applications = @'
         "id":  "DblInstallQbittorrent",
         "category":  "Utilities",
         "content":  "qBittorrent",
+        "link":  "https://www.qbittorrent.org/",
         "winget":  "qBittorrent.qBittorrent",
         "choco":  "qbittorrent",
         "description":  "qBittorrent is a free and open-source BitTorrent client that aims to provide a feature-rich and lightweight alternative to other torrent clients."
@@ -5128,6 +5876,7 @@ $applications = @'
         "id":  "DblInstallQownnotes",
         "category":  "Document",
         "content":  "QOwnNotes",
+        "link":  "https://www.qownnotes.org/",
         "winget":  "pbek.QOwnNotes",
         "choco":  "qownnotes",
         "description":  "QOwnNotes is a free open-source note-taking app with Nextcloud/ownCloud integration."
@@ -5136,6 +5885,7 @@ $applications = @'
         "id":  "DblInstallQtox",
         "category":  "Communications",
         "content":  "QTox",
+        "link":  "https://github.com/TokTok/qTox",
         "winget":  "Tox.qTox",
         "choco":  "qtox",
         "description":  "QTox is a free and open-source messaging app that prioritizes user privacy and security in its design."
@@ -5144,6 +5894,7 @@ $applications = @'
         "id":  "DblInstallRclone",
         "category":  "Utilities",
         "content":  "Rclone",
+        "link":  "https://rclone.org/",
         "winget":  "Rclone.Rclone",
         "choco":  "rclone",
         "description":  "Rclone is a command-line program to manage files on cloud storage."
@@ -5152,6 +5903,7 @@ $applications = @'
         "id":  "DblInstallRdcman",
         "category":  "Microsoft Tools",
         "content":  "RDCMan",
+        "link":  "https://learn.microsoft.com/sysinternals/downloads/rdcman",
         "winget":  "Microsoft.Sysinternals.RDCMan",
         "choco":  "rdcman",
         "description":  "RDCMan manages multiple remote desktop connections. It is useful for managing server labs where you need regular access to each machine such as automated checkin systems and data centers."
@@ -5160,6 +5912,7 @@ $applications = @'
         "id":  "DblInstallRevo",
         "category":  "Utilities",
         "content":  "Revo Uninstaller",
+        "link":  "https://www.revouninstaller.com/",
         "winget":  "RevoUninstaller.RevoUninstaller",
         "choco":  "revo-uninstaller",
         "description":  "Revo Uninstaller is an advanced uninstaller tool that helps you remove unwanted software and clean up your system."
@@ -5168,6 +5921,7 @@ $applications = @'
         "id":  "DblInstallRoblox",
         "category":  "Games",
         "content":  "Roblox",
+        "link":  "https://www.roblox.com/",
         "winget":  "Roblox.Roblox",
         "choco":  null,
         "description":  "Roblox is a platform and game creation system that allows users to create and play games developed by the community."
@@ -5176,6 +5930,7 @@ $applications = @'
         "id":  "DblInstallRuby",
         "category":  "Development",
         "content":  "Ruby",
+        "link":  "https://rubyinstaller.org/",
         "winget":  "RubyInstallerTeam.Ruby.4.0",
         "choco":  "ruby",
         "description":  "A Ruby language execution environment with a MSYS2 installation."
@@ -5184,6 +5939,7 @@ $applications = @'
         "id":  "DblInstallRufus",
         "category":  "Utilities",
         "content":  "Rufus",
+        "link":  "https://rufus.ie/",
         "winget":  "Rufus.Rufus",
         "choco":  "rufus",
         "description":  "Rufus is a utility that helps format and create bootable USB drives, such as USB keys or pen drives."
@@ -5192,6 +5948,7 @@ $applications = @'
         "id":  "DblInstallRust",
         "category":  "Development",
         "content":  "Rust",
+        "link":  "https://www.rust-lang.org/",
         "winget":  "Rustlang.Rust.MSVC",
         "choco":  "rust",
         "description":  "Rust is a programming language designed for safety and performance, particularly focused on systems programming."
@@ -5200,6 +5957,7 @@ $applications = @'
         "id":  "DblInstallSharex",
         "category":  "Multimedia Tools",
         "content":  "ShareX (Screenshots)",
+        "link":  "https://getsharex.com/",
         "winget":  "ShareX.ShareX",
         "choco":  "sharex",
         "description":  "ShareX is a free and open-source screen capture and file sharing tool. It supports various capture methods and offers advanced features for editing and sharing screenshots."
@@ -5208,6 +5966,7 @@ $applications = @'
         "id":  "DblInstallSideQuest",
         "category":  "Gaming Launchers",
         "content":  "SideQuestVR",
+        "link":  "https://sidequestvr.com/",
         "winget":  "SideQuestVR.SideQuest",
         "choco":  null,
         "description":  "SideQuest is a platform for discovering and managing VR apps for standalone headsets."
@@ -5216,6 +5975,7 @@ $applications = @'
         "id":  "DblInstallSignal",
         "category":  "Communications",
         "content":  "Signal",
+        "link":  "https://signal.org/",
         "winget":  "OpenWhisperSystems.Signal",
         "choco":  "signal",
         "description":  "Signal is a privacy-focused messaging app that offers end-to-end encryption for secure and private communication."
@@ -5224,6 +5984,7 @@ $applications = @'
         "id":  "DblInstallSignalrgb",
         "category":  "Utilities",
         "content":  "SignalRGB",
+        "link":  "https://www.signalrgb.com/",
         "winget":  "WhirlwindFX.SignalRgb",
         "choco":  null,
         "description":  "SignalRGB lets you control and sync your favorite RGB devices with one free application."
@@ -5232,6 +5993,7 @@ $applications = @'
         "id":  "DblInstallSimplenote",
         "category":  "Document",
         "content":  "Simplenote",
+        "link":  "https://simplenote.com/",
         "winget":  "Automattic.Simplenote",
         "choco":  "simplenote",
         "description":  "Simplenote is an easy way to keep notes, lists, ideas and more."
@@ -5240,6 +6002,7 @@ $applications = @'
         "id":  "DblInstallSimplewall",
         "category":  "Pro Tools",
         "content":  "Simplewall",
+        "link":  "https://github.com/henrypp/simplewall",
         "winget":  "Henry++.simplewall",
         "choco":  "simplewall",
         "description":  "Simplewall is a free and open-source firewall application for Windows. It allows users to control and manage the inbound and outbound network traffic of applications."
@@ -5248,6 +6011,7 @@ $applications = @'
         "id":  "DblInstallSlack",
         "category":  "Communications",
         "content":  "Slack",
+        "link":  "https://slack.com/",
         "winget":  "SlackTechnologies.Slack",
         "choco":  "slack",
         "description":  "Slack is a collaboration hub that connects teams and facilitates communication through channels, messaging, and file sharing."
@@ -5256,6 +6020,7 @@ $applications = @'
         "id":  "DblInstallSnappydriverinstallerorigin",
         "category":  "Utilities",
         "content":  "Snappy Driver Installer Origin",
+        "link":  "https://www.glenn.delahoy.com/snappy-driver-installer-origin/",
         "winget":  "GlennDelahoy.SnappyDriverInstallerOrigin",
         "choco":  "sdio",
         "description":  "Snappy Driver Installer Origin is a free and open-source driver updater with a vast driver database for Windows."
@@ -5264,6 +6029,7 @@ $applications = @'
         "id":  "DblInstallSpeedtest",
         "category":  "Utilities",
         "content":  "Speedtest by Ookla",
+        "link":  "https://www.speedtest.net/apps/windows",
         "winget":  "Ookla.Speedtest.Desktop",
         "choco":  null,
         "description":  "Speedtest by Ookla is a tool for measuring internet connection speed."
@@ -5272,6 +6038,7 @@ $applications = @'
         "id":  "DblInstallSpotify",
         "category":  "Multimedia Tools",
         "content":  "Spotify",
+        "link":  "https://www.spotify.com/",
         "winget":  "9NCBCSZSJRSB",
         "choco":  "spotify",
         "description":  "Spotify is a digital music service that gives you access to millions of songs."
@@ -5280,6 +6047,7 @@ $applications = @'
         "id":  "DblInstallSQLServer2022",
         "category":  "Development",
         "content":  "SQL Server 2022 Developer",
+        "link":  "https://www.microsoft.com/sql-server/",
         "winget":  "Microsoft.SQLServer.2022.Developer",
         "choco":  null,
         "description":  "SQL Server 2022 Developer is a free edition of Microsoft SQL Server for development."
@@ -5288,6 +6056,7 @@ $applications = @'
         "id":  "DblInstallSQLite",
         "category":  "Development",
         "content":  "SQLite",
+        "link":  "https://sqlitebrowser.org/",
         "winget":  "DBBrowserForSQLite.DBBrowserForSQLite",
         "choco":  null,
         "description":  "SQLite is a lightweight, file-based SQL database engine."
@@ -5296,6 +6065,7 @@ $applications = @'
         "id":  "DblInstallStarshipshellprompt",
         "category":  "Development",
         "content":  "Starship (Shell Prompt)",
+        "link":  "https://starship.rs/",
         "winget":  "Starship.Starship",
         "choco":  "starship",
         "description":  "Starship is a fast, customizable, cross-platform prompt for PowerShell and other shells."
@@ -5304,6 +6074,7 @@ $applications = @'
         "id":  "DblInstallStartallback",
         "category":  "Utilities",
         "content":  "StartAllBack",
+        "link":  "https://www.startallback.com/",
         "winget":  "StartIsBack.StartAllBack",
         "choco":  "StartAllBack",
         "description":  "StartAllBack restores and improves Windows taskbar, Start menu, File Explorer, and shell UI behavior."
@@ -5312,6 +6083,7 @@ $applications = @'
         "id":  "DblInstallSteam",
         "category":  "Gaming Launchers",
         "content":  "Steam",
+        "link":  "https://store.steampowered.com/",
         "winget":  "Valve.Steam",
         "choco":  "steam",
         "description":  "Steam is a digital distribution platform for purchasing and playing video games, offering multiplayer gaming, video streaming, and more."
@@ -5320,6 +6092,7 @@ $applications = @'
         "id":  "DblInstallSublimetext",
         "category":  "Development",
         "content":  "Sublime Text",
+        "link":  "https://www.sublimetext.com/",
         "winget":  "SublimeHQ.SublimeText.4",
         "choco":  "sublimetext4",
         "description":  "Sublime Text is a sophisticated text editor for code, markup, and prose."
@@ -5328,6 +6101,7 @@ $applications = @'
         "id":  "DblInstallSumatra",
         "category":  "Document",
         "content":  "Sumatra PDF",
+        "link":  "https://www.sumatrapdfreader.org/",
         "winget":  "SumatraPDF.SumatraPDF",
         "choco":  "sumatrapdf",
         "description":  "Sumatra PDF is a lightweight and fast PDF viewer with minimalistic design."
@@ -5336,6 +6110,7 @@ $applications = @'
         "id":  "DblInstallSunshine",
         "category":  "Selfhosted Tools",
         "content":  "Sunshine Stream Server",
+        "link":  "https://github.com/LizardByte/Sunshine",
         "winget":  "LizardByte.Sunshine",
         "choco":  "sunshine",
         "description":  "Sunshine is a GameStream server that allows you to remotely play PC games on Android devices, offering low-latency streaming."
@@ -5344,6 +6119,7 @@ $applications = @'
         "id":  "DblInstallSysteminformer",
         "category":  "Development",
         "content":  "System Informer",
+        "link":  "https://system-informer.com/",
         "winget":  "WinsiderSS.SystemInformer",
         "choco":  "systeminformer",
         "description":  "A free, powerful, multi-purpose tool that helps you monitor system resources, debug software and detect malware."
@@ -5352,6 +6128,7 @@ $applications = @'
         "id":  "DblInstallTailscale",
         "category":  "Utilities",
         "content":  "Tailscale",
+        "link":  "https://tailscale.com/",
         "winget":  "Tailscale.Tailscale",
         "choco":  "tailscale",
         "description":  "The Tailscale client allows you to connect all your devices using WireGuard??, without the hassle. Tailscale makes it as easy as installing an app and signing in."
@@ -5360,6 +6137,7 @@ $applications = @'
         "id":  "DblInstallTcpview",
         "category":  "Microsoft Tools",
         "content":  "TCPView",
+        "link":  "https://learn.microsoft.com/sysinternals/downloads/tcpview",
         "winget":  "Microsoft.Sysinternals.TCPView",
         "choco":  "tcpview",
         "description":  "SysInternals TCPView is a network monitoring tool that displays a detailed list of all TCP and UDP endpoints on your system."
@@ -5368,6 +6146,7 @@ $applications = @'
         "id":  "DblInstallTeamspeak3",
         "category":  "Communications",
         "content":  "TeamSpeak 3",
+        "link":  "https://www.teamspeak.com/",
         "winget":  "TeamSpeakSystems.TeamSpeakClient",
         "choco":  "teamspeak",
         "description":  "TEAMSPEAK. YOUR TEAM. YOUR RULES. Use crystal clear sound to communicate with your teammates cross-platform with military-grade security, lag-free performance \u0026 unparalleled reliability and uptime."
@@ -5376,6 +6155,7 @@ $applications = @'
         "id":  "DblInstallTeamspeak6",
         "category":  "Communications",
         "content":  "TeamSpeak 6",
+        "link":  "https://www.teamspeak.com/",
         "winget":  "TeamSpeakSystems.TeamSpeakClient.Beta.6",
         "choco":  null,
         "description":  "TEAMSPEAK. YOUR TEAM. YOUR RULES. Use crystal clear sound to communicate with your teammates cross-platform with military-grade security, lag-free performance \u0026 unparalleled reliability and uptime."
@@ -5384,6 +6164,7 @@ $applications = @'
         "id":  "DblInstallTeamviewer",
         "category":  "Utilities",
         "content":  "TeamViewer",
+        "link":  "https://www.teamviewer.com/",
         "winget":  "TeamViewer.TeamViewer",
         "choco":  "teamviewer9",
         "description":  "TeamViewer is a popular remote access and support software that allows you to connect to and control remote devices."
@@ -5392,6 +6173,7 @@ $applications = @'
         "id":  "DblInstallTelegram",
         "category":  "Communications",
         "content":  "Telegram",
+        "link":  "https://desktop.telegram.org/",
         "winget":  "Telegram.TelegramDesktop",
         "choco":  "telegram",
         "description":  "Telegram is a cloud-based instant messaging app known for its security features, speed, and simplicity."
@@ -5400,6 +6182,7 @@ $applications = @'
         "id":  "DblInstallThorium",
         "category":  "Browsers",
         "content":  "Thorium",
+        "link":  "https://thorium.rocks/",
         "winget":  "Alex313031.Thorium",
         "choco":  "thorium",
         "description":  "Thorium is a privacy-focused browser based on Chromium."
@@ -5408,6 +6191,7 @@ $applications = @'
         "id":  "DblInstallThoriumAVX",
         "category":  "Browsers",
         "content":  "Thorium AVX2",
+        "link":  "https://thorium.rocks/",
         "winget":  "Alex313031.Thorium.AVX2",
         "choco":  null,
         "description":  "Thorium AVX2 is a performance-optimized build of the Thorium browser."
@@ -5416,6 +6200,7 @@ $applications = @'
         "id":  "DblInstallThunderbird",
         "category":  "Utilities",
         "content":  "Thunderbird",
+        "link":  "https://www.thunderbird.net/",
         "winget":  "Mozilla.Thunderbird",
         "choco":  "thunderbird",
         "description":  "Mozilla Thunderbird is a free and open-source email client, news client, and chat client with advanced features."
@@ -5424,6 +6209,7 @@ $applications = @'
         "id":  "DblInstallTightvnc",
         "category":  "Utilities",
         "content":  "TightVNC",
+        "link":  "https://www.tightvnc.com/",
         "winget":  "GlavSoft.TightVNC",
         "choco":  "TightVNC",
         "description":  "TightVNC is a free and open-source remote desktop software that lets you access and control a computer over the network. With its intuitive interface, you can interact with the remote screen as if you were sitting in front of it. You can open files, launch applications, and perform other actions on the remote desktop almost as if you were physically there."
@@ -5432,6 +6218,7 @@ $applications = @'
         "id":  "DblInstallTor",
         "category":  "Browsers",
         "content":  "Tor Browser",
+        "link":  "https://www.torproject.org/",
         "winget":  "TorProject.TorBrowser",
         "choco":  "tor-browser",
         "description":  "Tor Browser is designed for anonymous web browsing, utilizing the Tor network to protect user privacy and security."
@@ -5440,6 +6227,7 @@ $applications = @'
         "id":  "DblInstallTotalcommander",
         "category":  "Utilities",
         "content":  "Total Commander",
+        "link":  "https://www.ghisler.com/",
         "winget":  "Ghisler.TotalCommander",
         "choco":  "TotalCommander",
         "description":  "Total Commander is a file manager for Windows that provides a powerful and intuitive interface for file management."
@@ -5448,6 +6236,7 @@ $applications = @'
         "id":  "DblInstallTranslucenttb",
         "category":  "Utilities",
         "content":  "TranslucentTB",
+        "link":  "https://github.com/TranslucentTB/TranslucentTB",
         "winget":  "CharlesMilette.TranslucentTB",
         "choco":  "translucenttb",
         "description":  "TranslucentTB is a tool that allows you to customize the transparency of the Windows Taskbar."
@@ -5456,6 +6245,7 @@ $applications = @'
         "id":  "DblInstallTreesizefree",
         "category":  "Utilities",
         "content":  "TreeSize Free",
+        "link":  "https://www.jam-software.com/treesize_free",
         "winget":  "JAMSoftware.TreeSize.Free",
         "choco":  "treesizefree",
         "description":  "TreeSize Free is a disk space manager that helps you analyze and visualize the space usage on your drives."
@@ -5464,6 +6254,7 @@ $applications = @'
         "id":  "DblInstallTtaskbar",
         "category":  "Utilities",
         "content":  "Ttaskbar",
+        "link":  "https://github.com/TranslucentTB/TranslucentTB",
         "winget":  "9PF4KZ2VN4W9",
         "choco":  "translucent-taskbar",
         "description":  "TranslucentTB allows you to customize the transparency and appearance of the Windows taskbar."
@@ -5472,6 +6263,7 @@ $applications = @'
         "id":  "DblInstallUbisoft",
         "category":  "Gaming Launchers",
         "content":  "Ubisoft Connect",
+        "link":  "https://ubisoftconnect.com/",
         "winget":  "Ubisoft.Connect",
         "choco":  null,
         "description":  "Ubisoft Connect is Ubisofts digital distribution and online gaming service, providing access to Ubisofts games and services."
@@ -5480,6 +6272,7 @@ $applications = @'
         "id":  "DblInstallUngoogled",
         "category":  "Browsers",
         "content":  "Ungoogled Chromium",
+        "link":  "https://github.com/ungoogled-software/ungoogled-chromium",
         "winget":  "eloston.ungoogled-chromium",
         "choco":  "ungoogled-chromium",
         "description":  "Ungoogled Chromium is a version of Chromium without Googles integration for enhanced privacy and control."
@@ -5488,6 +6281,7 @@ $applications = @'
         "id":  "DblInstallUnigetui",
         "category":  "Utilities",
         "content":  "UniGetUI",
+        "link":  "https://devolutions.net/unigetui/",
         "winget":  "Devolutions.UniGetUI",
         "choco":  "wingetui",
         "description":  "UniGetUI is a GUI for WinGet, Chocolatey, and other Windows CLI package managers."
@@ -5496,6 +6290,7 @@ $applications = @'
         "id":  "DblInstallUnity",
         "category":  "Development",
         "content":  "Unity Game Engine",
+        "link":  "https://unity.com/unity-hub",
         "winget":  "Unity.UnityHub",
         "choco":  "unityhub",
         "description":  "Unity is a powerful game development platform for creating 2D, 3D, augmented reality, and virtual reality games."
@@ -5504,6 +6299,7 @@ $applications = @'
         "id":  "DblInstallUv",
         "category":  "Development",
         "content":  "uv",
+        "link":  "https://docs.astral.sh/uv/",
         "winget":  "astral-sh.uv",
         "choco":  "uv",
         "description":  "uv is a fast Python package and project manager written in Rust."
@@ -5512,6 +6308,7 @@ $applications = @'
         "id":  "DblInstallVagrant",
         "category":  "Development",
         "content":  "Vagrant",
+        "link":  "https://developer.hashicorp.com/vagrant",
         "winget":  "Hashicorp.Vagrant",
         "choco":  "vagrant",
         "description":  "Vagrant builds and manages reproducible virtual machine development environments from declarative configuration."
@@ -5520,6 +6317,7 @@ $applications = @'
         "id":  "DblInstallVentoy",
         "category":  "Pro Tools",
         "content":  "Ventoy",
+        "link":  "https://www.ventoy.net/",
         "winget":  "Ventoy.Ventoy",
         "choco":  "ventoy",
         "description":  "Ventoy is an open-source tool for creating bootable USB drives. It supports multiple ISO files on a single USB drive, making it a versatile solution for installing operating systems."
@@ -5528,6 +6326,7 @@ $applications = @'
         "id":  "DblInstallVesktop",
         "category":  "Communications",
         "content":  "Vesktop",
+        "link":  "https://github.com/Vencord/Vesktop",
         "winget":  "Vencord.Vesktop",
         "choco":  null,
         "description":  "A cross-platform electron-based desktop app aiming to give you a snappier Discord experience with Vencord pre-installed."
@@ -5536,6 +6335,7 @@ $applications = @'
         "id":  "DblInstallViber",
         "category":  "Communications",
         "content":  "Viber",
+        "link":  "https://www.viber.com/",
         "winget":  "Viber.Viber",
         "choco":  "viber",
         "description":  "Viber is a free messaging and calling app with features like group chats, video calls, and more."
@@ -5544,6 +6344,7 @@ $applications = @'
         "id":  "DblInstallVirtualdesktopstreamer",
         "category":  "Games",
         "content":  "Virtual Desktop Streamer",
+        "link":  "https://www.vrdesktop.net/",
         "winget":  "VirtualDesktop.Streamer",
         "choco":  null,
         "description":  "Virtual Desktop Streamer is a tool that allows you to stream your desktop screen to VR devices."
@@ -5552,6 +6353,7 @@ $applications = @'
         "id":  "DblInstallOVirtualBox",
         "category":  "Utilities",
         "content":  "VirtualBox",
+        "link":  "https://www.virtualbox.org/",
         "winget":  "Oracle.VirtualBox",
         "choco":  "virtualbox",
         "description":  "Oracle VirtualBox is a powerful and free open-source virtualization tool for x86 and AMD64/Intel64 architectures."
@@ -5560,6 +6362,7 @@ $applications = @'
         "id":  "DblInstallvc2015_32",
         "category":  "Microsoft Tools",
         "content":  "Visual C++ 2015-2022 32-bit",
+        "link":  "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
         "winget":  "Microsoft.VCRedist.2015+.x86",
         "choco":  "vcredist2015",
         "description":  "Visual C++ 2015-2022 32-bit redistributable package installs runtime components of Visual C++ libraries required to run 32-bit applications."
@@ -5568,6 +6371,7 @@ $applications = @'
         "id":  "DblInstallvc2015_64",
         "category":  "Microsoft Tools",
         "content":  "Visual C++ 2015-2022 64-bit",
+        "link":  "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
         "winget":  "Microsoft.VCRedist.2015+.x64",
         "choco":  "vcredist2015",
         "description":  "Visual C++ 2015-2022 64-bit redistributable package installs runtime components of Visual C++ libraries required to run 64-bit applications."
@@ -5576,6 +6380,7 @@ $applications = @'
         "id":  "DblInstallVisualstudio2022",
         "category":  "Development",
         "content":  "Visual Studio 2022",
+        "link":  "https://visualstudio.microsoft.com/",
         "winget":  "Microsoft.VisualStudio.2022.Community",
         "choco":  "visualstudio2022community",
         "description":  "Visual Studio 2022 is an integrated development environment (IDE) for building, debugging, and deploying applications."
@@ -5584,6 +6389,7 @@ $applications = @'
         "id":  "DblInstallVisualstudio2026",
         "category":  "Development",
         "content":  "Visual Studio 2026",
+        "link":  "https://visualstudio.microsoft.com/",
         "winget":  "Microsoft.VisualStudio.Community",
         "choco":  "visualstudio2026community",
         "description":  "Visual Studio 2026 is an integrated development environment (IDE) for building, debugging, and deploying applications."
@@ -5592,6 +6398,7 @@ $applications = @'
         "id":  "DblInstallCode",
         "category":  "Development",
         "content":  "VS Code",
+        "link":  "https://code.visualstudio.com/",
         "winget":  "Microsoft.VisualStudioCode",
         "choco":  "vscode",
         "description":  "Visual Studio Code is a free, open-source code editor with support for multiple programming languages."
@@ -5600,6 +6407,7 @@ $applications = @'
         "id":  "DblInstallVivaldi",
         "category":  "Browsers",
         "content":  "Vivaldi",
+        "link":  "https://vivaldi.com/",
         "winget":  "VivaldiTechnologies.Vivaldi",
         "choco":  "vivaldi",
         "description":  "Vivaldi is a highly customizable web browser with a focus on user personalization and productivity features."
@@ -5608,6 +6416,7 @@ $applications = @'
         "id":  "DblInstallVlc",
         "category":  "Multimedia Tools",
         "content":  "VLC Media Player",
+        "link":  "https://www.videolan.org/vlc/",
         "winget":  "VideoLAN.VLC",
         "choco":  "vlc",
         "description":  "VLC Media Player is a free and open-source multimedia player that supports a wide range of audio and video formats. It is known for its versatility and cross-platform compatibility."
@@ -5616,6 +6425,7 @@ $applications = @'
         "id":  "DblInstallVP9",
         "category":  "Multimedia Tools",
         "content":  "VP9 Video Extensions",
+        "link":  "https://apps.microsoft.com/detail/9n4d0msmp0pt",
         "winget":  "9N4D0MSMP0PT",
         "choco":  null,
         "description":  "VP9 Video Extensions provides support for the VP9 video codec in Windows."
@@ -5624,6 +6434,7 @@ $applications = @'
         "id":  "DblInstallVscodium",
         "category":  "Development",
         "content":  "VS Codium",
+        "link":  "https://vscodium.com/",
         "winget":  "VSCodium.VSCodium",
         "choco":  "vscodium",
         "description":  "VSCodium is a community-driven, freely-licensed binary distribution of Microsofts VS Code."
@@ -5632,6 +6443,7 @@ $applications = @'
         "id":  "DblInstallWargaming",
         "category":  "Gaming Launchers",
         "content":  "Wargaming Game Center",
+        "link":  "https://wargaming.net/wgc",
         "winget":  "Wargaming.GameCenter",
         "choco":  null,
         "description":  "Wargaming Game Center is a launcher for Wargaming.net games."
@@ -5640,6 +6452,7 @@ $applications = @'
         "id":  "DblInstallWaterfox",
         "category":  "Browsers",
         "content":  "Waterfox",
+        "link":  "https://www.waterfox.net/",
         "winget":  "Waterfox.Waterfox",
         "choco":  "waterfox",
         "description":  "Waterfox is a fast, privacy-focused web browser based on Firefox, designed to preserve user choice and privacy."
@@ -5648,6 +6461,7 @@ $applications = @'
         "id":  "DblInstallWhatsappdesktop",
         "category":  "Communications",
         "content":  "WhatsApp Desktop",
+        "link":  "https://www.whatsapp.com/",
         "winget":  "msstore:9NKSQGP7F2NH",
         "choco":  null,
         "description":  "WhatsApp Desktop is the official Windows desktop messaging app from Meta, distributed through the Microsoft Store."
@@ -5656,6 +6470,7 @@ $applications = @'
         "id":  "DblInstallTerminal",
         "category":  "Microsoft Tools",
         "content":  "Windows Terminal",
+        "link":  "https://learn.microsoft.com/windows/terminal/",
         "winget":  "Microsoft.WindowsTerminal",
         "choco":  "microsoft-windows-terminal",
         "description":  "Windows Terminal is a modern, fast, and efficient terminal application for command-line users, supporting multiple tabs, panes, and more."
@@ -5664,6 +6479,7 @@ $applications = @'
         "id":  "DblInstallWingetUI",
         "category":  "Utilities",
         "content":  "UniGetUI",
+        "link":  "https://devolutions.net/unigetui/",
         "winget":  "Devolutions.UniGetUI",
         "choco":  "wingetui",
         "description":  "WingetUI is a GUI for managing packages with WinGet, Chocolatey, and other package managers."
@@ -5672,6 +6488,7 @@ $applications = @'
         "id":  "DblInstallWinmerge",
         "category":  "Document",
         "content":  "WinMerge",
+        "link":  "https://winmerge.org/",
         "winget":  "WinMerge.WinMerge",
         "choco":  "winmerge",
         "description":  "WinMerge is a free and open-source file comparison and merging tool."
@@ -5680,6 +6497,7 @@ $applications = @'
         "id":  "DblInstallWinrar",
         "category":  "Utilities",
         "content":  "WinRAR",
+        "link":  "https://www.win-rar.com/",
         "winget":  "RARLab.WinRAR",
         "choco":  "winrar",
         "description":  "WinRAR is a powerful archive manager that allows you to create, manage, and extract compressed files."
@@ -5688,6 +6506,7 @@ $applications = @'
         "id":  "DblInstallWinscp",
         "category":  "Pro Tools",
         "content":  "WinSCP",
+        "link":  "https://winscp.net/",
         "winget":  "WinSCP.WinSCP",
         "choco":  "winscp",
         "description":  "WinSCP is a popular open-source SFTP, FTP, and SCP client for Windows. It allows secure file transfers between a local and a remote computer."
@@ -5696,6 +6515,7 @@ $applications = @'
         "id":  "DblInstallWireguard",
         "category":  "Pro Tools",
         "content":  "WireGuard",
+        "link":  "https://www.wireguard.com/",
         "winget":  "WireGuard.WireGuard",
         "choco":  "wireguard",
         "description":  "WireGuard is a fast and modern VPN (Virtual Private Network) protocol. It aims to be simpler and more efficient than other VPN protocols, providing secure and reliable connections."
@@ -5704,6 +6524,7 @@ $applications = @'
         "id":  "DblInstallWireshark",
         "category":  "Pro Tools",
         "content":  "Wireshark",
+        "link":  "https://www.wireshark.org/",
         "winget":  "WiresharkFoundation.Wireshark",
         "choco":  "wireshark",
         "description":  "Wireshark is a widely-used open-source network protocol analyzer. It allows users to capture and analyze network traffic in real-time, providing detailed insights into network activities."
@@ -5712,6 +6533,7 @@ $applications = @'
         "id":  "DblInstallWiseprogramuninstallerwisecleaner",
         "category":  "Utilities",
         "content":  "WiseCleaner Uninstaller",
+        "link":  "https://www.wisecleaner.com/wise-program-uninstaller.html",
         "winget":  "WiseCleaner.WiseProgramUninstaller",
         "choco":  null,
         "description":  "Wise Program Uninstaller is the perfect solution for uninstalling Windows programs, allowing you to uninstall applications quickly and completely using its simple and user-friendly interface."
@@ -5720,6 +6542,7 @@ $applications = @'
         "id":  "DblInstallWiztree",
         "category":  "Utilities",
         "content":  "WizTree",
+        "link":  "https://diskanalyzer.com/",
         "winget":  "AntibodySoftware.WizTree",
         "choco":  "wiztree",
         "description":  "WizTree is a fast disk space analyzer that helps you quickly find the files and folders consuming the most space on your hard drive."
@@ -5728,6 +6551,7 @@ $applications = @'
         "id":  "DblInstallWPS",
         "category":  "Document",
         "content":  "WPS Office",
+        "link":  "https://www.wps.com/",
         "winget":  "Kingsoft.WPSOffice",
         "choco":  null,
         "description":  "WPS Office is a free office suite with word processing, spreadsheets, and presentations."
@@ -5736,6 +6560,7 @@ $applications = @'
         "id":  "DblInstallXemu",
         "category":  "Gaming Launchers",
         "content":  "XEMU",
+        "link":  "https://xemu.app/",
         "winget":  "xemu-project.xemu",
         "choco":  null,
         "description":  "XEMU is an open-source emulator for the original Microsoft Xbox console."
@@ -5744,6 +6569,7 @@ $applications = @'
         "id":  "DblInstallXournal",
         "category":  "Document",
         "content":  "Xournal++",
+        "link":  "https://xournalpp.github.io/",
         "winget":  "Xournal++.Xournal++",
         "choco":  "xournalplusplus",
         "description":  "Xournal++ is an open-source handwriting notetaking software with PDF annotation capabilities."
@@ -5752,6 +6578,7 @@ $applications = @'
         "id":  "DblInstallYarn",
         "category":  "Development",
         "content":  "Yarn",
+        "link":  "https://yarnpkg.com/",
         "winget":  "Yarn.Yarn",
         "choco":  "yarn",
         "description":  "Yarn is a fast, reliable, and secure dependency management tool for JavaScript projects."
@@ -5760,6 +6587,7 @@ $applications = @'
         "id":  "DblInstallYtdlp",
         "category":  "Multimedia Tools",
         "content":  "yt-dlp",
+        "link":  "https://github.com/yt-dlp/yt-dlp",
         "winget":  "yt-dlp.yt-dlp",
         "choco":  "yt-dlp",
         "description":  "yt-dlp is a command-line program for downloading videos from YouTube and other sites."
@@ -5768,6 +6596,7 @@ $applications = @'
         "id":  "DblInstallZed",
         "category":  "Development",
         "content":  "Zed",
+        "link":  "https://zed.dev/",
         "winget":  "ZedIndustries.Zed",
         "choco":  "zed",
         "description":  "Zed is a modern, high-performance code editor designed from the ground up for speed and collaboration."
@@ -5776,6 +6605,7 @@ $applications = @'
         "id":  "DblInstallZenbrowser",
         "category":  "Browsers",
         "content":  "Zen Browser",
+        "link":  "https://zen-browser.app/",
         "winget":  "Zen-Team.Zen-Browser",
         "choco":  "zen-browser",
         "description":  "The modern, privacy-focused, performance-driven browser built on Firefox."
@@ -5784,6 +6614,7 @@ $applications = @'
         "id":  "DblInstallZoom",
         "category":  "Communications",
         "content":  "Zoom",
+        "link":  "https://zoom.us/",
         "winget":  "Zoom.Zoom",
         "choco":  "zoom",
         "description":  "Zoom is a popular video conferencing and web conferencing service for online meetings, webinars, and collaborative projects."
@@ -5792,6 +6623,7 @@ $applications = @'
         "id":  "DblInstallZotero",
         "category":  "Document",
         "content":  "Zotero",
+        "link":  "https://www.zotero.org/",
         "winget":  "DigitalScholar.Zotero",
         "choco":  "zotero",
         "description":  "Zotero is a free, easy-to-use tool to help you collect, organize, cite, and share your research materials."
@@ -5818,6 +6650,13 @@ if ($SmokeTest) {
         Write-Host "preset.json: OK" -ForegroundColor Green
     } catch {
         $errors += "preset.json validation failed: $_"
+    }
+
+    try {
+        $null = $appPreset.PSObject.Properties.Name
+        Write-Host "appPreset.json: OK" -ForegroundColor Green
+    } catch {
+        $errors += "appPreset.json validation failed: $_"
     }
 
     try {
@@ -5850,6 +6689,20 @@ if ($SmokeTest) {
         $errors += "msAppxDebloat.json validation failed: $_"
     }
 
+    try {
+        $iconCount = 0
+        foreach ($iconId in @($appIcons.PSObject.Properties.Name)) {
+            $iconBytes = [Convert]::FromBase64String($appIcons.$iconId)
+            if ($iconBytes.Length -lt 8 -or $iconBytes[1] -ne 0x50 -or $iconBytes[2] -ne 0x4E -or $iconBytes[3] -ne 0x47) {
+                throw "the icon of $iconId is not a PNG"
+            }
+            $iconCount++
+        }
+        Write-Host "app icons: OK ($iconCount icons)" -ForegroundColor Green
+    } catch {
+        $errors += "app icons validation failed: $_"
+    }
+
     if ($errors.Count -gt 0) {
         Write-Error "Smoke test failed with $($errors.Count) error(s):`n$($errors -join "`n")"
         exit 1
@@ -5872,7 +6725,7 @@ if ($SmokeTest) {
     Website        : https://vukilis.com
     GitHub         : https://github.com/vukilis
     Name:          : Windows11 Optimizer&Debloater
-    Version        : Release - 2026.12.05
+    Version        : Release - 2026.12.06
 #>
 
 #requires -Version 5.1
@@ -5901,7 +6754,7 @@ Add-Type -AssemblyName PresentationFramework
 
 Start-Transcript $ENV:TEMP\win11deb.log -Append
 
-$ScriptVersion = "Release 2026.12.05"
+$ScriptVersion = "Release 2026.12.06"
 $ErrorActionPreference = 'SilentlyContinue'
 
 # Functions that exist before this script defines any, with their script blocks: built-in and profile
@@ -6193,6 +7046,7 @@ $sync = [hashtable]::Synchronized(@{
     configs = @{
         tweaks = $tweaks
         preset = $preset
+        appPreset = $appPreset
         feature = $feature
         configuration = $configuration
         applications = $applications
@@ -6221,6 +7075,28 @@ $script:AppThemeTimer = $null
 $script:FontScale = 1.0            # 1 = the design sizes in MainWindow.xaml (100 %)
 $script:BaseFontSizes = $null      # the design value of each text size token, kept by the first Set-FontScale call
 
+# Up time state, used by Update-UpTime and Initialize-UpTime in functions/public/info
+$script:BootTime = $null           # when Windows last started, read in info.ps1
+$script:UpTimeTimer = $null
+
+# Search box state, used by Initialize-SearchFilter and Invoke-SearchFilter in functions/private/helper
+$script:SearchFilters = @{}        # per search box name: the box, its icon and its Tag="SearchGroup" groups, read once at startup
+
+# App card state, used by Initialize-AppCards and Set-AppCardIcon in functions/private/installs
+$script:PendingAppCards = New-Object System.Collections.Generic.List[object]   # app cards that wait for their icon and tooltip: card and its applications.json entry
+$script:AppIconDownloads = [hashtable]::new()   # favicon downloads still running, keyed by their BitmapImage: card and app name
+
+# Dropdown tweak state, used by Initialize-TweakComboBoxes and Invoke-TweakComboBox in functions/public/optimization
+$script:TweakComboState = @{}      # per dropdown name: the index of the option last applied (-1 when none matched at startup)
+
+# OPTIMIZATION presets, used by Invoke-TogglePreset and Invoke-OptimizationClear in functions/public/optimization.
+# Each name is the preset switch name and its list in preset.json.
+$script:PresetNames = @("fastPresetButton", "megaPresetButton", "ultraPresetButton")
+
+# INSTALL presets, used by Invoke-ToggleAppPreset and Invoke-ClearProgramsButton in functions/public/installs.
+# Each name is the preset switch name and its list of app ids in appPreset.json.
+$script:AppPresetNames = @("litePresetButton", "devPresetButton", "gamingPresetButton")
+
 function Invoke-ToggleButtons {
     Param ([string]$ToggleButton, [bool]$isChecked)
 
@@ -6228,8 +7104,12 @@ function Invoke-ToggleButtons {
         "wpf_AboutButton"    { Invoke-AboutButton }
         "wpf_FontSizeButton" { }   # opens FontSizePopup through its IsOpen binding (Initialize-FontScale)
         "wpf_SettingsButton" { Invoke-SettingsButton }
-        "wpf_megaPresetButton" { Invoke-ToggleMegaPreset }
-        "wpf_fastPresetButton" {Invoke-ToggleFastPreset}
+        "wpf_fastPresetButton"  { Invoke-TogglePreset -Name "fastPresetButton" }
+        "wpf_megaPresetButton"  { Invoke-TogglePreset -Name "megaPresetButton" }
+        "wpf_ultraPresetButton" { Invoke-TogglePreset -Name "ultraPresetButton" }
+        "wpf_litePresetButton"   { Invoke-ToggleAppPreset -Name "litePresetButton" }
+        "wpf_devPresetButton"    { Invoke-ToggleAppPreset -Name "devPresetButton" }
+        "wpf_gamingPresetButton" { Invoke-ToggleAppPreset -Name "gamingPresetButton" }
         "wpf_CategoryFilter*" { }
 
         default {
@@ -6429,9 +7309,6 @@ function Invoke-Button {
 
 $script:CheckboxActions = @{
     'wpf_ToggleXboxPreset'  = { Invoke-ToggleXboxPreseta }
-    'wpf_ToggleLitePreset'  = { Invoke-ToggleLitePreset }
-    'wpf_ToggleDevPreset'   = { Invoke-ToggleDevPreset }
-    'wpf_ToggleGamingPreset' = { Invoke-ToggleGamingPreset }
 }
 
 function Invoke-Checkbox {
@@ -6665,8 +7542,8 @@ function Close-BackgroundTasks {
 function Complete-BackgroundTask {
     <#
     .SYNOPSIS
-        Collects the background task that has ended (UI thread): reports its outcome, runs its
-        OnComplete script block and shows the dialogs it asked for.
+        Collects the background task that has ended (UI thread): reports its outcome in the status
+        bar and the console, and runs its OnComplete script block.
     #>
 
     $task = $script:BackgroundTask
@@ -6765,12 +7642,6 @@ function Complete-BackgroundTask {
         }
         $null = & $task.OnComplete $result
     }
-
-    # Dialogs requested by the task (Invoke-MessageBox), shown now that the work is done
-    $dialog = $null
-    while ($context.Dialogs.TryDequeue([ref]$dialog)) {
-        $null = Invoke-MessageBox -msg $dialog.msg -Text $dialog.Text
-    }
 }
 function Get-BackgroundTaskContext {
     <#
@@ -6779,7 +7650,7 @@ function Get-BackgroundTaskContext {
 
     .DESCRIPTION
         Helpers use it to tell whether they run in the background runspace (Write-TaskProgress,
-        Assert-TaskNotCancelled, Invoke-MessageBox) or on the UI thread / in headless mode.
+        Assert-TaskNotCancelled, Show-TaskStatusNotice) or on the UI thread / in headless mode.
     #>
 
     Get-Variable -Name BackgroundTaskContext -Scope Global -ValueOnly -ErrorAction Ignore
@@ -7002,7 +7873,7 @@ function Initialize-ResponsiveLayout {
     #>
 
     $script:CompactSidebarWidth = 1180
-    $script:AppColumnMinWidth = 220
+    $script:AppColumnMinWidth = 240    # an app card: checkbox, icon and a name of about 23 characters before it is trimmed
     $script:ToolColumnMinWidth = 190
     $script:AppCatalogPanels = @(
         $wpf_CategoryDevelopmentPanel, $wpf_CategoryMicrosoftToolsPanel, $wpf_CategoryBrowsersPanel,
@@ -7055,6 +7926,144 @@ function Get-ResponsiveColumnCount {
     )
     if ($Width -le 0 -or $MinColumnWidth -le 0) { return 0 }
     return [int][Math]::Max(1, [Math]::Floor($Width / $MinColumnWidth))
+}
+function Initialize-SearchFilter {
+    <#
+    .SYNOPSIS
+        Connects a search box that filters a list by name as you type: the apps of the INSTALL tab or the tweaks of the OPTIMIZATION tab.
+
+    .DESCRIPTION
+        Reads the search groups under the root element once, into $script:SearchFilters[<TextBoxName>]. A group is an
+        element with Tag="SearchGroup" in MainWindow.xaml: an app category, a card of tweaks or a section of switches.
+        In a group:
+        - the first TextBlock is the title of the group: the category name, the card title or the section title;
+        - every CheckBox is a row, and so is every Border whose panel holds a switch (a ToggleButton, as on the
+          OPTIMIZATION tab) or a dropdown tweak (a ComboBox) next to its label;
+        - anything else (a subtitle, the DNS picker) shows and hides with the group.
+        Each row keeps the text the search looks in: its label in the window and, with -Config, the Content of its entry.
+
+        Typing in the box runs Invoke-SearchFilter. Clicking the icon at the end of the box clears it.
+        Call it once per box, before ShowDialog() and after the rows exist: closure.ps1 creates the INSTALL apps first.
+        UI thread only.
+
+    .PARAMETER TextBoxName
+        Name of the search TextBox in MainWindow.xaml.
+
+    .PARAMETER IconName
+        Name of the Path at the end of the box, which shows the search glyph or the reset X (see Set-SearchIcon).
+
+    .PARAMETER RootName
+        Name of the element that holds the groups.
+
+    .PARAMETER Config
+        Config entries keyed by control name, such as $sync.configs.tweaks. A row then also matches the Content of its
+        entry, which helps where the label in the window says it differently.
+
+    .EXAMPLE
+        Initialize-SearchFilter -TextBoxName CheckboxFilter -IconName SearchIconPath -RootName AppCatalog
+
+    .EXAMPLE
+        Initialize-SearchFilter -TextBoxName TweakFilter -IconName TweakSearchIconPath -RootName TweaksList -Config $sync.configs.tweaks
+    #>
+    param(
+        [Parameter(Mandatory)][string]$TextBoxName,
+        [Parameter(Mandatory)][string]$IconName,
+        [Parameter(Mandatory)][string]$RootName,
+        [object]$Config
+    )
+
+    # A MainWindow.xaml from before this search box has no such elements: the list then shows everything
+    $textBox = $psform.FindName($TextBoxName)
+    $root = $psform.FindName($RootName)
+    if (-not $textBox -or -not $root) {
+        Write-Warning "Search box '$TextBoxName' or list '$RootName' is not in MainWindow.xaml, so that list has no search"
+        return
+    }
+
+    $configNames = @()
+    if ($Config) { $configNames = @($Config.PSObject.Properties.Name) }
+    $switchType = [System.Windows.Controls.Primitives.ToggleButton]   # exact type: CheckBox and RadioButton derive from it
+
+    # Walk the logical tree, which exists before a tab is first shown (the visual tree does not).
+    # Children go on the stack in reverse, so they come off in document order and a group's first TextBlock is its title.
+    $groups = New-Object System.Collections.Generic.List[object]
+    $pending = New-Object System.Collections.Generic.Stack[object]
+    $pending.Push($root)
+    while ($pending.Count -gt 0) {
+        $node = $pending.Pop()
+
+        if (-not ($node -is [System.Windows.FrameworkElement] -and "$($node.Tag)" -eq "SearchGroup")) {
+            $children = @([System.Windows.LogicalTreeHelper]::GetChildren($node) | Where-Object { $_ -is [System.Windows.DependencyObject] })
+            for ($i = $children.Count - 1; $i -ge 0; $i--) { $pending.Push($children[$i]) }
+            continue
+        }
+
+        $title = ""
+        $rows = New-Object System.Collections.Generic.List[object]
+        $inner = New-Object System.Collections.Generic.Stack[object]
+        $children = @([System.Windows.LogicalTreeHelper]::GetChildren($node) | Where-Object { $_ -is [System.Windows.DependencyObject] })
+        for ($i = $children.Count - 1; $i -ge 0; $i--) { $inner.Push($children[$i]) }
+
+        while ($inner.Count -gt 0) {
+            $item = $inner.Pop()
+            $row = $null
+            $control = $null
+            $labels = New-Object System.Collections.Generic.List[string]
+
+            if ($item -is [System.Windows.Controls.CheckBox]) {
+                $row = $item
+                $control = $item
+                $labels.Add("$($item.Content)")
+            }
+            elseif ($item -is [System.Windows.Controls.Border] -and $item.Child -is [System.Windows.Controls.Panel]) {
+                foreach ($part in $item.Child.Children) {
+                    if ($part.GetType() -eq $switchType -or $part -is [System.Windows.Controls.ComboBox]) { $control = $part }
+                    elseif ($part -is [System.Windows.Controls.TextBlock]) { $labels.Add($part.Text) }
+                }
+                if ($control) { $row = $item }
+            }
+
+            if ($null -eq $row) {
+                if ($item -is [System.Windows.Controls.TextBlock] -and -not $title) { $title = $item.Text }
+                $children = @([System.Windows.LogicalTreeHelper]::GetChildren($item) | Where-Object { $_ -is [System.Windows.DependencyObject] })
+                for ($i = $children.Count - 1; $i -ge 0; $i--) { $inner.Push($children[$i]) }
+                continue
+            }
+
+            if ($control.Name -and $configNames -contains $control.Name) {
+                $entry = $Config.($control.Name)
+                if ($entry.PSObject.Properties.Name -contains "Content") { $labels.Add("$($entry.Content)") }
+            }
+
+            # One label per line, so a search never matches across the end of one label and the start of the next
+            $rows.Add([PSCustomObject]@{ Element = $row; Text = ($labels -join "`n") })
+        }
+
+        $groups.Add([PSCustomObject]@{ Element = $node; Title = $title; Rows = $rows.ToArray() })
+    }
+
+    $script:SearchFilters[$TextBoxName] = [PSCustomObject]@{
+        TextBox = $textBox
+        Icon    = $psform.FindName($IconName)
+        Groups  = $groups.ToArray()
+    }
+
+    $textBox.Add_TextChanged({
+        param($source, $e)
+        Invoke-SearchFilter -TextBoxName $source.Name
+    })
+
+    $icon = $script:SearchFilters[$TextBoxName].Icon
+    if ($icon) {
+        $icon.Add_MouseLeftButtonDown({
+            param($source, $e)
+            foreach ($search in $script:SearchFilters.Values) {
+                if ([object]::ReferenceEquals($search.Icon, $source) -and -not [string]::IsNullOrWhiteSpace($search.TextBox.Text)) {
+                    $search.TextBox.Text = ""    # TextChanged runs Invoke-SearchFilter
+                }
+            }
+        })
+    }
 }
 function Initialize-WindowSize {
     <#
@@ -7280,71 +8289,6 @@ function Invoke-jsonChecker {
     }
 }
 
-function Invoke-MessageBox {
-    <#
-
-    .SYNOPSIS
-        Handler function for [System.Windows.MessageBox]
-        Invoke-MessageBox -msg "install"
-
-    .DESCRIPTION
-        Inside a background task the dialog is queued and shown on the UI thread when the task has
-        finished (see Complete-BackgroundTask). In headless mode no dialog is shown.
-
-    .PARAMETER msg
-        The message type, which selects the dialog title.
-
-    .PARAMETER Text
-        The dialog text. Defaults to "Done".
-    #>
-
-    param (
-        [string]$msg,
-        [string]$Text = "Done"
-    )
-
-    $taskContext = Get-BackgroundTaskContext
-    if ($taskContext) {
-        $taskContext.Dialogs.Enqueue(@{ msg = $msg; Text = $Text })
-        return
-    }
-
-    if ($script:HeadlessMode) {
-        Write-Host "[Headless] Skipped MessageBox: $msg" -ForegroundColor DarkGray
-        return
-    }
-
-    $MessageboxTitle = switch ($msg) {
-        "install"  { "Installs are finished" }
-        "uninstall" { "Uninstalls are finished" }
-        "upgrade"   { "Upgrading are finished" }
-        "tweak"   { "Tweaking are finished" }
-        "undotweak"   { "Undo tweaking are finished" }
-        "debloat"   { "Debloating are finished" }
-        "debloatError"   { "Please unselect all unchecked APPXs!" }
-        "debloatInfo"   { "Please select an APPX!" }
-        "updateDefault"   { "Set Updates To Default" }
-        "updateSecurity"   { "Set Security Updates" }
-        "updateDisabled"   { "Updates Are Disabled" }
-        "updateFix"   { "Reset Windows Update" }
-        "updatePause"   { "Pause Windows Update" }
-        "feature"   { "All features are now installed" }
-        "networkReset"   { "Stock settings loaded. Please reboot your computer" }
-        "soundReset"   { "Audio Service restarted" }
-        "backup"   { "Backup are finished" }
-        "shortcut"   { "Shortcut is created" }
-        "taskBusy"   { "Another task is still running" }
-        default     {
-            Write-Warning "Unknown message type: $msg"
-            return
-        }
-    }
-
-    $icon = [System.Windows.MessageBoxImage]::Information
-    if ($msg -eq "taskBusy") { $icon = [System.Windows.MessageBoxImage]::Warning }
-
-    $null = [System.Windows.MessageBox]::Show($Text, $MessageboxTitle, [System.Windows.MessageBoxButton]::OK, $icon)
-}
 function Invoke-Scripts {
     <#
     .SYNOPSIS
@@ -7400,6 +8344,51 @@ function Invoke-Scripts {
 }
 
 
+function Invoke-SearchFilter {
+    <#
+    .SYNOPSIS
+        Filters a list by the text in its search box: the apps of the INSTALL tab or the tweaks of the OPTIMIZATION tab.
+
+    .DESCRIPTION
+        A row shows when its text (see Initialize-SearchFilter) contains the search text, case ignored, without the
+        spaces around it. A group shows when one of its rows matches, and shows whole when its title matches, so
+        "Browsers" lists every browser and "DNS" finds the DNS card. An empty box shows every row.
+
+        A hidden row keeps its tick, so Install and Run tweaks still use it.
+        On the INSTALL tab the category buttons and the header arrows still apply: they hide the header and the
+        grid inside a group, and the search hides the group around them.
+
+    .PARAMETER TextBoxName
+        Name of the search box, as given to Initialize-SearchFilter.
+
+    .EXAMPLE
+        Invoke-SearchFilter -TextBoxName CheckboxFilter
+    #>
+    param(
+        [Parameter(Mandatory)][string]$TextBoxName
+    )
+
+    if (-not $script:SearchFilters.ContainsKey($TextBoxName)) { return }
+    $search = $script:SearchFilters[$TextBoxName]
+
+    $filter = "$($search.TextBox.Text)".Trim()
+    $showAll = ($filter.Length -eq 0)
+
+    foreach ($group in $search.Groups) {
+        $showGroup = $showAll -or ($group.Title.IndexOf($filter, [StringComparison]::OrdinalIgnoreCase) -ge 0)
+        $anyRow = $false
+
+        foreach ($row in $group.Rows) {
+            $match = $showGroup -or ($row.Text.IndexOf($filter, [StringComparison]::OrdinalIgnoreCase) -ge 0)
+            $row.Element.Visibility = if ($match) { "Visible" } else { "Collapsed" }
+            if ($match) { $anyRow = $true }
+        }
+
+        $group.Element.Visibility = if ($showGroup -or $anyRow) { "Visible" } else { "Collapsed" }
+    }
+
+    Set-SearchIcon -Icon $search.Icon -Filter $filter
+}
 function Invoke-LoadNativeMethods {
     <#
     .SYNOPSIS
@@ -7481,10 +8470,10 @@ Function Open-Link {
     param($Uri)
 
     try {
-        Start-Process $Uri
+        Start-Process $Uri -ErrorAction Stop
     }
     catch {
-        [System.Windows.MessageBox]::Show("Error opening link: $_", "Error", [Windows.MessageBoxButton]::OK, [Windows.MessageBoxImage]::Error)
+        Write-Warning "Error opening link $($Uri): $($_.Exception.Message)"
     }
 }
 
@@ -7865,6 +8854,39 @@ function Set-RestorePoint {
         Write-Warning "Failed to create the System Restore Point: $($_.Exception.Message)"
     }
 }
+function Set-SearchIcon {
+    <#
+    .SYNOPSIS
+        Shows the search glyph at the end of an empty search box, and the reset glyph (an X that clears the box) when the box holds a filter.
+
+    .PARAMETER Icon
+        The Path at the end of the search box: SearchIconPath (INSTALL) or TweakSearchIconPath (OPTIMIZATION).
+
+    .PARAMETER Filter
+        The text in the search box.
+
+    .EXAMPLE
+        Set-SearchIcon -Icon $wpf_SearchIconPath -Filter $wpf_CheckboxFilter.Text
+    #>
+    param(
+        [System.Windows.Shapes.Path]$Icon,
+        [string]$Filter
+    )
+
+    if ($null -eq $Icon) { return }
+
+    if ([string]::IsNullOrWhiteSpace($Filter)) {
+        $glyph = $Icon.TryFindResource("SearchIcon")
+        $Icon.ToolTip = "Search"
+    }
+    else {
+        $glyph = $Icon.TryFindResource("ResetIcon")
+        $Icon.ToolTip = "Reset Search"
+    }
+
+    # The glyphs are Geometry resources in MainWindow.xaml; keep the current one if the XAML has no such resource
+    if ($glyph) { $Icon.Data = $glyph }
+}
 function Set-TaskStatusPanel {
     <#
     .SYNOPSIS
@@ -7980,6 +9002,44 @@ Function Set-WinService {
         Write-Warning "Unable to set service '$Name': $($_.Exception.Message)"
     }
 }
+function Show-TaskStatusNotice {
+    <#
+    .SYNOPSIS
+        Shows a short message in the status bar at the bottom of the window, then hides it. UI thread only.
+
+    .DESCRIPTION
+        For feedback that does not come from a background task, such as a selection that is missing
+        or a config file that could not be read. The app shows no message boxes, so this is how a
+        handler that runs on the UI thread tells the user what happened.
+
+        Nothing is shown while a task is running, because the status bar then shows that task, nor
+        inside a task or in headless mode. Write the message to the console as well.
+
+    .PARAMETER Text
+        The message.
+
+    .PARAMETER Mode
+        Completed (shown for 5 seconds), Warning or Failed (shown for 12 seconds).
+
+    .EXAMPLE
+        Show-TaskStatusNotice -Mode Warning -Text "Select the APPX packages to remove first."
+    #>
+    param (
+        [Parameter(Mandatory)]
+        [string]$Text,
+
+        [ValidateSet("Completed", "Warning", "Failed")]
+        [string]$Mode = "Completed"
+    )
+
+    if ($script:HeadlessMode -or (Get-BackgroundTaskContext) -or $script:BackgroundTask -or -not $script:BackgroundTaskTimer) { return }
+
+    Set-TaskStatusPanel -Mode $Mode -Percent 100 -Text $Text
+    $seconds = if ($Mode -eq "Completed") { 5 } else { 12 }
+    # Update-BackgroundTaskStatus hides the notice at this time, then stops the timer
+    $script:TaskPanelHideAt = [DateTime]::Now.AddSeconds($seconds)
+    $script:BackgroundTaskTimer.Start()
+}
 function Start-BackgroundTask {
     <#
     .SYNOPSIS
@@ -7987,8 +9047,8 @@ function Start-BackgroundTask {
 
     .DESCRIPTION
         Only one task runs at a time. While it runs, the status bar at the bottom of the window shows
-        its progress and a Cancel button. If another task is still running, the user is told so and
-        the new task is not started.
+        its progress and a Cancel button. If another task is still running, the new task is not
+        started and the console says so.
 
         The script block runs on another thread, in another runspace. Rules:
           - Do NOT touch WPF controls ($psform, $wpf_*, $script:DynamicAppCheckBoxes, ...). Read what
@@ -7998,7 +9058,7 @@ function Start-BackgroundTask {
             Initialize-BackgroundTasks ($sync, $programs, $appx, $branch).
           - Every function of this script is available.
           - Report progress with Write-TaskProgress and call Assert-TaskNotCancelled between steps.
-          - Invoke-MessageBox works: the dialog is shown on the UI thread when the task ends.
+          - Do not show dialogs. The status bar reports when the task has finished.
           - Errors behave as on the UI thread ($ErrorActionPreference = 'SilentlyContinue' and
             StrictMode Latest): a failing statement is skipped and the task carries on.
 
@@ -8078,8 +9138,8 @@ function Start-BackgroundTask {
         $runningName = $running.Context.Name
         # Write-Host, not Write-Warning: the runspaces share the console host, so a warning written
         # now would also be counted as a warning of the running task
-        Write-Host "'$Name' was not started: '$runningName' is still running." -ForegroundColor Yellow
-        $null = Invoke-MessageBox -msg "taskBusy" -Text "'$runningName' is still running.`n`nWait until it has finished, or cancel it in the status bar at the bottom of the window. Then start '$Name' again."
+        # The status bar already shows the running task, with its Cancel button
+        Write-Host "'$Name' was not started: '$runningName' is still running. Wait until it has finished, or cancel it in the status bar, then start '$Name' again." -ForegroundColor Yellow
         return $false
     }
 
@@ -8109,7 +9169,6 @@ function Start-BackgroundTask {
         Percent         = -1
         CancelRequested = $false
         PowerShell      = $powershell
-        Dialogs         = New-Object 'System.Collections.Concurrent.ConcurrentQueue[object]'
     })
 
     # A script block belongs to the runspace that created it, so the worker gets its text and
@@ -8203,8 +9262,8 @@ function Update-BackgroundTaskStatus {
         once it has ended.
     #>
 
-    # A modal dialog shown from here (Complete-BackgroundTask) keeps the dispatcher running, so the
-    # timer can fire again before this call returns
+    # An OnComplete script block run from here (Complete-BackgroundTask) can keep the dispatcher
+    # running, for example with a file dialog, so the timer can fire again before this call returns
     if ($script:BackgroundTaskTickActive) { return }
     $script:BackgroundTaskTickActive = $true
 
@@ -8295,11 +9354,14 @@ function Write-TaskProgress {
 # This runs while the window loads, so every query below asks only for the properties it needs.
 # Get-ComputerInfo is not used: it collects about 180 properties and takes 2+ seconds.
 
-$osInfo = Get-CimInstance -ClassName Win32_OperatingSystem -Property Caption, OSArchitecture, Version, InstallDate
+$osInfo = Get-CimInstance -ClassName Win32_OperatingSystem -Property Caption, OSArchitecture, Version, InstallDate, LastBootUpTime
 $csInfo = Get-CimInstance -ClassName Win32_ComputerSystem -Property DNSHostName, TotalPhysicalMemory
 
 # HARDWARE INFO
 $wpf_pcName.Content = "Welcome $($csInfo.DNSHostName)"
+
+# The up time next to the PC name counts from here (Initialize-UpTime, called from closure.ps1)
+$script:BootTime = $osInfo.LastBootUpTime
 
 # Asking only for Name skips LoadPercentage and the clock speeds, which take about a second to compute.
 $cpuInfo = @(Get-CimInstance -ClassName Win32_Processor -Property Name)
@@ -8339,12 +9401,24 @@ $licenceInfo = @(Get-CimInstance -ClassName SoftwareLicensingProduct -Filter "Ap
 $wpf_licenceInfo.Content = if (@($licenceInfo | Where-Object { $_.LicenseStatus -eq 1 }).Count -gt 0) { "Active" } else { "Not Active" }
 
 # DISK INFO
-# The CIM classes behind Get-Disk and Get-Volume are queried directly, which skips loading the
-# Storage module (about a second). The results are kept, so selecting a disk does not query again.
+# The CIM classes behind Get-Disk, Get-Partition and Get-Volume are queried directly, which skips loading
+# the Storage module (about a second). The results are kept, so selecting a disk does not query again.
 $storageNamespace = "root/Microsoft/Windows/Storage"
 
-$script:DiskDetails = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Disk -Property Number, FriendlyName, HealthStatus, PartitionStyle | Sort-Object Number)
+$script:DiskDetails = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Disk -Property Number, FriendlyName, HealthStatus, PartitionStyle, Size, IsBoot | Sort-Object Number)
 foreach ($disk in $script:DiskDetails) { [void]$wpf_diskNameInfo.Items.Add($disk.FriendlyName) }
+
+# The partitions tell which disk each drive letter is on; the volumes tell its free space.
+# A partition or volume without a drive letter has DriveLetter 0, which counts as false.
+$script:DiskPartitions = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Partition -Property DiskNumber, DriveLetter | Where-Object { $_.DriveLetter })
+$script:VolumeDetails = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Volume -Property DriveLetter, SizeRemaining | Where-Object { $_.DriveLetter })
+
+# The disk Windows runs from (IsBoot) is selected when the window opens; -1 selects nothing.
+$script:SystemDiskIndex = -1
+for ($i = 0; $i -lt $script:DiskDetails.Count; $i++) {
+    if ($script:DiskDetails[$i].IsBoot) { $script:SystemDiskIndex = $i; break }
+}
+
 function Get-DiskInfo {
     $index = $wpf_diskNameInfo.SelectedIndex
     if ($index -lt 0 -or $index -ge $script:DiskDetails.Count) { return }
@@ -8358,26 +9432,80 @@ function Get-DiskInfo {
 
     $wpf_diskStatus.Content = if ($health) { $health } else { $disk.HealthStatus }
     $wpf_diskStyle.Content = if ($style) { $style } else { $disk.PartitionStyle }
-}
 
-$script:VolumeDetails = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Volume -Property DriveLetter, Size, SizeRemaining | Where-Object { $_.DriveLetter } | Sort-Object DriveLetter)
-foreach ($volume in $script:VolumeDetails) { [void]$wpf_diskName.Items.Add($volume.DriveLetter) }
-function Get-DiskSize {
-    $index = $wpf_diskName.SelectedIndex
-    if ($index -lt 0 -or $index -ge $script:VolumeDetails.Count) { return }
-    $volume = $script:VolumeDetails[$index]
-
-    $maxSizeGB = $volume.Size / 1GB
-    $freeSizeGB = $volume.SizeRemaining / 1GB
-    $wpf_diskMaxSize.Content = if ($maxSizeGB -ge 1000) {
-        "{0}TB" -f [math]::Round($maxSizeGB / 1024)
+    $sizeGB = $disk.Size / 1GB
+    $wpf_diskMaxSize.Content = if ($sizeGB -ge 1000) {
+        "{0}TB" -f [math]::Round($sizeGB / 1024)
     } else {
-        "{0}GB" -f [math]::Round($maxSizeGB)
+        "{0}GB" -f [math]::Round($sizeGB)
     }
-    $wpf_diskFreeSize.Content = if ($freeSizeGB -ge 1000) {
-        "{0:N1}TB" -f ($freeSizeGB / 1024)
+
+    # Free space is the free space of the disk's drives added up. A disk with no drive letter
+    # (a recovery disk, or one that is not formatted) has no free space to show.
+    $letters = @($script:DiskPartitions | Where-Object { $_.DiskNumber -eq $disk.Number } | ForEach-Object { "$($_.DriveLetter)" } | Sort-Object)
+    if ($letters.Count -eq 0) {
+        $wpf_diskDrives.Content = "None"
+        $wpf_diskFreeSize.Content = "-"
+        return
+    }
+    $freeBytes = [double]0
+    foreach ($volume in $script:VolumeDetails) {
+        if ($letters -contains "$($volume.DriveLetter)") { $freeBytes += [double]$volume.SizeRemaining }
+    }
+    $freeGB = $freeBytes / 1GB
+    $wpf_diskFreeSize.Content = if ($freeGB -ge 1000) {
+        "{0:N1}TB" -f ($freeGB / 1024)
     } else {
-        "{0:N1}GB" -f ($freeSizeGB)
+        "{0:N1}GB" -f $freeGB
+    }
+    $wpf_diskDrives.Content = ($letters | ForEach-Object { "$($_):" }) -join ", "
+}
+function Initialize-UpTime {
+    <#
+    .SYNOPSIS
+        Shows the up time next to the PC name on the INFO tab, and keeps it counting while the window is open.
+
+    .DESCRIPTION
+        Fills in the up time with Update-UpTime, then a DispatcherTimer updates it every second.
+        The timer stops when the window closes.
+
+        Call it once, before ShowDialog() (see closure.ps1). UI thread only.
+    #>
+
+    Update-UpTime
+
+    $timer = New-Object System.Windows.Threading.DispatcherTimer
+    $timer.Interval = [TimeSpan]::FromSeconds(1)
+    $timer.Add_Tick({ Update-UpTime })
+    $timer.Start()
+    $script:UpTimeTimer = $timer
+
+    $psform.Add_Closed({ $script:UpTimeTimer.Stop() })
+}
+function Update-UpTime {
+    <#
+    .SYNOPSIS
+        Shows how long Windows has been running, next to the PC name on the INFO tab.
+
+    .DESCRIPTION
+        Counts from $script:BootTime (the LastBootUpTime that info.ps1 reads) to now, and writes it to
+        upTimeInfo as "3 days, 04:12:09", "1 day, 04:12:09" or, under a day, "04:12:09".
+        Initialize-UpTime calls it once a second. UI thread only.
+    #>
+
+    if (-not $script:BootTime) {
+        $wpf_upTimeInfo.Text = "Unknown"
+        return
+    }
+
+    $upTime = (Get-Date) - $script:BootTime
+    $clock = $upTime.ToString('hh\:mm\:ss')
+    $wpf_upTimeInfo.Text = if ($upTime.Days -gt 1) {
+        "$($upTime.Days) days, $clock"
+    } elseif ($upTime.Days -eq 1) {
+        "1 day, $clock"
+    } else {
+        $clock
     }
 }
 
@@ -8387,6 +9515,40 @@ function Get-DiskSize {
 ###                                                                                                          ###
 ################################################################################################################
 
+function Get-AppIcon {
+    <#
+    .SYNOPSIS
+        Returns the bundled icon of an app on the INSTALL tab as a frozen image, or $null if it has none.
+
+    .DESCRIPTION
+        compile.ps1 embeds config/icons/<id>.png in win11deb.ps1 as $appIcons, a map of app id -> base64 PNG, so the
+        icon needs no network request. The image is decoded once and frozen.
+        A PNG that does not decode gives a warning and $null, and the card shows the favicon or the letter instead.
+
+    .PARAMETER Id
+        The app's id in applications.json, such as DblInstallGit.
+
+    .EXAMPLE
+        $image.Source = Get-AppIcon -Id "DblInstallGit"
+    #>
+    param (
+        [Parameter(Mandatory)][string]$Id
+    )
+
+    $property = $appIcons.PSObject.Properties[$Id]
+    if (-not $property) { return $null }
+    try {
+        $stream = [System.IO.MemoryStream]::new([Convert]::FromBase64String($property.Value))
+        $frame = [System.Windows.Media.Imaging.BitmapFrame]::Create($stream,
+            [System.Windows.Media.Imaging.BitmapCreateOptions]::PreservePixelFormat,
+            [System.Windows.Media.Imaging.BitmapCacheOption]::OnLoad)
+        $frame.Freeze()
+        return $frame
+    } catch {
+        Write-Warning "The bundled icon of $Id does not decode: $($_.Exception.Message)"
+        return $null
+    }
+}
 function Get-SelectedPackages {
     <#
     .SYNOPSIS
@@ -8413,6 +9575,42 @@ function Get-SelectedPackages {
         elseif ($program.Winget) {
             [PSCustomObject]@{ Name = $program.Name; PackageManager = "winget"; PackageName = $program.Winget }
         }
+    }
+}
+function Initialize-AppCards {
+    <#
+    .SYNOPSIS
+        Finishes the app cards on the INSTALL tab once the window has shown: each card gets its icon (Set-AppCardIcon)
+        and a tooltip that starts with its whole name, a batch at a time.
+
+    .DESCRIPTION
+        closure.ps1 creates the cards before the window shows and lists them in $script:PendingAppCards. Decoding some
+        280 icons takes a few hundred milliseconds, so it starts after the first render (the window's ContentRendered
+        event) instead of delaying the window. Each call handles up to 40 cards, then queues the next call at Background
+        priority, so the window keeps answering input between batches.
+        The card shows its name on one line and trims a long one, so the tooltip, until now the description only,
+        gets the whole name in front of it. UI thread only.
+    #>
+
+    $batch = [Math]::Min(40, $script:PendingAppCards.Count)
+    for ($i = 0; $i -lt $batch; $i++) {
+        $card = $script:PendingAppCards[$i]
+
+        $tip = [System.Windows.Controls.TextBlock]::new()
+        $tip.TextWrapping = [System.Windows.TextWrapping]::Wrap
+        $tipName = [System.Windows.Documents.Run]::new("$($card.Program.content)")
+        $tipName.FontWeight = [System.Windows.FontWeights]::SemiBold
+        $tip.Inlines.Add($tipName)
+        $tip.Inlines.Add([System.Windows.Documents.LineBreak]::new())
+        $tip.Inlines.Add([System.Windows.Documents.Run]::new("$($card.Program.description)"))
+        $card.CheckBox.ToolTip = $tip
+
+        Set-AppCardIcon -CheckBox $card.CheckBox -Program $card.Program
+    }
+    $script:PendingAppCards.RemoveRange(0, $batch)
+
+    if ($script:PendingAppCards.Count -gt 0) {
+        $null = $psform.Dispatcher.BeginInvoke([System.Windows.Threading.DispatcherPriority]::Background, [Action]{ Initialize-AppCards })
     }
 }
 function Invoke-APPX {
@@ -8449,55 +9647,6 @@ function Invoke-APPX {
 
     return $result
 }
-
-function Invoke-Filter {
-    <#
-
-    .SYNOPSIS
-        Search filter for apps 
-    #>
-    
-    $matchingProgram = Invoke-APPX
-    foreach ($program in $matchingProgram) {
-        $id = $program.Id
-        $filter = $wpf_CheckboxFilter.Text
-        $checkBox = $script:DynamicAppCheckBoxes[$id]
-
-        if ($checkBox) {
-            if ([string]::IsNullOrWhiteSpace($filter)) {
-                $checkBox.Visibility = "Visible"
-            }
-            elseif ($checkBox.Content.ToString().IndexOf($filter, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
-                $checkBox.Visibility = "Visible"
-            }
-            else {
-                $checkBox.Visibility = "Collapsed"
-            }
-        }
-    }
-
-    $searchIconPath = $wpf_SearchIconPath
-    if ($searchIconPath) {
-        if ([string]::IsNullOrWhiteSpace($filter)) {
-            $searchIconPath.Data = [System.Windows.Media.Geometry]::Parse("M11.5 2C6.81 2 3 5.81 3 10.5c0 2.05.74 3.93 1.97 5.39l-2.28 2.28c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l2.28-2.28C7.57 18.26 9.45 19 11.5 19 16.19 19 20 15.19 20 10.5S16.19 2 11.5 2zm0 2c3.59 0 6.5 2.91 6.5 6.5s-2.91 6.5-6.5 6.5S5 14.09 5 10.5 7.91 4 11.5 4z")
-            $searchIconPath.ToolTip = "Search"
-        } else {
-            $searchIconPath.Data = [System.Windows.Media.Geometry]::Parse("M24.17 21.34L35.51 32.68 24.17 44.02 26.99 46.84 38.33 35.5 49.67 46.84 52.49 44.02 41.15 32.68 52.49 21.34 49.67 18.52 38.33 29.86 26.99 18.52z")
-            $searchIconPath.ToolTip = "Reset Search"
-        }
-    }
-}
-
-$wpf_CheckboxFilter.Add_TextChanged({
-    Invoke-Filter
-})
-
-$wpf_SearchIconPath.Add_MouseLeftButtonDown({
-    if (-not [string]::IsNullOrWhiteSpace($wpf_CheckboxFilter.Text)) {
-        $wpf_CheckboxFilter.Text = ""
-        Invoke-Filter
-    }
-})
 
 function Invoke-ManageInstall {
     <#
@@ -8582,6 +9731,125 @@ function Invoke-ManagePackages {
         $package = $packageList[$i]
         Write-TaskProgress "$Manage $($package.Name)" -Step ($i + 1) -Total $packageList.Count
         Invoke-ManageInstall -PackageManger $package.PackageManager -manage $Manage -program $package.Name -PackageName $package.PackageName
+    }
+}
+function New-AppIconElement {
+    <#
+    .SYNOPSIS
+        Returns the icon element of an app card on the INSTALL tab: an image, or the first letter of the app name.
+
+    .DESCRIPTION
+        The card template (AppCardStyle in MainWindow.xaml) shows the element in its CheckBox's Tag at 20x20.
+        The letter is a ContentControl with the AppIconLetter style, whose colours follow the theme. A name with no
+        letter or digit shows "?". UI thread only.
+
+    .PARAMETER Source
+        The image, from Get-AppIcon or a downloaded favicon.
+
+    .PARAMETER Name
+        The app name, for the letter.
+
+    .EXAMPLE
+        $checkBox.Tag = New-AppIconElement -Name "Lazygit"
+    #>
+    param (
+        [Parameter(Mandatory, ParameterSetName = 'Image')][System.Windows.Media.ImageSource]$Source,
+        [Parameter(Mandatory, ParameterSetName = 'Letter')][string]$Name
+    )
+
+    if ($PSCmdlet.ParameterSetName -eq 'Image') {
+        $image = [System.Windows.Controls.Image]::new()
+        $image.Source = $Source
+        return $image
+    }
+
+    $letter = "?"
+    foreach ($character in $Name.ToCharArray()) {
+        if ([char]::IsLetterOrDigit($character)) {
+            $letter = [string][char]::ToUpperInvariant($character)
+            break
+        }
+    }
+    $element = [System.Windows.Controls.ContentControl]::new()
+    $style = $psform.TryFindResource("AppIconLetter")
+    if ($style) { $element.Style = $style }
+    $element.Content = $letter
+    return $element
+}
+function Set-AppCardIcon {
+    <#
+    .SYNOPSIS
+        Gives an app card on the INSTALL tab its icon: the bundled one, else the favicon of the app's website, else
+        the first letter of its name.
+
+    .DESCRIPTION
+        The card template (AppCardStyle in MainWindow.xaml) shows the element in the CheckBox's Tag in front of the name.
+        - The bundled icon comes from Get-AppIcon (config/icons/<id>.png, embedded in win11deb.ps1). It needs no
+          network request.
+        - An app without one shows its letter, and WPF downloads the favicon of its link from Google's favicon service
+          (BitmapImage, which downloads on its own without blocking the window). The favicon replaces the letter when it
+          arrives; the letter stays when the download fails, as it does for a site Google has no icon for.
+          The image ignores WPF's image cache and bypasses the HTTP cache: without that, the download never finishes on
+          PowerShell 7.
+          A link on a code host (github.com, gitlab.com, codeberg.org, sourceforge.net) is skipped, because its favicon
+          is the host's logo, not the app's.
+        $script:AppIconDownloads holds each running download, keyed by its image, so its events find the card.
+        UI thread only. Initialize-AppCards calls it for each card that closure.ps1 creates.
+
+    .PARAMETER CheckBox
+        The app card.
+
+    .PARAMETER Program
+        The app's entry from applications.json (id, content and, optionally, link).
+
+    .EXAMPLE
+        Set-AppCardIcon -CheckBox $cbox -Program $program
+    #>
+    param (
+        [Parameter(Mandatory)][System.Windows.Controls.CheckBox]$CheckBox,
+        [Parameter(Mandatory)][object]$Program
+    )
+
+    $name = "$($Program.content)"
+    $source = Get-AppIcon -Id $Program.id
+    if ($source) {
+        $CheckBox.Tag = New-AppIconElement -Source $source
+        return
+    }
+
+    $CheckBox.Tag = New-AppIconElement -Name $name
+    if (-not ($Program.PSObject.Properties.Name -contains 'link') -or -not $Program.link) { return }
+    $uri = $null
+    if (-not [Uri]::TryCreate($Program.link, [UriKind]::Absolute, [ref]$uri) -or ($uri.Scheme -ne "https" -and $uri.Scheme -ne "http")) { return }
+    if ($uri.Host -match '(^|\.)(github\.com|gitlab\.com|codeberg\.org|sourceforge\.net)$') { return }
+
+    $bitmap = $null
+    try {
+        $bitmap = [System.Windows.Media.Imaging.BitmapImage]::new()
+        $bitmap.BeginInit()
+        $bitmap.CreateOptions = [System.Windows.Media.Imaging.BitmapCreateOptions]::IgnoreImageCache
+        $bitmap.UriCachePolicy = [System.Net.Cache.RequestCachePolicy]::new([System.Net.Cache.RequestCacheLevel]::BypassCache)
+        $bitmap.UriSource = [Uri]"https://www.google.com/s2/favicons?sz=64&domain_url=$([Uri]::EscapeDataString($Program.link))"
+        $bitmap.DecodePixelWidth = 48
+        $script:AppIconDownloads[$bitmap] = [PSCustomObject]@{ CheckBox = $CheckBox; Name = $name }
+        $bitmap.Add_DownloadCompleted({
+            param($sender, $e)
+            $download = $script:AppIconDownloads[$sender]
+            $script:AppIconDownloads.Remove($sender)
+            if ($download) { $download.CheckBox.Tag = New-AppIconElement -Source $sender }
+        })
+        $failed = {
+            param($sender, $e)
+            $download = $script:AppIconDownloads[$sender]
+            $script:AppIconDownloads.Remove($sender)
+            if ($download) { Write-Host "No favicon for $($download.Name), it shows its letter: $($e.ErrorException.Message)" -ForegroundColor DarkGray }
+        }
+        $bitmap.Add_DownloadFailed($failed)
+        $bitmap.Add_DecodeFailed($failed)
+        $bitmap.EndInit()
+    } catch {
+        if ($bitmap) { $script:AppIconDownloads.Remove($bitmap) }
+        Write-Warning "Cannot download the favicon of ${name}: $($_.Exception.Message)"
     }
 }
 Function Install-ProgramWinget {
@@ -8681,9 +9949,9 @@ Function Install-ProgramWinget {
             return $true
         }
 
-        $userAcknowledgment = [System.Windows.MessageBox]::Show("You need to input your password to install $($Program) with specific user credentials.", "User credential Prompt", [System.Windows.MessageBoxButton]::Ok)
-        if ($userAcknowledgment -eq 'Ok') {
-            $getcreds = Get-Credential $env:USERNAME
+        Write-Host "Enter your password to install $($Program) with your user credentials." -ForegroundColor Yellow
+        $getcreds = Get-Credential $env:USERNAME
+        if ($getcreds) {
             $status = Invoke-Winget -wingetId $Program -credential $getcreds
             if ($status -eq 0) {
                 Write-Host "$($Program) installed successfully with User prompt."
@@ -8735,7 +10003,6 @@ function Invoke-ChocoInstall {
         Set-ExecutionPolicy Bypass -Scope Process -Force; Invoke-Expression ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
         powershell choco feature enable -n allowGlobalConfirmation
     }
-    Invoke-MessageBox -msg "install"
 }
 
 function Invoke-ChocoUninstall {
@@ -8757,7 +10024,6 @@ function Invoke-ChocoUninstall {
         # Remove the environment variable
         [Environment]::SetEnvironmentVariable($chocoEnv, $null, [System.EnvironmentVariableTarget]::Machine)
         [Environment]::SetEnvironmentVariable($chocoUpdateEnv, $null, [System.EnvironmentVariableTarget]::User)
-        Invoke-MessageBox -msg "uninstall"
     }else{
         Write-Host "Seems Chocolatey is not installed" -ForegroundColor Red
     }
@@ -8773,7 +10039,6 @@ function Invoke-ChocoUpgrade {
     if ((Get-Command -Name choco -ErrorAction Ignore) -and (Get-Item "$env:ChocolateyInstall\choco.exe" -ErrorAction Ignore).VersionInfo.ProductVersion) {
         Write-Host "Upgrading chocolatey package" -ForegroundColor Blue
         Start-Process -FilePath choco -ArgumentList "upgrade chocolatey -y" -NoNewWindow -Wait
-        Invoke-MessageBox -msg "upgrade"
     }else{
         Write-Host "Seems Chocolatey is not installed" -ForegroundColor Red
     }
@@ -8783,29 +10048,22 @@ function Invoke-ClearProgramsButton {
     <#
 
     .SYNOPSIS
-        Clear selected apps   
+        Turns off the INSTALL presets and unticks every app.
     #>
-    
-    $presets = @($wpf_ToggleLitePreset, $wpf_ToggleDevPreset, $wpf_ToggleGamingPreset)
-    $styles = @("ToggleSwitchStyleGreen", "ToggleSwitchStylePurple", "ToggleSwitchStyleBlue")
 
-    for ($i = 0; $i -lt $presets.Count; $i++) {
-        $presets[$i].IsEnabled = $true
-        $presets[$i].IsChecked = $false
-        $presets[$i].Style = $presets[$i].TryFindResource($styles[$i])
+    foreach ($presetName in $script:AppPresetNames) {
+        $preset = Get-Variable -Name "wpf_$presetName" -ValueOnly -ErrorAction SilentlyContinue
+        if (-not $preset) { continue }
+        $preset.IsChecked = $false
     }
 
-    $matchingProgram = Invoke-APPX | Where-Object { $_.IsChecked}
-
-    foreach ($program in $matchingProgram) {
-        $checkBox = $script:DynamicAppCheckBoxes[$program.Id]
-        if ($checkBox) {
+    foreach ($checkBox in $script:DynamicAppCheckBoxes.Values) {
+        if ($checkBox.IsChecked) {
             $checkBox.IsChecked = $false
         }
     }
     Write-Host "Selection cleared" -ForegroundColor Green
 }
-
 function Invoke-FixesWinget {
 
     <#
@@ -8817,8 +10075,6 @@ function Invoke-FixesWinget {
     Write-Host "Installing winget" -ForegroundColor Green
     $winget = "https://github.com/microsoft/winget-cli/releases/latest/download/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle"
     Start-Process -FilePath powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command Add-AppxPackage -Path '$winget'" -NoNewWindow -Wait
-
-    Invoke-MessageBox -msg "install"
 }
 
 function Invoke-getInstallButton {
@@ -8909,7 +10165,6 @@ function Invoke-installButton {
     Start-BackgroundTask -Name "Install applications" -ArgumentList @{ Packages = $packages } -ScriptBlock {
         param($Packages)
         Invoke-ManagePackages -Packages $Packages -Manage "Installing"
-        Invoke-MessageBox -msg "install"
     }
 }
 function Invoke-MsStoreFix {
@@ -8929,99 +10184,71 @@ function Invoke-MsStoreFix {
         Write-Host "Seems Windows Store is not installed, installing now" -ForegroundColor Magenta
         Get-AppxPackage -allusers Microsoft.WindowsStore | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"}
     }
-    Invoke-MessageBox -msg "install"
 }
 
-function Invoke-ToggleDevPreset {
+function Invoke-ToggleAppPreset {
     <#
 
     .SYNOPSIS
-        Developer preset to help when installing apps   
+        Ticks or unticks the apps of an INSTALL preset. Only one preset can be on: turning one on turns off
+        the preset that was on and unticks its apps, before it ticks its own.
+
+    .DESCRIPTION
+        An app that cannot be installed with the selected package manager (its checkbox is disabled) is not ticked.
+
+    .PARAMETER Name
+        The preset switch name, which is also its list in appPreset.json: litePresetButton, devPresetButton or gamingPresetButton.
+
+    .EXAMPLE
+        Invoke-ToggleAppPreset -Name "devPresetButton"
+
     #>
+    param (
+        [Parameter(Mandatory)]
+        [string]$Name
+    )
 
-    $IsChecked = $wpf_ToggleDevPreset.IsChecked
-    $wpf_ToggleLitePreset.IsEnabled = !$IsChecked; $wpf_ToggleLitePreset.Style = $wpf_ToggleLitePreset.TryFindResource(('ToggleSwitchStyle' + ('Green', 'Disabled')[$IsChecked]))
-    $wpf_ToggleGamingPreset.IsEnabled = !$IsChecked; $wpf_ToggleGamingPreset.Style = $wpf_ToggleGamingPreset.TryFindResource(('ToggleSwitchStyle' + ('Blue', 'Disabled')[$IsChecked]))
-
-    $matchingProgram = Invoke-APPX
-    foreach ($program in $matchingProgram) {
-        $checkBox = $script:DynamicAppCheckBoxes[$program.Id]
-        $isChecked = $checkBox.IsChecked
-
-        if ($checkBox.IsChecked -eq $false -and @(
-            "Githubdesktop", "Nodemanager", "Java8", "Ohmyposh",
-            "Python3", "Postman", "Ruby", "Visualstudio2022", "Code",
-            "Dotnet6", "Dotnet7", "Dotnet8", "Dotnet9", "Dotnet10",
-            "Powershell", "vc2015_64", "vc2015_32", "Terminal",
-            "Thorium", "Discord", "Slack", "Teams", "Zoom",
-            "Steam", "Greenshot", "Imageglass", "Klite", "Spotify", "Vlc",
-            "Notepadplus", "7zip", "Cpuz", "ClasicMixer", "Drawio", "Hwinfo",
-            "Jdownloader", "Msiafterburner", "OVirtualBox", "Qbittorrent",
-            "Ttaskbar", "Winrar", "Sumatra"
-        ) -contains $checkBox.Name.Replace("DblInstall", "")){ $checkBox.IsChecked = $true }else{ $checkBox.IsChecked = $false }
-
+    $toggle = Get-Variable -Name "wpf_$Name" -ValueOnly -ErrorAction SilentlyContinue
+    if (-not $toggle) {
+        Write-Warning "Preset switch '$Name' not found"
+        return
     }
-    if ($wpf_ToggleDevPreset.IsChecked){ Write-Host "Enabling Dev Preset" -ForegroundColor Green} else { Write-Host "Disabling Dev Preset" -ForegroundColor Red  }
-}
+    $isChecked = [bool]$toggle.IsChecked
 
-function Invoke-ToggleGamingPreset {
-    <#
+    # The presets to apply, in order: first the ones this switch turns off, then this one
+    $changes = @()
+    if ($isChecked) {
+        foreach ($otherName in $script:AppPresetNames) {
+            if ($otherName -eq $Name) { continue }
+            $other = Get-Variable -Name "wpf_$otherName" -ValueOnly -ErrorAction SilentlyContinue
+            if (-not $other -or -not $other.IsChecked) { continue }
 
-    .SYNOPSIS
-        Gaming preset to help when installing apps   
-    #>
-
-    $IsChecked = $wpf_ToggleGamingPreset.IsChecked
-    $wpf_ToggleLitePreset.IsEnabled = !$IsChecked; $wpf_ToggleLitePreset.Style = $wpf_ToggleLitePreset.TryFindResource(('ToggleSwitchStyle' + ('Green', 'Disabled')[$IsChecked]))
-    $wpf_ToggleDevPreset.IsEnabled = !$IsChecked; $wpf_ToggleDevPreset.Style = $wpf_ToggleDevPreset.TryFindResource(('ToggleSwitchStyle' + ('Purple', 'Disabled')[$IsChecked]))
-
-    $matchingProgram = Invoke-APPX
-    foreach ($program in $matchingProgram) {
-        $checkBox = $script:DynamicAppCheckBoxes[$program.Id]
-        $isChecked = $checkBox.IsChecked
-
-        if ($checkBox.IsChecked -eq $false -and @(
-            "Dotnet6", "Dotnet7", "Dotnet8", "Dotnet9", "Dotnet10",
-            "Git", "vc2015_64", "vc2015_32", "Thorium",
-            "Discord", "Eaapp", "Epicgames", "Steam",
-            "Ubisoft", "Greenshot", "Imageglass", "Obs", "Spotify",
-            "Vlc", "Notepadplus", "Sumatra", "7zip", "Cpuz",
-            "ClasicMixer", "Hwinfo", "Msiafterburner", "Qbittorrent"
-        ) -contains $checkBox.Name.Replace("DblInstall", "")){ $checkBox.IsChecked = $true }else{ $checkBox.IsChecked = $false }
-
+            # Setting IsChecked raises no Click event, so this does not run Invoke-ToggleAppPreset for the other switch
+            $other.IsChecked = $false
+            $changes += [PSCustomObject]@{ Name = $otherName; IsChecked = $false }
+        }
     }
-    if ($wpf_ToggleGamingPreset.IsChecked){ Write-Host "Enabling Gaming Preset" -ForegroundColor Green} else { Write-Host "Disabling Gaming Preset" -ForegroundColor Red  }
-}
+    $changes += [PSCustomObject]@{ Name = $Name; IsChecked = $isChecked }
 
-function Invoke-ToggleLitePreset {
-    <#
+    foreach ($change in $changes) {
+        $label = $change.Name -replace 'PresetButton$', ''
+        if ($change.IsChecked) {
+            Write-Host "Enabling $label preset" -ForegroundColor Green
+        } else {
+            Write-Host "Disabling $label preset" -ForegroundColor Red
+        }
 
-    .SYNOPSIS
-        Minimal preset to help when installing apps   
-    #>
-
-    $IsChecked = $wpf_ToggleLitePreset.IsChecked
-    $wpf_ToggleDevPreset.IsEnabled = !$IsChecked; $wpf_ToggleDevPreset.Style = $wpf_ToggleDevPreset.TryFindResource(('ToggleSwitchStyle' + ('Purple', 'Disabled')[$IsChecked]))
-    $wpf_ToggleGamingPreset.IsEnabled = !$IsChecked; $wpf_ToggleGamingPreset.Style = $wpf_ToggleGamingPreset.TryFindResource(('ToggleSwitchStyle' + ('Blue', 'Disabled')[$IsChecked]))
-
-    $matchingProgram = Invoke-APPX
-    foreach ($program in $matchingProgram) {
-        $checkBox = $script:DynamicAppCheckBoxes[$program.Id]
-        $isChecked = $checkBox.IsChecked
-
-        if ($checkBox.IsChecked -eq $false -and @(
-            "Git", "Java8", "Ohmyposh", "Code", "Powershell", 
-            "vc2015_64", "vc2015_32", "Terminal", "Thorium", 
-            "Discord", "Steam", "Greenshot", "Imageglass", "Klite", 
-            "Spotify", "Vlc", "Notepadplus", "Sumatra", "7zip", "Cpuz", 
-            "ClasicMixer", "Hwinfo", "Jdownloader", "Msiafterburner", 
-            "Qbittorrent", "Ttaskbar"
-        ) -contains $checkBox.Name.Replace("DblInstall", "")){ $checkBox.IsChecked = $true }else{ $checkBox.IsChecked = $false }
+        foreach ($id in @($sync.configs.appPreset.($change.Name))) {
+            if (-not $script:DynamicAppCheckBoxes.ContainsKey($id)) {
+                Write-Warning "Preset '$($change.Name)' lists '$id', but the INSTALL tab has no app with that id"
+                continue
+            }
+            $checkBox = $script:DynamicAppCheckBoxes[$id]
+            if ($change.IsChecked -and -not $checkBox.IsEnabled) { continue }
+            $checkBox.IsChecked = $change.IsChecked
+        }
     }
-
-    if ($wpf_ToggleLitePreset.IsChecked){ Write-Host "Enabling Lite Preset" -ForegroundColor Green} else { Write-Host "Disabling Lite Preset" -ForegroundColor Red  }
 }
-
 function Invoke-UninstallButton {
     <#
 
@@ -9037,7 +10264,6 @@ function Invoke-UninstallButton {
     Start-BackgroundTask -Name "Uninstall applications" -ArgumentList @{ Packages = $packages } -ScriptBlock {
         param($Packages)
         Invoke-ManagePackages -Packages $Packages -Manage "Uninstalling"
-        Invoke-MessageBox -msg "uninstall"
     }
 }
 function Invoke-UpgradeButton {
@@ -9055,7 +10281,6 @@ function Invoke-UpgradeButton {
     Start-BackgroundTask -Name "Upgrade applications" -ArgumentList @{ Packages = $packages } -ScriptBlock {
         param($Packages)
         Invoke-ManagePackages -Packages $Packages -Manage "Upgrading"
-        Invoke-MessageBox -msg "upgrade"
     }
 }
 
@@ -9230,7 +10455,7 @@ function Invoke-UninstallDebloat {
     # Check if the DoubleSelectPanel exists and has children
     if (-not (($DblSelectPanel -and $SelectPanelCount) -and ($DblGetPanel -and $GetPanelCount))) {
         Write-Host "Please select an APPX!" -ForegroundColor Magenta
-        Invoke-MessageBox -msg "debloatInfo"
+        Show-TaskStatusNotice -Mode Warning -Text "Remove APPX packages: select an APPX package first"
         return
     }
 
@@ -9256,7 +10481,7 @@ function Invoke-UninstallDebloat {
 
     if ($appxNames.Count -eq 0) {
         Write-Host "Application is unchecked and is not unselect from the list. Please unselect all unchecked APPXs!" -ForegroundColor Red
-        Invoke-MessageBox -msg "debloatError"
+        Show-TaskStatusNotice -Mode Warning -Text "Remove APPX packages: unselect all unticked APPX packages first"
         return
     }
 
@@ -9272,7 +10497,6 @@ function Invoke-UninstallDebloat {
         Assert-TaskNotCancelled
         Write-TaskProgress "Removing Microsoft Teams"
         Invoke-UninstallTeams
-        Invoke-MessageBox -msg "debloat"
     }
 }
 function Invoke-UninstallTeams {
@@ -9357,6 +10581,57 @@ function Invoke-UnselectApplicationAll {
 ###                                                                                                          ###
 ################################################################################################################
 
+function Get-TweakComboSelection {
+    <#
+    .SYNOPSIS
+        Returns the option of a dropdown tweak (Type "ComboBox" in tweaks.json) that matches the registry now, or $null.
+
+    .DESCRIPTION
+        An option matches when every registry entry of the tweak holds that option's value from its Values map:
+        - "<RemoveEntry>" matches a value that is not set;
+        - a value equal to the entry's DefaultValue counts as not set, because Windows treats the two the same.
+        The first option that matches wins. When none does, the system has a mix that no option sets, and the
+        dropdown shows no option. Reads the registry only: it never creates a key.
+
+    .PARAMETER Entry
+        The tweak entry from $sync.configs.tweaks.
+
+    .EXAMPLE
+        Get-TweakComboSelection -Entry $sync.configs.tweaks.ComboMultiplaneOverlay
+    #>
+    param(
+        [Parameter(Mandatory)]$Entry
+    )
+
+    foreach ($option in $Entry.ComboItems) {
+        $match = $true
+
+        foreach ($regEntry in $Entry.registry) {
+            $expected = "$($regEntry.Values.$option)"
+
+            $actual = $null
+            $item = Get-ItemProperty -Path $regEntry.Path -ErrorAction SilentlyContinue
+            if ($item -and $item.PSObject.Properties.Name -contains $regEntry.Name) {
+                $actual = "$($item.($regEntry.Name))"
+            }
+            if ($null -ne $actual -and $regEntry.PSObject.Properties.Name -contains 'DefaultValue' -and $actual -eq "$($regEntry.DefaultValue)") {
+                $actual = $null
+            }
+
+            if ($expected -eq "<RemoveEntry>") { $entryMatches = ($null -eq $actual) }
+            else { $entryMatches = ($actual -eq $expected) }
+
+            if (-not $entryMatches) {
+                $match = $false
+                break
+            }
+        }
+
+        if ($match) { return $option }
+    }
+
+    return $null
+}
 function Set-RegistryValue {
     <#
 
@@ -9624,6 +10899,56 @@ function Get-ToggleStatus {
 }
 
 Get-ToggleStatus
+function Initialize-TweakComboBoxes {
+    <#
+    .SYNOPSIS
+        Fills the dropdown tweaks (Type "ComboBox" in tweaks.json) and connects them, so a choice applies right away.
+
+    .DESCRIPTION
+        For each ComboBox entry that has a ComboBox of the same name in MainWindow.xaml:
+        - adds one item per ComboItems entry, with its ComboDescriptions text as the item's tooltip;
+        - selects the option that matches the registry now (Get-TweakComboSelection), or no option when none does;
+        - runs Invoke-TweakComboBox when the user picks an option.
+        The handler is connected after the first selection, so opening the window changes nothing.
+        UI thread only. Call it once, before ShowDialog().
+
+    .EXAMPLE
+        Initialize-TweakComboBoxes
+    #>
+
+    foreach ($name in $sync.configs.tweaks.PSObject.Properties.Name) {
+        $entry = $sync.configs.tweaks.$name
+        if ($entry.Type -ne "ComboBox") { continue }
+
+        $combo = $psform.FindName($name)
+        if ($combo -isnot [System.Windows.Controls.ComboBox]) {
+            Write-Warning "Dropdown tweak '$name' has no ComboBox named '$name' in MainWindow.xaml"
+            continue
+        }
+
+        $options = @($entry.ComboItems)
+        $hasDescriptions = $entry.PSObject.Properties.Name -contains 'ComboDescriptions'
+        foreach ($option in $options) {
+            $item = New-Object System.Windows.Controls.ComboBoxItem
+            $item.Content = $option
+            if ($hasDescriptions -and $entry.ComboDescriptions.PSObject.Properties.Name -contains $option) {
+                $item.ToolTip = $entry.ComboDescriptions.$option
+            }
+            [void]$combo.Items.Add($item)
+        }
+
+        $selected = Get-TweakComboSelection -Entry $entry
+        $index = -1
+        if ($null -ne $selected) { $index = [array]::IndexOf($options, $selected) }
+        $combo.SelectedIndex = $index
+        $script:TweakComboState[$name] = $index
+
+        $combo.Add_SelectionChanged({
+            param($source, $e)
+            Invoke-TweakComboBox -Name $source.Name
+        })
+    }
+}
 Function Invoke-ApplyDNS {
     <#
 
@@ -9672,7 +10997,6 @@ Function Invoke-ApplyDNS {
     }
 
     Write-Host "DNS settings applied successfully." -ForegroundColor Green
-    Invoke-MessageBox "tweak"
 }
 function Invoke-GetInstalledTweaks {
     <#
@@ -9814,7 +11138,6 @@ function Invoke-GetInstalledTweaks {
         }
 
         Write-Host "$checkedCount installed tweaks loaded, $skippedCount skipped." -ForegroundColor Cyan
-        Invoke-MessageBox -msg "tweak"
     }
 }
 function Invoke-OptimizationButton {
@@ -9911,20 +11234,15 @@ function Invoke-OptimizationButton {
                 }
             }
         }
-
-        Invoke-MessageBox -msg "tweak"
     }
 }
 function Invoke-OptimizationClear {
     Write-Host "Clearing all checkboxes in the optimization form..." -ForegroundColor Cyan
     
-    $presets = @($wpf_fastPresetButton, $wpf_megaPresetButton)
-    $styles = @("ToggleSwitchStyleGreen", "ToggleSwitchStylePurple")
-
-    for ($i = 0; $i -lt $presets.Count; $i++) {
-        $presets[$i].IsEnabled = $true
-        $presets[$i].IsChecked = $false
-        $presets[$i].Style = $presets[$i].TryFindResource($styles[$i])
+    foreach ($presetName in $script:PresetNames) {
+        $preset = Get-Variable -Name "wpf_$presetName" -ValueOnly -ErrorAction SilentlyContinue
+        if (-not $preset) { continue }
+        $preset.IsChecked = $false
     }
 
     foreach ($key in $sync.configs.tweaks.PSObject.Properties.Name) {
@@ -10027,109 +11345,135 @@ function Invoke-OptimizationUndo {
                 }
             }
         }
-
-        Invoke-MessageBox -msg "undotweak"
     }
 }
-function Invoke-ToggleFastPreset {
-    param(
-        [switch]$IsChecked  # Optional: allows forcing check/uncheck
+function Invoke-TogglePreset {
+    <#
+
+    .SYNOPSIS
+        Ticks or unticks the tweaks of an OPTIMIZATION preset. Only one preset can be on: turning one on turns off
+        the preset that was on and unticks its tweaks, before it ticks its own.
+
+    .PARAMETER Name
+        The preset switch name, which is also its list in preset.json: fastPresetButton, megaPresetButton or ultraPresetButton.
+
+    .EXAMPLE
+        Invoke-TogglePreset -Name "ultraPresetButton"
+
+    #>
+    param (
+        [Parameter(Mandatory)]
+        [string]$Name
     )
 
-    $tweak = $sync.configs.preset.fastPresetButton
-    # Write-Host "Found $($tweak.Count) checkboxes: $($tweak -join ', ')"
-
-    # Determine the toggle state for Fast Preset
-    $IsChecked = if ($PSBoundParameters.ContainsKey('IsChecked')) { $IsChecked } else { $wpf_fastPresetButton.IsChecked }
-    
-    # Enable/disable the mega preset button depending on state
-    $wpf_megaPresetButton.IsEnabled = -not $IsChecked
-    $styleName = ('ToggleSwitchStyleDisabled', 'ToggleSwitchStylePurple')[[int](-not $IsChecked)]
-    $styleResource = $wpf_megaPresetButton.TryFindResource($styleName)
-    if ($styleResource -and $styleResource.TargetType -eq [System.Windows.Controls.Primitives.ToggleButton]) {
-        $wpf_megaPresetButton.Style = $styleResource
-    } else {
-        Write-Warning "Style '$styleName' not found or incompatible with ToggleButton."
+    $toggle = Get-Variable -Name "wpf_$Name" -ValueOnly -ErrorAction SilentlyContinue
+    if (-not $toggle) {
+        Write-Warning "Preset switch '$Name' not found"
+        return
     }
+    $isChecked = [bool]$toggle.IsChecked
 
-
-    # Find the tab containing the checkboxes
-    $tabItemName = "Tab4"
-    $tabItem = $psform.FindName($tabItemName)
-
-    if ($tabItem -eq $null) {
-        Write-Host "TabItem '$tabItemName' not found"
+    $tabItem = $psform.FindName("Tab4")
+    if ($null -eq $tabItem) {
+        Write-Warning "TabItem 'Tab4' not found"
         return
     }
 
-    $checkBoxes = $tweak | ForEach-Object { $tabItem.FindName($_) }
+    # The presets to apply, in order: first the ones this switch turns off, then this one
+    $changes = @()
+    if ($isChecked) {
+        foreach ($otherName in $script:PresetNames) {
+            if ($otherName -eq $Name) { continue }
+            $other = Get-Variable -Name "wpf_$otherName" -ValueOnly -ErrorAction SilentlyContinue
+            if (-not $other -or -not $other.IsChecked) { continue }
 
-    # Set all checkboxes to the same state as Fast Preset
-    foreach ($checkBox in $checkBoxes) {
-        if ($checkBox -ne $null) {
-            $checkBox.IsChecked = $IsChecked
-        } else {
-            # Write-Warning "Checkbox '$_' not found in Tab4"
+            # Setting IsChecked raises no Click event, so this does not run Invoke-TogglePreset for the other switch
+            $other.IsChecked = $false
+            $changes += [PSCustomObject]@{ Name = $otherName; IsChecked = $false }
         }
     }
+    $changes += [PSCustomObject]@{ Name = $Name; IsChecked = $isChecked }
 
-    # Log status
-    if ($IsChecked) { 
-        Write-Host "Enabling Fast Preset" -ForegroundColor Green 
-    } else { 
-        Write-Host "Disabling Fast Preset" -ForegroundColor Red 
+    foreach ($change in $changes) {
+        $label = $change.Name -replace 'PresetButton$', ''
+        if ($change.IsChecked) {
+            Write-Host "Enabling $label preset" -ForegroundColor Green
+        } else {
+            Write-Host "Disabling $label preset" -ForegroundColor Red
+        }
+
+        foreach ($key in @($sync.configs.preset.($change.Name))) {
+            $checkBox = $tabItem.FindName($key)
+            if ($checkBox -is [System.Windows.Controls.CheckBox]) {
+                $checkBox.IsChecked = $change.IsChecked
+            } else {
+                Write-Warning "Preset '$($change.Name)' lists '$key', but the OPTIMIZATION tab has no checkbox with that name"
+            }
+        }
     }
 }
+function Invoke-TweakComboBox {
+    <#
+    .SYNOPSIS
+        Applies the option picked in a dropdown tweak (Type "ComboBox" in tweaks.json), in the background.
 
-function Invoke-ToggleMegaPreset {
+    .DESCRIPTION
+        Sets each registry entry of the tweak to the picked option's value from its Values map. "<RemoveEntry>"
+        deletes the value, and a value that is already gone is skipped instead of reported as an error.
+        When another background task is still running, the dropdown goes back to the option last applied, so it
+        keeps matching the system. Setting the selection back runs this handler again, which then returns at once.
+        Runs on the UI thread from the SelectionChanged handler that Initialize-TweakComboBoxes connects.
+
+    .PARAMETER Name
+        Name of the ComboBox, which is also the tweak's key in tweaks.json.
+
+    .EXAMPLE
+        Invoke-TweakComboBox -Name ComboMultiplaneOverlay
+    #>
     param(
-        [switch]$IsChecked  # Optional: allows forcing check/uncheck
+        [Parameter(Mandatory)][string]$Name
     )
 
-    $tweak = $sync.configs.preset.megaPresetButton
-    # Write-Host "Found $($tweak.Count) checkboxes: $($tweak -join ', ')"
+    $combo = $psform.FindName($Name)
+    if (-not $combo) { return }
 
-    # Determine the toggle state for Mega Preset
-    $IsChecked = if ($PSBoundParameters.ContainsKey('IsChecked')) { $IsChecked } else { $wpf_megaPresetButton.IsChecked }
-    
-    # Enable/disable the fast preset button depending on state
-    $wpf_fastPresetButton.IsEnabled = -not $IsChecked
-    $styleName = ('ToggleSwitchStyleDisabled', 'ToggleSwitchStyleGreen')[[int](-not $IsChecked)]
-    $styleResource = $wpf_fastPresetButton.TryFindResource($styleName)
-    if ($styleResource -and $styleResource.TargetType -eq [System.Windows.Controls.Primitives.ToggleButton]) {
-        $wpf_fastPresetButton.Style = $styleResource
-    } else {
-        Write-Warning "Style '$styleName' not found or incompatible with ToggleButton."
-    }
+    $index = $combo.SelectedIndex
+    $previous = -1
+    if ($script:TweakComboState.ContainsKey($Name)) { $previous = $script:TweakComboState[$Name] }
+    if ($index -lt 0 -or $index -eq $previous) { return }   # no option, or the selection was just put back
 
-    # Find the tab containing the checkboxes
-    $tabItemName = "Tab4"
-    $tabItem = $psform.FindName($tabItemName)
+    $entry = $sync.configs.tweaks.$Name
+    $option = @($entry.ComboItems)[$index]
+    $action = "$($entry.Content): $option"
 
-    if ($tabItem -eq $null) {
-        Write-Host "TabItem '$tabItemName' not found"
-        return
-    }
+    $started = Start-BackgroundTask -Name $action -ArgumentList @{ TweakName = $Name; Option = $option } -ScriptBlock {
+        param($TweakName, $Option)
 
-    $checkBoxes = $tweak | ForEach-Object { $tabItem.FindName($_) }
+        $entry = $sync.configs.tweaks.$TweakName
+        Write-Host "$($entry.Content): $Option" -ForegroundColor Green
 
-    # Set all checkboxes to the same state as Mega Preset
-    foreach ($checkBox in $checkBoxes) {
-        if ($checkBox -ne $null) {
-            $checkBox.IsChecked = $IsChecked
-        } else {
-            # Write-Warning "Checkbox '$_' not found in Tab4"
+        foreach ($regEntry in $entry.registry) {
+            $value = $regEntry.Values.$Option
+
+            if ($value -eq "<RemoveEntry>") {
+                $current = Get-ItemProperty -Path $regEntry.Path -Name $regEntry.Name -ErrorAction SilentlyContinue
+                if ($null -eq $current) {
+                    Write-Host "$($regEntry.Path)\$($regEntry.Name) is not set, nothing to remove"
+                    continue
+                }
+            }
+
+            Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $value
         }
     }
 
-    # Log status
-    if ($IsChecked) { 
-        Write-Host "Enabling Mega Preset" -ForegroundColor Green 
-    } else { 
-        Write-Host "Disabling Mega Preset" -ForegroundColor Red 
+    if ($started) {
+        $script:TweakComboState[$Name] = $index
+    } else {
+        # Another task is still running: show the option that is applied
+        $combo.SelectedIndex = $previous
     }
 }
-
 function Invoke-TweakPS7{
         <#
     .SYNOPSIS
@@ -10623,8 +11967,6 @@ function Invoke-FixesUpdate {
 -- Reset All Windows Update Settings to Stock -
 ===============================================
 " -ch DarkGreen
-
-    Invoke-MessageBox -msg "updateFix"
 }
 function Invoke-PauseUpdate {
     <#
@@ -10698,8 +12040,6 @@ function Invoke-PauseUpdate {
 -- Updates paused until $pauseDateOnly --
 ======================================
 " -ch DarkGreen
-
-    Invoke-MessageBox -msg "updatePause"
 }
 function Invoke-UpdatesDefault {
     <#
@@ -10845,8 +12185,6 @@ function Invoke-UpdatesDefault {
 " -ch Cyan
 
     Write-Host "Note: You must restart your system for all changes to take effect." -ForegroundColor Yellow
-
-    Invoke-MessageBox -msg "updateDefault"
 }
 function Invoke-UpdatesDisable {
     <#
@@ -10951,8 +12289,6 @@ function Invoke-UpdatesDisable {
 " -ch DarkRed
 
     Write-Host "Note: You must restart your system for all changes to take effect." -ForegroundColor Yellow
-
-    Invoke-MessageBox -msg "updateDisabled"
 }
 function Invoke-UpdatesSecurity {
     <#
@@ -11138,8 +12474,6 @@ function Invoke-UpdatesSecurity {
 --- Updates Set to Recommended ---
 ==================================
 " -ch Cyan
-
-    Invoke-MessageBox -msg "updateSecurity"
 }
 
 ################################################################################################################
@@ -11238,9 +12572,6 @@ function Invoke-FixADB {
 ==========================================================
 " -ch Magenta
     }
-    
-    Invoke-MessageBox -msg "tweak"
-    
 }
 
 
@@ -11280,7 +12611,6 @@ function Set-WingetConfig {
 -- WinGet settings are configured --
 ====================================
 " -ch DarkGreen
-    Invoke-MessageBox -msg "tweak"
 }
 
 function Invoke-ActivateWindows {
@@ -11329,7 +12659,13 @@ function Invoke-ApplyConfigFile {
         foreach ($toggleName in $config.tweaks.PSObject.Properties.Name) {
             if ($config.tweaks.$toggleName -eq $true) {
                 Write-Host "  Applying tweak: $toggleName" -ForegroundColor Gray
-                $tweak = $sync.configs.tweaks.$toggleName
+                # An unknown key (renamed or removed tweak) must not reuse the previous loop's $tweak
+                $tweak = $null
+                if ($sync.configs.tweaks.PSObject.Properties.Name -contains $toggleName) {
+                    $tweak = $sync.configs.tweaks.$toggleName
+                } else {
+                    Write-Warning "Unknown tweak '$toggleName' in the config file, skipped."
+                }
                 if ($tweak) {
                     # Handle ScheduledTask tweaks
                     if ($tweak.PSObject.Properties.Name -contains 'ScheduledTask' -and $tweak.ScheduledTask) {
@@ -11381,7 +12717,13 @@ function Invoke-ApplyConfigFile {
         foreach ($featureName in $config.features.PSObject.Properties.Name) {
             if ($config.features.$featureName -eq $true) {
                 Write-Host "  Applying feature: $featureName" -ForegroundColor Gray
-                $feature = $sync.configs.feature.$featureName
+                # An unknown key (renamed or removed feature) must not reuse the previous loop's $feature
+                $feature = $null
+                if ($sync.configs.feature.PSObject.Properties.Name -contains $featureName) {
+                    $feature = $sync.configs.feature.$featureName
+                } else {
+                    Write-Warning "Unknown feature '$featureName' in the config file, skipped."
+                }
                 if ($feature) {
                     switch ($feature.Type) {
                         "CheckBox" {
@@ -11554,7 +12896,7 @@ function Invoke-ExportConfig {
     if ($saveFileDialog.ShowDialog() -eq $true) {
         $config | ConvertTo-Json -Depth 10 | Out-File -FilePath $saveFileDialog.FileName -Encoding UTF8
         Write-Host "Configuration exported to: $($saveFileDialog.FileName)" -ForegroundColor Green
-        Invoke-MessageBox -msg "tweak"
+        Show-TaskStatusNotice -Text "Configuration exported to $($saveFileDialog.FileName)"
     }
 }
 function Invoke-FeatureInstall {
@@ -11638,8 +12980,6 @@ function Invoke-FeatureInstall {
                 }
             }
         }
-
-        Invoke-MessageBox -msg "feature"
     }
 }
 function Invoke-FixesNetwork {
@@ -11665,7 +13005,6 @@ function Invoke-FixesNetwork {
 -- Network Configuration has been Reset --
 ===============================================
 " -ch DarkGreen
-    Invoke-MessageBox -msg "networkReset"
 }
 
 function Invoke-FixesSound {
@@ -11682,7 +13021,6 @@ function Invoke-FixesSound {
 -- Windows Audio Service restarted successfully --
 ==================================================
 " -ch DarkGreen
-    Invoke-MessageBox -msg "soundReset"
 }
 
 function Invoke-ImportConfig {
@@ -11706,7 +13044,7 @@ function Invoke-ImportConfig {
         $config = Get-Content -Path $configPath -Raw -ErrorAction Stop | ConvertFrom-Json
     } catch {
         Write-Warning "Failed to parse config file: $_"
-        Invoke-MessageBox -msg "error"
+        Show-TaskStatusNotice -Mode Failed -Text "Import configuration: $configPath could not be read, see the console"
         return
     }
 
@@ -11821,7 +13159,7 @@ function Invoke-ImportConfig {
     }
 
     Write-Host "Configuration imported successfully!" -ForegroundColor Green
-    Invoke-MessageBox -msg "tweak"
+    Show-TaskStatusNotice -Text "Configuration imported from $configPath"
 }
 function Invoke-PanelAutologin {
     <#
@@ -11881,8 +13219,6 @@ function Invoke-RegistryBackup {
 == Location: $FilePath ==
 ==========================================
 " -ch DarkGreen
-
-            Invoke-MessageBox -msg "backup"
         }
     } else {
         Art -artN "
@@ -11987,8 +13323,6 @@ function Invoke-ShortcutApp {
             Art -artN "
 Shortcut for $ShortcutToAdd has been saved to $ShortcutPath
 " -ch DarkGreen
-
-            Invoke-MessageBox -msg "shortcut"
         }
     }else {
         Art -artN "
@@ -12108,7 +13442,13 @@ if ($Config) {
 }
 
 $wpf_diskNameInfo.Add_SelectionChanged({Get-DiskInfo})
-$wpf_diskName.Add_SelectionChanged({Get-DiskSize})
+
+# Show the Windows disk by default. Selecting it after the handler is attached fills in the
+# Disks card; the user can still pick another disk.
+if ($script:SystemDiskIndex -ge 0) { $wpf_diskNameInfo.SelectedIndex = $script:SystemDiskIndex }
+
+# The up time next to the PC name, counting every second while the window is open
+Initialize-UpTime
 
 # Assign tooltips after the window is fully loaded so FindName sees all controls
 $psform.Add_Loaded({
@@ -12157,6 +13497,11 @@ $categoryPanels = @{
     "Utilities"          = $wpf_CategoryUtilitiesPanel
 }
 
+# Each app is a card (AppCardStyle in MainWindow.xaml) with its icon in front of the name. Initialize-AppCards adds the
+# icons and the tooltips with the whole name once the window has shown, so they do not delay it.
+# A MainWindow.xaml from before the cards has no AppCardStyle: the apps then show as plain checkboxes without icons.
+$appCardStyle = $psform.TryFindResource("AppCardStyle")
+
 foreach ($program in $programs) {
     $program = $program | ConvertFrom-Json
     $category = $program.category
@@ -12173,7 +13518,12 @@ foreach ($program in $programs) {
     $cbox.Name = $program.id
     $cbox.Content = $program.content
     $cbox.ToolTip = $program.description
-    # Look comes from the CheckBox style in MainWindow.xaml; the IsEnabled trigger greys out apps without a Chocolatey package
+
+    # The IsEnabled trigger of the style greys out apps without a Chocolatey package
+    if ($appCardStyle) {
+        $cbox.Style = $appCardStyle
+        $script:PendingAppCards.Add([PSCustomObject]@{ CheckBox = $cbox; Program = $program })
+    }
 
     $cbox.Add_Checked({ Update-SelectedAppsCount })
     $cbox.Add_Unchecked({ Update-SelectedAppsCount })
@@ -12182,6 +13532,8 @@ foreach ($program in $programs) {
     $script:DynamicAppCheckBoxes[$program.id] = $cbox
     $script:DynamicAppChocoSupport[$program.id] = ($program.choco -ne $null -and $program.choco -ne '')
 }
+
+$psform.Add_ContentRendered({ Initialize-AppCards })
 
 # Category toggle handlers
 $categoryToggleMap = @{
@@ -12303,6 +13655,13 @@ foreach ($filter in $categoryFilterMap.Keys) {
     $btn.Add_Checked($handler)
     $btn.Add_Unchecked($handler)
 }
+
+# Dropdown tweaks (Type "ComboBox" in tweaks.json): fill them, select the option that matches the system, apply a new choice
+Initialize-TweakComboBoxes
+
+# The search boxes filter the INSTALL apps and the OPTIMIZATION tweaks by name. The app checkboxes exist from here on.
+Initialize-SearchFilter -TextBoxName CheckboxFilter -IconName SearchIconPath -RootName AppCatalog
+Initialize-SearchFilter -TextBoxName TweakFilter -IconName TweakSearchIconPath -RootName TweaksList -Config $sync.configs.tweaks
 
 $wpf_PkgMgrWinget.Add_Checked({
     $script:SelectedPackageManager = "winget"

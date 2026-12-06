@@ -13,6 +13,5 @@ function Invoke-UpgradeButton {
     Start-BackgroundTask -Name "Upgrade applications" -ArgumentList @{ Packages = $packages } -ScriptBlock {
         param($Packages)
         Invoke-ManagePackages -Packages $Packages -Manage "Upgrading"
-        Invoke-MessageBox -msg "upgrade"
     }
 }

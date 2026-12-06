@@ -18,7 +18,7 @@ function Invoke-UninstallDebloat {
     # Check if the DoubleSelectPanel exists and has children
     if (-not (($DblSelectPanel -and $SelectPanelCount) -and ($DblGetPanel -and $GetPanelCount))) {
         Write-Host "Please select an APPX!" -ForegroundColor Magenta
-        Invoke-MessageBox -msg "debloatInfo"
+        Show-TaskStatusNotice -Mode Warning -Text "Remove APPX packages: select an APPX package first"
         return
     }
 
@@ -44,7 +44,7 @@ function Invoke-UninstallDebloat {
 
     if ($appxNames.Count -eq 0) {
         Write-Host "Application is unchecked and is not unselect from the list. Please unselect all unchecked APPXs!" -ForegroundColor Red
-        Invoke-MessageBox -msg "debloatError"
+        Show-TaskStatusNotice -Mode Warning -Text "Remove APPX packages: unselect all unticked APPX packages first"
         return
     }
 
@@ -60,6 +60,5 @@ function Invoke-UninstallDebloat {
         Assert-TaskNotCancelled
         Write-TaskProgress "Removing Microsoft Teams"
         Invoke-UninstallTeams
-        Invoke-MessageBox -msg "debloat"
     }
 }

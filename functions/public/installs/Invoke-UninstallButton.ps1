@@ -13,6 +13,5 @@ function Invoke-UninstallButton {
     Start-BackgroundTask -Name "Uninstall applications" -ArgumentList @{ Packages = $packages } -ScriptBlock {
         param($Packages)
         Invoke-ManagePackages -Packages $Packages -Manage "Uninstalling"
-        Invoke-MessageBox -msg "uninstall"
     }
 }

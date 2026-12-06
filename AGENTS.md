@@ -37,6 +37,8 @@ scripts/closure.ps1    PS version banner, admin warning, -Config headless path, 
 functions/private/     internal helpers (helper, installs, debloat, optimization, config)
 functions/public/      UI handlers (info, installs, debloat, optimization, updates, config)
 config/*.json          data-driven definitions (tweaks, presets, features, config buttons, apps, appx)
+config/icons/          app icons for the INSTALL tab, <app id>.png, 48x48, added by hand, embedded by compile.ps1
+THIRD-PARTY-NOTICES.md licence notice for bundled icons from another project (keep it)
 xaml/MainWindow.xaml   entire UI (~2600 lines)
 tests/Core.Tests.ps1   Pester JSON validation tests
 speed-test.ps1         measures GUI startup time (dev utility, not compiled)
@@ -52,7 +54,8 @@ cursor.zip, edgeremoval.bat, *.ico, logo*.png   runtime assets, downloaded from 
 1. The script header, with the `param([switch]$SmokeTest, [string]$Config)` block, `#requires -Version 5.1`, and `Set-StrictMode -Version Latest`.
 2. The embedded JSON:
    - `$programs` and `$appx` are arrays of JSON **strings**, so each item needs `| ConvertFrom-Json`.
-   - `$tweaks`, `$preset`, `$feature`, `$configuration` and `$applications` are parsed objects held in `@' ... '@` here-strings.
+   - `$tweaks`, `$preset`, `$appPreset`, `$feature`, `$configuration` and `$applications` are parsed objects held in `@' ... '@` here-strings.
+   - `$appIcons` is a parsed object too: one property per file in `config/icons`, named after the app id, holding the PNG as base64.
 3. The `-SmokeTest` early exit.
 4. `scripts/start.ps1`, then `scripts/main.ps1`.
 5. The function folders, in this order: `private/helper` → `public/info` → `private|public/installs` → `debloat` → `optimization` → `public/updates` → `private|public/config`. Files within each folder are in alphabetical order.
@@ -72,16 +75,17 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
 - **Control binding:** every XAML element with `Name="X"` becomes the variable `$wpf_X` (see `main.ps1`).
 - **Event routing** (in `main.ps1`):
   - **Button:** `Invoke-Button` looks up `$script:ButtonActions['wpf_<Name>']`. A button with no entry only logs a warning. Buttons named `wpf_Tab<N>BT` go to `Invoke-Tabs`.
-  - **ToggleButton:** `Invoke-ToggleButtons` handles a few special cases (About, presets). Every other ToggleButton falls through to a lookup of `tweaks.json[<Name>]`. On checked it applies `registry[].Value`, `InvokeScript`, `service[].StartupType` and `firewall[]`. On unchecked it applies `OriginalValue`, `UndoScript`, `OriginalType` and the inverted firewall action.
-  - **CheckBox:** `Invoke-Checkbox` only routes the debloat/install preset checkboxes in `$script:CheckboxActions`. Tweak checkboxes do nothing on click. `Invoke-OptimizationButton` reads them later by name (`Get-Variable wpf_<key>`).
-- **Shared state:** `$sync.configs.{tweaks,preset,feature,configuration,applications}`, `$script:DynamicAppCheckBoxes`, `$global:FeatureControls`, and `$script:HeadlessMode` (when set, `Invoke-MessageBox` skips dialogs).
+  - **ToggleButton:** `Invoke-ToggleButtons` handles a few special cases (About, the OPTIMIZATION and INSTALL presets). Every other ToggleButton falls through to a lookup of `tweaks.json[<Name>]`. On checked it applies `registry[].Value`, `InvokeScript`, `service[].StartupType` and `firewall[]`. On unchecked it applies `OriginalValue`, `UndoScript`, `OriginalType` and the inverted firewall action.
+  - **CheckBox:** `Invoke-Checkbox` only routes the debloat Xbox preset checkbox in `$script:CheckboxActions`. Tweak checkboxes do nothing on click. `Invoke-OptimizationButton` reads them later by name (`Get-Variable wpf_<key>`).
+  - **ComboBox (dropdown tweak):** not routed in `main.ps1`. `Initialize-TweakComboBoxes` (called from `closure.ps1`) fills every `Type: "ComboBox"` tweak, selects the option that matches the registry (`Get-TweakComboSelection`), and connects `SelectionChanged` to `Invoke-TweakComboBox`, which applies the picked option in a background task. Run Tweaks, Undo, Clear, Get Installed Tweaks and config export skip dropdown tweaks, as they skip toggles.
+- **Shared state:** `$sync.configs.{tweaks,preset,appPreset,feature,configuration,applications}`, `$script:DynamicAppCheckBoxes`, `$global:FeatureControls`, and `$script:HeadlessMode` (set by `-Config`; tasks then run inline and `Show-TaskStatusNotice` shows nothing).
 - **Background tasks:** slow work runs in a background runspace so the window stays responsive. `Start-BackgroundTask -Name -ScriptBlock [-ArgumentList] [-OnComplete] [-State]` starts it. The helpers are the `*BackgroundTask*` and `*Task*` files in `functions/private/helper/`.
   - `closure.ps1` calls `Initialize-BackgroundTasks` before `ShowDialog()` and `Close-BackgroundTasks` after it.
-  - The pool has one STA thread, so only one task runs at a time. Starting a second task shows a "still running" dialog and returns `$false`.
+  - The pool has one STA thread, so only one task runs at a time. Starting a second task writes a "still running" line to the console and returns `$false`.
   - The worker gets every function this run defines, plus `$sync`, `$programs`, `$appx`, `$branch` and `$ScriptVersion`. It does **not** get WPF controls.
   - `$script:BaselineFunctions` (top of `main.ps1`) holds the functions that existed before the run, with their script blocks. A function the run defines again gets a new script block, so it is still copied. This matters when an earlier `iwr ... | iex` run in the same console left its functions in the global scope.
   - A `DispatcherTimer` (`Update-BackgroundTaskStatus`) drives the status bar at the bottom of the window: `TaskStatusPanel`, `TaskStatusText`, `TaskProgressBar` and `TaskCancelButton` in the XAML.
-  - When the task ends, `Complete-BackgroundTask` reports the outcome, runs `OnComplete` on the UI thread, and shows the dialogs the task requested.
+  - When the task ends, `Complete-BackgroundTask` reports the outcome in the status bar and the console, and runs `OnComplete` on the UI thread.
   - In headless mode (`-Config`), and when called from inside a task, `Start-BackgroundTask` runs the script block inline.
 - **`$branch`** (top of `scripts/main.ps1`) selects which GitHub branch the XAML, logo and icons are downloaded from. It is `"dev"` on `dev` and `"main"` on `main`. Two places hardcode the branch instead: `Invoke-ShortcutApp.ps1` and the cursor tweak scripts in `tweaks.json` (`raw/dev/cursor.zip`).
 - **Theme:** the window follows the Windows app mode (`AppsUseLightTheme` under `HKCU:\...\Themes\Personalize`).
@@ -92,6 +96,19 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
   - `MainWindow.xaml` keeps every text size in a `sys:Double` token (`FontSizeCaption`, `FontSizeBody`, ..., `LineHeightBody`).
   - `Set-FontScale` sets every resource whose name starts with `FontSize` or `LineHeight` to its design value times the scale. `Initialize-FontScale` (called from `closure.ps1`) connects the slider, the percent label and the Reset button.
   - The flyout's own text has fixed sizes, so the slider does not move under the mouse while the window resizes its text.
+- **Search boxes:** both tabs use the same code. `CheckboxFilter` filters the INSTALL apps under `AppCatalog`, and `TweakFilter` filters the OPTIMIZATION tweaks under `TweaksList`.
+  - `Initialize-SearchFilter` (called from `closure.ps1`, after the app checkboxes exist) reads each box's groups once into `$script:SearchFilters`. A group is an element with `Tag="SearchGroup"`: an app category, a card of tweaks or a section of switches.
+  - In a group, the first `TextBlock` is the title. A `CheckBox` is a row, and so is a `Border` that holds a plain `ToggleButton` (a switch row).
+  - `Invoke-SearchFilter` runs on every keystroke. A row matches on its label, and on the tweaks its `tweaks.json` `Content` too. A group hides when no row matches, and shows whole when its title matches.
+  - On the INSTALL tab, the search hides the group, while the category buttons and the header arrows hide the header and grid inside it. Keep those three on different elements, so they do not undo each other.
+  - Space groups with a bottom margin, not a top margin, so a hidden first group leaves no gap.
+  - `Set-SearchIcon` switches a box between the search glyph and the reset X.
+- **App cards and icons:** `closure.ps1` makes each INSTALL app a `CheckBox` with the `AppCardStyle` style. The template shows the element in the `Tag` (the icon) in front of the name.
+  - `config/icons/<app id>.png` holds the bundled icons: 48x48, at most 8 KB, about 1 KB each. `compile.ps1` embeds them as `$appIcons`, and `Get-AppIcon -Id` decodes one into a frozen image, or returns `$null`. They need no network request.
+  - An app with no bundled icon shows the first letter of its name (the `AppIconLetter` style), while WPF downloads the favicon of its `link` from Google's favicon service. The favicon replaces the letter when it arrives. A link on a code host (GitHub, GitLab, Codeberg, SourceForge) is skipped, because its favicon is the host's logo.
+  - The download needs `IgnoreImageCache` and a `BypassCache` policy: without them it never finishes on PowerShell 7. `$script:AppIconDownloads` keeps each running download, keyed by its `BitmapImage`, so its events find the card.
+  - `Initialize-AppCards` gives the cards their icons and tooltips after the window has shown (`ContentRendered`), 40 at a time, so they do not slow the start.
+  - The icons are added by hand, one file per app. Some come from another project under its licence: do not remove `THIRD-PARTY-NOTICES.md`.
 - **Log:** `$env:TEMP\win11deb.log` (transcript).
 
 ## Coding rules and gotchas
@@ -105,7 +122,10 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
 - **Threads:** only the UI thread may touch `$psform`, `$wpf_*`, `$script:DynamicAppCheckBoxes` or `$global:FeatureControls`. Code inside a `Start-BackgroundTask` script block must not read or set controls.
   - Read the controls first, and pass plain data in `-ArgumentList`. Caller variables are not visible in the script block.
   - Update controls in `-OnComplete`, from `$Task.Result`, which is the last object the task outputs. Pass any controls `OnComplete` needs in `-State`.
-  - `Invoke-MessageBox` is safe inside a task: the dialog is queued and shown when the task ends.
+- **No message boxes:** the app shows no `MessageBox` dialogs. Do not add one.
+  - A task needs no "finished" dialog: the status bar reports when it has finished, been cancelled or failed.
+  - A handler on the UI thread that does not start a task, or stops before it does (nothing selected, a file that cannot be read), calls `Show-TaskStatusNotice -Text "..." [-Mode Completed|Warning|Failed]` for a short notice in the status bar, plus a `Write-Host` or `Write-Warning` for the console.
+  - The one exception is the Yes/No question when the window is closed while a task is running (`Initialize-BackgroundTasks`).
 - **Progress and cancel:** inside a task, call `Write-TaskProgress "Doing X" -Step $i -Total $n` and `Assert-TaskNotCancelled` before each step of a loop.
   - Cancel stops the task at the next `Assert-TaskNotCancelled`. Pressing it a second time stops the task at once.
   - Cancellation stops the pipeline. Do not replace that with `throw` (`SilentlyContinue` swallows it) or `exit` (it closes the user's PowerShell console).
@@ -113,7 +133,7 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
 - **Running tweak code:** run JSON script strings through `Invoke-Scripts` (which builds a `[scriptblock]::Create`), not through `Invoke-Expression`.
 - **`Start-Sleep` is overridden:** `functions/private/helper/Start-Sleep.ps1` replaces the built-in with a progress-bar version that only accepts positional seconds. `Start-Sleep -Milliseconds` does not work in the compiled script. Use `[System.Threading.Thread]::Sleep()` instead.
 - **Colours:** in `MainWindow.xaml`, use a brush token with `{DynamicResource XBrush}`. Do not use a hex value or `StaticResource`, because the element would then keep its dark colour in light mode. A new token needs an entry in both palettes (the top-level brushes and `LightPalette`). In code, use `$element.SetResourceReference(<property>, "XBrush")` (see `Set-TaskStatusPanel`). The red hover of the Close button is the only hardcoded colour, because Windows uses that red in both modes.
-- **Text sizes:** in `MainWindow.xaml`, give text a size with `{DynamicResource FontSize...}`, never a number, or it keeps its size when the Text size slider moves. The Text size flyout is the only exception. A new token only needs a `sys:Double` entry whose name starts with `FontSize` or `LineHeight`.
+- **Text sizes:** in `MainWindow.xaml`, give text a size with `{DynamicResource FontSize...}`, never a number, or it keeps its size when the Text size slider moves. The Text size flyout is the only exception, and so is the letter of an app icon (`AppIconLetter`), which a `Viewbox` fits to the icon. A new token only needs a `sys:Double` entry whose name starts with `FontSize` or `LineHeight`.
 - **Registry helpers:** use `Set-RegistryValue` for registry writes. Use `<RemoveEntry>` as the value to delete a registry value. Use `Set-WinService`, `Set-ScheduledTaskState` and `Set-FirewallRule` for the other kinds of change. Do not rename `Set-ScheduledTaskState` back to `Set-ScheduledTask`, because that name collides with the built-in ScheduledTasks module cmdlet.
   - Windows reads the visual effects (`UserPreferencesMask`, `DragFullWindows`, `MinAnimate`) only at sign-in. A tweak that writes them must end its `InvokeScript` and `UndoScript` with `Update-VisualEffects`, which applies them to the running session (see `DblDisplay`).
 - **Public functions** carry comment-based help (`.SYNOPSIS`, and `.PARAMETER`/`.EXAMPLE` where useful). Generally there is one function per file, and the file is named after the function.
@@ -131,16 +151,48 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
    - **Action keys:** `registry` (an object or an array of `{Path, Name, Value, OriginalValue, Type}`), `service` (`[{Name, StartupType, OriginalType}]`), `ScheduledTask` (`[{Name, State, OriginalState}]`), `InvokeScript` and `UndoScript` (arrays of script strings).
    - Write action keys with the exact casing shown here: `registry` and `service` are lowercase.
    - Always fill in the `Original*` and undo fields, because Undo and "Get Installed Tweaks" depend on them.
-2. Add a `<CheckBox Name="<same key>" .../>` to the OPTIMIZATION tab (`Tab4`) in `xaml/MainWindow.xaml`. Tweak checkboxes are **not** generated. Copy the attributes from a neighbouring checkbox. The tooltip is filled in from `Description` when the window loads.
-3. Optionally add the key to `megaPresetButton` and/or `fastPresetButton` in `config/preset.json`.
+2. Add a `<CheckBox Name="<same key>" .../>` to the OPTIMIZATION tab (`Tab4`) in `xaml/MainWindow.xaml`. Tweak checkboxes are **not** generated. Copy the attributes from a neighbouring checkbox. The tooltip is filled in from `Description` when the window loads. Put it in a card that has `Tag="SearchGroup"`, or the search box does not find it.
+3. Optionally add the key to the presets in `config/preset.json`:
+   - `fastPresetButton`: the recommended set for most users.
+   - `megaPresetButton`: everything in Fast, plus PowerShell 7, OneDrive removal, Explorer and look tweaks, and UAC and hibernation off.
+   - `ultraPresetButton`: everything in Mega, plus browser debloat, Copilot, search indexing, notifications, network (IPv6, Teredo) and dual-boot tweaks.
+   - Each list is complete on its own: a tweak in Fast must also be added to Mega and Ultra (a Pester test checks this). Keep each list in `tweaks.json` order, the order the tweaks run in.
+   - Tweaks run in `tweaks.json` order, so a later tweak can undo an earlier one in the same run. `DblServicesManual` runs near the end, so it must not list services that other tweaks change (`DiagTrack`, `WerSvc`, `WSearch`). `DblDisableTeredo`, `DblIPv46` and `DblIPv6` all write `DisabledComponents`, so `DblIPv6` (255, all of IPv6 off) stays last of the three.
+   - A preset can only hold `CheckBox` tweaks: `Invoke-TogglePreset` sets `IsChecked`, and on a switch or dropdown that would apply the change at once. A Pester test checks this.
+   - Only one preset can be on. Turning one on turns off the preset that was on and unticks that preset's tweaks, then ticks its own (`Invoke-TogglePreset`).
+   - A new preset needs a `<ToggleButton>` in the command bar, an entry in `$script:PresetNames` (`main.ps1`) and a case in `Invoke-ToggleButtons`.
 
 ### Add a toggle tweak
 
-Use `Type: "Toggle"` in `tweaks.json` with `EnableMessage` and `DisableMessage`. Put `DefaultState` inside the first `registry` entry; it is used when the registry value matches neither `Value` nor `OriginalValue`. Then add a `<ToggleButton Name="<key>">` to the XAML. Routing works automatically through the `Invoke-ToggleButtons` default branch. Initial state comes from `Get-ToggleStatus`.
+Use `Type: "Toggle"` in `tweaks.json` with `EnableMessage` and `DisableMessage`. Put `DefaultState` inside the first `registry` entry; it is used when the registry value matches neither `Value` nor `OriginalValue`. Then add a `<ToggleButton Name="<key>">` to the XAML, in a switch row (`SettingRow` border) inside a section that has `Tag="SearchGroup"`. Routing works automatically through the `Invoke-ToggleButtons` default branch. Initial state comes from `Get-ToggleStatus`.
+
+### Add a dropdown tweak
+
+Use a dropdown when a setting has more than two states (see `ComboMultiplaneOverlay`). The choice applies as soon as the user picks it, like a toggle.
+
+1. Add an entry to `config/tweaks.json`. The key is the control name, by convention `Combo<Name>`.
+   - `Type: "ComboBox"`, `Content`, `Description`.
+   - `ComboItems`: an array of option names, in the order the dropdown shows them.
+   - `ComboDescriptions` (optional): an object keyed by option name. Each text becomes that option's tooltip.
+   - `registry`: an array of `{Path, Name, Type, DefaultValue, Values}`. `Values` is an object keyed by option name and needs a value for **every** option (a Pester test checks this). Use `<RemoveEntry>` to delete the value. `DefaultValue` (optional) is a value that Windows treats the same as no value, so it matches `<RemoveEntry>`.
+2. Add the dropdown to the XAML inside a card or section with `Tag="SearchGroup"`, as a `Border` whose panel holds the label `TextBlock` and an empty `<ComboBox Name="<same key>"/>`. That `Border` makes it a search row. Do not add items in the XAML; they come from `ComboItems`.
+3. The dropdown shows the first option whose `Values` all match the registry. When none matches, it shows no option.
 
 ### Add an installable app
 
-Add an entry `{id, category, content, winget, choco, description}` to `config/applications.json`. Use `"choco": ""` if the app has no Chocolatey package. `category` must be one of the 10 categories hardcoded in `scripts/main.ps1`, or the app is **silently skipped**. To add a new category, you must create its XAML panel, header, arrow and filter button, and add it to all four category maps in `main.ps1`.
+Add an entry `{id, category, content, link, winget, choco, description}` to `config/applications.json`. `link` is the app's website, as an `https` URL (a Pester test checks it). Use `"choco": ""` if the app has no Chocolatey package. `category` must be one of the 10 categories hardcoded in `scripts/closure.ps1`, or the app is **silently skipped**. To add a new category, you must create its XAML panel, header, arrow and filter button, wrap the header and panel in a `<StackPanel Tag="SearchGroup">` for the search box, add it to all four category maps in `closure.ps1`, and add its panel to `$script:AppCatalogPanels` in `Initialize-ResponsiveLayout`.
+
+Then add its icon by hand: save it as `config/icons/<id>.png`, a 48x48 PNG of at most 8 KB with a transparent background (a Pester test checks the size, and `compile.ps1` checks the name), and recompile. Check that it shows on both the dark and the light cards. An app with no icon file still works: it shows its favicon or its letter.
+
+### INSTALL presets
+
+The Lite, Developer and Gaming switches on the INSTALL tab work like the OPTIMIZATION presets. `config/appPreset.json` holds one list of app ids per switch, keyed by the switch name (`litePresetButton`, `devPresetButton`, `gamingPresetButton`). `Invoke-ToggleAppPreset` ticks or unticks them.
+
+- Only one preset can be on. Turning one on turns off the preset that was on and unticks that preset's apps, then ticks its own. Turning a preset off unticks only its own apps.
+- An app whose checkbox is disabled (no Chocolatey package while Chocolatey is selected) is not ticked.
+- Clear selection turns every preset off (`Invoke-ClearProgramsButton`).
+- To add an app to a preset, add its `id` to the list. A Pester test checks that every id is in `applications.json` and is listed once.
+- A new preset needs a `<ToggleButton>` in the Presets section of the INSTALL tab, an entry in `$script:AppPresetNames` (`main.ps1`), a case in `Invoke-ToggleButtons` and a list in `appPreset.json`.
 
 ### Add a debloat AppX entry
 

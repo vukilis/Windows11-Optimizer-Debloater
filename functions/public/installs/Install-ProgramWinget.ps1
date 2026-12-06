@@ -95,9 +95,9 @@ Function Install-ProgramWinget {
             return $true
         }
 
-        $userAcknowledgment = [System.Windows.MessageBox]::Show("You need to input your password to install $($Program) with specific user credentials.", "User credential Prompt", [System.Windows.MessageBoxButton]::Ok)
-        if ($userAcknowledgment -eq 'Ok') {
-            $getcreds = Get-Credential $env:USERNAME
+        Write-Host "Enter your password to install $($Program) with your user credentials." -ForegroundColor Yellow
+        $getcreds = Get-Credential $env:USERNAME
+        if ($getcreds) {
             $status = Invoke-Winget -wingetId $Program -credential $getcreds
             if ($status -eq 0) {
                 Write-Host "$($Program) installed successfully with User prompt."

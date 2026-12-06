@@ -70,6 +70,4 @@ function Invoke-PauseUpdate {
 -- Updates paused until $pauseDateOnly --
 ======================================
 " -ch DarkGreen
-
-    Invoke-MessageBox -msg "updatePause"
 }

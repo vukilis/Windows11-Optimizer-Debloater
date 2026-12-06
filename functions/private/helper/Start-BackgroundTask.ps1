@@ -5,8 +5,8 @@ function Start-BackgroundTask {
 
     .DESCRIPTION
         Only one task runs at a time. While it runs, the status bar at the bottom of the window shows
-        its progress and a Cancel button. If another task is still running, the user is told so and
-        the new task is not started.
+        its progress and a Cancel button. If another task is still running, the new task is not
+        started and the console says so.
 
         The script block runs on another thread, in another runspace. Rules:
           - Do NOT touch WPF controls ($psform, $wpf_*, $script:DynamicAppCheckBoxes, ...). Read what
@@ -16,7 +16,7 @@ function Start-BackgroundTask {
             Initialize-BackgroundTasks ($sync, $programs, $appx, $branch).
           - Every function of this script is available.
           - Report progress with Write-TaskProgress and call Assert-TaskNotCancelled between steps.
-          - Invoke-MessageBox works: the dialog is shown on the UI thread when the task ends.
+          - Do not show dialogs. The status bar reports when the task has finished.
           - Errors behave as on the UI thread ($ErrorActionPreference = 'SilentlyContinue' and
             StrictMode Latest): a failing statement is skipped and the task carries on.
 
@@ -96,8 +96,8 @@ function Start-BackgroundTask {
         $runningName = $running.Context.Name
         # Write-Host, not Write-Warning: the runspaces share the console host, so a warning written
         # now would also be counted as a warning of the running task
-        Write-Host "'$Name' was not started: '$runningName' is still running." -ForegroundColor Yellow
-        $null = Invoke-MessageBox -msg "taskBusy" -Text "'$runningName' is still running.`n`nWait until it has finished, or cancel it in the status bar at the bottom of the window. Then start '$Name' again."
+        # The status bar already shows the running task, with its Cancel button
+        Write-Host "'$Name' was not started: '$runningName' is still running. Wait until it has finished, or cancel it in the status bar, then start '$Name' again." -ForegroundColor Yellow
         return $false
     }
 
@@ -127,7 +127,6 @@ function Start-BackgroundTask {
         Percent         = -1
         CancelRequested = $false
         PowerShell      = $powershell
-        Dialogs         = New-Object 'System.Collections.Concurrent.ConcurrentQueue[object]'
     })
 
     # A script block belongs to the runspace that created it, so the worker gets its text and

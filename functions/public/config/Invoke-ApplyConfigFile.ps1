@@ -36,7 +36,13 @@ function Invoke-ApplyConfigFile {
         foreach ($toggleName in $config.tweaks.PSObject.Properties.Name) {
             if ($config.tweaks.$toggleName -eq $true) {
                 Write-Host "  Applying tweak: $toggleName" -ForegroundColor Gray
-                $tweak = $sync.configs.tweaks.$toggleName
+                # An unknown key (renamed or removed tweak) must not reuse the previous loop's $tweak
+                $tweak = $null
+                if ($sync.configs.tweaks.PSObject.Properties.Name -contains $toggleName) {
+                    $tweak = $sync.configs.tweaks.$toggleName
+                } else {
+                    Write-Warning "Unknown tweak '$toggleName' in the config file, skipped."
+                }
                 if ($tweak) {
                     # Handle ScheduledTask tweaks
                     if ($tweak.PSObject.Properties.Name -contains 'ScheduledTask' -and $tweak.ScheduledTask) {
@@ -88,7 +94,13 @@ function Invoke-ApplyConfigFile {
         foreach ($featureName in $config.features.PSObject.Properties.Name) {
             if ($config.features.$featureName -eq $true) {
                 Write-Host "  Applying feature: $featureName" -ForegroundColor Gray
-                $feature = $sync.configs.feature.$featureName
+                # An unknown key (renamed or removed feature) must not reuse the previous loop's $feature
+                $feature = $null
+                if ($sync.configs.feature.PSObject.Properties.Name -contains $featureName) {
+                    $feature = $sync.configs.feature.$featureName
+                } else {
+                    Write-Warning "Unknown feature '$featureName' in the config file, skipped."
+                }
                 if ($feature) {
                     switch ($feature.Type) {
                         "CheckBox" {

@@ -5,8 +5,8 @@ function Update-BackgroundTaskStatus {
         once it has ended.
     #>
 
-    # A modal dialog shown from here (Complete-BackgroundTask) keeps the dispatcher running, so the
-    # timer can fire again before this call returns
+    # An OnComplete script block run from here (Complete-BackgroundTask) can keep the dispatcher
+    # running, for example with a file dialog, so the timer can fire again before this call returns
     if ($script:BackgroundTaskTickActive) { return }
     $script:BackgroundTaskTickActive = $true
 

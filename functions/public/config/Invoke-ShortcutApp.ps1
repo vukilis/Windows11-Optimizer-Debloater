@@ -93,8 +93,6 @@ function Invoke-ShortcutApp {
             Art -artN "
 Shortcut for $ShortcutToAdd has been saved to $ShortcutPath
 " -ch DarkGreen
-
-            Invoke-MessageBox -msg "shortcut"
         }
     }else {
         Art -artN "

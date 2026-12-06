@@ -342,6 +342,4 @@ function Invoke-FixesUpdate {
 -- Reset All Windows Update Settings to Stock -
 ===============================================
 " -ch DarkGreen
-
-    Invoke-MessageBox -msg "updateFix"
 }

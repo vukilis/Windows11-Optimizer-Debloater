@@ -82,6 +82,21 @@ Get-ChildItem .\config\msAppxDebloat.json | ForEach-Object {
     Write-Output "`$appx = $convertedArrayString" | Out-File $buildFile -Append -Encoding ascii
 }
 
+# App icons for the INSTALL tab: config/icons/<app id>.png (48x48, about 1 KB), embedded as one JSON map of
+# app id -> base64, so they show without a network request. Get-AppIcon decodes them.
+$appIds = @((Get-Content .\config\applications.json -Raw | ConvertFrom-Json).id)
+$pngSignature = [Convert]::ToBase64String([byte[]](0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A))
+$icons = [ordered]@{}
+Get-ChildItem .\config\icons -Filter *.png -File -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object {
+    if ($appIds -cnotcontains $_.BaseName) { throw "config\icons\$($_.Name) is named after no app id in applications.json" }
+    $bytes = [System.IO.File]::ReadAllBytes($_.FullName)
+    if ($bytes.Length -lt 8 -or [Convert]::ToBase64String($bytes, 0, 8) -ne $pngSignature) {
+        throw "config\icons\$($_.Name) is not a PNG file"
+    }
+    $icons[$_.BaseName] = [Convert]::ToBase64String($bytes)
+}
+Write-Output "`$appIcons = @'`n$([pscustomobject]$icons | ConvertTo-Json)`n'@ | ConvertFrom-Json" | Out-File $buildFile -Append -Encoding ascii
+
 # ========================================
 # Embed selected JSON files into variables
 # ========================================
@@ -90,6 +105,7 @@ Get-ChildItem .\config\msAppxDebloat.json | ForEach-Object {
 $jsonFiles = @(
     ".\config\tweaks.json",
     ".\config\preset.json",
+    ".\config\appPreset.json",
     ".\config\feature.json",
     ".\config\configuration.json",
     ".\config\applications.json"
@@ -156,6 +172,13 @@ if ($SmokeTest) {
     }
 
     try {
+        $null = $appPreset.PSObject.Properties.Name
+        Write-Host "appPreset.json: OK" -ForegroundColor Green
+    } catch {
+        $errors += "appPreset.json validation failed: $_"
+    }
+
+    try {
         $null = $feature.PSObject.Properties.Name
         Write-Host "feature.json: OK" -ForegroundColor Green
     } catch {
@@ -183,6 +206,20 @@ if ($SmokeTest) {
         Write-Host "msAppxDebloat.json: OK ($appxCount entries)" -ForegroundColor Green
     } catch {
         $errors += "msAppxDebloat.json validation failed: $_"
+    }
+
+    try {
+        $iconCount = 0
+        foreach ($iconId in @($appIcons.PSObject.Properties.Name)) {
+            $iconBytes = [Convert]::FromBase64String($appIcons.$iconId)
+            if ($iconBytes.Length -lt 8 -or $iconBytes[1] -ne 0x50 -or $iconBytes[2] -ne 0x4E -or $iconBytes[3] -ne 0x47) {
+                throw "the icon of $iconId is not a PNG"
+            }
+            $iconCount++
+        }
+        Write-Host "app icons: OK ($iconCount icons)" -ForegroundColor Green
+    } catch {
+        $errors += "app icons validation failed: $_"
     }
 
     if ($errors.Count -gt 0) {

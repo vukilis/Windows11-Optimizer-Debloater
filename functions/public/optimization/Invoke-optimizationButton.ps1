@@ -92,7 +92,5 @@ function Invoke-OptimizationButton {
                 }
             }
         }
-
-        Invoke-MessageBox -msg "tweak"
     }
 }

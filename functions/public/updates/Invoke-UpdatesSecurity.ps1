@@ -182,6 +182,4 @@ function Invoke-UpdatesSecurity {
 --- Updates Set to Recommended ---
 ==================================
 " -ch Cyan
-
-    Invoke-MessageBox -msg "updateSecurity"
 }

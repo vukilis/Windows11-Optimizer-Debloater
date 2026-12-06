@@ -289,6 +289,7 @@ $sync = [hashtable]::Synchronized(@{
     configs = @{
         tweaks = $tweaks
         preset = $preset
+        appPreset = $appPreset
         feature = $feature
         configuration = $configuration
         applications = $applications
@@ -317,6 +318,28 @@ $script:AppThemeTimer = $null
 $script:FontScale = 1.0            # 1 = the design sizes in MainWindow.xaml (100 %)
 $script:BaseFontSizes = $null      # the design value of each text size token, kept by the first Set-FontScale call
 
+# Up time state, used by Update-UpTime and Initialize-UpTime in functions/public/info
+$script:BootTime = $null           # when Windows last started, read in info.ps1
+$script:UpTimeTimer = $null
+
+# Search box state, used by Initialize-SearchFilter and Invoke-SearchFilter in functions/private/helper
+$script:SearchFilters = @{}        # per search box name: the box, its icon and its Tag="SearchGroup" groups, read once at startup
+
+# App card state, used by Initialize-AppCards and Set-AppCardIcon in functions/private/installs
+$script:PendingAppCards = New-Object System.Collections.Generic.List[object]   # app cards that wait for their icon and tooltip: card and its applications.json entry
+$script:AppIconDownloads = [hashtable]::new()   # favicon downloads still running, keyed by their BitmapImage: card and app name
+
+# Dropdown tweak state, used by Initialize-TweakComboBoxes and Invoke-TweakComboBox in functions/public/optimization
+$script:TweakComboState = @{}      # per dropdown name: the index of the option last applied (-1 when none matched at startup)
+
+# OPTIMIZATION presets, used by Invoke-TogglePreset and Invoke-OptimizationClear in functions/public/optimization.
+# Each name is the preset switch name and its list in preset.json.
+$script:PresetNames = @("fastPresetButton", "megaPresetButton", "ultraPresetButton")
+
+# INSTALL presets, used by Invoke-ToggleAppPreset and Invoke-ClearProgramsButton in functions/public/installs.
+# Each name is the preset switch name and its list of app ids in appPreset.json.
+$script:AppPresetNames = @("litePresetButton", "devPresetButton", "gamingPresetButton")
+
 function Invoke-ToggleButtons {
     Param ([string]$ToggleButton, [bool]$isChecked)
 
@@ -324,8 +347,12 @@ function Invoke-ToggleButtons {
         "wpf_AboutButton"    { Invoke-AboutButton }
         "wpf_FontSizeButton" { }   # opens FontSizePopup through its IsOpen binding (Initialize-FontScale)
         "wpf_SettingsButton" { Invoke-SettingsButton }
-        "wpf_megaPresetButton" { Invoke-ToggleMegaPreset }
-        "wpf_fastPresetButton" {Invoke-ToggleFastPreset}
+        "wpf_fastPresetButton"  { Invoke-TogglePreset -Name "fastPresetButton" }
+        "wpf_megaPresetButton"  { Invoke-TogglePreset -Name "megaPresetButton" }
+        "wpf_ultraPresetButton" { Invoke-TogglePreset -Name "ultraPresetButton" }
+        "wpf_litePresetButton"   { Invoke-ToggleAppPreset -Name "litePresetButton" }
+        "wpf_devPresetButton"    { Invoke-ToggleAppPreset -Name "devPresetButton" }
+        "wpf_gamingPresetButton" { Invoke-ToggleAppPreset -Name "gamingPresetButton" }
         "wpf_CategoryFilter*" { }
 
         default {
@@ -525,9 +552,6 @@ function Invoke-Button {
 
 $script:CheckboxActions = @{
     'wpf_ToggleXboxPreset'  = { Invoke-ToggleXboxPreseta }
-    'wpf_ToggleLitePreset'  = { Invoke-ToggleLitePreset }
-    'wpf_ToggleDevPreset'   = { Invoke-ToggleDevPreset }
-    'wpf_ToggleGamingPreset' = { Invoke-ToggleGamingPreset }
 }
 
 function Invoke-Checkbox {

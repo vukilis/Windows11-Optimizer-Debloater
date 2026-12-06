@@ -34,6 +34,5 @@ function Set-WingetConfig {
 -- WinGet settings are configured --
 ====================================
 " -ch DarkGreen
-    Invoke-MessageBox -msg "tweak"
 }
 
