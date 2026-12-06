@@ -109,6 +109,7 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
   - The download needs `IgnoreImageCache` and a `BypassCache` policy: without them it never finishes on PowerShell 7. `$script:AppIconDownloads` keeps each running download, keyed by its `BitmapImage`, so its events find the card.
   - `Initialize-AppCards` gives the cards their icons and tooltips after the window has shown (`ContentRendered`), 40 at a time, so they do not slow the start.
   - The icons are added by hand, one file per app. Some come from another project under its licence: do not remove `THIRD-PARTY-NOTICES.md`.
+- **About page, Version row:** shows the latest GitHub release, not `$ScriptVersion`. `Initialize-LatestRelease` (called from `closure.ps1`) asks the GitHub API with an async `HttpClient` request, and a `DispatcherTimer` runs `Update-LatestRelease` until the answer arrives, so no PowerShell code runs off the UI thread. Until then, or if the request fails, the row reads "Latest release" and links to `releases/latest`.
 - **Log:** `$env:TEMP\win11deb.log` (transcript).
 
 ## Coding rules and gotchas

@@ -322,6 +322,12 @@ $script:BaseFontSizes = $null      # the design value of each text size token, k
 $script:BootTime = $null           # when Windows last started, read in info.ps1
 $script:UpTimeTimer = $null
 
+# Latest release state, used by Initialize-LatestRelease and Update-LatestRelease in functions/private/helper
+$script:GitHubRepository = "vukilis/Windows11-Optimizer-Debloater"
+$script:LatestReleaseClient = $null    # the HttpClient that asks the GitHub API for the latest release
+$script:LatestReleaseRequest = $null   # its running request (a .NET Task)
+$script:LatestReleaseTimer = $null
+
 # Search box state, used by Initialize-SearchFilter and Invoke-SearchFilter in functions/private/helper
 $script:SearchFilters = @{}        # per search box name: the box, its icon and its Tag="SearchGroup" groups, read once at startup
 

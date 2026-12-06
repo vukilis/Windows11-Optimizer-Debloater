@@ -59,6 +59,8 @@ Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis
 - Optimization: Disable Telemetry no longer hides Task View, turns on long paths or sets `AutoEndTasks`.
 - Install: the app search works like the Optimization one, and app columns are at least 240 px wide (220 before).
 - Config: the MAS tooltip warns that antivirus may flag it (false positive).
+- Debloat: the Xbox preset section is now Presets, and its switch is Gaming preset, with a tooltip, because it selects every app except the Xbox apps. It now also selects Weather (`Microsoft.BingWeather`) and Media Player (`Microsoft.ZuneMusic`), which it used to keep.
+- About: the rows are Author, Website, GitHub and Version. GitHub links to the project repository, and Version shows the latest GitHub release and links to its release page.
 
 ### Removed
 

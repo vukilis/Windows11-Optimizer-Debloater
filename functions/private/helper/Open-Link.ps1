@@ -35,3 +35,11 @@ $wpf_WebsiteHyperlink.Add_Click({
     Open-Link -Uri $navigateUriSite
 })
 
+$wpf_VersionHyperlink.Add_Click({
+    <#
+    .SYNOPSIS
+        Open the GitHub page of the latest release (see Initialize-LatestRelease)
+    #>
+    Open-Link -Uri (Get-NavigateUri -hyperlink $wpf_VersionHyperlink)
+})
+

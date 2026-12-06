@@ -1839,10 +1839,10 @@
                                             </Border>
                                             <Button Name="UninstallDebloat" Content="Uninstall selected" Style="{StaticResource StackAccentButtonStyle}"/>
                                             <Separator Margin="0,8,0,4"/>
-                                            <TextBlock Text="Xbox preset" Style="{StaticResource SectionTitle}" Margin="0,10,0,6"/>
-                                            <DockPanel Margin="0,2,0,8">
+                                            <TextBlock Text="Presets" Style="{StaticResource SectionTitle}" Margin="0,10,0,6"/>
+                                            <DockPanel Margin="0,2,0,8" ToolTip="Selects every app in the list except the Xbox apps (Xbox app, Game Bar, Xbox sign-in and overlays), so games and Xbox features keep working.">
                                                 <CheckBox Name="ToggleXboxPreset" Style="{StaticResource ToggleSwitchStylePurple}" DockPanel.Dock="Right"/>
-                                                <TextBlock Text="Select Xbox apps" Style="{StaticResource RowText}"/>
+                                                <TextBlock Text="Gaming preset" Style="{StaticResource RowText}"/>
                                             </DockPanel>
                                             <TextBlock Style="{StaticResource CardSubtitle}">Games installed from the Microsoft Store <Bold Foreground="{DynamicResource PurpleBrush}">are not included.</Bold></TextBlock>
                                         </StackPanel>
@@ -2381,14 +2381,21 @@
                                 </Border>
                                 <Border Style="{StaticResource KeyValueRow}">
                                     <DockPanel>
-                                        <TextBlock Text="GitHub" Style="{StaticResource KeyText}" Width="90" DockPanel.Dock="Left"/>
-                                        <TextBlock VerticalAlignment="Center"><Hyperlink Name="GitHubHyperlink" NavigateUri="https://github.com/vukilis">https://github.com/vukilis</Hyperlink></TextBlock>
-                                    </DockPanel>
-                                </Border>
-                                <Border Style="{StaticResource KeyValueRow}" BorderThickness="0">
-                                    <DockPanel>
                                         <TextBlock Text="Website" Style="{StaticResource KeyText}" Width="90" DockPanel.Dock="Left"/>
                                         <TextBlock VerticalAlignment="Center"><Hyperlink Name="WebsiteHyperlink" NavigateUri="https://vukilis.com/">https://vukilis.com/</Hyperlink></TextBlock>
+                                    </DockPanel>
+                                </Border>
+                                <Border Style="{StaticResource KeyValueRow}">
+                                    <DockPanel>
+                                        <TextBlock Text="GitHub" Style="{StaticResource KeyText}" Width="90" DockPanel.Dock="Left"/>
+                                        <TextBlock VerticalAlignment="Center"><Hyperlink Name="GitHubHyperlink" NavigateUri="https://github.com/vukilis/Windows11-Optimizer-Debloater">https://github.com/vukilis/Windows11-Optimizer-Debloater</Hyperlink></TextBlock>
+                                    </DockPanel>
+                                </Border>
+                                <!-- The text and link of the Version row are the latest GitHub release, see Initialize-LatestRelease -->
+                                <Border Style="{StaticResource KeyValueRow}" BorderThickness="0">
+                                    <DockPanel>
+                                        <TextBlock Text="Version" Style="{StaticResource KeyText}" Width="90" DockPanel.Dock="Left"/>
+                                        <TextBlock VerticalAlignment="Center"><Hyperlink Name="VersionHyperlink" NavigateUri="https://github.com/vukilis/Windows11-Optimizer-Debloater/releases"/></TextBlock>
                                     </DockPanel>
                                 </Border>
                             </StackPanel>

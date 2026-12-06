@@ -45,6 +45,9 @@ $psform.Add_Loaded({
     Invoke-SetDynamicToolTip
 })
 
+# The Version row of the About page shows the latest GitHub release, read without waiting for the answer
+Initialize-LatestRelease
+
 # Follow the Windows app mode (dark or light): palette, logos, and changes while the window is open
 Initialize-AppTheme
 
