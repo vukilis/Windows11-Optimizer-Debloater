@@ -2,10 +2,10 @@ function Invoke-ToggleXboxPreseta {
     <#
 
     .SYNOPSIS
-        XBOX preset to help when debloating.
+        Gaming preset of the DEBLOAT tab.
     .DESCRIPTION
-        This will remove ALL Microsoft store apps other than the essentials to make winget and xbox work. 
-        Games installed by MS Store ARE NOT INCLUDED!
+        Selects every app in the removal list except the Xbox apps, so games and Xbox features keep working.
+        Games installed from the Microsoft Store are not included.
     #>
 
     $DblSelectPanel = $psform.FindName("SetDebloat")
@@ -16,8 +16,8 @@ function Invoke-ToggleXboxPreseta {
     
     # Apps the preset keeps. Names must match msAppxDebloat.json; Microsoft.GamingApp is the Xbox app.
     $xboxApps = @(
-        "Microsoft.BingWeather", "Microsoft.GamingApp", "Microsoft.Xbox.TCUI", "Microsoft.XboxGamingOverlay",
-        "Microsoft.XboxSpeechToTextOverlay", "Microsoft.XboxIdentityProvider", "Microsoft.ZuneMusic"
+        "Microsoft.GamingApp", "Microsoft.Xbox.TCUI", "Microsoft.XboxGamingOverlay",
+        "Microsoft.XboxSpeechToTextOverlay", "Microsoft.XboxIdentityProvider"
     )
 
     $checkedCount = 0

@@ -84,6 +84,6 @@ function Invoke-ExportConfig {
     if ($saveFileDialog.ShowDialog() -eq $true) {
         $config | ConvertTo-Json -Depth 10 | Out-File -FilePath $saveFileDialog.FileName -Encoding UTF8
         Write-Host "Configuration exported to: $($saveFileDialog.FileName)" -ForegroundColor Green
-        Invoke-MessageBox -msg "tweak"
+        Show-TaskStatusNotice -Text "Configuration exported to $($saveFileDialog.FileName)"
     }
 }

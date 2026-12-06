@@ -39,9 +39,6 @@ function Invoke-FixADB {
 ==========================================================
 " -ch Magenta
     }
-    
-    Invoke-MessageBox -msg "tweak"
-    
 }
 
 

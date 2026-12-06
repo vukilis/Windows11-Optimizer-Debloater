@@ -179,6 +179,6 @@
         "Type": "Button",
         "Category": "config_p02",
         "Content": "Run Microsoft Activation Scripts (MAS)",
-        "Description": "A Windows and Office activator using HWID / Ohook / KMS38 / Online KMS activation methods, with a focus on open-source code and fewer antivirus detections."
+        "Description": "A Windows and Office activator using HWID / Ohook / KMS38 / Online KMS activation methods, with a focus on open-source code and fewer antivirus detections. Some antivirus programs may still flag it as a threat; this is a false positive."
     }
 }

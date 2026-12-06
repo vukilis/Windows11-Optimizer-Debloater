@@ -86,8 +86,9 @@ The project uses a **compile-time concatenation** model:
 
 ### New Install Application
 
-1. Add entry to `config/applications.json`
-2. Run `.\compile.ps1`
+1. Add entry to `config/applications.json`, with a `link` to the app's website
+2. Add its icon as `config/icons/<app id>.png`: a 48x48 PNG of at most 8 KB
+3. Run `.\compile.ps1`
 
 ## Debugging
 

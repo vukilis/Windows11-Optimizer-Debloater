@@ -8,6 +8,83 @@ Releases are named by their date, as `Release YYYY.MM.DD`. Releases up to 5.0 us
 
 Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis.com/win11dev`).
 
+## Release 2026.12.06
+
+### Added
+
+- Info: up time next to the PC name, updated every second.
+- Optimization: search box that filters tweaks by label, tweak name or card title.
+- Optimization: Ultra preset (37 tweaks): Mega plus Edge and Brave debloat, Copilot, Search Indexer, Store recommendations, device companion apps, IPv6, Teredo, dual-boot UTC, RDP file warnings, tray notifications and Game Bar.
+- Optimization: new tweaks:
+  - Essential: Prevent Device Companion Apps, Disable Windows Platform Binary Table (WPBT).
+  - Advanced: Disable Logitech Download Assistant Auto-Install, Debloat Brave Browser, Disable Reserved Storage, Disable svchost.exe Splitting.
+  - Switches: Disable Lock Screen, Enable Long Paths.
+- Optimization: a note at the bottom of the tab that recommends the Fast preset.
+- Optimization and Install: each preset switch has a tooltip that says what it does.
+- Install: app cards with an icon in front of the name. Icons are bundled in the script; an app without one shows its website's favicon, or the first letter of its name.
+- Dropdown tweaks: `Type: "ComboBox"` in `tweaks.json`, with `ComboItems`, `ComboDescriptions` and a value per option in `registry[].Values`.
+- Pester tests: dropdown values, preset contents (checkbox tweaks only, in the XAML, each preset holds the smaller one), INSTALL preset ids, app links, and icon size and names.
+- New files:
+  - `config/appPreset.json`: app ids of the Lite, Developer and Gaming presets.
+  - `config/icons/<app id>.png`: 280 app icons (48x48, at most 8 KB), embedded by `compile.ps1` as `$appIcons`.
+  - `functions/private/helper/Initialize-SearchFilter.ps1`: reads the search groups of both search boxes.
+  - `functions/private/helper/Invoke-SearchFilter.ps1`: filters the groups on each keystroke.
+  - `functions/private/helper/Set-SearchIcon.ps1`: switches a search box between the search and reset icons.
+  - `functions/private/helper/Show-TaskStatusNotice.ps1`: short notice in the status bar.
+  - `functions/private/installs/Get-AppIcon.ps1`: decodes a bundled icon.
+  - `functions/private/installs/Initialize-AppCards.ps1`: gives the app cards their icons and tooltips after the window shows.
+  - `functions/private/installs/New-AppIconElement.ps1`: builds the icon element of an app card.
+  - `functions/private/installs/Set-AppCardIcon.ps1`: sets a card's icon (bundled, favicon or letter).
+  - `functions/private/optimization/Get-TweakComboSelection.ps1`: finds the dropdown option that matches the registry.
+  - `functions/public/info/Initialize-UpTime.ps1`, `functions/public/info/Update-UpTime.ps1`: the up time.
+  - `functions/public/installs/Invoke-ToggleAppPreset.ps1`: all INSTALL presets.
+  - `functions/public/optimization/Initialize-TweakComboBoxes.ps1`: fills the dropdown tweaks.
+  - `functions/public/optimization/Invoke-TogglePreset.ps1`: all OPTIMIZATION presets.
+  - `functions/public/optimization/Invoke-TweakComboBox.ps1`: applies a dropdown choice in a background task.
+
+### Changed
+
+- Presets (Optimization and Install): no longer lock each other. Turning one on turns the other off and swaps the ticked items; turning one off unticks only its own items.
+- Optimization presets:
+  - Fast (14 tweaks): adds Disable Recall, Run Disk Cleanup, Disable WPBT and Services - Set to Manual; drops Disable UAC, Disable Storage Sense and Modern Cursor Light.
+  - Mega (25 tweaks): Fast plus PowerShell 7, Classic Right-Click Menu, Remove Home and Gallery from Explorer, Remove OneDrive and Disable Windows Sounds. Store recommendations, Edge debloat, Search Indexer and tray notifications moved to Ultra.
+  - Disable Storage Sense and Disable Core Isolation are in no preset.
+- Install: the Developer preset also ticks Git, and presets skip apps that have no Chocolatey package while Chocolatey is selected.
+- Info: Disk health and Disk space are one Disks card, which opens on the Windows disk.
+- Optimization: Essential and Advanced tweaks are separate cards.
+- Optimization: Disable Multiplane Overlay is now a Multiplane Overlay dropdown: Enabled, Disabled (Compatibility), Fully Disabled.
+- Optimization: Enable Game Mode is now a Game Mode switch, and also sets `AutoGameModeEnabled`.
+- Optimization: renamed Set Display for Performance to Visual Effects - Set to Best Performance, and Disable Notifications & Calendar to Disable System Tray Notifications and Calendar.
+- Optimization: Remove OneDrive keeps your files and user folders, deletes the OneDrive folder only if it is empty, disables `OneSyncSvc`, and falls back to the user's OneDrive uninstaller. Undo reinstalls it with winget.
+- Optimization: Disable Telemetry no longer hides Task View, turns on long paths or sets `AutoEndTasks`.
+- Install: the app search works like the Optimization one, and app columns are at least 240 px wide (220 before).
+- Config: the MAS tooltip warns that antivirus may flag it (false positive).
+- Debloat: the Xbox preset section is now Presets, and its switch is Gaming preset, with a tooltip, because it selects every app except the Xbox apps. It now also selects Weather (`Microsoft.BingWeather`) and Media Player (`Microsoft.ZuneMusic`), which it used to keep.
+- About: the rows are Author, Website, GitHub and Version. GitHub links to the project repository, and Version shows the latest GitHub release and links to its release page.
+
+### Removed
+
+- Optimization: Disable WiFi Sense (Windows removed Wi-Fi Sense in 1803) and Disable GameDVR.
+- All message boxes. The status bar reports the result; the only dialog left asks before closing the window while a task runs.
+- Install: the message box before the credentials prompt.
+- Deleted files:
+  - `functions/private/helper/Invoke-MessageBox.ps1`
+  - `functions/private/installs/Invoke-Filter.ps1` (replaced by `Invoke-SearchFilter`)
+  - `functions/public/installs/Invoke-ToggleLitePreset.ps1`, `Invoke-ToggleDevPreset.ps1`, `Invoke-ToggleGamingPreset.ps1` (replaced by `Invoke-ToggleAppPreset`)
+  - `functions/public/optimization/Invoke-ToggleFastPreset.ps1`, `Invoke-ToggleMegaPreset.ps1` (replaced by `Invoke-TogglePreset`)
+
+### Fixed
+
+- Disable Recall also turned off Smart App Control.
+- Disable Telemetry disabled a nonexistent `wermgr` service instead of `WerSvc`.
+- Undo now restores the Windows default for Disable UAC, Disable Windows Search Indexer, Disable Auto Adjust Volume, Disable Storage Sense and Classic Alt+Tab.
+- Classic Alt+Tab description: it hides Edge tabs, not thumbnails.
+- Services - Set to Manual undid Disable Telemetry and Disable Windows Search Indexer; it no longer touches `DiagTrack`, `WerSvc` or `WSearch`.
+- Disable IPv6 with Disable Teredo or Prefer IPv4 left IPv6 half on; Disable IPv6 now runs last.
+- Remove OneDrive restarted Explorer elevated and in every session; it now uses `Invoke-ExplorerUpdate`.
+- Disable Microsoft Copilot stopped early without `WSAIFabricSvc` or winget, and could hang in Store PowerShell 7.
+- Headless `-Config`: an unknown tweak or feature name re-applied the previous entry; it is now skipped with a warning.
+
 ## Release 2026.12.05
 
 ### Added

@@ -32,12 +32,21 @@ if ($Config) {
 }
 
 $wpf_diskNameInfo.Add_SelectionChanged({Get-DiskInfo})
-$wpf_diskName.Add_SelectionChanged({Get-DiskSize})
+
+# Show the Windows disk by default. Selecting it after the handler is attached fills in the
+# Disks card; the user can still pick another disk.
+if ($script:SystemDiskIndex -ge 0) { $wpf_diskNameInfo.SelectedIndex = $script:SystemDiskIndex }
+
+# The up time next to the PC name, counting every second while the window is open
+Initialize-UpTime
 
 # Assign tooltips after the window is fully loaded so FindName sees all controls
 $psform.Add_Loaded({
     Invoke-SetDynamicToolTip
 })
+
+# The Version row of the About page shows the latest GitHub release, read without waiting for the answer
+Initialize-LatestRelease
 
 # Follow the Windows app mode (dark or light): palette, logos, and changes while the window is open
 Initialize-AppTheme
@@ -81,6 +90,11 @@ $categoryPanels = @{
     "Utilities"          = $wpf_CategoryUtilitiesPanel
 }
 
+# Each app is a card (AppCardStyle in MainWindow.xaml) with its icon in front of the name. Initialize-AppCards adds the
+# icons and the tooltips with the whole name once the window has shown, so they do not delay it.
+# A MainWindow.xaml from before the cards has no AppCardStyle: the apps then show as plain checkboxes without icons.
+$appCardStyle = $psform.TryFindResource("AppCardStyle")
+
 foreach ($program in $programs) {
     $program = $program | ConvertFrom-Json
     $category = $program.category
@@ -97,7 +111,12 @@ foreach ($program in $programs) {
     $cbox.Name = $program.id
     $cbox.Content = $program.content
     $cbox.ToolTip = $program.description
-    # Look comes from the CheckBox style in MainWindow.xaml; the IsEnabled trigger greys out apps without a Chocolatey package
+
+    # The IsEnabled trigger of the style greys out apps without a Chocolatey package
+    if ($appCardStyle) {
+        $cbox.Style = $appCardStyle
+        $script:PendingAppCards.Add([PSCustomObject]@{ CheckBox = $cbox; Program = $program })
+    }
 
     $cbox.Add_Checked({ Update-SelectedAppsCount })
     $cbox.Add_Unchecked({ Update-SelectedAppsCount })
@@ -106,6 +125,8 @@ foreach ($program in $programs) {
     $script:DynamicAppCheckBoxes[$program.id] = $cbox
     $script:DynamicAppChocoSupport[$program.id] = ($program.choco -ne $null -and $program.choco -ne '')
 }
+
+$psform.Add_ContentRendered({ Initialize-AppCards })
 
 # Category toggle handlers
 $categoryToggleMap = @{
@@ -227,6 +248,13 @@ foreach ($filter in $categoryFilterMap.Keys) {
     $btn.Add_Checked($handler)
     $btn.Add_Unchecked($handler)
 }
+
+# Dropdown tweaks (Type "ComboBox" in tweaks.json): fill them, select the option that matches the system, apply a new choice
+Initialize-TweakComboBoxes
+
+# The search boxes filter the INSTALL apps and the OPTIMIZATION tweaks by name. The app checkboxes exist from here on.
+Initialize-SearchFilter -TextBoxName CheckboxFilter -IconName SearchIconPath -RootName AppCatalog
+Initialize-SearchFilter -TextBoxName TweakFilter -IconName TweakSearchIconPath -RootName TweaksList -Config $sync.configs.tweaks
 
 $wpf_PkgMgrWinget.Add_Checked({
     $script:SelectedPackageManager = "winget"

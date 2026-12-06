@@ -15,6 +15,5 @@ function Invoke-MsStoreFix {
         Write-Host "Seems Windows Store is not installed, installing now" -ForegroundColor Magenta
         Get-AppxPackage -allusers Microsoft.WindowsStore | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"}
     }
-    Invoke-MessageBox -msg "install"
 }
 

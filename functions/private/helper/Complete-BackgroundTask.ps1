@@ -1,8 +1,8 @@
 function Complete-BackgroundTask {
     <#
     .SYNOPSIS
-        Collects the background task that has ended (UI thread): reports its outcome, runs its
-        OnComplete script block and shows the dialogs it asked for.
+        Collects the background task that has ended (UI thread): reports its outcome in the status
+        bar and the console, and runs its OnComplete script block.
     #>
 
     $task = $script:BackgroundTask
@@ -100,11 +100,5 @@ function Complete-BackgroundTask {
             State    = $task.State
         }
         $null = & $task.OnComplete $result
-    }
-
-    # Dialogs requested by the task (Invoke-MessageBox), shown now that the work is done
-    $dialog = $null
-    while ($context.Dialogs.TryDequeue([ref]$dialog)) {
-        $null = Invoke-MessageBox -msg $dialog.msg -Text $dialog.Text
     }
 }

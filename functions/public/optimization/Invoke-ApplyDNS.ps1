@@ -46,5 +46,4 @@ Function Invoke-ApplyDNS {
     }
 
     Write-Host "DNS settings applied successfully." -ForegroundColor Green
-    Invoke-MessageBox "tweak"
 }

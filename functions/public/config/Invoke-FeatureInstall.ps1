@@ -79,7 +79,5 @@ function Invoke-FeatureInstall {
                 }
             }
         }
-
-        Invoke-MessageBox -msg "feature"
     }
 }

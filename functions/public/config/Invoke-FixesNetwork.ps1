@@ -21,6 +21,5 @@ function Invoke-FixesNetwork {
 -- Network Configuration has been Reset --
 ===============================================
 " -ch DarkGreen
-    Invoke-MessageBox -msg "networkReset"
 }
 

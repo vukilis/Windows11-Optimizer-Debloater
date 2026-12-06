@@ -13,6 +13,5 @@ function Invoke-ChocoInstall {
         Set-ExecutionPolicy Bypass -Scope Process -Force; Invoke-Expression ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
         powershell choco feature enable -n allowGlobalConfirmation
     }
-    Invoke-MessageBox -msg "install"
 }
 

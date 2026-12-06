@@ -44,11 +44,13 @@ cd Windows11-Optimizer-Debloater
 │       └── config/          # Config panel handlers
 ├── config/
 │   ├── tweaks.json          # Tweak definitions (registry, scripts, services)
-│   ├── preset.json          # Preset configurations
+│   ├── preset.json          # OPTIMIZATION presets (tweaks per preset)
+│   ├── appPreset.json       # INSTALL presets (app ids per preset)
 │   ├── feature.json         # Windows feature toggles
 │   ├── configuration.json   # Config panel buttons
 │   ├── applications.json    # Winget application list
-│   └── msAppxDebloat.json   # AppX debloat list
+│   ├── msAppxDebloat.json   # AppX debloat list
+│   └── icons/               # App icons for the Install tab (<app id>.png, 48x48 PNG)
 ├── xaml/
 │   └── MainWindow.xaml      # WPF UI definition
 └── tests/

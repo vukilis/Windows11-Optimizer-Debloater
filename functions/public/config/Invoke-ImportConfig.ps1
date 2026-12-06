@@ -19,7 +19,7 @@ function Invoke-ImportConfig {
         $config = Get-Content -Path $configPath -Raw -ErrorAction Stop | ConvertFrom-Json
     } catch {
         Write-Warning "Failed to parse config file: $_"
-        Invoke-MessageBox -msg "error"
+        Show-TaskStatusNotice -Mode Failed -Text "Import configuration: $configPath could not be read, see the console"
         return
     }
 
@@ -134,5 +134,5 @@ function Invoke-ImportConfig {
     }
 
     Write-Host "Configuration imported successfully!" -ForegroundColor Green
-    Invoke-MessageBox -msg "tweak"
+    Show-TaskStatusNotice -Text "Configuration imported from $configPath"
 }

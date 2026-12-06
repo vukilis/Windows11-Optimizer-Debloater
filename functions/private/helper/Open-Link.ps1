@@ -8,10 +8,10 @@ Function Open-Link {
     param($Uri)
 
     try {
-        Start-Process $Uri
+        Start-Process $Uri -ErrorAction Stop
     }
     catch {
-        [System.Windows.MessageBox]::Show("Error opening link: $_", "Error", [Windows.MessageBoxButton]::OK, [Windows.MessageBoxImage]::Error)
+        Write-Warning "Error opening link $($Uri): $($_.Exception.Message)"
     }
 }
 
@@ -33,5 +33,13 @@ $wpf_WebsiteHyperlink.Add_Click({
     $WebsiteHyperlink = $psform.FindName("WebsiteHyperlink")
     $navigateUriSite = Get-NavigateUri -hyperlink $WebsiteHyperlink
     Open-Link -Uri $navigateUriSite
+})
+
+$wpf_VersionHyperlink.Add_Click({
+    <#
+    .SYNOPSIS
+        Open the GitHub page of the latest release (see Initialize-LatestRelease)
+    #>
+    Open-Link -Uri (Get-NavigateUri -hyperlink $wpf_VersionHyperlink)
 })
 

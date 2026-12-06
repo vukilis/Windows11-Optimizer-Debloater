@@ -5,7 +5,7 @@ function Get-BackgroundTaskContext {
 
     .DESCRIPTION
         Helpers use it to tell whether they run in the background runspace (Write-TaskProgress,
-        Assert-TaskNotCancelled, Invoke-MessageBox) or on the UI thread / in headless mode.
+        Assert-TaskNotCancelled, Show-TaskStatusNotice) or on the UI thread / in headless mode.
     #>
 
     Get-Variable -Name BackgroundTaskContext -Scope Global -ValueOnly -ErrorAction Ignore

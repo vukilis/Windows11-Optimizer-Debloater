@@ -2,11 +2,14 @@
 # This runs while the window loads, so every query below asks only for the properties it needs.
 # Get-ComputerInfo is not used: it collects about 180 properties and takes 2+ seconds.
 
-$osInfo = Get-CimInstance -ClassName Win32_OperatingSystem -Property Caption, OSArchitecture, Version, InstallDate
+$osInfo = Get-CimInstance -ClassName Win32_OperatingSystem -Property Caption, OSArchitecture, Version, InstallDate, LastBootUpTime
 $csInfo = Get-CimInstance -ClassName Win32_ComputerSystem -Property DNSHostName, TotalPhysicalMemory
 
 # HARDWARE INFO
 $wpf_pcName.Content = "Welcome $($csInfo.DNSHostName)"
+
+# The up time next to the PC name counts from here (Initialize-UpTime, called from closure.ps1)
+$script:BootTime = $osInfo.LastBootUpTime
 
 # Asking only for Name skips LoadPercentage and the clock speeds, which take about a second to compute.
 $cpuInfo = @(Get-CimInstance -ClassName Win32_Processor -Property Name)
@@ -46,12 +49,24 @@ $licenceInfo = @(Get-CimInstance -ClassName SoftwareLicensingProduct -Filter "Ap
 $wpf_licenceInfo.Content = if (@($licenceInfo | Where-Object { $_.LicenseStatus -eq 1 }).Count -gt 0) { "Active" } else { "Not Active" }
 
 # DISK INFO
-# The CIM classes behind Get-Disk and Get-Volume are queried directly, which skips loading the
-# Storage module (about a second). The results are kept, so selecting a disk does not query again.
+# The CIM classes behind Get-Disk, Get-Partition and Get-Volume are queried directly, which skips loading
+# the Storage module (about a second). The results are kept, so selecting a disk does not query again.
 $storageNamespace = "root/Microsoft/Windows/Storage"
 
-$script:DiskDetails = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Disk -Property Number, FriendlyName, HealthStatus, PartitionStyle | Sort-Object Number)
+$script:DiskDetails = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Disk -Property Number, FriendlyName, HealthStatus, PartitionStyle, Size, IsBoot | Sort-Object Number)
 foreach ($disk in $script:DiskDetails) { [void]$wpf_diskNameInfo.Items.Add($disk.FriendlyName) }
+
+# The partitions tell which disk each drive letter is on; the volumes tell its free space.
+# A partition or volume without a drive letter has DriveLetter 0, which counts as false.
+$script:DiskPartitions = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Partition -Property DiskNumber, DriveLetter | Where-Object { $_.DriveLetter })
+$script:VolumeDetails = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Volume -Property DriveLetter, SizeRemaining | Where-Object { $_.DriveLetter })
+
+# The disk Windows runs from (IsBoot) is selected when the window opens; -1 selects nothing.
+$script:SystemDiskIndex = -1
+for ($i = 0; $i -lt $script:DiskDetails.Count; $i++) {
+    if ($script:DiskDetails[$i].IsBoot) { $script:SystemDiskIndex = $i; break }
+}
+
 function Get-DiskInfo {
     $index = $wpf_diskNameInfo.SelectedIndex
     if ($index -lt 0 -or $index -ge $script:DiskDetails.Count) { return }
@@ -65,25 +80,31 @@ function Get-DiskInfo {
 
     $wpf_diskStatus.Content = if ($health) { $health } else { $disk.HealthStatus }
     $wpf_diskStyle.Content = if ($style) { $style } else { $disk.PartitionStyle }
-}
 
-$script:VolumeDetails = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Volume -Property DriveLetter, Size, SizeRemaining | Where-Object { $_.DriveLetter } | Sort-Object DriveLetter)
-foreach ($volume in $script:VolumeDetails) { [void]$wpf_diskName.Items.Add($volume.DriveLetter) }
-function Get-DiskSize {
-    $index = $wpf_diskName.SelectedIndex
-    if ($index -lt 0 -or $index -ge $script:VolumeDetails.Count) { return }
-    $volume = $script:VolumeDetails[$index]
+    $sizeGB = $disk.Size / 1GB
+    $wpf_diskMaxSize.Content = if ($sizeGB -ge 1000) {
+        "{0}TB" -f [math]::Round($sizeGB / 1024)
+    } else {
+        "{0}GB" -f [math]::Round($sizeGB)
+    }
 
-    $maxSizeGB = $volume.Size / 1GB
-    $freeSizeGB = $volume.SizeRemaining / 1GB
-    $wpf_diskMaxSize.Content = if ($maxSizeGB -ge 1000) {
-        "{0}TB" -f [math]::Round($maxSizeGB / 1024)
-    } else {
-        "{0}GB" -f [math]::Round($maxSizeGB)
+    # Free space is the free space of the disk's drives added up. A disk with no drive letter
+    # (a recovery disk, or one that is not formatted) has no free space to show.
+    $letters = @($script:DiskPartitions | Where-Object { $_.DiskNumber -eq $disk.Number } | ForEach-Object { "$($_.DriveLetter)" } | Sort-Object)
+    if ($letters.Count -eq 0) {
+        $wpf_diskDrives.Content = "None"
+        $wpf_diskFreeSize.Content = "-"
+        return
     }
-    $wpf_diskFreeSize.Content = if ($freeSizeGB -ge 1000) {
-        "{0:N1}TB" -f ($freeSizeGB / 1024)
-    } else {
-        "{0:N1}GB" -f ($freeSizeGB)
+    $freeBytes = [double]0
+    foreach ($volume in $script:VolumeDetails) {
+        if ($letters -contains "$($volume.DriveLetter)") { $freeBytes += [double]$volume.SizeRemaining }
     }
+    $freeGB = $freeBytes / 1GB
+    $wpf_diskFreeSize.Content = if ($freeGB -ge 1000) {
+        "{0:N1}TB" -f ($freeGB / 1024)
+    } else {
+        "{0:N1}GB" -f $freeGB
+    }
+    $wpf_diskDrives.Content = ($letters | ForEach-Object { "$($_):" }) -join ", "
 }
