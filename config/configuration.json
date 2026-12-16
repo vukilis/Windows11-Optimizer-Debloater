@@ -138,6 +138,18 @@
         "Content": "Reset Sound",
         "Description": "Resets sound service."
     },
+    "RepairWindows": {
+        "Type": "Button",
+        "Category": "config_p02",
+        "Content": "Repair Windows (DISM + SFC)",
+        "Description": "Repairs Windows system files: DISM /RestoreHealth, then sfc /scannow. Takes 10 to 30 minutes and needs an internet connection. Restart when it has finished."
+    },
+    "RepairWindowsChkdsk": {
+        "Type": "CheckBox",
+        "Category": "config_p02",
+        "Content": "Also scan the drive (chkdsk)",
+        "Description": "After SFC, run chkdsk /scan on the system drive. It only scans and reports; it does not schedule a repair at restart."
+    },
     "RegistryBackup": {
         "Type": "Button",
         "Category": "config_p02",

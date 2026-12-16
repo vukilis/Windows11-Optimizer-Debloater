@@ -336,6 +336,7 @@ function Invoke-FixesUpdate {
 
     Write-Host ""
     Write-Host "Process complete. Please reboot your computer." -ForegroundColor Yellow
+    Request-Restart -Reason "Windows Update reset"
 
     Art -artN "
 ===============================================

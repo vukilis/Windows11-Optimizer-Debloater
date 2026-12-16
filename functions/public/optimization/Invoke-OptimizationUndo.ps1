@@ -40,6 +40,10 @@ function Invoke-OptimizationUndo {
     Start-BackgroundTask -Name "Undo tweaks" -ArgumentList @{ TweakNames = $selectedTweaks.ToArray() } -ScriptBlock {
         param($TweakNames)
 
+        # Save the values these tweaks are about to change, for Restore
+        Write-TaskProgress "Saving a snapshot"
+        Save-TweakSnapshot -TweakNames $TweakNames -Action "Undo tweaks" | Out-Null
+
         for ($i = 0; $i -lt $TweakNames.Count; $i++) {
             Assert-TaskNotCancelled
 
@@ -83,6 +87,9 @@ function Invoke-OptimizationUndo {
                     }
                 }
             }
+
+            # Reverting a tweak with "RequiresRestart": true needs a restart too
+            Request-Restart -TweakNames @($toggleName)
         }
     }
 }

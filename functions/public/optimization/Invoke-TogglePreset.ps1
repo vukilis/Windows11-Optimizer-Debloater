@@ -24,9 +24,9 @@ function Invoke-TogglePreset {
     }
     $isChecked = [bool]$toggle.IsChecked
 
-    $tabItem = $psform.FindName("Tab4")
+    $tabItem = $psform.FindName("Tab3")
     if ($null -eq $tabItem) {
-        Write-Warning "TabItem 'Tab4' not found"
+        Write-Warning "TabItem 'Tab3' not found"
         return
     }
 

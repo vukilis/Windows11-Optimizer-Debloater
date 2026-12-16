@@ -11,6 +11,10 @@ function Invoke-SetDynamicToolTip {
         $control = $psform.FindName($ttKey)
         if ($null -ne $control -and $sync.configs.tweaks.$ttKey.PSObject.Properties.Name -contains "Description") {
             $description = $sync.configs.tweaks.$ttKey.Description
+            # Tweaks with the "Restart" badge (Initialize-RestartBadges) say so in the tooltip too
+            if ($sync.configs.tweaks.$ttKey.PSObject.Properties.Name -contains "RequiresRestart" -and $sync.configs.tweaks.$ttKey.RequiresRestart -eq $true) {
+                $description = "$description`n`nTakes effect after Windows restarts."
+            }
             $control.ToolTip = $description
         } else {
             Write-Host "No matching control or description found for '$ttKey'." -ForegroundColor Yellow

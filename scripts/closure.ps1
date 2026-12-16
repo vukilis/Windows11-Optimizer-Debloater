@@ -252,9 +252,15 @@ foreach ($filter in $categoryFilterMap.Keys) {
 # Dropdown tweaks (Type "ComboBox" in tweaks.json): fill them, select the option that matches the system, apply a new choice
 Initialize-TweakComboBoxes
 
+# A "Restart" badge after the label of each tweak with RequiresRestart; before the search boxes read the labels
+Initialize-RestartBadges
+
 # The search boxes filter the INSTALL apps and the OPTIMIZATION tweaks by name. The app checkboxes exist from here on.
 Initialize-SearchFilter -TextBoxName CheckboxFilter -IconName SearchIconPath -RootName AppCatalog
 Initialize-SearchFilter -TextBoxName TweakFilter -IconName TweakSearchIconPath -RootName TweaksList -Config $sync.configs.tweaks
+
+# The STARTUP tab reads the startup apps when it is first opened; Update-StartupList connects its search box
+Initialize-StartupApps
 
 $wpf_PkgMgrWinget.Add_Checked({
     $script:SelectedPackageManager = "winget"
@@ -282,6 +288,9 @@ $wpf_PkgMgrChoco.Add_Checked({
 
 # Background runspace for slow tasks, status bar timer and the closing guard
 Initialize-BackgroundTasks
+
+# The restarts Windows already waits for: after a task, only a new one shows the "Restart needed" notice
+Initialize-RestartNotice
 
 # Check if the window is already opened or not
 if ($psform.IsVisible -eq $false -or $psform.IsLoaded -eq $false) {

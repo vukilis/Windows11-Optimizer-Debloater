@@ -40,6 +40,10 @@ function Invoke-OptimizationButton {
     Start-BackgroundTask -Name "Apply tweaks" -ArgumentList @{ TweakNames = $selectedTweaks.ToArray() } -ScriptBlock {
         param($TweakNames)
 
+        # Save the values these tweaks are about to change, for Restore
+        Write-TaskProgress "Saving a snapshot"
+        Save-TweakSnapshot -TweakNames $TweakNames -Action "Run tweaks" | Out-Null
+
         for ($i = 0; $i -lt $TweakNames.Count; $i++) {
             Assert-TaskNotCancelled
 
@@ -91,6 +95,9 @@ function Invoke-OptimizationButton {
                     }
                 }
             }
+
+            # A tweak with "RequiresRestart": true shows the "Restart needed" notice
+            Request-Restart -TweakNames @($toggleName)
         }
     }
 }

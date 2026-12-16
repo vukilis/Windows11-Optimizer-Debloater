@@ -1,7 +1,7 @@
 function Initialize-SearchFilter {
     <#
     .SYNOPSIS
-        Connects a search box that filters a list by name as you type: the apps of the INSTALL tab or the tweaks of the OPTIMIZATION tab.
+        Connects a search box that filters a list by name as you type: the apps of the INSTALL tab, the startup apps of the STARTUP tab or the tweaks of the OPTIMIZATION tab.
 
     .DESCRIPTION
         Reads the search groups under the root element once, into $script:SearchFilters[<TextBoxName>]. A group is an
@@ -15,6 +15,8 @@ function Initialize-SearchFilter {
 
         Typing in the box runs Invoke-SearchFilter. Clicking the icon at the end of the box clears it.
         Call it once per box, before ShowDialog() and after the rows exist: closure.ps1 creates the INSTALL apps first.
+        A list whose rows are built later (the STARTUP tab, see Update-StartupList) calls it again after each
+        rebuild: that reads the groups again and does not connect the box a second time.
         UI thread only.
 
     .PARAMETER TextBoxName
@@ -113,11 +115,16 @@ function Initialize-SearchFilter {
         $groups.Add([PSCustomObject]@{ Element = $node; Title = $title; Rows = $rows.ToArray() })
     }
 
+    # A list built at run time (the STARTUP tab) calls this again after each rebuild: read the groups again,
+    # but connect the box and its icon only the first time
+    $connected = $script:SearchFilters.ContainsKey($TextBoxName)
+
     $script:SearchFilters[$TextBoxName] = [PSCustomObject]@{
         TextBox = $textBox
         Icon    = $psform.FindName($IconName)
         Groups  = $groups.ToArray()
     }
+    if ($connected) { return }
 
     $textBox.Add_TextChanged({
         param($source, $e)

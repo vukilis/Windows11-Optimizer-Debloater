@@ -15,6 +15,13 @@ Describe "Config Validation" {
         }
     }
 
+    It "validates RequiresRestart, where a tweak has it, is true or false" {
+        $json = Get-Content "config\tweaks.json" -Raw | ConvertFrom-Json
+        foreach ($prop in @($json.PSObject.Properties | Where-Object { $_.Value.PSObject.Properties.Name -contains 'RequiresRestart' })) {
+            $prop.Value.RequiresRestart | Should -BeOfType [bool] -Because "$($prop.Name) RequiresRestart must be a JSON true or false"
+        }
+    }
+
     It "validates dropdown tweaks have a registry value for every option" {
         $json = Get-Content "config\tweaks.json" -Raw | ConvertFrom-Json
         foreach ($prop in @($json.PSObject.Properties | Where-Object { $_.Value.Type -eq "ComboBox" })) {

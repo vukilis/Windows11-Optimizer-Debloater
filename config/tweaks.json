@@ -442,6 +442,7 @@
   "DblRecallOff": {
     "Type": "CheckBox",
     "Content": "Disable Recall",
+    "RequiresRestart": true,
     "Description": "Turn Recall off",
     "DisableMessage": "Disable Recall...",
     "registry": [
@@ -541,6 +542,7 @@
   "DblWindowsAI": {
     "Type": "CheckBox",
     "Content": "Disable & Remove WindowsAI",
+    "RequiresRestart": true,
     "Description": "Removes and disables all AI features/packages.",
     "EnableMessage": "Remove WindowsAI...",
     "registry": [
@@ -882,6 +884,7 @@
   "DblWPBT": {
     "Type": "CheckBox",
     "Content": "Disable Windows Platform Binary Table (WPBT)",
+    "RequiresRestart": true,
     "Description": "Stops Windows from running programs that your PC vendor stores in the firmware (WPBT) at boot, such as anti-theft software, drivers or software installed without your consent. WPBT is a potential security risk.",
     "DisableMessage": "Disabling Windows Platform Binary Table (WPBT)...",
     "registry": [
@@ -936,6 +939,7 @@
   "DblDisableTeredo": {
     "Type": "CheckBox",
     "Content": "Disable Teredo",
+    "RequiresRestart": true,
     "Description": "Teredo network tunneling is a ipv6 feature that can cause additional latency, but may cause problems with some games",
     "DisableMessage": "Disable Teredo...",
     "registry": [
@@ -957,6 +961,7 @@
   "DblIPv46": {
     "Type": "CheckBox",
     "Content": "Prefer IPv4 over IPv6",
+    "RequiresRestart": true,
     "Description": "To set the IPv4 preference can have latency and security benefits on private networks where IPv6 is not configured.",
     "EnableMessage": "Setting IPv4 preference over IPv6...",
     "registry": [
@@ -972,6 +977,7 @@
   "DblIPv6": {
     "Type": "CheckBox",
     "Content": "Disable IPv6",
+    "RequiresRestart": true,
     "Description": "Disables IPv6 protocol on the system.",
     "DisableMessage": "Disable IPv6...",
     "registry": [
@@ -1006,6 +1012,7 @@
   "DblUTC": {
     "Type": "CheckBox",
     "Content": "Time UTC (Dual Boot)",
+    "RequiresRestart": true,
     "Description": "Essential for computers that are dual booting. Fixes the time sync with Linux Systems.",
     "EnableMessage": "Setting time to UTC...",
     "registry": [
@@ -1261,6 +1268,7 @@
   "DblSvcHostSplit": {
     "Type": "CheckBox",
     "Content": "Disable svchost.exe Splitting",
+    "RequiresRestart": true,
     "Description": "Disables service-host splitting to reduce the number of svchost.exe processes and modestly lower memory overhead. Recommended for low-performance systems with 12 GB of RAM or less. Can interfere with Xbox services. Restart Windows after changing this setting.",
     "DisableMessage": "Disabling svchost.exe Splitting...",
     "InvokeScript": [
@@ -1285,6 +1293,7 @@
   "DblPower": {
     "Type": "CheckBox",
     "Content": "Disable Power Throttling",
+    "RequiresRestart": true,
     "Description": "This is mainly for Laptops, It disables Power Throttling and will use more battery.",
     "DisableMessage": "Disabling Power Throttling...",
     "registry": [
@@ -1400,6 +1409,7 @@
   "DblDisableUAC": {
     "Type": "CheckBox",
     "Content": "Disable UAC",
+    "RequiresRestart": true,
     "Description": "Disables User Account Control (UAC) prompts",
     "DisableMessage": "Disabling UAC...",
     "registry": [
@@ -1422,6 +1432,7 @@
   "DblCoreIsolation": {
     "Type": "CheckBox",
     "Content": "Disable Core Isolation",
+    "RequiresRestart": true,
     "Description": "Core Isolation is a security feature that uses virtualization to protect critical processes from malware. Disabling it may reduce security but can improve performance on some systems.",
     "DisableMessage": "Disabling Core Isolation...",
     "registry": [
@@ -1840,8 +1851,8 @@
   },
   "ToggleDarkMode": {
     "Type": "Toggle",
-    "Content": "Dark Theme For Windows",
-    "Description": "Enables dark mode for Windows, changing the system theme to dark.",
+    "Content": "Dark Theme for Windows",
+    "Description": "Switches Windows to dark mode, for apps and for the system (taskbar, Start). The button in the title bar changes only the theme of this app.",
     "EnableMessage": "Enable Dark Theme for Windows...",
     "DisableMessage": "Disable Dark Theme for Windows...",
     "registry": [
@@ -2264,6 +2275,7 @@
   "ComboMultiplaneOverlay": {
     "Type": "ComboBox",
     "Content": "Multiplane Overlay",
+    "RequiresRestart": true,
     "Description": "Multiplane Overlay (MPO) composes multiple image layers, which can sometimes cause issues with graphics cards. Your choice applies as soon as you pick it; restart Windows for it to take effect.",
     "ComboItems": [
       "Enabled",
@@ -2378,6 +2390,7 @@
   "ToggleS3Sleep": {
     "Type": "Toggle",
     "Content": "S3 Sleep",
+    "RequiresRestart": true,
     "Description": "Toggles between Modern Standby and S3 sleep.",
     "EnableMessage": "Enable S3 Sleep...",
     "DisableMessage": "Disable S3 Sleep...",

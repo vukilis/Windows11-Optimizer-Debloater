@@ -52,6 +52,10 @@ function Complete-BackgroundTask {
     $powershell.Dispose()
     $script:BackgroundTask = $null
 
+    # Whether the task left Windows waiting for a restart: Set-TaskStatusPanel then keeps the
+    # "Restart needed" notice where it would hide the status bar
+    Update-RestartNotice
+
     $duration = [DateTime]::Now - $task.StartedAt
     $time = '{0:00}:{1:00}' -f [math]::Floor($duration.TotalMinutes), $duration.Seconds
 

@@ -33,6 +33,10 @@ function Invoke-ApplyConfigFile {
     # Apply checked tweaks
     if ($config.PSObject.Properties.Name -contains 'tweaks' -and $config.tweaks) {
         Write-Host "Applying tweaks..." -ForegroundColor Yellow
+        # Save the values these tweaks are about to change, so the Restore button of the OPTIMIZATION tab can put them back
+        $snapshotTweaks = @($config.tweaks.PSObject.Properties | Where-Object { $_.Value -eq $true } | ForEach-Object { $_.Name })
+        Save-TweakSnapshot -TweakNames $snapshotTweaks -Action "Config file $([System.IO.Path]::GetFileName($ConfigPath))" | Out-Null
+        Request-Restart -TweakNames $snapshotTweaks
         foreach ($toggleName in $config.tweaks.PSObject.Properties.Name) {
             if ($config.tweaks.$toggleName -eq $true) {
                 Write-Host "  Applying tweak: $toggleName" -ForegroundColor Gray
@@ -152,5 +156,10 @@ function Invoke-ApplyConfigFile {
     Write-Host "`n========================================" -ForegroundColor Green
     Write-Host "  Configuration applied successfully!    " -ForegroundColor Green
     Write-Host "========================================" -ForegroundColor Green
+
+    # Headless mode has no status bar: name what needs a restart in the console
+    if ($sync.RestartReasons.Count -gt 0) {
+        Write-Host "Restart Windows to finish: $(@($sync.RestartReasons) -join ', ')" -ForegroundColor Yellow
+    }
     return $true
 }

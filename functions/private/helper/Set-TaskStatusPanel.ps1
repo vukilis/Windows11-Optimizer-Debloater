@@ -10,7 +10,11 @@ function Set-TaskStatusPanel {
         Progress from 0 to 100, or -1 when unknown (the bar then shows that the task is busy).
 
     .PARAMETER Mode
-        Running, Cancelling, Completed, Warning, Failed or Hidden.
+        Running, Cancelling, Completed, Warning, Failed, Restart or Hidden.
+
+        Restart shows the "Restart needed" notice, with its own text and its Restart and Later
+        buttons. Hidden shows that notice instead while $script:RestartReasons holds a reason and
+        Later was not pressed (Update-RestartNotice), so it stays until Windows restarts.
 
     .EXAMPLE
         Set-TaskStatusPanel -Mode Running -Percent 40 -Text "Install applications: Installing Git (3 of 7)"
@@ -20,7 +24,7 @@ function Set-TaskStatusPanel {
 
         [int]$Percent = -1,
 
-        [ValidateSet("Running", "Cancelling", "Completed", "Warning", "Failed", "Hidden")]
+        [ValidateSet("Running", "Cancelling", "Completed", "Warning", "Failed", "Restart", "Hidden")]
         [string]$Mode = "Running"
     )
 
@@ -30,6 +34,32 @@ function Set-TaskStatusPanel {
     $progressBar = Get-Variable -Name wpf_TaskProgressBar -ValueOnly -ErrorAction Ignore
     $cancelButton = Get-Variable -Name wpf_TaskCancelButton -ValueOnly -ErrorAction Ignore
     if (-not ($panel -and $statusText -and $progressBar -and $cancelButton)) { return }
+    $restartButton = Get-Variable -Name wpf_TaskRestartButton -ValueOnly -ErrorAction Ignore
+    $laterButton = Get-Variable -Name wpf_TaskRestartLaterButton -ValueOnly -ErrorAction Ignore
+    $canRestart = [bool]($restartButton -and $laterButton)
+
+    # The "Restart needed" notice stays where the status bar would otherwise hide
+    if ($Mode -eq "Hidden" -and $canRestart -and $script:RestartReasons.Count -gt 0 -and -not $script:RestartNoticeDismissed) {
+        $Mode = "Restart"
+    }
+    if ($Mode -eq "Restart" -and -not $canRestart) { $Mode = "Hidden" }
+
+    if ($Mode -eq "Restart") {
+        if ($script:RestartArmed) {
+            $Text = "Save your work, then press Confirm restart. Windows asks the open apps to close first."
+        } else {
+            $Text = "Restart needed to finish: " + ($script:RestartReasons -join ", ")
+        }
+    } else {
+        $script:RestartArmed = $false
+    }
+
+    if ($canRestart) {
+        $restartVisibility = if ($Mode -eq "Restart") { [System.Windows.Visibility]::Visible } else { [System.Windows.Visibility]::Collapsed }
+        $restartButton.Visibility = $restartVisibility
+        $laterButton.Visibility = $restartVisibility
+        $restartButton.Content = if ($script:RestartArmed) { "Confirm restart" } else { "Restart" }
+    }
 
     if ($Mode -eq "Hidden") {
         $panel.Visibility = [System.Windows.Visibility]::Collapsed
@@ -42,6 +72,7 @@ function Set-TaskStatusPanel {
         Cancelling = @("AccentBrush", "#F4AB51")
         Completed  = @("SuccessBrush", "#6CCB5F")
         Warning    = @("WarningBrush", "#FCE100")
+        Restart    = @("WarningBrush", "#FCE100")
         Failed     = @("CriticalTextBrush", "#FF99A4")
     }
     $brushKey = $colors[$Mode][0]

@@ -5,7 +5,7 @@ function Get-WindowsAppTheme {
 
     .DESCRIPTION
         Reads AppsUseLightTheme, the value behind Settings > Personalization > Colors > "Choose your app mode".
-        The Dark Theme toggle in the title bar (ToggleDarkMode in tweaks.json) writes the same value.
+        The Dark Theme for Windows switch on the OPTIMIZATION tab (ToggleDarkMode in tweaks.json) writes the same value.
         Windows treats a missing value as light, and so does this function.
 
     .OUTPUTS

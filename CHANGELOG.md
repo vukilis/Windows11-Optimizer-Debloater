@@ -8,6 +8,37 @@ Releases are named by their date, as `Release YYYY.MM.DD`. Releases up to 5.0 us
 
 Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis.com/win11dev`).
 
+## Release 2026.12.16 [DEV]
+
+### Added
+
+- Optimization: Appearance section with the Dark Theme for Windows switch. It changes the Windows theme (apps and system) and restarts Explorer, as the title bar button did before.
+- Startup: new page after Updates that lists the apps that start with Windows, with a switch for each that applies at once. It shows the Run keys (this user and all users), the Startup folders and the scheduled tasks that run at sign-in or at startup (Windows tasks are left out), with a search box, a Refresh button and an "On: X of Y" count. Turning an app off works as in Task Manager (the `StartupApproved` keys) and deletes nothing; a scheduled task is disabled. The list loads when the page is first opened.
+- Optimization: true rollback. Before Run tweaks, Undo tweaks, a switch, a dropdown or a `-Config` file changes anything, the current values are saved as a snapshot in `%LOCALAPPDATA%\win11deb\history\<yyyy-MM-dd_HHmmss>.json`: registry values with their type (a missing value is recorded as missing), service startup types and scheduled task states. The newest 10 are kept.
+- Optimization: Restore... button in the command bar. It lists the snapshots, newest first, and puts the picked one back in the background: it sets the saved values, deletes the values that were missing, then updates the switches and dropdowns. A restore first saves a snapshot too, so it can be undone. Scripts that tweaks ran are not undone (the console names those tweaks). Open folder shows the snapshot files.
+- New files for the rollback:
+  - `functions/private/optimization/Save-TweakSnapshot.ps1`, `Restore-TweakSnapshot.ps1`, `Get-TweakSnapshots.ps1`: write, restore and list the snapshots.
+  - `functions/public/optimization/Invoke-TweakHistoryButton.ps1`, `Invoke-TweakSnapshotRestore.ps1`, `Invoke-TweakHistoryFolder.ps1`: the Restore flyout and its buttons.
+- Config: Repair Windows (DISM + SFC) button under Fixes and backups. In one background task it runs `DISM /Online /Cleanup-Image /RestoreHealth`, then `sfc /scannow`, and with "Also scan the drive (chkdsk)" ticked, `chkdsk /scan` on the system drive. The status bar shows each step, Cancel stops between steps, and the console shows the output and the exit code of each tool. New file: `functions/public/config/Invoke-RepairWindows.ps1`.
+- Status bar: "Restart needed" notice. After a change that needs a restart, the status bar keeps "Restart needed to finish: ..." with the changes it names, and Restart and Later buttons. Restart asks for a second press, then restarts Windows; open apps are asked to close first. Later hides the notice until another change needs a restart. It counts tweaks marked `RequiresRestart`, Windows features, Repair Windows, the network and Windows Update resets, the Windows Update settings, and restarts that Windows itself starts waiting for (`RebootPending`, `RebootRequired`, `PendingFileRenameOperations`) while the app is open. A `-Config` run names them in the console.
+- Tweaks: optional `RequiresRestart: true` field in `tweaks.json`, set on Disable Recall, Disable & Remove WindowsAI, Disable WPBT, Disable Teredo, Prefer IPv4 over IPv6, Disable IPv6, Time UTC, Disable svchost.exe Splitting, Disable Power Throttling, Disable UAC, Disable Core Isolation, Multiplane Overlay and S3 Sleep. A Pester test checks that it is a boolean.
+- Optimization: each of those tweaks shows a small restart icon (a circular arrow in the accent colour) after its label (checkboxes, switches and dropdowns), and its tooltip ends with "Takes effect after Windows restarts.", so the user knows before applying it. The search box still matches the label as before.
+- New files for the restart notice: `functions/private/helper/Request-Restart.ps1`, `Get-PendingRestart.ps1`, `Initialize-RestartNotice.ps1`, `Update-RestartNotice.ps1` and `Invoke-RestartNoticeButton.ps1`, and `functions/public/optimization/Initialize-RestartBadges.ps1` for the badges.
+- New files: `functions/private/helper/Invoke-AppThemeButton.ps1` and `Update-AppThemeButton.ps1`.
+- New files for the Startup page:
+  - `functions/private/startup/Get-StartupEntries.ps1`: reads the startup apps.
+  - `functions/private/startup/Set-StartupEntryState.ps1`: turns one on or off.
+  - `functions/private/startup/Test-StartupApproved.ps1`: reads its `StartupApproved` state.
+  - `functions/private/startup/Update-StartupList.ps1`, `Update-StartupCount.ps1`: build the rows and the count.
+  - `functions/public/startup/Initialize-StartupApps.ps1`, `Invoke-StartupRefresh.ps1`, `Invoke-StartupToggle.ps1`: load the page, Refresh, and the switches.
+
+### Changed
+
+- Sidebar: the pages are now in this order: Info, Install, Optimization, Debloat, Updates, Startup, Config. Each button `Tab<N>BT` opens the page named `Tab<N>` (OPTIMIZATION is `Tab3`, STARTUP is `Tab6`).
+- Search boxes: `Initialize-SearchFilter` can run again for a list that is rebuilt (the Startup page) without connecting the box twice.
+
+- Title bar: the theme button now changes only the theme of this app, at once, and no longer changes Windows or restarts Explorer. It shows a moon in dark mode and a sun in light mode. Until it is pressed, the app follows the Windows app mode; after that it keeps the chosen theme until it is closed.
+
 ## Release 2026.12.06
 
 ### Added

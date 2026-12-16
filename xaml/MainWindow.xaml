@@ -186,12 +186,15 @@
         <Geometry x:Key="IconInfo">M12,3 A9,9 0 1 1 11.99,3 Z M12,10.5 L12,16.5 M12,7.3 L12,7.6</Geometry>
         <Geometry x:Key="IconInstall">M12,3.5 L12,14.5 M7.5,10 L12,14.5 L16.5,10 M4.5,19.5 L19.5,19.5</Geometry>
         <Geometry x:Key="IconDebloat">M3.5,6.5 L20.5,6.5 M9,6.5 L9,4 L15,4 L15,6.5 M5.8,6.5 L6.8,20 L17.2,20 L18.2,6.5 M10,10.5 L10,16 M14,10.5 L14,16</Geometry>
+        <!-- A power symbol: apps that start with Windows -->
+        <Geometry x:Key="IconStartup">M12,3.5 L12,11.5 M7.4,6.3 A7.7,7.7 0 1 0 16.6,6.3</Geometry>
         <Geometry x:Key="IconOptimize">M13.5,2.5 L5,13.5 L11.5,13.5 L10.5,21.5 L19,10.5 L12.5,10.5 Z</Geometry>
         <Geometry x:Key="IconUpdates">M18.93,8 A8,8 0 1 1 12,4 M9.5,1.5 L12,4 L9.5,6.5</Geometry>
         <Geometry x:Key="IconConfig">M4,7 L12,7 M17,7 L20,7 M14.5,4.5 A2.5,2.5 0 1 1 14.49,4.5 Z M4,12 L7,12 M12,12 L20,12 M9.5,9.5 A2.5,2.5 0 1 1 9.49,9.5 Z M4,17 L14,17 M19,17 L20,17 M16.5,14.5 A2.5,2.5 0 1 1 16.49,14.5 Z</Geometry>
         <Geometry x:Key="IconImport">M12,3.5 L12,14 M8,10 L12,14 L16,10 M4.5,14.5 L4.5,19.5 L19.5,19.5 L19.5,14.5</Geometry>
         <Geometry x:Key="IconExport">M12,14 L12,3.5 M8,7.5 L12,3.5 L16,7.5 M4.5,14.5 L4.5,19.5 L19.5,19.5 L19.5,14.5</Geometry>
         <Geometry x:Key="IconMoon">M19.5,14.6 A8,8 0 1 1 9.4,4.5 A6.3,6.3 0 0 0 19.5,14.6 Z</Geometry>
+        <Geometry x:Key="IconSun">M12,8 A4,4 0 1 1 11.99,8 Z M12,2.5 L12,4.5 M12,19.5 L12,21.5 M2.5,12 L4.5,12 M19.5,12 L21.5,12 M5.3,5.3 L6.7,6.7 M17.3,17.3 L18.7,18.7 M5.3,18.7 L6.7,17.3 M17.3,6.7 L18.7,5.3</Geometry>
         <!-- A large and a small letter A -->
         <Geometry x:Key="IconTextSize">M1.5,19.5 L7.5,4.5 L13.5,19.5 M3.5,14.5 L11.5,14.5 M16,19.5 L19.25,11.5 L22.5,19.5 M17.2,16.5 L21.3,16.5</Geometry>
         <Geometry x:Key="IconWarning">M12,3 A9,9 0 1 1 11.99,3 Z M12,7.5 L12,13 M12,16.3 L12,16.6</Geometry>
@@ -315,6 +318,31 @@
             <Setter Property="Padding" Value="9,1"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
+        <!-- Restart icon (a circular arrow) after the label of a tweak with RequiresRestart in tweaks.json (Initialize-RestartBadges).
+             It is as tall as the body text, so it follows the Text size slider. A switch or dropdown label gets it as an inline
+             element; a checkbox gets RestartLabelTemplate, so its Content stays the label text. -->
+        <Style x:Key="RestartBadge" TargetType="ContentControl">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="ToolTip" Value="Takes effect after Windows restarts."/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContentControl">
+                        <Border Background="Transparent" Width="{DynamicResource FontSizeBody}" Height="{DynamicResource FontSizeBody}">
+                            <Viewbox Stretch="Uniform">
+                                <Canvas Width="16" Height="16">
+                                    <Path Data="M13.5,8 A5.5,5.5 0 1 1 11.9,4.1 M11.9,1.1 L11.9,4.1 L8.9,4.1" Stroke="{DynamicResource HighlightTextBrush}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Canvas>
+                            </Viewbox>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="RestartLabelTemplate">
+            <TextBlock><Run Text="{Binding Mode=OneWay}"/><InlineUIContainer BaselineAlignment="Center"><ContentControl Style="{StaticResource RestartBadge}"/></InlineUIContainer></TextBlock>
+        </DataTemplate>
         <Style x:Key="BulletDot" TargetType="Ellipse">
             <Setter Property="Width" Value="5"/>
             <Setter Property="Height" Value="5"/>
@@ -531,7 +559,18 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
-        <Style x:Key="DarkTheme" TargetType="ToggleButton" BasedOn="{StaticResource TitleIconToggleStyle}"/>
+        <!--
+            App theme button (Invoke-AppThemeButton). It changes the theme of this window only, not of Windows.
+            Checked is dark (moon), unchecked is light (sun).
+        -->
+        <Style x:Key="AppThemeButtonStyle" TargetType="ToggleButton" BasedOn="{StaticResource TitleIconToggleStyle}">
+            <Setter Property="Tag" Value="{StaticResource IconSun}"/>
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Tag" Value="{StaticResource IconMoon}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
         <!--
             Opens the Text size flyout: FontSizePopup.IsOpen is bound to IsChecked. While the flyout is open the button
             ignores clicks. Otherwise the click that closes the flyout (StaysOpen="False") would reach the button and
@@ -1113,6 +1152,54 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- A plain selectable list inside a flyout (TweakHistoryList), items look like the dropdown items -->
+        <Style x:Key="FlyoutListStyle" TargetType="{x:Type ListBox}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListBox}">
+                        <ScrollViewer Focusable="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <ItemsPresenter/>
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="{x:Type ListBoxItem}">
+                        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        <Setter Property="Padding" Value="12,7"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                    <Border x:Name="ItemBg" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}" Margin="0,1">
+                                        <Grid>
+                                            <Border x:Name="ItemMark" Width="3" Height="14" CornerRadius="1.5" Background="{DynamicResource HighlightBrush}" HorizontalAlignment="Left" Margin="-9,0,0,0" Visibility="Collapsed"/>
+                                            <ContentPresenter/>
+                                        </Grid>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="ItemBg" Property="Background" Value="{DynamicResource ListHoverBrush}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="ItemBg" Property="Background" Value="{DynamicResource ListSelectedBrush}"/>
+                                            <Setter TargetName="ItemMark" Property="Visibility" Value="Visible"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="SearchBoxFrame" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource InputFillBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}"/>
@@ -1293,7 +1380,7 @@
                         </StackPanel>
                     </Border>
                 </Popup>
-                <ToggleButton Name="ToggleDarkMode" Style="{StaticResource DarkTheme}" Tag="{StaticResource IconMoon}" VerticalAlignment="Center" Margin="2,4"/>
+                <ToggleButton Name="AppThemeButton" Style="{StaticResource AppThemeButtonStyle}" ToolTip="App theme" AutomationProperties.Name="App theme" VerticalAlignment="Center" Margin="2,4"/>
                 <ToggleButton x:Name="AboutButton" Style="{StaticResource AboutButtonStyle}" Tag="{StaticResource AboutIcon}" ToolTip="About" VerticalAlignment="Center" Margin="2,4"/>
                 <Border Width="1" Height="16" Background="{DynamicResource DividerBrush}" Margin="8,0,4,0" VerticalAlignment="Center"/>
                 <Button Name="MinButton" Style="{StaticResource CaptionButtonStyle}" Tag="{StaticResource MinimizeIcon}" ToolTip="Minimize"/>
@@ -1303,7 +1390,7 @@
         </Grid>
 
         <!-- ============================== Sidebar ============================== -->
-        <!-- Tab<N>BT selects TabNav.Items[N-1] (see Invoke-Tabs): Tab5BT opens Tab6 (UPDATES) and Tab6BT opens Tab7 (CONFIG). -->
+        <!-- Tab<N>BT selects TabNav.Items[N-1] (see Invoke-Tabs), the TabItem named Tab<N>. Keep the buttons and the TabItems in the same order. -->
         <DockPanel x:Name="DockerPanel" Grid.Row="1" Grid.Column="0" LastChildFill="True" Background="Transparent" Margin="8,4,8,12">
             <DockPanel.Style>
                 <Style TargetType="DockPanel">
@@ -1328,10 +1415,11 @@
                 <StackPanel Margin="0,4,0,0">
                     <RadioButton Name="Tab1BT" Content="Info" Tag="{StaticResource IconInfo}" IsChecked="True" Style="{StaticResource TabButtonStyle}" ToolTip="System info"/>
                     <RadioButton Name="Tab2BT" Content="Install" Tag="{StaticResource IconInstall}" Style="{StaticResource TabButtonStyle}" ToolTip="Install apps"/>
-                    <RadioButton Name="Tab3BT" Content="Debloat" Tag="{StaticResource IconDebloat}" Style="{StaticResource TabButtonStyle}" ToolTip="Remove Microsoft Store apps"/>
-                    <RadioButton Name="Tab4BT" Content="Optimization" Tag="{StaticResource IconOptimize}" Style="{StaticResource TabButtonStyle}" ToolTip="Tweaks and Windows settings"/>
+                    <RadioButton Name="Tab3BT" Content="Optimization" Tag="{StaticResource IconOptimize}" Style="{StaticResource TabButtonStyle}" ToolTip="Tweaks and Windows settings"/>
+                    <RadioButton Name="Tab4BT" Content="Debloat" Tag="{StaticResource IconDebloat}" Style="{StaticResource TabButtonStyle}" ToolTip="Remove Microsoft Store apps"/>
                     <RadioButton Name="Tab5BT" Content="Updates" Tag="{StaticResource IconUpdates}" Style="{StaticResource TabButtonStyle}" ToolTip="Windows Update"/>
-                    <RadioButton Name="Tab6BT" Content="Config" Tag="{StaticResource IconConfig}" Style="{StaticResource TabButtonStyle}" ToolTip="Classic tools, fixes and Windows features"/>
+                    <RadioButton Name="Tab6BT" Content="Startup" Tag="{StaticResource IconStartup}" Style="{StaticResource TabButtonStyle}" ToolTip="Apps that start with Windows"/>
+                    <RadioButton Name="Tab7BT" Content="Config" Tag="{StaticResource IconConfig}" Style="{StaticResource TabButtonStyle}" ToolTip="Classic tools, fixes and Windows features"/>
                 </StackPanel>
                 <!-- Logo above Import/Export (main.ps1 sets its Source). It only scales down: on short windows it
                      gives way to the page buttons, and in the compact sidebar it shrinks to the sidebar width. -->
@@ -1791,85 +1879,9 @@
                         </Grid>
                     </TabItem>
 
-                    <!-- ============================== DEBLOAT ============================== -->
-                    <!-- GetDebloat and SetDebloat must stay empty: the code reads every child as an app entry -->
-                    <TabItem Header="DEBLOAT" Visibility="Collapsed" Name="Tab3">
-                        <Grid Margin="24,20,24,16">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-                            <StackPanel Margin="0,0,0,16">
-                                <TextBlock Text="Debloat" Style="{StaticResource PageTitle}"/>
-                                <TextBlock Text="Remove preinstalled Microsoft Store apps. Tick apps on the left, add them to the removal list, then uninstall them." Style="{StaticResource PageSubtitle}"/>
-                            </StackPanel>
-                            <Grid Grid.Row="1">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="12"/>
-                                    <ColumnDefinition Width="236"/>
-                                    <ColumnDefinition Width="12"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Border Grid.Column="0" Style="{StaticResource Card}" Padding="0">
-                                    <Grid>
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="*"/>
-                                        </Grid.RowDefinitions>
-                                        <StackPanel Margin="16,14,16,10">
-                                            <TextBlock Text="Installed apps" Style="{StaticResource CardTitle}"/>
-                                            <TextBlock Text="Microsoft Store apps found on this PC" Style="{StaticResource CardSubtitle}"/>
-                                        </StackPanel>
-                                        <ScrollViewer Grid.Row="1" Style="{StaticResource PageScrollViewer}">
-                                            <StackPanel Name="GetDebloat" Margin="16,0,16,12"/>
-                                        </ScrollViewer>
-                                    </Grid>
-                                </Border>
-                                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="0">
-                                    <ScrollViewer Style="{StaticResource PageScrollViewer}">
-                                        <StackPanel Margin="16">
-                                            <TextBlock Text="Actions" Style="{StaticResource CardTitle}" Margin="0,0,0,12"/>
-                                            <Button Name="SelectDebloat" Content="Update removal list" Style="{StaticResource StackButtonStyle}" ToolTip="Build the removal list from the apps you ticked."/>
-                                            <Button Name="SelectDebloatAll" Content="Select all apps" Style="{StaticResource StackDangerButtonStyle}" ToolTip="USE WITH CAUTION! Selects every app in the list, including Calculator, Notepad, Paint, Photos, Camera, Snipping Tool and Terminal. The Microsoft Store, App Installer (winget), Windows Security and the media codecs are not in the list."/>
-                                            <Button Name="UnselectDebloatAll" Content="Clear selection" Style="{StaticResource StackButtonStyle}"/>
-                                            <Separator Margin="0,8,0,14"/>
-                                            <Border Style="{StaticResource Badge}" HorizontalAlignment="Left" Margin="0,0,0,10">
-                                                <Label Name="DblSelected" Content="Selected: 0" Foreground="{DynamicResource HighlightTextBrush}" FontWeight="SemiBold"/>
-                                            </Border>
-                                            <Button Name="UninstallDebloat" Content="Uninstall selected" Style="{StaticResource StackAccentButtonStyle}"/>
-                                            <Separator Margin="0,8,0,4"/>
-                                            <TextBlock Text="Presets" Style="{StaticResource SectionTitle}" Margin="0,10,0,6"/>
-                                            <DockPanel Margin="0,2,0,8" ToolTip="Selects every app in the list except the Xbox apps (Xbox app, Game Bar, Xbox sign-in and overlays), so games and Xbox features keep working.">
-                                                <CheckBox Name="ToggleXboxPreset" Style="{StaticResource ToggleSwitchStylePurple}" DockPanel.Dock="Right"/>
-                                                <TextBlock Text="Gaming preset" Style="{StaticResource RowText}"/>
-                                            </DockPanel>
-                                            <TextBlock Style="{StaticResource CardSubtitle}">Games installed from the Microsoft Store <Bold Foreground="{DynamicResource PurpleBrush}">are not included.</Bold></TextBlock>
-                                        </StackPanel>
-                                    </ScrollViewer>
-                                </Border>
-                                <Border Grid.Column="4" Style="{StaticResource Card}" Padding="0">
-                                    <Grid>
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="*"/>
-                                        </Grid.RowDefinitions>
-                                        <StackPanel Margin="16,14,16,10">
-                                            <TextBlock Text="Removal list" Style="{StaticResource CardTitle}"/>
-                                            <TextBlock Text="These apps are uninstalled when you click Uninstall selected" Style="{StaticResource CardSubtitle}"/>
-                                        </StackPanel>
-                                        <ScrollViewer Grid.Row="1" Style="{StaticResource PageScrollViewer}">
-                                            <StackPanel Name="SetDebloat" Margin="16,0,16,12"/>
-                                        </ScrollViewer>
-                                    </Grid>
-                                </Border>
-                            </Grid>
-                        </Grid>
-                    </TabItem>
-
                     <!-- ============================== OPTIMIZATION ============================== -->
                     <!-- CheckBox and ToggleButton names are tweaks.json keys; their tooltips come from tweaks.json -->
-                    <TabItem Header="OPTIMIZATION" Visibility="Collapsed" Name="Tab4">
+                    <TabItem Header="OPTIMIZATION" Visibility="Collapsed" Name="Tab3">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -1923,6 +1935,26 @@
                                                     <TextBlock Text="Detect applied" VerticalAlignment="Center"/>
                                                 </StackPanel>
                                             </Button>
+                                            <Button Name="TweakHistoryButton" Content="Restore..." Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Put back the values from before an earlier change"/>
+                                            <!--
+                                                Restore flyout (Invoke-TweakHistoryButton fills it). Every change of a tweak first saves
+                                                the values it changes as a snapshot (Save-TweakSnapshot); Restore puts one back.
+                                            -->
+                                            <Popup Name="TweakHistoryPopup" PlacementTarget="{Binding ElementName=TweakHistoryButton}" Placement="Bottom" VerticalOffset="4"
+                                                   StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                                                <Border Width="440" Background="{DynamicResource FlyoutBrush}" BorderBrush="{DynamicResource FlyoutBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16,14,16,16">
+                                                    <StackPanel>
+                                                        <TextBlock Text="Restore from a snapshot" FontSize="{DynamicResource FontSizeBodyLarge}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                        <TextBlock Text="Before a tweak changes anything, its current values are saved. The last 10 snapshots are kept. Restoring puts them back: registry values, services and scheduled tasks. Scripts that tweaks ran are not undone." FontSize="{DynamicResource FontSizeCaption}" Foreground="{DynamicResource TextTertiaryBrush}" TextWrapping="Wrap" Margin="0,2,0,10"/>
+                                                        <ListBox Name="TweakHistoryList" Style="{StaticResource FlyoutListStyle}" MaxHeight="260"/>
+                                                        <TextBlock Name="TweakHistoryEmpty" Text="No snapshots yet. One is saved each time you run, undo or switch a tweak." FontSize="{DynamicResource FontSizeBody}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4" Visibility="Collapsed"/>
+                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                                                            <Button Name="TweakHistoryFolder" Content="Open folder" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Open the folder that holds the snapshots"/>
+                                                            <Button Name="TweakHistoryRestore" Content="Restore" Style="{StaticResource AccentButtonStyle}" MinWidth="90" ToolTip="Put back the values saved in the selected snapshot"/>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Border>
+                                            </Popup>
                                             <Button Name="optimizationClearButton" Content="Clear" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Untick every tweak"/>
                                             <Button Name="optimizationUndoButton" Content="Undo tweaks" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Undo the ticked tweaks"/>
                                             <Button Name="optimizationButton" Content="Run tweaks" Style="{StaticResource AccentButtonStyle}" MinWidth="110" ToolTip="Apply the ticked tweaks"/>
@@ -2029,6 +2061,11 @@
 
                                     <!-- Windows settings: each switch applies right away (Invoke-ToggleButtons) -->
                                     <StackPanel Grid.Column="2">
+                                        <StackPanel Tag="SearchGroup" Margin="0,0,0,18">
+                                            <TextBlock Text="Appearance" Style="{StaticResource SectionTitle}" Margin="2,0,0,8"/>
+                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleDarkMode" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Dark Theme for Windows" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                        </StackPanel>
+
                                         <StackPanel Tag="SearchGroup" Margin="0,0,0,18">
                                             <TextBlock Text="Start menu and taskbar" Style="{StaticResource SectionTitle}" Margin="2,0,0,8"/>
                                             <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleBingSearchMenu" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Bing Search In Start Menu" Style="{StaticResource RowText}"/></DockPanel></Border>
@@ -2170,8 +2207,84 @@
                         </Grid>
                     </TabItem>
 
+                    <!-- ============================== DEBLOAT ============================== -->
+                    <!-- GetDebloat and SetDebloat must stay empty: the code reads every child as an app entry -->
+                    <TabItem Header="DEBLOAT" Visibility="Collapsed" Name="Tab4">
+                        <Grid Margin="24,20,24,16">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Margin="0,0,0,16">
+                                <TextBlock Text="Debloat" Style="{StaticResource PageTitle}"/>
+                                <TextBlock Text="Remove preinstalled Microsoft Store apps. Tick apps on the left, add them to the removal list, then uninstall them." Style="{StaticResource PageSubtitle}"/>
+                            </StackPanel>
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="236"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Style="{StaticResource Card}" Padding="0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <StackPanel Margin="16,14,16,10">
+                                            <TextBlock Text="Installed apps" Style="{StaticResource CardTitle}"/>
+                                            <TextBlock Text="Microsoft Store apps found on this PC" Style="{StaticResource CardSubtitle}"/>
+                                        </StackPanel>
+                                        <ScrollViewer Grid.Row="1" Style="{StaticResource PageScrollViewer}">
+                                            <StackPanel Name="GetDebloat" Margin="16,0,16,12"/>
+                                        </ScrollViewer>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="0">
+                                    <ScrollViewer Style="{StaticResource PageScrollViewer}">
+                                        <StackPanel Margin="16">
+                                            <TextBlock Text="Actions" Style="{StaticResource CardTitle}" Margin="0,0,0,12"/>
+                                            <Button Name="SelectDebloat" Content="Update removal list" Style="{StaticResource StackButtonStyle}" ToolTip="Build the removal list from the apps you ticked."/>
+                                            <Button Name="SelectDebloatAll" Content="Select all apps" Style="{StaticResource StackDangerButtonStyle}" ToolTip="USE WITH CAUTION! Selects every app in the list, including Calculator, Notepad, Paint, Photos, Camera, Snipping Tool and Terminal. The Microsoft Store, App Installer (winget), Windows Security and the media codecs are not in the list."/>
+                                            <Button Name="UnselectDebloatAll" Content="Clear selection" Style="{StaticResource StackButtonStyle}"/>
+                                            <Separator Margin="0,8,0,14"/>
+                                            <Border Style="{StaticResource Badge}" HorizontalAlignment="Left" Margin="0,0,0,10">
+                                                <Label Name="DblSelected" Content="Selected: 0" Foreground="{DynamicResource HighlightTextBrush}" FontWeight="SemiBold"/>
+                                            </Border>
+                                            <Button Name="UninstallDebloat" Content="Uninstall selected" Style="{StaticResource StackAccentButtonStyle}"/>
+                                            <Separator Margin="0,8,0,4"/>
+                                            <TextBlock Text="Presets" Style="{StaticResource SectionTitle}" Margin="0,10,0,6"/>
+                                            <DockPanel Margin="0,2,0,8" ToolTip="Selects every app in the list except the Xbox apps (Xbox app, Game Bar, Xbox sign-in and overlays), so games and Xbox features keep working.">
+                                                <CheckBox Name="ToggleXboxPreset" Style="{StaticResource ToggleSwitchStylePurple}" DockPanel.Dock="Right"/>
+                                                <TextBlock Text="Gaming preset" Style="{StaticResource RowText}"/>
+                                            </DockPanel>
+                                            <TextBlock Style="{StaticResource CardSubtitle}">Games installed from the Microsoft Store <Bold Foreground="{DynamicResource PurpleBrush}">are not included.</Bold></TextBlock>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </Border>
+                                <Border Grid.Column="4" Style="{StaticResource Card}" Padding="0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <StackPanel Margin="16,14,16,10">
+                                            <TextBlock Text="Removal list" Style="{StaticResource CardTitle}"/>
+                                            <TextBlock Text="These apps are uninstalled when you click Uninstall selected" Style="{StaticResource CardSubtitle}"/>
+                                        </StackPanel>
+                                        <ScrollViewer Grid.Row="1" Style="{StaticResource PageScrollViewer}">
+                                            <StackPanel Name="SetDebloat" Margin="16,0,16,12"/>
+                                        </ScrollViewer>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+
                     <!-- ============================== UPDATES ============================== -->
-                    <TabItem Header="UPDATES" Visibility="Collapsed" Name="Tab6">
+                    <TabItem Header="UPDATES" Visibility="Collapsed" Name="Tab5">
                         <ScrollViewer Style="{StaticResource PageScrollViewer}">
                             <Grid Margin="24,20,24,24">
                                 <Grid.RowDefinitions>
@@ -2259,6 +2372,84 @@
                         </ScrollViewer>
                     </TabItem>
 
+                    <!-- ============================== STARTUP ============================== -->
+                    <!-- The rows are built by Update-StartupList when the page is first opened (Initialize-StartupApps) -->
+                    <TabItem Header="STARTUP" Visibility="Collapsed" Name="Tab6">
+                        <Grid Margin="24,20,24,16">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Grid Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Startup" Style="{StaticResource PageTitle}"/>
+                                    <TextBlock Text="Apps that start when you sign in to Windows. Each switch applies at once. Turning an app off does not delete it, so you can turn it back on at any time." Style="{StaticResource PageSubtitle}"/>
+                                </StackPanel>
+                                <!-- Startup search (Initialize-SearchFilter, Invoke-SearchFilter) -->
+                                <Border Grid.Column="1" Width="280" Height="34" VerticalAlignment="Bottom" Style="{StaticResource SearchBoxFrame}" ToolTip="Type an app name or a path to filter the list. Click the X to clear the filter.">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Search startup apps" Foreground="{DynamicResource TextTertiaryBrush}" Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Text.Length, ElementName=StartupFilter}" Value="0">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <TextBox Grid.Column="0" Name="StartupFilter" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextPrimaryBrush}" CaretBrush="{DynamicResource TextPrimaryBrush}" SelectionBrush="{DynamicResource AccentBrush}" FontSize="{DynamicResource FontSizeBody}" Padding="8,0,0,0" VerticalContentAlignment="Center"/>
+                                        <Path Grid.Column="1" Name="StartupSearchIconPath" Data="{StaticResource SearchIcon}" Stretch="Uniform" Fill="{DynamicResource TextSecondaryBrush}" Width="14" Height="14" Margin="0,0,12,0" VerticalAlignment="Center" Cursor="Hand"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <DockPanel Margin="16,14,16,10">
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                            <Border Style="{StaticResource Badge}" Margin="0,0,10,0">
+                                                <Label Name="StartupCount" Content="Not loaded" Foreground="{DynamicResource HighlightTextBrush}" FontWeight="SemiBold"/>
+                                            </Border>
+                                            <Button Name="StartupRefresh" Style="{StaticResource ButtonStyle}" ToolTip="Read the startup apps again">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Viewbox Width="14" Height="14" Margin="0,0,8,0">
+                                                        <Canvas Width="24" Height="24">
+                                                            <Path Data="{StaticResource IconUpdates}" Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                                        </Canvas>
+                                                    </Viewbox>
+                                                    <TextBlock Text="Refresh" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <TextBlock Text="Startup apps" Style="{StaticResource CardTitle}"/>
+                                            <TextBlock Text="Run keys in the registry, the Startup folders, and scheduled tasks that run at sign-in or at startup. Windows tasks are left out." Style="{StaticResource CardSubtitle}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <ScrollViewer Grid.Row="1" Style="{StaticResource PageScrollViewer}">
+                                        <StackPanel Name="StartupList" Margin="16,0,16,12">
+                                            <TextBlock Text="The list loads when you open this page." Style="{StaticResource BodyText}"/>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
                     <!-- ============================== CONFIG ============================== -->
                     <TabItem Header="CONFIG" Visibility="Collapsed" Name="Tab7">
                         <ScrollViewer Style="{StaticResource PageScrollViewer}">
@@ -2324,6 +2515,10 @@
                                                 <Button Name="RegistryBackup" Content="Create registry backup" Style="{StaticResource TileButtonStyle}"/>
                                                 <Button Name="PanelAutologin" Content="Set up autologin" Style="{StaticResource TileButtonStyle}"/>
                                             </UniformGrid>
+                                            <WrapPanel Margin="0,4,0,0">
+                                                <Button Name="RepairWindows" Content="Repair Windows (DISM + SFC)" Style="{StaticResource ButtonStyle}" Margin="0,0,16,8"/>
+                                                <CheckBox Name="RepairWindowsChkdsk" Content="Also scan the drive (chkdsk)" VerticalAlignment="Center" Margin="0,0,0,8"/>
+                                            </WrapPanel>
                                             <TextBlock Text="Apps" Style="{StaticResource SectionTitle}" Margin="0,14,0,10"/>
                                             <UniformGrid Columns="2">
                                                 <Button Name="WingetConfig" Content="Set winget settings" Style="{StaticResource TileButtonStyle}"/>
@@ -2439,10 +2634,15 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="240"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Name="TaskStatusText" Grid.Column="0" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource FontSizeBody}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                 <ProgressBar Name="TaskProgressBar" Grid.Column="1" Style="{StaticResource SlimProgressBar}" Margin="16,0" Minimum="0" Maximum="100" IsIndeterminate="True" VerticalAlignment="Center"/>
                 <Button Name="TaskCancelButton" Grid.Column="2" Content="Cancel" MinWidth="96" Style="{StaticResource ButtonStyle}" ToolTip="Stop the running task after its current step. Press again to stop it right away."/>
+                <!-- "Restart needed" notice (Invoke-RestartNoticeButton): Restart asks for a second press -->
+                <Button Name="TaskRestartButton" Grid.Column="3" Content="Restart" MinWidth="96" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" ToolTip="Restart Windows to finish the changes. Press again to confirm. Windows asks the open apps to close first."/>
+                <Button Name="TaskRestartLaterButton" Grid.Column="4" Content="Later" MinWidth="96" Margin="8,0,0,0" Style="{StaticResource ButtonStyle}" Visibility="Collapsed" ToolTip="Hide this notice until another change needs a restart."/>
             </Grid>
         </Border>
     </Grid>

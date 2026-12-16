@@ -300,6 +300,21 @@ Get-ChildItem .\functions\public\debloat -Recurse -File | ForEach-Object {
 Write-output '
 ################################################################################################################
 ###                                                                                                          ###
+###                                        INFO: STARTUP FUNCTIONS                                           ###
+###                                                                                                          ###
+################################################################################################################
+' | Out-File $buildFile -Append -Encoding ascii
+
+Get-ChildItem .\functions\private\startup -Recurse -File | ForEach-Object {
+    Get-Content $psitem.FullName | Out-File $buildFile -Append -Encoding ascii
+}
+Get-ChildItem .\functions\public\startup -Recurse -File | ForEach-Object {
+    Get-Content $psitem.FullName | Out-File $buildFile -Append -Encoding ascii
+}
+
+Write-output '
+################################################################################################################
+###                                                                                                          ###
 ###                                      INFO: OPTIMIZATION FUNCTIONS                                        ###
 ###                                                                                                          ###
 ################################################################################################################
