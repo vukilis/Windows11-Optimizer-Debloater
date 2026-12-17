@@ -30,11 +30,20 @@ Write-output '
 Write-output '
 param (
     [switch]$SmokeTest,
-    [string]$Config
+    [string]$Config,
+    [ValidateSet("Fast", "Mega", "Ultra")]
+    [string]$Preset
 )
 
 #requires -Version 5.1
 Set-StrictMode -Version Latest
+
+# -Config and -Preset both apply tweaks without the GUI: refuse both together, before elevation asks anything.
+# return, not exit: from & ([ScriptBlock]::Create(...)) an exit would close the console.
+if ($Config -and $Preset) {
+    Write-Error "Use either -Config or -Preset, not both. To apply a preset and more, tick the preset in the GUI and export a config file."
+    return
+}
 ' | Out-File $buildFile -Append -Encoding ascii
 
 # Get-Content .\scripts\start.ps1 | Out-File $buildFile -Append -Encoding ascii
@@ -136,6 +145,8 @@ foreach ($file in $jsonFiles) {
         continue
     }
     $varName = [System.IO.Path]::GetFileNameWithoutExtension($file)
+    # $preset would be the -Preset parameter (PowerShell names ignore case), so preset.json gets its own name
+    if ($varName -eq 'preset') { $varName = 'tweakPresets' }
     $jsonText = Get-Content $file -Raw
     $jsonText = $jsonText -replace "@'", "`@'"
 
@@ -165,7 +176,13 @@ if ($SmokeTest) {
     }
 
     try {
-        $null = $preset.PSObject.Properties.Name
+        $null = $tweakPresets.PSObject.Properties.Name
+        # -Preset Fast|Mega|Ultra reads these lists
+        foreach ($presetKey in @("fastPresetButton", "megaPresetButton", "ultraPresetButton")) {
+            if (-not ($tweakPresets.PSObject.Properties.Name -contains $presetKey) -or @($tweakPresets.$presetKey).Count -eq 0) {
+                throw "$presetKey (used by -Preset) is missing or empty"
+            }
+        }
         Write-Host "preset.json: OK" -ForegroundColor Green
     } catch {
         $errors += "preset.json validation failed: $_"

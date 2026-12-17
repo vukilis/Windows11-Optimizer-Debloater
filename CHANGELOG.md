@@ -6,7 +6,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Releases are named by their date, as `Release YYYY.MM.DD`. Releases up to 5.0 used version numbers.
 
-Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis.com/win11dev`).
+Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis.com/win11dev`) that were not published as a full release. A release that is merged into `main` is a full release and carries no `[DEV]` mark.
+
+## Release 2026.12.17
+
+### Added
+
+- Optimization: three new dropdowns. "Windows feature update version" (Essential tweaks) keeps Windows Update on 24H2, 25H2 or 26H2, or sets No limit. "Diagnostic data level" (Essential tweaks) sets Windows default, Security, Required or Optional; Security works only on Enterprise, Education and Server. "DNS over HTTPS" (DNS card) sets Default, Off, Allow or Require, and needs a restart.
+- Optimization: Preview button next to Run tweaks. It lists what the ticked tweaks will change (registry values, services, scheduled tasks, firewall rules and the scripts they run) and which of them need a restart, without changing anything. The preview has its own Run tweaks button. New files: `functions/private/optimization/Get-TweakPreview.ps1`, `functions/public/optimization/Get-SelectedTweakNames.ps1` and `Invoke-TweakPreviewButton.ps1`.
+- Command line: `-Preset Fast|Mega|Ultra` applies an OPTIMIZATION preset's tweaks with no GUI and no config file, for example `& ([ScriptBlock]::Create((irm https://vukilis.com/win11deb))) -Preset Fast`. Like `-Config`, it saves a tweak snapshot first and lists the changes that need a restart. Using `-Config` and `-Preset` together is refused. New files: `functions/public/config/Invoke-ApplyConfig.ps1` (shared by both) and `Invoke-ApplyPreset.ps1`.
+- Optimization: four new switches. "Seconds in Taskbar Clock" (Start menu and taskbar; restarts Explorer), "Hide OneDrive and Microsoft 365 Ads" in File Explorer (sync provider notifications), and in System "No Automatic Restart for Updates" (no restart for updates while a user is signed in) and "Stop Edge Running in the Background" (Startup boost and background mode off).
+- Optimization: Disk cleanup card. Measure shows how much space each item uses: temporary files, Windows Update cache, Delivery Optimization cache, Recycle Bin, Windows.old, thumbnail cache, crash dumps and error reports, and Run Disk Cleanup (every other Windows Disk Cleanup handler, such as Update Cleanup and old logs; never the Downloads folder, file versions or recovery files). Clean selected cleans the ticked items in one task, with progress and Cancel, then measures them again and shows how much space was freed. New files: `Get-DiskCleanupTargets`, `Get-DiskCleanupFolderSize`, `Measure-DiskCleanup`, `Clear-DiskCleanupFolder`, `Invoke-CleanMgrHandler`, `Invoke-DiskCleanupItem` and `Format-ByteSize` in `functions/private/optimization`, and `Invoke-DiskCleanupMeasure`, `Invoke-DiskCleanupRun` and `Update-DiskCleanupView` in `functions/public/optimization`.
+- Info: Reliability history card. Load history lists the app crashes, apps that stopped responding, blue screens (by stop code) and failed updates of the last 30 days, grouped by app or update, with how often and when last. It reads Reliability Monitor's data (`Win32_ReliabilityRecords`), or the event logs when that is empty, and the BugCheck events. Open Reliability Monitor runs `perfmon /rel`. New files: `functions/private/helper/Get-ReliabilityHistory.ps1`, `functions/public/info/Invoke-ReliabilityHistory.ps1`, `Invoke-ReliabilityMonitor.ps1` and `Update-ReliabilityView.ps1`.
+- Optimization: every card (Essential tweaks, Advanced tweaks, Misc tweaks, DNS, Services, Disk cleanup) and every section of switches (Appearance, Start menu and taskbar, File Explorer, Snap and windows, Input and sign-in, System) folds and unfolds when you click its title. A search opens the folded groups while the box holds text.
+- Info: Power reports card with Battery report and Energy report buttons (`powercfg /batteryreport` and `powercfg /energy`). The report is written to `%TEMP%` and opens in the browser. The Battery report button shows only on PCs with a battery. The energy report watches the PC for 60 seconds with a countdown in the status bar, and Cancel stops it cleanly.
+
+### Changed
+
+- Optimization: Delete Temporary Files, Empty Recycle Bin and Run Disk Cleanup are no longer in Essential tweaks or in the Fast, Mega and Ultra presets; the new Disk cleanup card does this, and shows what it frees. A config file that still lists them skips them with a warning.
+- Disable Telemetry also sets the diagnostic data policy (`AllowTelemetry`) to Security, so the new dropdown shows the level it leaves.
+- Optimization: the Ultimate Performance Plan checkbox moved from its own Power plan card into Misc tweaks, under Multiplane Overlay, with a "Power plan" heading like the dropdowns. The search finds it by that heading too.
+- `preset.json` is embedded as `$tweakPresets` (it was `$preset`, which PowerShell treats as the same variable as the new `-Preset` parameter).
+
+### Fixed
+
+- When the script elevated itself, it lost `-Config`; it now passes `-Config` and `-Preset` on to the elevated PowerShell.
 
 ## Release 2026.12.16 [DEV]
 

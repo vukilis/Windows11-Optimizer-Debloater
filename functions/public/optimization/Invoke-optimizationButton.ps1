@@ -9,35 +9,9 @@ function Invoke-OptimizationButton {
     #>
 
     # Read the checkboxes on the UI thread; the background task only gets the tweak names
-    $selectedTweaks = New-Object System.Collections.Generic.List[string]
-    foreach ($toggleName in $sync.configs.tweaks.PSObject.Properties.Name) {
-        $tweak = $sync.configs.tweaks.$toggleName
+    $selectedTweaks = Get-SelectedTweakNames
 
-        $apply = $false
-
-        switch ($tweak.Type) {
-            "ScheduledTask" {
-                $apply = $true
-            }
-            "CheckBox" {
-                $controlVar = Get-Variable -Name "wpf_$toggleName" -ErrorAction SilentlyContinue
-                if ($controlVar) {
-                    $apply = [bool]$controlVar.Value.IsChecked
-                } elseif ($tweak.DefaultState) {
-                    $apply = [bool]$tweak.DefaultState
-                }
-            }
-            "InvokeScript" {
-                $apply = $true
-            }
-        }
-
-        if ($apply) {
-            $selectedTweaks.Add($toggleName)
-        }
-    }
-
-    Start-BackgroundTask -Name "Apply tweaks" -ArgumentList @{ TweakNames = $selectedTweaks.ToArray() } -ScriptBlock {
+    Start-BackgroundTask -Name "Apply tweaks" -ArgumentList @{ TweakNames = $selectedTweaks } -ScriptBlock {
         param($TweakNames)
 
         # Save the values these tweaks are about to change, for Restore

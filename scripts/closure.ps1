@@ -19,10 +19,14 @@ if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdenti
     $wpf_ElevatorMode.Content = "Not running as administrator. Please run the script as an administrator!!!"
 } 
 
-# If -Config is provided, apply config and exit without GUI
-if ($Config) {
+# If -Config or -Preset is provided, apply it and exit without GUI (the header refuses both together)
+if ($Config -or $Preset) {
     $script:HeadlessMode = $true
-    $result = Invoke-ApplyConfigFile -ConfigPath $Config
+    if ($Config) {
+        $result = Invoke-ApplyConfigFile -ConfigPath $Config
+    } else {
+        $result = Invoke-ApplyPreset -Preset $Preset
+    }
     if ($result) {
         Write-Host "`nHeadless mode completed. The terminal will remain open. You can close it manually when ready." -ForegroundColor Cyan
     } else {
@@ -258,6 +262,9 @@ Initialize-RestartBadges
 # The search boxes filter the INSTALL apps and the OPTIMIZATION tweaks by name. The app checkboxes exist from here on.
 Initialize-SearchFilter -TextBoxName CheckboxFilter -IconName SearchIconPath -RootName AppCatalog
 Initialize-SearchFilter -TextBoxName TweakFilter -IconName TweakSearchIconPath -RootName TweaksList -Config $sync.configs.tweaks
+
+# Clicking a card or section title on the OPTIMIZATION tab folds or unfolds it
+Initialize-CollapsibleGroups -RootName TweaksList
 
 # The STARTUP tab reads the startup apps when it is first opened; Update-StartupList connects its search box
 Initialize-StartupApps

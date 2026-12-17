@@ -288,7 +288,7 @@ foreach ($box in $checkbox){
 $sync = [hashtable]::Synchronized(@{
     configs = @{
         tweaks = $tweaks
-        preset = $preset
+        preset = $tweakPresets
         appPreset = $appPreset
         feature = $feature
         configuration = $configuration
@@ -298,7 +298,7 @@ $sync = [hashtable]::Synchronized(@{
     RestartReasons = [System.Collections.ArrayList]::Synchronized((New-Object System.Collections.ArrayList))
 })
 
-# Headless (-Config) mode is switched on in closure.ps1
+# Headless (-Config or -Preset) mode is switched on in closure.ps1
 $script:HeadlessMode = $false
 
 # Background task state, used by the *BackgroundTask* helpers in functions/private/helper
@@ -340,6 +340,7 @@ $script:LatestReleaseTimer = $null
 
 # Search box state, used by Initialize-SearchFilter and Invoke-SearchFilter in functions/private/helper
 $script:SearchFilters = @{}        # per search box name: the box, its icon and its Tag="SearchGroup" groups, read once at startup
+$script:CollapsibleGroups = New-Object System.Collections.Generic.List[object]   # foldable groups (Initialize-CollapsibleGroups): header, body, arrow, search group, Collapsed
 
 # App card state, used by Initialize-AppCards and Set-AppCardIcon in functions/private/installs
 $script:PendingAppCards = New-Object System.Collections.Generic.List[object]   # app cards that wait for their icon and tooltip: card and its applications.json entry
@@ -348,6 +349,9 @@ $script:AppIconDownloads = [hashtable]::new()   # favicon downloads still runnin
 # STARTUP tab state, used by Invoke-StartupRefresh, Update-StartupList and Invoke-StartupToggle in functions/*/startup
 $script:StartupLoaded = $false     # true once the list has been read (the tab loads it when first opened)
 $script:StartupEntries = @()       # the entries from Get-StartupEntries; Enabled follows the switches
+
+# Disk cleanup card (OPTIMIZATION tab), used by Update-DiskCleanupView and Invoke-DiskCleanupRun
+$script:DiskCleanupSizes = @{}     # per item Id: its size in bytes when last measured
 
 # Dropdown tweak state, used by Initialize-TweakComboBoxes and Invoke-TweakComboBox in functions/public/optimization
 $script:TweakComboState = @{}      # per dropdown name: the index of the option last applied (-1 when none matched at startup)
@@ -482,6 +486,10 @@ $script:ButtonActions = @{
     'wpf_UnselectDebloatAll' = { Invoke-UnselectApplicationAll }
     'wpf_UninstallDebloat' = { Invoke-UninstallDebloat }
     'wpf_StartupRefresh'   = { Invoke-StartupRefresh }
+    'wpf_BatteryReport'    = { Invoke-BatteryReport }
+    'wpf_EnergyReport'     = { Invoke-EnergyReport }
+    'wpf_ReliabilityRefresh' = { Invoke-ReliabilityHistory }
+    'wpf_ReliabilityMonitor' = { Invoke-ReliabilityMonitor }
     'wpf_optimizationButton' = { Invoke-optimizationButton }
     'wpf_optimizationUndoButton' = { Invoke-OptimizationUndo }
     'wpf_optimizationClearButton' = { Invoke-OptimizationClear }
@@ -489,6 +497,11 @@ $script:ButtonActions = @{
     'wpf_TweakHistoryButton' = { Invoke-TweakHistoryButton }     # opens the Restore flyout
     'wpf_TweakHistoryRestore' = { Invoke-TweakSnapshotRestore }
     'wpf_TweakHistoryFolder' = { Invoke-TweakHistoryFolder }
+    'wpf_TweakPreviewButton' = { Invoke-TweakPreviewButton }     # opens the Preview flyout
+    'wpf_CleanupMeasure' = { Invoke-DiskCleanupMeasure }
+    'wpf_CleanupRun' = { Invoke-DiskCleanupRun }
+    'wpf_TweakPreviewClose' = { $wpf_TweakPreviewPopup.IsOpen = $false }
+    'wpf_TweakPreviewRun' = { $wpf_TweakPreviewPopup.IsOpen = $false; Invoke-OptimizationButton }
     'wpf_ImportButton' = { Invoke-ImportConfig }
     'wpf_ExportButton' = { Invoke-ExportConfig }
     'wpf_ApplyDNS' = {

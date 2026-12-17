@@ -36,7 +36,7 @@
   "DblTelemetry": {
     "Type": "CheckBox",
     "Content": "Disable Telemetry",
-    "Description": "Disables Windows telemetry and data collection services.",
+    "Description": "Disables Windows telemetry and data collection services, and sets the Diagnostic data level to Security (Home and Pro treat it as Required).",
     "DisableMessage": "Disable Telemetry...",
     "ScheduledTask": [
       {
@@ -113,6 +113,13 @@
     "registry": [
       {
         "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+        "Name": "AllowTelemetry",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
         "Name": "AllowTelemetry",
         "Value": "0",
         "Type": "DWord",
@@ -730,33 +737,6 @@
         "Type": "DWord",
         "OriginalValue": "<RemoveEntry>"
       }
-    ]
-  },
-  "DblDeleteTempFiles": {
-    "Type": "CheckBox",
-    "Content": "Delete Temporary Files",
-    "Description": "Deletes temporary files from the system.",
-    "EnableMessage": "Deleting temporary files...",
-    "InvokeScript": [
-      "Get-ChildItem -Path 'C:\\Windows\\Temp' *.* -Recurse -Force | ForEach-Object {\n            try { Remove-Item $_.FullName -Force -Recurse -ErrorAction Stop } \n            catch { Write-Warning \"Failed to remove temp file: $_\" }\n            }\n            Get-ChildItem -Path $env:TEMP *.* -Recurse -Force | ForEach-Object {\n                try { Remove-Item $_.FullName -Force -Recurse -ErrorAction Stop } \n                catch { Write-Warning \"Failed to remove temp file: $_\" }\n            }\n            Write-Host '======================================='\n            Write-Host '--- Cleaned following folders:'\n            Write-Host '--- C:\\Windows\\Temp'\n            Write-Host ('--- ' + $env:TEMP)\n            Write-Host '======================================='"
-    ]
-  },
-  "DblRecycleBin": {
-    "Type": "CheckBox",
-    "Content": "Empty Recycle Bin",
-    "Description": "Deletes all files in the Recycle Bin.",
-    "EnableMessage": "Deleting Recycle Bin contents...",
-    "InvokeScript": [
-      "Clear-RecycleBin -Force"
-    ]
-  },
-  "DblDiskCleanup": {
-    "Type": "CheckBox",
-    "Content": "Run Disk Cleanup",
-    "Description": "Runs Disk Cleanup on Drive C: and removes old Windows Updates.",
-    "EnableMessage": "Running Disk Cleanup on Drive C:...",
-    "InvokeScript": [
-      "\n            cleanmgr.exe /d C: /VERYLOWDISK\n            Dism.exe /online /Cleanup-Image /StartComponentCleanup /ResetBase\n            "
     ]
   },
   "DblLocTrack": {
@@ -2312,6 +2292,133 @@
       }
     ]
   },
+  "ComboFeatureUpdateVersion": {
+    "Type": "ComboBox",
+    "Content": "Windows feature update version",
+    "Description": "Keeps Windows Update on the Windows 11 version you pick (the Group Policy 'Select the target Feature Update version'). Monthly security and quality updates still install. Windows never goes back to an older version: on a newer one, picking an older version only stops further feature updates. Your choice applies at the next update check.",
+    "ComboItems": [
+      "No limit",
+      "24H2",
+      "25H2",
+      "26H2"
+    ],
+    "ComboDescriptions": {
+      "No limit": "Windows default: Windows Update offers each new feature update when your PC is ready.",
+      "24H2": "Windows 11 2024 Update. Support for Home and Pro ended in October 2026 (Enterprise and Education: October 2027), so pick a newer version on Home and Pro.",
+      "25H2": "Windows 11 2025 Update, supported until October 2027 on Home and Pro (October 2028 on Enterprise and Education).",
+      "26H2": "Windows 11 2026 Update (September 2026), the newest version, supported until October 2028 on Home and Pro (October 2029 on Enterprise and Education)."
+    },
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "Name": "TargetReleaseVersion",
+        "Type": "DWord",
+        "DefaultValue": "0",
+        "Values": {
+          "No limit": "<RemoveEntry>",
+          "24H2": "1",
+          "25H2": "1",
+          "26H2": "1"
+        }
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "Name": "ProductVersion",
+        "Type": "String",
+        "Values": {
+          "No limit": "<RemoveEntry>",
+          "24H2": "Windows 11",
+          "25H2": "Windows 11",
+          "26H2": "Windows 11"
+        }
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "Name": "TargetReleaseVersionInfo",
+        "Type": "String",
+        "Values": {
+          "No limit": "<RemoveEntry>",
+          "24H2": "24H2",
+          "25H2": "25H2",
+          "26H2": "26H2"
+        }
+      }
+    ]
+  },
+  "ComboDnsOverHttps": {
+    "Type": "ComboBox",
+    "Content": "DNS over HTTPS",
+    "RequiresRestart": true,
+    "Description": "Sets whether Windows encrypts DNS lookups (DNS over HTTPS), for every network adapter (the Group Policy 'Configure encrypted name resolution'). Encryption only works with a DNS server that supports it, such as Cloudflare, Google or Quad9 from the DNS list below. Restart Windows for it to take effect.",
+    "ComboItems": [
+      "Default",
+      "Off",
+      "Allow",
+      "Require"
+    ],
+    "ComboDescriptions": {
+      "Default": "Windows default: each network adapter uses its own setting from Settings > Network & internet.",
+      "Off": "Never encrypts DNS lookups (Prohibit encryption).",
+      "Allow": "Encrypts DNS lookups when the DNS server supports it, and falls back to plain DNS when it does not (Allow encryption).",
+      "Require": "Only allows encrypted DNS lookups (Require encryption). Name resolution fails with a DNS server that does not support DNS over HTTPS, so set one first. Not for PCs in a company domain."
+    },
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient",
+        "Name": "DoHPolicy",
+        "Type": "DWord",
+        "DefaultValue": "0",
+        "Values": {
+          "Default": "<RemoveEntry>",
+          "Off": "1",
+          "Allow": "2",
+          "Require": "3"
+        }
+      },
+      {
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Dnscache\\Parameters",
+        "Name": "DoHPolicy",
+        "Type": "DWord",
+        "DefaultValue": "0",
+        "Values": {
+          "Default": "<RemoveEntry>",
+          "Off": "1",
+          "Allow": "2",
+          "Require": "3"
+        }
+      }
+    ]
+  },
+  "ComboTelemetryLevel": {
+    "Type": "ComboBox",
+    "Content": "Diagnostic data level",
+    "Description": "Sets how much diagnostic data Windows sends to Microsoft (the Group Policy 'Allow Diagnostic Data'). The policy takes precedence over the choice in the Settings app. Disable Telemetry sets it to Security, and undoing that tweak sets it back to Windows default. Your choice applies as soon as you pick it.",
+    "ComboItems": [
+      "Windows default",
+      "Security",
+      "Required",
+      "Optional"
+    ],
+    "ComboDescriptions": {
+      "Windows default": "No policy: you choose in Settings > Privacy & security > Diagnostics & feedback.",
+      "Security": "Sends no diagnostic data (level 0). Only Enterprise, Education and Server editions support it: Home and Pro treat it as Required.",
+      "Required": "Sends only the data needed to keep Windows secure, up to date and working (level 1).",
+      "Optional": "Also sends data about the websites you visit, app and feature use, and more detailed error reports (level 3)."
+    },
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "Name": "AllowTelemetry",
+        "Type": "DWord",
+        "Values": {
+          "Windows default": "<RemoveEntry>",
+          "Security": "0",
+          "Required": "1",
+          "Optional": "3"
+        }
+      }
+    ]
+  },
   "ToggleNewOutlook": {
     "Type": "Toggle",
     "Content": "New Outlook",
@@ -2545,6 +2652,87 @@
         "Type": "DWord",
         "OriginalValue": "<RemoveEntry>",
         "DefaultState": "false"
+      }
+    ]
+  },
+  "ToggleClockSeconds": {
+    "Type": "Toggle",
+    "Content": "Seconds in Taskbar Clock",
+    "Description": "Shows the seconds in the taskbar clock. Uses a little more power. Restarts Explorer to apply.",
+    "EnableMessage": "Show seconds in the taskbar clock...",
+    "DisableMessage": "Hide seconds in the taskbar clock...",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Name": "ShowSecondsInSystemClock",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "0",
+        "DefaultState": "false"
+      }
+    ],
+    "InvokeScript": [
+      "Invoke-ExplorerUpdate"
+    ],
+    "UndoScript": [
+      "Invoke-ExplorerUpdate"
+    ]
+  },
+  "ToggleExplorerAds": {
+    "Type": "Toggle",
+    "Content": "Hide OneDrive and Microsoft 365 Ads in File Explorer",
+    "Description": "Hides the sync provider notifications (OneDrive and Microsoft 365 offers) at the top of File Explorer. Takes effect in new File Explorer windows.",
+    "EnableMessage": "Hide sync provider ads in File Explorer...",
+    "DisableMessage": "Show sync provider ads in File Explorer...",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Name": "ShowSyncProviderNotifications",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1",
+        "DefaultState": "false"
+      }
+    ]
+  },
+  "ToggleNoAutoReboot": {
+    "Type": "Toggle",
+    "Content": "No Automatic Restart for Updates When Signed In",
+    "Description": "Windows Update does not restart the PC on its own while a user is signed in. Updates still install; you restart when it suits you.",
+    "EnableMessage": "Disable automatic restarts for updates while signed in...",
+    "DisableMessage": "Allow automatic restarts for updates...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+        "Name": "NoAutoRebootWithLoggedOnUsers",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>",
+        "DefaultState": "false"
+      }
+    ]
+  },
+  "ToggleEdgeBackground": {
+    "Type": "Toggle",
+    "Content": "Stop Edge Running in the Background",
+    "Description": "Stops Microsoft Edge from preloading at sign-in (Startup boost) and from running in the background after its last window closes.",
+    "EnableMessage": "Stop Edge running in the background...",
+    "DisableMessage": "Let Edge run in the background...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+        "Name": "StartupBoostEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>",
+        "DefaultState": "false"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+        "Name": "BackgroundModeEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
       }
     ]
   },
