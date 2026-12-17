@@ -48,6 +48,11 @@ $windowsAppId = "55c92734-d682-4d71-983e-d6ec3f16059f"
 $licenceInfo = @(Get-CimInstance -ClassName SoftwareLicensingProduct -Filter "ApplicationID='$windowsAppId' AND PartialProductKey IS NOT NULL" -Property LicenseStatus)
 $wpf_licenceInfo.Content = if (@($licenceInfo | Where-Object { $_.LicenseStatus -eq 1 }).Count -gt 0) { "Active" } else { "Not Active" }
 
+# POWER REPORTS
+# The Battery report button (Invoke-BatteryReport) shows only on a PC with a battery. The query takes a few milliseconds.
+$batteries = @(Get-CimInstance -ClassName Win32_Battery -Property DeviceID)
+if ($batteries.Count -gt 0) { $wpf_BatteryReport.Visibility = "Visible" }
+
 # DISK INFO
 # The CIM classes behind Get-Disk, Get-Partition and Get-Volume are queried directly, which skips loading
 # the Storage module (about a second). The results are kept, so selecting a disk does not query again.

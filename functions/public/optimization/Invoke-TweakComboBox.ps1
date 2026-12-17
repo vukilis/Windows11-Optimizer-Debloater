@@ -36,6 +36,10 @@ function Invoke-TweakComboBox {
         param($TweakName, $Option)
 
         $entry = $sync.configs.tweaks.$TweakName
+
+        # Save the values this dropdown is about to change, for Restore
+        Save-TweakSnapshot -TweakNames @($TweakName) -Action "$($entry.Content): $Option" | Out-Null
+
         Write-Host "$($entry.Content): $Option" -ForegroundColor Green
 
         foreach ($regEntry in $entry.registry) {
@@ -51,6 +55,9 @@ function Invoke-TweakComboBox {
 
             Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $value
         }
+
+        # A dropdown with "RequiresRestart": true shows the "Restart needed" notice
+        Request-Restart -TweakNames @($TweakName)
     }
 
     if ($started) {

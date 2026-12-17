@@ -60,6 +60,7 @@ function Invoke-FeatureInstall {
                 foreach ($script in $tweak.InvokeScript) {
                     Invoke-Scripts -Name $tweak.Content -Script $script
                     Write-Host "Please Reboot before using." -ForegroundColor Red
+                    Request-Restart -Reason "Windows features"
                 }
             }
 
@@ -72,6 +73,7 @@ function Invoke-FeatureInstall {
                     try {
                         Enable-WindowsOptionalFeature -Online -FeatureName $ft -All -NoRestart
                         Write-Host "Please Reboot before using." -ForegroundColor Red
+                        Request-Restart -Reason "Windows features"
                     } catch {
                         Write-Warning "Unable to Install $ft due to unhandled exception"
                         Write-Warning $_.Exception.StackTrace

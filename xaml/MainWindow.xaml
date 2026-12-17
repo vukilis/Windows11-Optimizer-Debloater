@@ -186,12 +186,15 @@
         <Geometry x:Key="IconInfo">M12,3 A9,9 0 1 1 11.99,3 Z M12,10.5 L12,16.5 M12,7.3 L12,7.6</Geometry>
         <Geometry x:Key="IconInstall">M12,3.5 L12,14.5 M7.5,10 L12,14.5 L16.5,10 M4.5,19.5 L19.5,19.5</Geometry>
         <Geometry x:Key="IconDebloat">M3.5,6.5 L20.5,6.5 M9,6.5 L9,4 L15,4 L15,6.5 M5.8,6.5 L6.8,20 L17.2,20 L18.2,6.5 M10,10.5 L10,16 M14,10.5 L14,16</Geometry>
+        <!-- A power symbol: apps that start with Windows -->
+        <Geometry x:Key="IconStartup">M12,3.5 L12,11.5 M7.4,6.3 A7.7,7.7 0 1 0 16.6,6.3</Geometry>
         <Geometry x:Key="IconOptimize">M13.5,2.5 L5,13.5 L11.5,13.5 L10.5,21.5 L19,10.5 L12.5,10.5 Z</Geometry>
         <Geometry x:Key="IconUpdates">M18.93,8 A8,8 0 1 1 12,4 M9.5,1.5 L12,4 L9.5,6.5</Geometry>
         <Geometry x:Key="IconConfig">M4,7 L12,7 M17,7 L20,7 M14.5,4.5 A2.5,2.5 0 1 1 14.49,4.5 Z M4,12 L7,12 M12,12 L20,12 M9.5,9.5 A2.5,2.5 0 1 1 9.49,9.5 Z M4,17 L14,17 M19,17 L20,17 M16.5,14.5 A2.5,2.5 0 1 1 16.49,14.5 Z</Geometry>
         <Geometry x:Key="IconImport">M12,3.5 L12,14 M8,10 L12,14 L16,10 M4.5,14.5 L4.5,19.5 L19.5,19.5 L19.5,14.5</Geometry>
         <Geometry x:Key="IconExport">M12,14 L12,3.5 M8,7.5 L12,3.5 L16,7.5 M4.5,14.5 L4.5,19.5 L19.5,19.5 L19.5,14.5</Geometry>
         <Geometry x:Key="IconMoon">M19.5,14.6 A8,8 0 1 1 9.4,4.5 A6.3,6.3 0 0 0 19.5,14.6 Z</Geometry>
+        <Geometry x:Key="IconSun">M12,8 A4,4 0 1 1 11.99,8 Z M12,2.5 L12,4.5 M12,19.5 L12,21.5 M2.5,12 L4.5,12 M19.5,12 L21.5,12 M5.3,5.3 L6.7,6.7 M17.3,17.3 L18.7,18.7 M5.3,18.7 L6.7,17.3 M17.3,6.7 L18.7,5.3</Geometry>
         <!-- A large and a small letter A -->
         <Geometry x:Key="IconTextSize">M1.5,19.5 L7.5,4.5 L13.5,19.5 M3.5,14.5 L11.5,14.5 M16,19.5 L19.25,11.5 L22.5,19.5 M17.2,16.5 L21.3,16.5</Geometry>
         <Geometry x:Key="IconWarning">M12,3 A9,9 0 1 1 11.99,3 Z M12,7.5 L12,13 M12,16.3 L12,16.6</Geometry>
@@ -315,6 +318,31 @@
             <Setter Property="Padding" Value="9,1"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
+        <!-- Restart icon (a circular arrow) after the label of a tweak with RequiresRestart in tweaks.json (Initialize-RestartBadges).
+             It is as tall as the body text, so it follows the Text size slider. A switch or dropdown label gets it as an inline
+             element; a checkbox gets RestartLabelTemplate, so its Content stays the label text. -->
+        <Style x:Key="RestartBadge" TargetType="ContentControl">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="ToolTip" Value="Takes effect after Windows restarts."/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContentControl">
+                        <Border Background="Transparent" Width="{DynamicResource FontSizeBody}" Height="{DynamicResource FontSizeBody}">
+                            <Viewbox Stretch="Uniform">
+                                <Canvas Width="16" Height="16">
+                                    <Path Data="M13.5,8 A5.5,5.5 0 1 1 11.9,4.1 M11.9,1.1 L11.9,4.1 L8.9,4.1" Stroke="{DynamicResource HighlightTextBrush}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Canvas>
+                            </Viewbox>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="RestartLabelTemplate">
+            <TextBlock><Run Text="{Binding Mode=OneWay}"/><InlineUIContainer BaselineAlignment="Center"><ContentControl Style="{StaticResource RestartBadge}"/></InlineUIContainer></TextBlock>
+        </DataTemplate>
         <Style x:Key="BulletDot" TargetType="Ellipse">
             <Setter Property="Width" Value="5"/>
             <Setter Property="Height" Value="5"/>
@@ -531,7 +559,18 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
-        <Style x:Key="DarkTheme" TargetType="ToggleButton" BasedOn="{StaticResource TitleIconToggleStyle}"/>
+        <!--
+            App theme button (Invoke-AppThemeButton). It changes the theme of this window only, not of Windows.
+            Checked is dark (moon), unchecked is light (sun).
+        -->
+        <Style x:Key="AppThemeButtonStyle" TargetType="ToggleButton" BasedOn="{StaticResource TitleIconToggleStyle}">
+            <Setter Property="Tag" Value="{StaticResource IconSun}"/>
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Tag" Value="{StaticResource IconMoon}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
         <!--
             Opens the Text size flyout: FontSizePopup.IsOpen is bound to IsChecked. While the flyout is open the button
             ignores clicks. Otherwise the click that closes the flyout (StaysOpen="False") would reach the button and
@@ -697,6 +736,31 @@
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
             <Setter Property="Grid.Column" Value="1"/>
+        </Style>
+        <!-- Collapsible group on the OPTIMIZATION tab: Initialize-CollapsibleGroups connects every Tag="CollapseHeader"
+             to the Tag="CollapseBody" after it, in the same group, and rotates the Path in the header -->
+        <Style x:Key="CollapseHeaderStyle" TargetType="Border">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="CollapseArrow" TargetType="Path">
+            <Setter Property="Data" Value="M0,6 L6,0 L12,6"/>
+            <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}"/>
+            <Setter Property="StrokeThickness" Value="1.5"/>
+            <Setter Property="StrokeStartLineCap" Value="Round"/>
+            <Setter Property="StrokeEndLineCap" Value="Round"/>
+            <Setter Property="StrokeLineJoin" Value="Round"/>
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="Height" Value="7"/>
+            <Setter Property="Margin" Value="12,0,2,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="DockPanel.Dock" Value="Right"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Border}}" Value="True">
+                    <Setter Property="Stroke" Value="{DynamicResource TextPrimaryBrush}"/>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
 
         <!-- ============================== Selection controls ============================== -->
@@ -1113,6 +1177,54 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- A plain selectable list inside a flyout (TweakHistoryList), items look like the dropdown items -->
+        <Style x:Key="FlyoutListStyle" TargetType="{x:Type ListBox}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListBox}">
+                        <ScrollViewer Focusable="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <ItemsPresenter/>
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="{x:Type ListBoxItem}">
+                        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        <Setter Property="Padding" Value="12,7"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                    <Border x:Name="ItemBg" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}" Margin="0,1">
+                                        <Grid>
+                                            <Border x:Name="ItemMark" Width="3" Height="14" CornerRadius="1.5" Background="{DynamicResource HighlightBrush}" HorizontalAlignment="Left" Margin="-9,0,0,0" Visibility="Collapsed"/>
+                                            <ContentPresenter/>
+                                        </Grid>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="ItemBg" Property="Background" Value="{DynamicResource ListHoverBrush}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="ItemBg" Property="Background" Value="{DynamicResource ListSelectedBrush}"/>
+                                            <Setter TargetName="ItemMark" Property="Visibility" Value="Visible"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="SearchBoxFrame" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource InputFillBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}"/>
@@ -1293,7 +1405,7 @@
                         </StackPanel>
                     </Border>
                 </Popup>
-                <ToggleButton Name="ToggleDarkMode" Style="{StaticResource DarkTheme}" Tag="{StaticResource IconMoon}" VerticalAlignment="Center" Margin="2,4"/>
+                <ToggleButton Name="AppThemeButton" Style="{StaticResource AppThemeButtonStyle}" ToolTip="App theme" AutomationProperties.Name="App theme" VerticalAlignment="Center" Margin="2,4"/>
                 <ToggleButton x:Name="AboutButton" Style="{StaticResource AboutButtonStyle}" Tag="{StaticResource AboutIcon}" ToolTip="About" VerticalAlignment="Center" Margin="2,4"/>
                 <Border Width="1" Height="16" Background="{DynamicResource DividerBrush}" Margin="8,0,4,0" VerticalAlignment="Center"/>
                 <Button Name="MinButton" Style="{StaticResource CaptionButtonStyle}" Tag="{StaticResource MinimizeIcon}" ToolTip="Minimize"/>
@@ -1303,7 +1415,7 @@
         </Grid>
 
         <!-- ============================== Sidebar ============================== -->
-        <!-- Tab<N>BT selects TabNav.Items[N-1] (see Invoke-Tabs): Tab5BT opens Tab6 (UPDATES) and Tab6BT opens Tab7 (CONFIG). -->
+        <!-- Tab<N>BT selects TabNav.Items[N-1] (see Invoke-Tabs), the TabItem named Tab<N>. Keep the buttons and the TabItems in the same order. -->
         <DockPanel x:Name="DockerPanel" Grid.Row="1" Grid.Column="0" LastChildFill="True" Background="Transparent" Margin="8,4,8,12">
             <DockPanel.Style>
                 <Style TargetType="DockPanel">
@@ -1328,10 +1440,11 @@
                 <StackPanel Margin="0,4,0,0">
                     <RadioButton Name="Tab1BT" Content="Info" Tag="{StaticResource IconInfo}" IsChecked="True" Style="{StaticResource TabButtonStyle}" ToolTip="System info"/>
                     <RadioButton Name="Tab2BT" Content="Install" Tag="{StaticResource IconInstall}" Style="{StaticResource TabButtonStyle}" ToolTip="Install apps"/>
-                    <RadioButton Name="Tab3BT" Content="Debloat" Tag="{StaticResource IconDebloat}" Style="{StaticResource TabButtonStyle}" ToolTip="Remove Microsoft Store apps"/>
-                    <RadioButton Name="Tab4BT" Content="Optimization" Tag="{StaticResource IconOptimize}" Style="{StaticResource TabButtonStyle}" ToolTip="Tweaks and Windows settings"/>
+                    <RadioButton Name="Tab3BT" Content="Optimization" Tag="{StaticResource IconOptimize}" Style="{StaticResource TabButtonStyle}" ToolTip="Tweaks and Windows settings"/>
+                    <RadioButton Name="Tab4BT" Content="Debloat" Tag="{StaticResource IconDebloat}" Style="{StaticResource TabButtonStyle}" ToolTip="Remove Microsoft Store apps"/>
                     <RadioButton Name="Tab5BT" Content="Updates" Tag="{StaticResource IconUpdates}" Style="{StaticResource TabButtonStyle}" ToolTip="Windows Update"/>
-                    <RadioButton Name="Tab6BT" Content="Config" Tag="{StaticResource IconConfig}" Style="{StaticResource TabButtonStyle}" ToolTip="Classic tools, fixes and Windows features"/>
+                    <RadioButton Name="Tab6BT" Content="Startup" Tag="{StaticResource IconStartup}" Style="{StaticResource TabButtonStyle}" ToolTip="Apps that start with Windows"/>
+                    <RadioButton Name="Tab7BT" Content="Config" Tag="{StaticResource IconConfig}" Style="{StaticResource TabButtonStyle}" ToolTip="Classic tools, fixes and Windows features"/>
                 </StackPanel>
                 <!-- Logo above Import/Export (main.ps1 sets its Source). It only scales down: on short windows it
                      gives way to the page buttons, and in the compact sidebar it shrinks to the sidebar width. -->
@@ -1381,6 +1494,10 @@
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="16"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="16"/>
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="16"/>
                                     <RowDefinition Height="Auto"/>
@@ -1515,6 +1632,34 @@
                                                 </DockPanel>
                                             </Border>
                                         </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Power reports made by powercfg (Invoke-BatteryReport, Invoke-EnergyReport). They are written to
+                                     %TEMP% and open in the browser. The battery button shows only on a PC with a battery (info.ps1). -->
+                                <Border Grid.Row="5" Grid.ColumnSpan="3" Style="{StaticResource Card}" Padding="20,16,20,12">
+                                    <StackPanel>
+                                        <TextBlock Text="Power reports" Style="{StaticResource CardTitle}" Margin="0,0,0,6"/>
+                                        <TextBlock Text="Reports made by Windows (powercfg). They open in your browser when they are ready." Style="{StaticResource BodyText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                        <WrapPanel>
+                                            <Button Name="BatteryReport" Content="Battery report" Style="{StaticResource ButtonStyle}" Margin="0,0,12,4" Visibility="Collapsed" ToolTip="The battery's design and full charge capacity, its wear, and its recent use. Takes a few seconds."/>
+                                            <Button Name="EnergyReport" Content="Energy report" Style="{StaticResource ButtonStyle}" Margin="0,0,12,4" ToolTip="Watches the PC for 60 seconds and lists the settings, drivers and apps that waste power or keep it from sleeping. Leave the PC idle while it runs."/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Reliability history: app crashes, blue screens and failed updates of the last 30 days, from
+                                     Win32_ReliabilityRecords and the BugCheck events. Load (Invoke-ReliabilityHistory) reads them in a task,
+                                     Update-ReliabilityView builds the groups in ReliabilityList. -->
+                                <Border Grid.Row="7" Grid.ColumnSpan="3" Style="{StaticResource Card}" Padding="20,16,20,12">
+                                    <StackPanel>
+                                        <TextBlock Text="Reliability history" Style="{StaticResource CardTitle}" Margin="0,0,0,6"/>
+                                        <TextBlock Name="ReliabilitySummary" Text="App crashes, blue screens and failed updates of the last 30 days. Load reads them from Windows, which takes a few seconds." Style="{StaticResource BodyText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                        <StackPanel Name="ReliabilityList" Visibility="Collapsed" Margin="0,0,0,12"/>
+                                        <WrapPanel>
+                                            <Button Name="ReliabilityRefresh" Content="Load history" Style="{StaticResource ButtonStyle}" Margin="0,0,12,4" ToolTip="Reads the last 30 days of app crashes, blue screens and failed updates."/>
+                                            <Button Name="ReliabilityMonitor" Content="Open Reliability Monitor" Style="{StaticResource ButtonStyle}" Margin="0,0,12,4" ToolTip="Opens the Windows Reliability Monitor (perfmon /rel), with a chart of every day."/>
+                                        </WrapPanel>
                                     </StackPanel>
                                 </Border>
                             </Grid>
@@ -1791,9 +1936,484 @@
                         </Grid>
                     </TabItem>
 
+                    <!-- ============================== OPTIMIZATION ============================== -->
+                    <!-- CheckBox and ToggleButton names are tweaks.json keys; their tooltips come from tweaks.json -->
+                    <TabItem Header="OPTIMIZATION" Visibility="Collapsed" Name="Tab3">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Margin="24,20,24,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,16,0">
+                                        <TextBlock Text="Optimization" Style="{StaticResource PageTitle}"/>
+                                        <TextBlock Text="Tick tweaks and click Run tweaks. Switches under Windows settings apply as soon as you flip them." Style="{StaticResource PageSubtitle}"/>
+                                    </StackPanel>
+                                    <!-- Tweak search (Initialize-SearchFilter, Invoke-SearchFilter) -->
+                                    <Border Grid.Column="1" Width="280" Height="34" VerticalAlignment="Bottom" Style="{StaticResource SearchBoxFrame}" ToolTip="Type a tweak name to filter the tweaks below. Click the X to clear the filter.">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="Search tweaks" Foreground="{DynamicResource TextTertiaryBrush}" Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Text.Length, ElementName=TweakFilter}" Value="0">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <TextBox Grid.Column="0" Name="TweakFilter" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextPrimaryBrush}" CaretBrush="{DynamicResource TextPrimaryBrush}" SelectionBrush="{DynamicResource AccentBrush}" FontSize="{DynamicResource FontSizeBody}" Padding="8,0,0,0" VerticalContentAlignment="Center"/>
+                                            <Path Grid.Column="1" Name="TweakSearchIconPath" Data="{StaticResource SearchIcon}" Stretch="Uniform" Fill="{DynamicResource TextSecondaryBrush}" Width="14" Height="14" Margin="0,0,12,0" VerticalAlignment="Center" Cursor="Hand"/>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                                <!-- Command bar -->
+                                <Border Style="{StaticResource Card}" Padding="14,8" Margin="0,16,0,0">
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,4,0,4">
+                                            <Button Name="GetInstalledTweaks" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Tick the tweaks that are already applied on this PC">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Viewbox Width="14" Height="14" Margin="0,0,8,0">
+                                                        <Canvas Width="24" Height="24">
+                                                            <Path Data="{StaticResource IconUpdates}" Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                                        </Canvas>
+                                                    </Viewbox>
+                                                    <TextBlock Text="Detect applied" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Name="TweakHistoryButton" Content="Restore..." Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Put back the values from before an earlier change"/>
+                                            <!--
+                                                Restore flyout (Invoke-TweakHistoryButton fills it). Every change of a tweak first saves
+                                                the values it changes as a snapshot (Save-TweakSnapshot); Restore puts one back.
+                                            -->
+                                            <Popup Name="TweakHistoryPopup" PlacementTarget="{Binding ElementName=TweakHistoryButton}" Placement="Bottom" VerticalOffset="4"
+                                                   StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                                                <Border Width="440" Background="{DynamicResource FlyoutBrush}" BorderBrush="{DynamicResource FlyoutBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16,14,16,16">
+                                                    <StackPanel>
+                                                        <TextBlock Text="Restore from a snapshot" FontSize="{DynamicResource FontSizeBodyLarge}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                        <TextBlock Text="Before a tweak changes anything, its current values are saved. The last 10 snapshots are kept. Restoring puts them back: registry values, services and scheduled tasks. Scripts that tweaks ran are not undone." FontSize="{DynamicResource FontSizeCaption}" Foreground="{DynamicResource TextTertiaryBrush}" TextWrapping="Wrap" Margin="0,2,0,10"/>
+                                                        <ListBox Name="TweakHistoryList" Style="{StaticResource FlyoutListStyle}" MaxHeight="260"/>
+                                                        <TextBlock Name="TweakHistoryEmpty" Text="No snapshots yet. One is saved each time you run, undo or switch a tweak." FontSize="{DynamicResource FontSizeBody}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4" Visibility="Collapsed"/>
+                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                                                            <Button Name="TweakHistoryFolder" Content="Open folder" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Open the folder that holds the snapshots"/>
+                                                            <Button Name="TweakHistoryRestore" Content="Restore" Style="{StaticResource AccentButtonStyle}" MinWidth="90" ToolTip="Put back the values saved in the selected snapshot"/>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Border>
+                                            </Popup>
+                                            <Button Name="optimizationClearButton" Content="Clear" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Untick every tweak"/>
+                                            <Button Name="optimizationUndoButton" Content="Undo tweaks" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Undo the ticked tweaks"/>
+                                            <Button Name="TweakPreviewButton" Content="Preview" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="See what Run tweaks would change, without changing anything"/>
+                                            <!--
+                                                Preview flyout (Invoke-TweakPreviewButton fills TweakPreviewList from Get-TweakPreview):
+                                                the registry values, services, scheduled tasks, firewall groups and scripts of the ticked tweaks.
+                                            -->
+                                            <Popup Name="TweakPreviewPopup" PlacementTarget="{Binding ElementName=TweakPreviewButton}" Placement="Bottom" VerticalOffset="4"
+                                                   StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                                                <Border Width="560" Background="{DynamicResource FlyoutBrush}" BorderBrush="{DynamicResource FlyoutBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16,14,16,16">
+                                                    <StackPanel>
+                                                        <TextBlock Text="Preview: what Run tweaks will change" FontSize="{DynamicResource FontSizeBodyLarge}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                        <TextBlock Name="TweakPreviewSummary" FontSize="{DynamicResource FontSizeCaption}" Foreground="{DynamicResource TextTertiaryBrush}" TextWrapping="Wrap" Margin="0,2,0,10"/>
+                                                        <ScrollViewer Name="TweakPreviewScroll" MaxHeight="360" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                                            <StackPanel Name="TweakPreviewList" Margin="0,0,8,0"/>
+                                                        </ScrollViewer>
+                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                                                            <Button Name="TweakPreviewClose" Content="Close" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Close the preview without changing anything"/>
+                                                            <Button Name="TweakPreviewRun" Content="Run tweaks" Style="{StaticResource AccentButtonStyle}" MinWidth="90" ToolTip="Apply the ticked tweaks"/>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Border>
+                                            </Popup>
+                                            <Button Name="optimizationButton" Content="Run tweaks" Style="{StaticResource AccentButtonStyle}" MinWidth="110" ToolTip="Apply the ticked tweaks"/>
+                                        </StackPanel>
+                                        <!-- Two groups, so a narrow window wraps them as pairs -->
+                                        <WrapPanel VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,24,0">
+                                                <StackPanel Orientation="Horizontal" Margin="0,4,20,4" ToolTip="Recommended for most users: privacy, telemetry, cleanup and service tweaks. Turns off location and empties the Recycle Bin.">
+                                                    <TextBlock Text="Fast preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
+                                                    <ToggleButton Name="FastPresetButton" Style="{StaticResource ToggleSwitchStyleGreen}"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,4,20,4" ToolTip="Fast, plus PowerShell 7, the classic right-click menu, a cleaner Explorer, best-performance visual effects and a modern cursor. Removes OneDrive and turns off UAC, hibernation and Windows sounds.">
+                                                    <TextBlock Text="Mega preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
+                                                    <ToggleButton Name="megaPresetButton" Style="{StaticResource ToggleSwitchStylePurple}"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,4,0,4" ToolTip="Mega, plus Edge and Brave debloat. Turns off Copilot, Store suggestions, Windows Search indexing, notifications, Game Bar, IPv6 and Teredo, and the warning for unsigned RDP files. Sets the clock to UTC for dual boot.">
+                                                    <TextBlock Text="Ultra preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
+                                                    <ToggleButton Name="ultraPresetButton" Style="{StaticResource ToggleSwitchStyleRed}"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <CheckBox Name="DblSystemRestore" Content="System Restore Point" IsChecked="True" VerticalAlignment="Center" Margin="0,6,16,6"/>
+                                                <CheckBox Name="DblRestartPC" Content="Restart Computer" VerticalAlignment="Center" Margin="0,6,0,6"/>
+                                            </StackPanel>
+                                        </WrapPanel>
+                                    </DockPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- The search box shows or hides each Tag="SearchGroup" element (a card or a section of switches) as a
+                                 whole, and its CheckBox and switch rows one by one. Keep the gaps between groups as bottom margins,
+                                 so a hidden first group leaves no gap at the top of its column. -->
+                            <ScrollViewer Grid.Row="1" Style="{StaticResource PageScrollViewer}">
+                                <Grid Name="TweaksList" Margin="24,0,24,24">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition Width="1.2*"/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Essential and advanced tweaks -->
+                                    <StackPanel Grid.Column="0">
+                                        <Border Style="{StaticResource Card}" Tag="SearchGroup" Margin="0,0,0,12">
+                                            <StackPanel Name="TweaksEssential">
+                                                <Border Style="{StaticResource CollapseHeaderStyle}" Tag="CollapseHeader">
+                                                    <DockPanel>
+                                                        <Path Style="{StaticResource CollapseArrow}"/>
+                                                        <TextBlock Text="Essential tweaks" Style="{StaticResource CardTitle}"/>
+                                                    </DockPanel>
+                                                </Border>
+                                                <StackPanel Tag="CollapseBody" Margin="0,10,0,0">
+                                                    <CheckBox Name="DblDisableBitLocker" Content="Disable BitLocker"/>
+                                                    <CheckBox Name="DblDisableDeliveryOptimization" Content="Disable Delivery Optimization"/>
+                                                    <CheckBox Name="DblTelemetry" Content="Disable Telemetry"/>
+                                                    <CheckBox Name="DblConsumerFeatures" Content="Disable ConsumerFeatures"/>
+                                                    <CheckBox Name="DblAH" Content="Disable Activity History"/>
+                                                    <CheckBox Name="DblExplorerAutoDiscovery" Content="Disable Explorer Auto Folder Discovery"/>
+                                                    <CheckBox Name="DblDebloatEdge" Content="Debloat Microsoft Edge"/>
+                                                    <CheckBox Name="DblStoreSearch" Content="Disable Microsoft Store Recommended"/>
+                                                    <CheckBox Name="DblPowershell7" Content="PowerShell 5 -&gt; PowerShell 7"/>
+                                                    <CheckBox Name="DblPS7Telemetry" Content="Disable Powershell 7 Telemetry"/>
+                                                    <CheckBox Name="DblRecallOff" Content="Disable Recall"/>
+                                                    <CheckBox Name="DblLaptopHibernation" Content="Set Hibernation as default (laptops)"/>
+                                                    <CheckBox Name="DblLocTrack" Content="Disable LocationTracking"/>
+                                                    <CheckBox Name="DblStorage" Content="Disable Storage Sense"/>
+                                                    <CheckBox Name="DblHiber" Content="Disable Hibernation"/>
+                                                    <CheckBox Name="DblAutoAdjustVolume" Content="Disable Auto Adjust Volume"/>
+                                                    <CheckBox Name="DblSearchIndexer" Content="Disable Windows Search Indexer"/>
+                                                    <CheckBox Name="DblDeviceMetadata" Content="Prevent Device Companion Apps"/>
+                                                    <CheckBox Name="DblWPBT" Content="Disable Windows Platform Binary Table (WPBT)"/>
+                                                    <!-- Dropdown tweaks: Initialize-TweakComboBoxes fills the options from tweaks.json and applies a new choice right away -->
+                                                    <Border Margin="0,10,0,0">
+                                                        <StackPanel>
+                                                            <TextBlock Text="Diagnostic data level" Style="{StaticResource RowText}" Margin="0,0,0,6"/>
+                                                            <ComboBox Name="ComboTelemetryLevel" HorizontalAlignment="Stretch"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <Border Margin="0,10,0,0">
+                                                        <StackPanel>
+                                                            <TextBlock Text="Windows feature update version" Style="{StaticResource RowText}" Margin="0,0,0,6"/>
+                                                            <ComboBox Name="ComboFeatureUpdateVersion" HorizontalAlignment="Stretch"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource Card}" Tag="SearchGroup">
+                                            <StackPanel>
+                                                <Border Style="{StaticResource CollapseHeaderStyle}" Tag="CollapseHeader">
+                                                    <DockPanel>
+                                                        <Path Style="{StaticResource CollapseArrow}"/>
+                                                        <TextBlock Text="Advanced tweaks" Style="{StaticResource CardTitle}"/>
+                                                    </DockPanel>
+                                                </Border>
+                                                <StackPanel Tag="CollapseBody" Margin="0,4,0,0">
+                                                    <TextBlock Text="Only change these if you know what they do." Style="{StaticResource CardSubtitle}" Margin="0,0,0,10"/>
+                                                    <CheckBox Name="DblAdobeNetworkBlock" Content="Adobe Network Block"/>
+                                                    <CheckBox Name="DblIPv6" Content="Disable IPv6"/>
+                                                    <CheckBox Name="DblIPv46" Content="Prefer IPv4 over IPv6"/>
+                                                    <CheckBox Name="DblDisableTeredo" Content="Disable Teredo"/>
+                                                    <CheckBox Name="DblRightClickMenu" Content="Classic Right-Click Menu"/>
+                                                    <CheckBox Name="DblUTC" Content="Time UTC (Dual Boot)"/>
+                                                    <CheckBox Name="DblToggleCopilot" Content="Disable Microsoft Copilot"/>
+                                                    <CheckBox Name="DblRemoveCortana" Content="Remove Cortana (deprecated)"/>
+                                                    <CheckBox Name="DblBackgroundApps" Content="Disable Background Apps"/>
+                                                    <CheckBox Name="DblFullscreenOptimizations" Content="Disable Fullscreen Optimizations"/>
+                                                    <CheckBox Name="DblRemoveHome" Content="Remove Home from Explorer"/>
+                                                    <CheckBox Name="DblRemoveGallery" Content="Remove Gallery from Explorer"/>
+                                                    <CheckBox Name="DblIntelMM" Content="Disable Intel MM (vPro LMS)"/>
+                                                    <CheckBox Name="DblRazer" Content="Disable Razer Software Auto-Install"/>
+                                                    <CheckBox Name="DblLogitech" Content="Disable Logitech Download Assistant Auto-Install"/>
+                                                    <CheckBox Name="DblWarningForUnsignedRdp" Content="Disable RDP Unsigned File Warnings"/>
+                                                    <CheckBox Name="DblWindowsAI" Content="Disable &amp; Remove WindowsAI"/>
+                                                    <CheckBox Name="DblDebloatBrave" Content="Debloat Brave Browser"/>
+                                                    <CheckBox Name="DblReservedStorage" Content="Disable Reserved Storage"/>
+                                                    <CheckBox Name="DblSvcHostSplit" Content="Disable svchost.exe Splitting"/>
+                                                    <CheckBox Name="DblOneDrive" Content="Remove OneDrive &#x26A0;" Foreground="{DynamicResource CriticalTextBrush}"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!-- Windows settings: each switch applies right away (Invoke-ToggleButtons) -->
+                                    <StackPanel Grid.Column="2">
+                                        <StackPanel Tag="SearchGroup" Margin="0,0,0,18">
+                                            <Border Style="{StaticResource CollapseHeaderStyle}" Tag="CollapseHeader" Margin="2,0,0,0">
+                                                <DockPanel>
+                                                    <Path Style="{StaticResource CollapseArrow}"/>
+                                                    <TextBlock Text="Appearance" Style="{StaticResource SectionTitle}" Margin="0"/>
+                                                </DockPanel>
+                                            </Border>
+                                            <StackPanel Tag="CollapseBody" Margin="0,8,0,0">
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleDarkMode" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Dark Theme for Windows" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel Tag="SearchGroup" Margin="0,0,0,18">
+                                            <Border Style="{StaticResource CollapseHeaderStyle}" Tag="CollapseHeader" Margin="2,0,0,0">
+                                                <DockPanel>
+                                                    <Path Style="{StaticResource CollapseArrow}"/>
+                                                    <TextBlock Text="Start menu and taskbar" Style="{StaticResource SectionTitle}" Margin="0"/>
+                                                </DockPanel>
+                                            </Border>
+                                            <StackPanel Tag="CollapseBody" Margin="0,8,0,0">
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleBingSearchMenu" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Bing Search In Start Menu" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleStartMenuRecommendations" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Recommendations in Start Menu" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSearch" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Search Button in Taskbar" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleTaskView" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Task View Button in Taskbar" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleTaskbarWidgets" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Widgets Button in Taskbar" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleCenterTaskbar" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Center Taskbar Items" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleBatteryPercentage" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="System Tray Battery Percentage" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleEndTask" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Enable End Task" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleClockSeconds" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Seconds in Taskbar Clock" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel Tag="SearchGroup" Margin="0,0,0,18">
+                                            <Border Style="{StaticResource CollapseHeaderStyle}" Tag="CollapseHeader" Margin="2,0,0,0">
+                                                <DockPanel>
+                                                    <Path Style="{StaticResource CollapseArrow}"/>
+                                                    <TextBlock Text="File Explorer" Style="{StaticResource SectionTitle}" Margin="0"/>
+                                                </DockPanel>
+                                            </Border>
+                                            <StackPanel Tag="CollapseBody" Margin="0,8,0,0">
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleExt" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Show File Extensions" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleHiddenFiles" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Show Hidden Files" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleExplorerAds" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Hide OneDrive and Microsoft 365 Ads" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel Tag="SearchGroup" Margin="0,0,0,18">
+                                            <Border Style="{StaticResource CollapseHeaderStyle}" Tag="CollapseHeader" Margin="2,0,0,0">
+                                                <DockPanel>
+                                                    <Path Style="{StaticResource CollapseArrow}"/>
+                                                    <TextBlock Text="Snap and windows" Style="{StaticResource SectionTitle}" Margin="0"/>
+                                                </DockPanel>
+                                            </Border>
+                                            <StackPanel Tag="CollapseBody" Margin="0,8,0,0">
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSnapWindow" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Snap Window" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSnapFlyout" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Snap Assist Flyout" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSnapSuggestion" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Snap Assist Suggestion" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSnapBar" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Snap Assist Bar" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleScrollbars" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Scrollbars Always Visible" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel Tag="SearchGroup" Margin="0,0,0,18">
+                                            <Border Style="{StaticResource CollapseHeaderStyle}" Tag="CollapseHeader" Margin="2,0,0,0">
+                                                <DockPanel>
+                                                    <Path Style="{StaticResource CollapseArrow}"/>
+                                                    <TextBlock Text="Input and sign-in" Style="{StaticResource SectionTitle}" Margin="0"/>
+                                                </DockPanel>
+                                            </Border>
+                                            <StackPanel Tag="CollapseBody" Margin="0,8,0,0">
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleNumLock" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="NumLock On Startup" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleMouseAcceleration" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Mouse Acceleration" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSticky" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Sticky Keys" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="TogglePasswordReveal" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Password Reveal Button" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleLoginBlur" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Logon Screen Acrylic Blur" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleLockScreen" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Disable Lock Screen" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleVerboseLogon" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Verbose Logon Messages" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel Tag="SearchGroup">
+                                            <Border Style="{StaticResource CollapseHeaderStyle}" Tag="CollapseHeader" Margin="2,0,0,0">
+                                                <DockPanel>
+                                                    <Path Style="{StaticResource CollapseArrow}"/>
+                                                    <TextBlock Text="System" Style="{StaticResource SectionTitle}" Margin="0"/>
+                                                </DockPanel>
+                                            </Border>
+                                            <StackPanel Tag="CollapseBody" Margin="0,8,0,0">
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleHideSettingsHome" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Settings Home Page" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleNewOutlook" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="New Outlook" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleDetailedBSoD" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Enable Detailed BSoD" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleS0Sleep" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="S0 Sleep Network Connectivity" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleS3Sleep" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="S3 Sleep" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleCrossDeviceResume" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Cross-Device Resume" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleClipboardHistory" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Disable Clipboard History" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleLongPaths" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Enable Long Paths" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleGameMode" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Game Mode" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleNoAutoReboot" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="No Automatic Restart for Updates" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleEdgeBackground" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Stop Edge Running in the Background" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- Misc tweaks, power plan, DNS, services -->
+                                    <StackPanel Grid.Column="4">
+                                        <Border Style="{StaticResource Card}" Tag="SearchGroup" Margin="0,0,0,12">
+                                            <StackPanel>
+                                                <Border Style="{StaticResource CollapseHeaderStyle}" Tag="CollapseHeader">
+                                                    <DockPanel>
+                                                        <Path Style="{StaticResource CollapseArrow}"/>
+                                                        <TextBlock Text="Misc tweaks" Style="{StaticResource CardTitle}"/>
+                                                    </DockPanel>
+                                                </Border>
+                                                <StackPanel Tag="CollapseBody" Margin="0,10,0,0">
+                                                    <CheckBox Name="DblPower" Content="Disable Power Throttling"/>
+                                                    <CheckBox Name="DblDisplay" Content="Visual Effects - Set to Best Performance"/>
+                                                    <CheckBox Name="DblDisableUAC" Content="Disable UAC"/>
+                                                    <CheckBox Name="DblCoreIsolation" Content="Disable Core Isolation"/>
+                                                    <CheckBox Name="DblDisableNotifications" Content="Disable System Tray Notifications and Calendar"/>
+                                                    <CheckBox Name="DblClassicAltTab" Content="Classic Alt+TAB"/>
+                                                    <CheckBox Name="DblGameBar" Content="Disable Game Bar"/>
+                                                    <CheckBox Name="DblWindowsSound" Content="Disable Windows Sound"/>
+                                                    <CheckBox Name="DblPersonalize" Content="Personalisation Settings"/>
+                                                    <CheckBox Name="DblModernCursorDark" Content="Modern Cursor Dark"/>
+                                                    <CheckBox Name="DblModernCursorLight" Content="Modern Cursor Light"/>
+                                                    <!-- Dropdown tweak: Initialize-TweakComboBoxes fills the options from tweaks.json and applies a new choice right away -->
+                                                    <Border Margin="0,10,0,0">
+                                                        <StackPanel>
+                                                            <TextBlock Text="Multiplane Overlay" Style="{StaticResource RowText}" Margin="0,0,0,6"/>
+                                                            <ComboBox Name="ComboMultiplaneOverlay" HorizontalAlignment="Stretch"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <!-- A checkbox under a heading: the Border makes both one search row -->
+                                                    <Border Margin="0,10,0,0">
+                                                        <StackPanel>
+                                                            <TextBlock Text="Power plan" Style="{StaticResource RowText}" Margin="0,0,0,6"/>
+                                                            <CheckBox Name="UltimatePerformance" Content="Ultimate Performance Plan"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource Card}" Tag="SearchGroup" Margin="0,0,0,12">
+                                            <StackPanel>
+                                                <Border Style="{StaticResource CollapseHeaderStyle}" Tag="CollapseHeader">
+                                                    <DockPanel>
+                                                        <Path Style="{StaticResource CollapseArrow}"/>
+                                                        <TextBlock Text="DNS" Style="{StaticResource CardTitle}"/>
+                                                    </DockPanel>
+                                                </Border>
+                                                <StackPanel Tag="CollapseBody">
+                                                    <TextBlock Text="Pick a DNS provider for all network adapters." Style="{StaticResource CardSubtitle}" Margin="0,2,0,10"/>
+                                                    <ComboBox Name="ddlDNS" Text="Select DNS" IsEditable="True" IsReadOnly="True" SelectedIndex="-1" HorizontalAlignment="Stretch">
+                                                        <ComboBoxItem Content="Default"/>
+                                                        <ComboBoxItem Content="DHCP"/>
+                                                        <ComboBoxItem Content="Google"/>
+                                                        <ComboBoxItem Content="Cloudflare"/>
+                                                        <ComboBoxItem Content="Cloudflare_Malware"/>
+                                                        <ComboBoxItem Content="Cloudflare_Malware_Adult"/>
+                                                        <ComboBoxItem Content="Open_DNS"/>
+                                                        <ComboBoxItem Content="Quad9"/>
+                                                        <ComboBoxItem Content="AdGuard_Ads_Trackers"/>
+                                                        <ComboBoxItem Content="AdGuard_Ads_Trackers_Malware_Adult"/>
+                                                        <ComboBoxItem Content="Mulvad"/>
+                                                        <ComboBoxItem Content="Mulvad_Ads_Trackers"/>
+                                                        <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware"/>
+                                                        <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware_Social"/>
+                                                        <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware_Adult_Gambling"/>
+                                                        <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware_Adult_Gambling_Social"/>
+                                                    </ComboBox>
+                                                    <Button Name="ApplyDNS" Content="Apply DNS" Style="{StaticResource ButtonStyle}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                                                    <!-- Dropdown tweak: Initialize-TweakComboBoxes fills the options from tweaks.json and applies a new choice right away -->
+                                                    <Border Margin="0,14,0,0">
+                                                        <StackPanel>
+                                                            <TextBlock Text="DNS over HTTPS" Style="{StaticResource RowText}" Margin="0,0,0,6"/>
+                                                            <ComboBox Name="ComboDnsOverHttps" HorizontalAlignment="Stretch"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource Card}" Tag="SearchGroup" Margin="0,0,0,12">
+                                            <StackPanel>
+                                                <Border Style="{StaticResource CollapseHeaderStyle}" Tag="CollapseHeader">
+                                                    <DockPanel>
+                                                        <Path Style="{StaticResource CollapseArrow}"/>
+                                                        <TextBlock Text="Services" Style="{StaticResource CardTitle}"/>
+                                                    </DockPanel>
+                                                </Border>
+                                                <StackPanel Tag="CollapseBody" Margin="0,10,0,0">
+                                                    <CheckBox Name="DblServicesSmart" Content="Services - Smart Startup"/>
+                                                    <CheckBox Name="DblServicesManual" Content="Services - Set to Manual"/>
+                                                    <CheckBox Name="DblServicesDefault" Content="Services - Default"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                        <!-- Disk cleanup: Invoke-DiskCleanupMeasure measures each item in a task, Invoke-DiskCleanupRun cleans the ticked ones.
+                                             Each row is a Border with the checkbox (Clean<Id>) and its size (CleanSize<Id>), so the search hides both. -->
+                                        <Border Style="{StaticResource Card}" Tag="SearchGroup">
+                                            <StackPanel>
+                                                <Border Style="{StaticResource CollapseHeaderStyle}" Tag="CollapseHeader">
+                                                    <DockPanel>
+                                                        <Path Style="{StaticResource CollapseArrow}"/>
+                                                        <TextBlock Text="Disk cleanup" Style="{StaticResource CardTitle}"/>
+                                                    </DockPanel>
+                                                </Border>
+                                                <StackPanel Tag="CollapseBody">
+                                                    <TextBlock Name="CleanupTotal" Text="Measure to see how much space each item uses." Style="{StaticResource CardSubtitle}" Margin="0,2,0,10"/>
+                                                    <Border Margin="0,0,0,2" ToolTip="Your temp folder and the Windows temp folder. Files that are in use are skipped."><DockPanel><TextBlock Name="CleanSizeTemp" Text="-" Style="{StaticResource KeyText}" DockPanel.Dock="Right" Margin="12,0,0,0"/><CheckBox Name="CleanTemp" Content="Temporary files"/></DockPanel></Border>
+                                                    <Border Margin="0,0,0,2" ToolTip="Update files Windows has already downloaded (SoftwareDistribution\Download). Windows downloads them again if it still needs them."><DockPanel><TextBlock Name="CleanSizeUpdateCache" Text="-" Style="{StaticResource KeyText}" DockPanel.Dock="Right" Margin="12,0,0,0"/><CheckBox Name="CleanUpdateCache" Content="Windows Update cache"/></DockPanel></Border>
+                                                    <Border Margin="0,0,0,2" ToolTip="Update parts Windows keeps to share with other PCs."><DockPanel><TextBlock Name="CleanSizeDeliveryOptimization" Text="-" Style="{StaticResource KeyText}" DockPanel.Dock="Right" Margin="12,0,0,0"/><CheckBox Name="CleanDeliveryOptimization" Content="Delivery Optimization cache"/></DockPanel></Border>
+                                                    <Border Margin="0,0,0,2" ToolTip="Empties your Recycle Bin on every drive."><DockPanel><TextBlock Name="CleanSizeRecycleBin" Text="-" Style="{StaticResource KeyText}" DockPanel.Dock="Right" Margin="12,0,0,0"/><CheckBox Name="CleanRecycleBin" Content="Recycle Bin"/></DockPanel></Border>
+                                                    <Border Margin="0,0,0,2" ToolTip="The previous Windows installation, kept after a feature update. Without it you cannot go back to the previous version."><DockPanel><TextBlock Name="CleanSizeWindowsOld" Text="-" Style="{StaticResource KeyText}" DockPanel.Dock="Right" Margin="12,0,0,0"/><CheckBox Name="CleanWindowsOld" Content="Previous Windows (Windows.old)"/></DockPanel></Border>
+                                                    <Border Margin="0,0,0,2" ToolTip="Picture previews File Explorer keeps. It builds them again when needed."><DockPanel><TextBlock Name="CleanSizeThumbnails" Text="-" Style="{StaticResource KeyText}" DockPanel.Dock="Right" Margin="12,0,0,0"/><CheckBox Name="CleanThumbnails" Content="Thumbnail cache"/></DockPanel></Border>
+                                                    <Border Margin="0,0,0,2" ToolTip="Memory dumps from crashes and blue screens, and Windows Error Reporting files."><DockPanel><TextBlock Name="CleanSizeCrashDumps" Text="-" Style="{StaticResource KeyText}" DockPanel.Dock="Right" Margin="12,0,0,0"/><CheckBox Name="CleanCrashDumps" Content="Crash dumps and error reports"/></DockPanel></Border>
+                                                    <Border Margin="0,0,0,2" ToolTip="Runs Windows Disk Cleanup for everything the items above do not cover: Windows update cleanup, upgrade and setup logs, old ChkDsk files, shader cache and more. Never your Downloads folder, file versions or recovery files. Its size is not measured."><DockPanel><TextBlock Name="CleanSizeDiskCleanup" Text="-" Style="{StaticResource KeyText}" DockPanel.Dock="Right" Margin="12,0,0,0"/><CheckBox Name="CleanDiskCleanup" Content="Run Disk Cleanup"/></DockPanel></Border>
+                                                    <WrapPanel Margin="0,10,0,0">
+                                                        <Button Name="CleanupMeasure" Content="Measure" Style="{StaticResource ButtonStyle}" Margin="0,0,8,4" ToolTip="Measures every item. Deletes nothing."/>
+                                                        <Button Name="CleanupRun" Content="Clean selected" Style="{StaticResource AccentButtonStyle}" Margin="0,0,8,4" ToolTip="Cleans the ticked items, then measures them again."/>
+                                                    </WrapPanel>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!-- Note under all three columns. It has no Tag="SearchGroup", so the search box never hides it. -->
+                                    <Border Grid.Row="1" Grid.ColumnSpan="5" Background="{DynamicResource InfoFillBrush}" BorderBrush="{DynamicResource InfoBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="14,10" Margin="0,16,0,0">
+                                        <DockPanel>
+                                            <Viewbox Width="16" Height="16" Margin="0,1,12,0" VerticalAlignment="Top" DockPanel.Dock="Left">
+                                                <Canvas Width="24" Height="24">
+                                                    <Path Data="{StaticResource IconInfo}" Stroke="{DynamicResource BlueBrush}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                                </Canvas>
+                                            </Viewbox>
+                                            <StackPanel>
+                                                <TextBlock Text="Note" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
+                                                <!-- main.ps1 loads the XAML through [xml], which drops the whitespace between the Runs: keep each space inside a Run -->
+                                                <TextBlock Style="{StaticResource BodyText}" Foreground="{DynamicResource TextPrimaryBrush}">
+                                                    <Run Text="Hover over a tweak to see what it does. Many of these tweaks make deep changes to Windows, so choose carefully. The Fast preset is made for most users and if you are unsure, turn it on and "/>
+                                                    <Run Text="leave everything else unticked." FontWeight="SemiBold"/>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </Grid>
+                            </ScrollViewer>
+                        </Grid>
+                    </TabItem>
+
                     <!-- ============================== DEBLOAT ============================== -->
                     <!-- GetDebloat and SetDebloat must stay empty: the code reads every child as an app entry -->
-                    <TabItem Header="DEBLOAT" Visibility="Collapsed" Name="Tab3">
+                    <TabItem Header="DEBLOAT" Visibility="Collapsed" Name="Tab4">
                         <Grid Margin="24,20,24,16">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -1867,311 +2487,8 @@
                         </Grid>
                     </TabItem>
 
-                    <!-- ============================== OPTIMIZATION ============================== -->
-                    <!-- CheckBox and ToggleButton names are tweaks.json keys; their tooltips come from tweaks.json -->
-                    <TabItem Header="OPTIMIZATION" Visibility="Collapsed" Name="Tab4">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-                            <StackPanel Margin="24,20,24,12">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Margin="0,0,16,0">
-                                        <TextBlock Text="Optimization" Style="{StaticResource PageTitle}"/>
-                                        <TextBlock Text="Tick tweaks and click Run tweaks. Switches under Windows settings apply as soon as you flip them." Style="{StaticResource PageSubtitle}"/>
-                                    </StackPanel>
-                                    <!-- Tweak search (Initialize-SearchFilter, Invoke-SearchFilter) -->
-                                    <Border Grid.Column="1" Width="280" Height="34" VerticalAlignment="Bottom" Style="{StaticResource SearchBoxFrame}" ToolTip="Type a tweak name to filter the tweaks below. Click the X to clear the filter.">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Text="Search tweaks" Foreground="{DynamicResource TextTertiaryBrush}" Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock">
-                                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding Text.Length, ElementName=TweakFilter}" Value="0">
-                                                                <Setter Property="Visibility" Value="Visible"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                            <TextBox Grid.Column="0" Name="TweakFilter" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextPrimaryBrush}" CaretBrush="{DynamicResource TextPrimaryBrush}" SelectionBrush="{DynamicResource AccentBrush}" FontSize="{DynamicResource FontSizeBody}" Padding="8,0,0,0" VerticalContentAlignment="Center"/>
-                                            <Path Grid.Column="1" Name="TweakSearchIconPath" Data="{StaticResource SearchIcon}" Stretch="Uniform" Fill="{DynamicResource TextSecondaryBrush}" Width="14" Height="14" Margin="0,0,12,0" VerticalAlignment="Center" Cursor="Hand"/>
-                                        </Grid>
-                                    </Border>
-                                </Grid>
-                                <!-- Command bar -->
-                                <Border Style="{StaticResource Card}" Padding="14,8" Margin="0,16,0,0">
-                                    <DockPanel>
-                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,4,0,4">
-                                            <Button Name="GetInstalledTweaks" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Tick the tweaks that are already applied on this PC">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Viewbox Width="14" Height="14" Margin="0,0,8,0">
-                                                        <Canvas Width="24" Height="24">
-                                                            <Path Data="{StaticResource IconUpdates}" Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
-                                                        </Canvas>
-                                                    </Viewbox>
-                                                    <TextBlock Text="Detect applied" VerticalAlignment="Center"/>
-                                                </StackPanel>
-                                            </Button>
-                                            <Button Name="optimizationClearButton" Content="Clear" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Untick every tweak"/>
-                                            <Button Name="optimizationUndoButton" Content="Undo tweaks" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Undo the ticked tweaks"/>
-                                            <Button Name="optimizationButton" Content="Run tweaks" Style="{StaticResource AccentButtonStyle}" MinWidth="110" ToolTip="Apply the ticked tweaks"/>
-                                        </StackPanel>
-                                        <!-- Two groups, so a narrow window wraps them as pairs -->
-                                        <WrapPanel VerticalAlignment="Center">
-                                            <StackPanel Orientation="Horizontal" Margin="0,0,24,0">
-                                                <StackPanel Orientation="Horizontal" Margin="0,4,20,4" ToolTip="Recommended for most users: privacy, telemetry, cleanup and service tweaks. Turns off location and empties the Recycle Bin.">
-                                                    <TextBlock Text="Fast preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
-                                                    <ToggleButton Name="FastPresetButton" Style="{StaticResource ToggleSwitchStyleGreen}"/>
-                                                </StackPanel>
-                                                <StackPanel Orientation="Horizontal" Margin="0,4,20,4" ToolTip="Fast, plus PowerShell 7, the classic right-click menu, a cleaner Explorer, best-performance visual effects and a modern cursor. Removes OneDrive and turns off UAC, hibernation and Windows sounds.">
-                                                    <TextBlock Text="Mega preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
-                                                    <ToggleButton Name="megaPresetButton" Style="{StaticResource ToggleSwitchStylePurple}"/>
-                                                </StackPanel>
-                                                <StackPanel Orientation="Horizontal" Margin="0,4,0,4" ToolTip="Mega, plus Edge and Brave debloat. Turns off Copilot, Store suggestions, Windows Search indexing, notifications, Game Bar, IPv6 and Teredo, and the warning for unsigned RDP files. Sets the clock to UTC for dual boot.">
-                                                    <TextBlock Text="Ultra preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
-                                                    <ToggleButton Name="ultraPresetButton" Style="{StaticResource ToggleSwitchStyleRed}"/>
-                                                </StackPanel>
-                                            </StackPanel>
-                                            <StackPanel Orientation="Horizontal">
-                                                <CheckBox Name="DblSystemRestore" Content="System Restore Point" IsChecked="True" VerticalAlignment="Center" Margin="0,6,16,6"/>
-                                                <CheckBox Name="DblRestartPC" Content="Restart Computer" VerticalAlignment="Center" Margin="0,6,0,6"/>
-                                            </StackPanel>
-                                        </WrapPanel>
-                                    </DockPanel>
-                                </Border>
-                            </StackPanel>
-
-                            <!-- The search box shows or hides each Tag="SearchGroup" element (a card or a section of switches) as a
-                                 whole, and its CheckBox and switch rows one by one. Keep the gaps between groups as bottom margins,
-                                 so a hidden first group leaves no gap at the top of its column. -->
-                            <ScrollViewer Grid.Row="1" Style="{StaticResource PageScrollViewer}">
-                                <Grid Name="TweaksList" Margin="24,0,24,24">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto"/>
-                                        <RowDefinition Height="Auto"/>
-                                    </Grid.RowDefinitions>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="16"/>
-                                        <ColumnDefinition Width="1.2*"/>
-                                        <ColumnDefinition Width="16"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-
-                                    <!-- Essential and advanced tweaks -->
-                                    <StackPanel Grid.Column="0">
-                                        <Border Style="{StaticResource Card}" Tag="SearchGroup" Margin="0,0,0,12">
-                                            <StackPanel Name="TweaksEssential">
-                                                <TextBlock Text="Essential tweaks" Style="{StaticResource CardTitle}" Margin="0,0,0,10"/>
-                                                <CheckBox Name="DblDisableBitLocker" Content="Disable BitLocker"/>
-                                                <CheckBox Name="DblDisableDeliveryOptimization" Content="Disable Delivery Optimization"/>
-                                                <CheckBox Name="DblTelemetry" Content="Disable Telemetry"/>
-                                                <CheckBox Name="DblConsumerFeatures" Content="Disable ConsumerFeatures"/>
-                                                <CheckBox Name="DblAH" Content="Disable Activity History"/>
-                                                <CheckBox Name="DblExplorerAutoDiscovery" Content="Disable Explorer Auto Folder Discovery"/>
-                                                <CheckBox Name="DblDebloatEdge" Content="Debloat Microsoft Edge"/>
-                                                <CheckBox Name="DblStoreSearch" Content="Disable Microsoft Store Recommended"/>
-                                                <CheckBox Name="DblDeleteTempFiles" Content="Delete Temporary Files"/>
-                                                <CheckBox Name="DblRecycleBin" Content="Empty Recycle Bin"/>
-                                                <CheckBox Name="DblDiskCleanup" Content="Run Disk Cleanup"/>
-                                                <CheckBox Name="DblPowershell7" Content="PowerShell 5 -&gt; PowerShell 7"/>
-                                                <CheckBox Name="DblPS7Telemetry" Content="Disable Powershell 7 Telemetry"/>
-                                                <CheckBox Name="DblRecallOff" Content="Disable Recall"/>
-                                                <CheckBox Name="DblLaptopHibernation" Content="Set Hibernation as default (laptops)"/>
-                                                <CheckBox Name="DblLocTrack" Content="Disable LocationTracking"/>
-                                                <CheckBox Name="DblStorage" Content="Disable Storage Sense"/>
-                                                <CheckBox Name="DblHiber" Content="Disable Hibernation"/>
-                                                <CheckBox Name="DblAutoAdjustVolume" Content="Disable Auto Adjust Volume"/>
-                                                <CheckBox Name="DblSearchIndexer" Content="Disable Windows Search Indexer"/>
-                                                <CheckBox Name="DblDeviceMetadata" Content="Prevent Device Companion Apps"/>
-                                                <CheckBox Name="DblWPBT" Content="Disable Windows Platform Binary Table (WPBT)"/>
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Style="{StaticResource Card}" Tag="SearchGroup">
-                                            <StackPanel>
-                                                <TextBlock Text="Advanced tweaks" Style="{StaticResource CardTitle}" Margin="0,0,0,4"/>
-                                                <TextBlock Text="Only change these if you know what they do." Style="{StaticResource CardSubtitle}" Margin="0,0,0,10"/>
-                                                <CheckBox Name="DblAdobeNetworkBlock" Content="Adobe Network Block"/>
-                                                <CheckBox Name="DblIPv6" Content="Disable IPv6"/>
-                                                <CheckBox Name="DblIPv46" Content="Prefer IPv4 over IPv6"/>
-                                                <CheckBox Name="DblDisableTeredo" Content="Disable Teredo"/>
-                                                <CheckBox Name="DblRightClickMenu" Content="Classic Right-Click Menu"/>
-                                                <CheckBox Name="DblUTC" Content="Time UTC (Dual Boot)"/>
-                                                <CheckBox Name="DblToggleCopilot" Content="Disable Microsoft Copilot"/>
-                                                <CheckBox Name="DblRemoveCortana" Content="Remove Cortana (deprecated)"/>
-                                                <CheckBox Name="DblBackgroundApps" Content="Disable Background Apps"/>
-                                                <CheckBox Name="DblFullscreenOptimizations" Content="Disable Fullscreen Optimizations"/>
-                                                <CheckBox Name="DblRemoveHome" Content="Remove Home from Explorer"/>
-                                                <CheckBox Name="DblRemoveGallery" Content="Remove Gallery from Explorer"/>
-                                                <CheckBox Name="DblIntelMM" Content="Disable Intel MM (vPro LMS)"/>
-                                                <CheckBox Name="DblRazer" Content="Disable Razer Software Auto-Install"/>
-                                                <CheckBox Name="DblLogitech" Content="Disable Logitech Download Assistant Auto-Install"/>
-                                                <CheckBox Name="DblWarningForUnsignedRdp" Content="Disable RDP Unsigned File Warnings"/>
-                                                <CheckBox Name="DblWindowsAI" Content="Disable &amp; Remove WindowsAI"/>
-                                                <CheckBox Name="DblDebloatBrave" Content="Debloat Brave Browser"/>
-                                                <CheckBox Name="DblReservedStorage" Content="Disable Reserved Storage"/>
-                                                <CheckBox Name="DblSvcHostSplit" Content="Disable svchost.exe Splitting"/>
-                                                <CheckBox Name="DblOneDrive" Content="Remove OneDrive &#x26A0;" Foreground="{DynamicResource CriticalTextBrush}"/>
-                                            </StackPanel>
-                                        </Border>
-                                    </StackPanel>
-
-                                    <!-- Windows settings: each switch applies right away (Invoke-ToggleButtons) -->
-                                    <StackPanel Grid.Column="2">
-                                        <StackPanel Tag="SearchGroup" Margin="0,0,0,18">
-                                            <TextBlock Text="Start menu and taskbar" Style="{StaticResource SectionTitle}" Margin="2,0,0,8"/>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleBingSearchMenu" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Bing Search In Start Menu" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleStartMenuRecommendations" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Recommendations in Start Menu" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSearch" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Search Button in Taskbar" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleTaskView" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Task View Button in Taskbar" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleTaskbarWidgets" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Widgets Button in Taskbar" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleCenterTaskbar" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Center Taskbar Items" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleBatteryPercentage" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="System Tray Battery Percentage" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleEndTask" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Enable End Task" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                        </StackPanel>
-
-                                        <StackPanel Tag="SearchGroup" Margin="0,0,0,18">
-                                            <TextBlock Text="File Explorer" Style="{StaticResource SectionTitle}" Margin="2,0,0,8"/>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleExt" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Show File Extensions" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleHiddenFiles" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Show Hidden Files" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                        </StackPanel>
-
-                                        <StackPanel Tag="SearchGroup" Margin="0,0,0,18">
-                                            <TextBlock Text="Snap and windows" Style="{StaticResource SectionTitle}" Margin="2,0,0,8"/>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSnapWindow" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Snap Window" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSnapFlyout" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Snap Assist Flyout" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSnapSuggestion" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Snap Assist Suggestion" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSnapBar" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Snap Assist Bar" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleScrollbars" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Scrollbars Always Visible" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                        </StackPanel>
-
-                                        <StackPanel Tag="SearchGroup" Margin="0,0,0,18">
-                                            <TextBlock Text="Input and sign-in" Style="{StaticResource SectionTitle}" Margin="2,0,0,8"/>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleNumLock" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="NumLock On Startup" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleMouseAcceleration" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Mouse Acceleration" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSticky" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Sticky Keys" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="TogglePasswordReveal" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Password Reveal Button" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleLoginBlur" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Logon Screen Acrylic Blur" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleLockScreen" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Disable Lock Screen" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleVerboseLogon" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Verbose Logon Messages" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                        </StackPanel>
-
-                                        <StackPanel Tag="SearchGroup">
-                                            <TextBlock Text="System" Style="{StaticResource SectionTitle}" Margin="2,0,0,8"/>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleHideSettingsHome" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Settings Home Page" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleNewOutlook" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="New Outlook" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleDetailedBSoD" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Enable Detailed BSoD" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleS0Sleep" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="S0 Sleep Network Connectivity" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleS3Sleep" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="S3 Sleep" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleCrossDeviceResume" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Cross-Device Resume" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleClipboardHistory" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Disable Clipboard History" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleLongPaths" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Enable Long Paths" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                            <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleGameMode" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Game Mode" Style="{StaticResource RowText}"/></DockPanel></Border>
-                                        </StackPanel>
-                                    </StackPanel>
-
-                                    <!-- Misc tweaks, power plan, DNS, services -->
-                                    <StackPanel Grid.Column="4">
-                                        <Border Style="{StaticResource Card}" Tag="SearchGroup" Margin="0,0,0,12">
-                                            <StackPanel>
-                                                <TextBlock Text="Misc tweaks" Style="{StaticResource CardTitle}" Margin="0,0,0,10"/>
-                                                <CheckBox Name="DblPower" Content="Disable Power Throttling"/>
-                                                <CheckBox Name="DblDisplay" Content="Visual Effects - Set to Best Performance"/>
-                                                <CheckBox Name="DblDisableUAC" Content="Disable UAC"/>
-                                                <CheckBox Name="DblCoreIsolation" Content="Disable Core Isolation"/>
-                                                <CheckBox Name="DblDisableNotifications" Content="Disable System Tray Notifications and Calendar"/>
-                                                <CheckBox Name="DblClassicAltTab" Content="Classic Alt+TAB"/>
-                                                <CheckBox Name="DblGameBar" Content="Disable Game Bar"/>
-                                                <CheckBox Name="DblWindowsSound" Content="Disable Windows Sound"/>
-                                                <CheckBox Name="DblPersonalize" Content="Personalisation Settings"/>
-                                                <CheckBox Name="DblModernCursorDark" Content="Modern Cursor Dark"/>
-                                                <CheckBox Name="DblModernCursorLight" Content="Modern Cursor Light"/>
-                                                <!-- Dropdown tweak: Initialize-TweakComboBoxes fills the options from tweaks.json and applies a new choice right away -->
-                                                <Border Margin="0,10,0,0">
-                                                    <StackPanel>
-                                                        <TextBlock Text="Multiplane Overlay" Style="{StaticResource RowText}" Margin="0,0,0,6"/>
-                                                        <ComboBox Name="ComboMultiplaneOverlay" HorizontalAlignment="Stretch"/>
-                                                    </StackPanel>
-                                                </Border>
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Style="{StaticResource Card}" Tag="SearchGroup" Margin="0,0,0,12">
-                                            <StackPanel>
-                                                <TextBlock Text="Power plan" Style="{StaticResource CardTitle}" Margin="0,0,0,10"/>
-                                                <CheckBox Name="UltimatePerformance" Content="Ultimate Performance Plan"/>
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Style="{StaticResource Card}" Tag="SearchGroup" Margin="0,0,0,12">
-                                            <StackPanel>
-                                                <TextBlock Text="DNS" Style="{StaticResource CardTitle}"/>
-                                                <TextBlock Text="Pick a DNS provider for all network adapters." Style="{StaticResource CardSubtitle}" Margin="0,2,0,10"/>
-                                                <ComboBox Name="ddlDNS" Text="Select DNS" IsEditable="True" IsReadOnly="True" SelectedIndex="-1" HorizontalAlignment="Stretch">
-                                                    <ComboBoxItem Content="Default"/>
-                                                    <ComboBoxItem Content="DHCP"/>
-                                                    <ComboBoxItem Content="Google"/>
-                                                    <ComboBoxItem Content="Cloudflare"/>
-                                                    <ComboBoxItem Content="Cloudflare_Malware"/>
-                                                    <ComboBoxItem Content="Cloudflare_Malware_Adult"/>
-                                                    <ComboBoxItem Content="Open_DNS"/>
-                                                    <ComboBoxItem Content="Quad9"/>
-                                                    <ComboBoxItem Content="AdGuard_Ads_Trackers"/>
-                                                    <ComboBoxItem Content="AdGuard_Ads_Trackers_Malware_Adult"/>
-                                                    <ComboBoxItem Content="Mulvad"/>
-                                                    <ComboBoxItem Content="Mulvad_Ads_Trackers"/>
-                                                    <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware"/>
-                                                    <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware_Social"/>
-                                                    <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware_Adult_Gambling"/>
-                                                    <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware_Adult_Gambling_Social"/>
-                                                </ComboBox>
-                                                <Button Name="ApplyDNS" Content="Apply DNS" Style="{StaticResource ButtonStyle}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Style="{StaticResource Card}" Tag="SearchGroup">
-                                            <StackPanel>
-                                                <TextBlock Text="Services" Style="{StaticResource CardTitle}" Margin="0,0,0,10"/>
-                                                <CheckBox Name="DblServicesSmart" Content="Services - Smart Startup"/>
-                                                <CheckBox Name="DblServicesManual" Content="Services - Set to Manual"/>
-                                                <CheckBox Name="DblServicesDefault" Content="Services - Default"/>
-                                            </StackPanel>
-                                        </Border>
-                                    </StackPanel>
-
-                                    <!-- Note under all three columns. It has no Tag="SearchGroup", so the search box never hides it. -->
-                                    <Border Grid.Row="1" Grid.ColumnSpan="5" Background="{DynamicResource InfoFillBrush}" BorderBrush="{DynamicResource InfoBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="14,10" Margin="0,16,0,0">
-                                        <DockPanel>
-                                            <Viewbox Width="16" Height="16" Margin="0,1,12,0" VerticalAlignment="Top" DockPanel.Dock="Left">
-                                                <Canvas Width="24" Height="24">
-                                                    <Path Data="{StaticResource IconInfo}" Stroke="{DynamicResource BlueBrush}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-                                                </Canvas>
-                                            </Viewbox>
-                                            <StackPanel>
-                                                <TextBlock Text="Note" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
-                                                <!-- main.ps1 loads the XAML through [xml], which drops the whitespace between the Runs: keep each space inside a Run -->
-                                                <TextBlock Style="{StaticResource BodyText}" Foreground="{DynamicResource TextPrimaryBrush}">
-                                                    <Run Text="Hover over a tweak to see what it does. Many of these tweaks make deep changes to Windows, so choose carefully. The Fast preset is made for most users and if you are unsure, turn it on and "/>
-                                                    <Run Text="leave everything else unticked." FontWeight="SemiBold"/>
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </DockPanel>
-                                    </Border>
-                                </Grid>
-                            </ScrollViewer>
-                        </Grid>
-                    </TabItem>
-
                     <!-- ============================== UPDATES ============================== -->
-                    <TabItem Header="UPDATES" Visibility="Collapsed" Name="Tab6">
+                    <TabItem Header="UPDATES" Visibility="Collapsed" Name="Tab5">
                         <ScrollViewer Style="{StaticResource PageScrollViewer}">
                             <Grid Margin="24,20,24,24">
                                 <Grid.RowDefinitions>
@@ -2259,6 +2576,84 @@
                         </ScrollViewer>
                     </TabItem>
 
+                    <!-- ============================== STARTUP ============================== -->
+                    <!-- The rows are built by Update-StartupList when the page is first opened (Initialize-StartupApps) -->
+                    <TabItem Header="STARTUP" Visibility="Collapsed" Name="Tab6">
+                        <Grid Margin="24,20,24,16">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Grid Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Startup" Style="{StaticResource PageTitle}"/>
+                                    <TextBlock Text="Apps that start when you sign in to Windows. Each switch applies at once. Turning an app off does not delete it, so you can turn it back on at any time." Style="{StaticResource PageSubtitle}"/>
+                                </StackPanel>
+                                <!-- Startup search (Initialize-SearchFilter, Invoke-SearchFilter) -->
+                                <Border Grid.Column="1" Width="280" Height="34" VerticalAlignment="Bottom" Style="{StaticResource SearchBoxFrame}" ToolTip="Type an app name or a path to filter the list. Click the X to clear the filter.">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Search startup apps" Foreground="{DynamicResource TextTertiaryBrush}" Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Text.Length, ElementName=StartupFilter}" Value="0">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <TextBox Grid.Column="0" Name="StartupFilter" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextPrimaryBrush}" CaretBrush="{DynamicResource TextPrimaryBrush}" SelectionBrush="{DynamicResource AccentBrush}" FontSize="{DynamicResource FontSizeBody}" Padding="8,0,0,0" VerticalContentAlignment="Center"/>
+                                        <Path Grid.Column="1" Name="StartupSearchIconPath" Data="{StaticResource SearchIcon}" Stretch="Uniform" Fill="{DynamicResource TextSecondaryBrush}" Width="14" Height="14" Margin="0,0,12,0" VerticalAlignment="Center" Cursor="Hand"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <DockPanel Margin="16,14,16,10">
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                            <Border Style="{StaticResource Badge}" Margin="0,0,10,0">
+                                                <Label Name="StartupCount" Content="Not loaded" Foreground="{DynamicResource HighlightTextBrush}" FontWeight="SemiBold"/>
+                                            </Border>
+                                            <Button Name="StartupRefresh" Style="{StaticResource ButtonStyle}" ToolTip="Read the startup apps again">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Viewbox Width="14" Height="14" Margin="0,0,8,0">
+                                                        <Canvas Width="24" Height="24">
+                                                            <Path Data="{StaticResource IconUpdates}" Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                                        </Canvas>
+                                                    </Viewbox>
+                                                    <TextBlock Text="Refresh" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <TextBlock Text="Startup apps" Style="{StaticResource CardTitle}"/>
+                                            <TextBlock Text="Run keys in the registry, the Startup folders, and scheduled tasks that run at sign-in or at startup. Windows tasks are left out." Style="{StaticResource CardSubtitle}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <ScrollViewer Grid.Row="1" Style="{StaticResource PageScrollViewer}">
+                                        <StackPanel Name="StartupList" Margin="16,0,16,12">
+                                            <TextBlock Text="The list loads when you open this page." Style="{StaticResource BodyText}"/>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
                     <!-- ============================== CONFIG ============================== -->
                     <TabItem Header="CONFIG" Visibility="Collapsed" Name="Tab7">
                         <ScrollViewer Style="{StaticResource PageScrollViewer}">
@@ -2324,6 +2719,10 @@
                                                 <Button Name="RegistryBackup" Content="Create registry backup" Style="{StaticResource TileButtonStyle}"/>
                                                 <Button Name="PanelAutologin" Content="Set up autologin" Style="{StaticResource TileButtonStyle}"/>
                                             </UniformGrid>
+                                            <WrapPanel Margin="0,4,0,0">
+                                                <Button Name="RepairWindows" Content="Repair Windows (DISM + SFC)" Style="{StaticResource ButtonStyle}" Margin="0,0,16,8"/>
+                                                <CheckBox Name="RepairWindowsChkdsk" Content="Also scan the drive (chkdsk)" VerticalAlignment="Center" Margin="0,0,0,8"/>
+                                            </WrapPanel>
                                             <TextBlock Text="Apps" Style="{StaticResource SectionTitle}" Margin="0,14,0,10"/>
                                             <UniformGrid Columns="2">
                                                 <Button Name="WingetConfig" Content="Set winget settings" Style="{StaticResource TileButtonStyle}"/>
@@ -2439,10 +2838,15 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="240"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Name="TaskStatusText" Grid.Column="0" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource FontSizeBody}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                 <ProgressBar Name="TaskProgressBar" Grid.Column="1" Style="{StaticResource SlimProgressBar}" Margin="16,0" Minimum="0" Maximum="100" IsIndeterminate="True" VerticalAlignment="Center"/>
                 <Button Name="TaskCancelButton" Grid.Column="2" Content="Cancel" MinWidth="96" Style="{StaticResource ButtonStyle}" ToolTip="Stop the running task after its current step. Press again to stop it right away."/>
+                <!-- "Restart needed" notice (Invoke-RestartNoticeButton): Restart asks for a second press -->
+                <Button Name="TaskRestartButton" Grid.Column="3" Content="Restart" MinWidth="96" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" ToolTip="Restart Windows to finish the changes. Press again to confirm. Windows asks the open apps to close first."/>
+                <Button Name="TaskRestartLaterButton" Grid.Column="4" Content="Later" MinWidth="96" Margin="8,0,0,0" Style="{StaticResource ButtonStyle}" Visibility="Collapsed" ToolTip="Hide this notice until another change needs a restart."/>
             </Grid>
         </Border>
     </Grid>

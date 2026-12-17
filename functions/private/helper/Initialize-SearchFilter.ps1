@@ -1,7 +1,7 @@
 function Initialize-SearchFilter {
     <#
     .SYNOPSIS
-        Connects a search box that filters a list by name as you type: the apps of the INSTALL tab or the tweaks of the OPTIMIZATION tab.
+        Connects a search box that filters a list by name as you type: the apps of the INSTALL tab, the startup apps of the STARTUP tab or the tweaks of the OPTIMIZATION tab.
 
     .DESCRIPTION
         Reads the search groups under the root element once, into $script:SearchFilters[<TextBoxName>]. A group is an
@@ -9,12 +9,15 @@ function Initialize-SearchFilter {
         In a group:
         - the first TextBlock is the title of the group: the category name, the card title or the section title;
         - every CheckBox is a row, and so is every Border whose panel holds a switch (a ToggleButton, as on the
-          OPTIMIZATION tab) or a dropdown tweak (a ComboBox) next to its label;
+          OPTIMIZATION tab) or a dropdown tweak (a ComboBox) next to its label, or a CheckBox next to a value in a DockPanel
+          (the Disk cleanup rows, which match on the checkbox label only) or under a heading in a StackPanel (Power plan);
         - anything else (a subtitle, the DNS picker) shows and hides with the group.
         Each row keeps the text the search looks in: its label in the window and, with -Config, the Content of its entry.
 
         Typing in the box runs Invoke-SearchFilter. Clicking the icon at the end of the box clears it.
         Call it once per box, before ShowDialog() and after the rows exist: closure.ps1 creates the INSTALL apps first.
+        A list whose rows are built later (the STARTUP tab, see Update-StartupList) calls it again after each
+        rebuild: that reads the groups again and does not connect the box a second time.
         UI thread only.
 
     .PARAMETER TextBoxName
@@ -89,9 +92,16 @@ function Initialize-SearchFilter {
             elseif ($item -is [System.Windows.Controls.Border] -and $item.Child -is [System.Windows.Controls.Panel]) {
                 foreach ($part in $item.Child.Children) {
                     if ($part.GetType() -eq $switchType -or $part -is [System.Windows.Controls.ComboBox]) { $control = $part }
+                    elseif ($part -is [System.Windows.Controls.CheckBox] -and $item.Child -is [System.Windows.Controls.Panel]) { $control = $part }
                     elseif ($part -is [System.Windows.Controls.TextBlock]) { $labels.Add($part.Text) }
                 }
                 if ($control) { $row = $item }
+                # A checkbox next to a value (the Disk cleanup rows): the search looks only in the checkbox label, not in the size.
+                # A checkbox under a heading (a StackPanel, as Power plan in Misc tweaks) matches the heading too.
+                if ($control -is [System.Windows.Controls.CheckBox]) {
+                    if ($item.Child -is [System.Windows.Controls.DockPanel]) { $labels.Clear() }
+                    $labels.Add("$($control.Content)")
+                }
             }
 
             if ($null -eq $row) {
@@ -113,11 +123,16 @@ function Initialize-SearchFilter {
         $groups.Add([PSCustomObject]@{ Element = $node; Title = $title; Rows = $rows.ToArray() })
     }
 
+    # A list built at run time (the STARTUP tab) calls this again after each rebuild: read the groups again,
+    # but connect the box and its icon only the first time
+    $connected = $script:SearchFilters.ContainsKey($TextBoxName)
+
     $script:SearchFilters[$TextBoxName] = [PSCustomObject]@{
         TextBox = $textBox
         Icon    = $psform.FindName($IconName)
         Groups  = $groups.ToArray()
     }
+    if ($connected) { return }
 
     $textBox.Add_TextChanged({
         param($source, $e)

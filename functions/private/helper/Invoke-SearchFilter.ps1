@@ -39,6 +39,14 @@ function Invoke-SearchFilter {
         }
 
         $group.Element.Visibility = if ($showGroup -or $anyRow) { "Visible" } else { "Collapsed" }
+
+        # A folded group (Initialize-CollapsibleGroups) opens while the box holds text, so its matches show,
+        # and folds again when the box is cleared
+        foreach ($collapsible in $script:CollapsibleGroups) {
+            if ([object]::ReferenceEquals($collapsible.Group, $group.Element)) {
+                Set-CollapsibleGroup -Group $collapsible -Expanded ((-not $showAll) -or (-not $collapsible.Collapsed))
+            }
+        }
     }
 
     Set-SearchIcon -Icon $search.Icon -Filter $filter

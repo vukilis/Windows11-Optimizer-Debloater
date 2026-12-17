@@ -24,7 +24,17 @@ pwsh -NoProfile -c "Invoke-Pester -Path ./tests/Core.Tests.ps1"   # Pester 5 (CO
 
 Verify a change with: compile → smoke test → Pester. There is no linter and no CI.
 
-**Do not launch the GUI or run `-Config`.** `win11deb.ps1` (without `-SmokeTest`) self-elevates through UAC and applies real changes to the machine: registry, services, AppX removal, Windows Update. Headless `-Config <file.json>` also applies real changes. If you need to see a change working, ask the user to run it.
+**Do not launch the GUI or run `-Config` or `-Preset`.** `win11deb.ps1` (without `-SmokeTest`) self-elevates through UAC and applies real changes to the machine: registry, services, AppX removal, Windows Update. Headless `-Config <file.json>` and `-Preset Fast|Mega|Ultra` also apply real changes. If you need to see a change working, ask the user to run it.
+
+## Task list
+
+`TODO.md` holds the planned features. Use it as the task list:
+
+- When the user asks you to work on "the next task" or a task by number, take it from `TODO.md`. Without a number, take the first open task (`[ ]`) of the highest priority group.
+- When you start a task, mark it `[~]`. When it is done and verified (compile, smoke test, Pester), mark it `[x]` and add the release it shipped in, as in `[x] 2. Repair Windows (DISM + SFC) (Release 2026.12.20)`. Also add the change to `CHANGELOG.md`.
+- If a task turns out to need a different approach than `TODO.md` describes, update its description in the same change.
+- When the user asks for a new feature that is not in the list and you cannot do it now, or you find one worth doing, add it to `TODO.md` in the matching priority group. Do not start tasks under "Not planned" without asking the user.
+- Keep `TODO.md` ASCII-only and in English, like the rest of the docs.
 
 ## Layout
 
@@ -33,12 +43,13 @@ compile.ps1            build script -> win11deb.ps1
 win11deb.ps1           GENERATED artifact (committed)
 scripts/start.ps1      self-elevation, transcript log, $ScriptVersion
 scripts/main.ps1       XAML load, wpf_* variable binding, event routing, INSTALL tab generation
-scripts/closure.ps1    PS version banner, admin warning, -Config headless path, ShowDialog()
-functions/private/     internal helpers (helper, installs, debloat, optimization, config)
-functions/public/      UI handlers (info, installs, debloat, optimization, updates, config)
+scripts/closure.ps1    PS version banner, admin warning, -Config/-Preset headless path, ShowDialog()
+functions/private/     internal helpers (helper, installs, debloat, startup, optimization, config)
+functions/public/      UI handlers (info, installs, debloat, startup, optimization, updates, config)
 config/*.json          data-driven definitions (tweaks, presets, features, config buttons, apps, appx)
 config/icons/          app icons for the INSTALL tab, <app id>.png, 48x48, added by hand, embedded by compile.ps1
 THIRD-PARTY-NOTICES.md licence notice for bundled icons from another project (keep it)
+TODO.md                planned features: the task list (see "Task list" below)
 xaml/MainWindow.xaml   entire UI (~2600 lines)
 tests/Core.Tests.ps1   Pester JSON validation tests
 speed-test.ps1         measures GUI startup time (dev utility, not compiled)
@@ -51,14 +62,14 @@ cursor.zip, edgeremoval.bat, *.ico, logo*.png   runtime assets, downloaded from 
 
 `compile.ps1` writes, in this order:
 
-1. The script header, with the `param([switch]$SmokeTest, [string]$Config)` block, `#requires -Version 5.1`, and `Set-StrictMode -Version Latest`.
+1. The script header, with the `param([switch]$SmokeTest, [string]$Config, [ValidateSet("Fast", "Mega", "Ultra")][string]$Preset)` block, `#requires -Version 5.1`, `Set-StrictMode -Version Latest`, and a check that stops the script (with `return`, not `exit`) when both `-Config` and `-Preset` are given.
 2. The embedded JSON:
    - `$programs` and `$appx` are arrays of JSON **strings**, so each item needs `| ConvertFrom-Json`.
-   - `$tweaks`, `$preset`, `$appPreset`, `$feature`, `$configuration` and `$applications` are parsed objects held in `@' ... '@` here-strings.
+   - `$tweaks`, `$tweakPresets`, `$appPreset`, `$feature`, `$configuration` and `$applications` are parsed objects held in `@' ... '@` here-strings. Each is named after its file, except `preset.json`: PowerShell names ignore case, so `$preset` would be the `-Preset` parameter. Do not add a script-level variable named after a parameter.
    - `$appIcons` is a parsed object too: one property per file in `config/icons`, named after the app id, holding the PNG as base64.
 3. The `-SmokeTest` early exit.
 4. `scripts/start.ps1`, then `scripts/main.ps1`.
-5. The function folders, in this order: `private/helper` → `public/info` → `private|public/installs` → `debloat` → `optimization` → `public/updates` → `private|public/config`. Files within each folder are in alphabetical order.
+5. The function folders, in this order: `private/helper` → `public/info` → `private|public/installs` → `debloat` → `startup` → `optimization` → `public/updates` → `private|public/config`. Files within each folder are in alphabetical order.
 6. `scripts/closure.ps1`. This must come last, because it calls `ShowDialog()`.
 
 Some function files run top-level code as soon as they are loaded, not just define functions:
@@ -78,7 +89,10 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
   - **ToggleButton:** `Invoke-ToggleButtons` handles a few special cases (About, the OPTIMIZATION and INSTALL presets). Every other ToggleButton falls through to a lookup of `tweaks.json[<Name>]`. On checked it applies `registry[].Value`, `InvokeScript`, `service[].StartupType` and `firewall[]`. On unchecked it applies `OriginalValue`, `UndoScript`, `OriginalType` and the inverted firewall action.
   - **CheckBox:** `Invoke-Checkbox` only routes the debloat Xbox preset checkbox in `$script:CheckboxActions`. Tweak checkboxes do nothing on click. `Invoke-OptimizationButton` reads them later by name (`Get-Variable wpf_<key>`).
   - **ComboBox (dropdown tweak):** not routed in `main.ps1`. `Initialize-TweakComboBoxes` (called from `closure.ps1`) fills every `Type: "ComboBox"` tweak, selects the option that matches the registry (`Get-TweakComboSelection`), and connects `SelectionChanged` to `Invoke-TweakComboBox`, which applies the picked option in a background task. Run Tweaks, Undo, Clear, Get Installed Tweaks and config export skip dropdown tweaks, as they skip toggles.
-- **Shared state:** `$sync.configs.{tweaks,preset,appPreset,feature,configuration,applications}`, `$script:DynamicAppCheckBoxes`, `$global:FeatureControls`, and `$script:HeadlessMode` (set by `-Config`; tasks then run inline and `Show-TaskStatusNotice` shows nothing).
+- **Shared state:** `$sync.configs.{tweaks,preset,appPreset,feature,configuration,applications}`, `$script:DynamicAppCheckBoxes`, `$global:FeatureControls`, and `$script:HeadlessMode` (set by `-Config` and `-Preset`; tasks then run inline and `Show-TaskStatusNotice` shows nothing).
+- **Headless mode:** `closure.ps1` runs `-Config <file.json>` (`Invoke-ApplyConfigFile`) or `-Preset Fast|Mega|Ultra` (`Invoke-ApplyPreset`) and returns before the window is shown.
+  - Both build a config object of the exported-file shape (`dns`, `tweaks`, `features`, `debloatedApps`, `packageManager`, `installApps`) and pass it to `Invoke-ApplyConfig -Config <object> -Source <text>`, which saves the tweak snapshot, records the restart reasons and applies it. `Invoke-ApplyPreset` sets `tweaks` to the preset's list in `preset.json` (`<name>PresetButton`), in its order.
+  - When `start.ps1` self-elevates, it starts the same PowerShell executable with `-File` and the bound parameters (`$PSBoundParameters`; `$args` holds only unbound ones), makes a relative `-Config` path absolute, and adds `-NoExit` in headless mode. A run from memory (`& ([ScriptBlock]::Create(...)) -Preset Fast`) cannot self-elevate.
 - **Background tasks:** slow work runs in a background runspace so the window stays responsive. `Start-BackgroundTask -Name -ScriptBlock [-ArgumentList] [-OnComplete] [-State]` starts it. The helpers are the `*BackgroundTask*` and `*Task*` files in `functions/private/helper/`.
   - `closure.ps1` calls `Initialize-BackgroundTasks` before `ShowDialog()` and `Close-BackgroundTasks` after it.
   - The pool has one STA thread, so only one task runs at a time. Starting a second task writes a "still running" line to the console and returns `$false`.
@@ -86,11 +100,13 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
   - `$script:BaselineFunctions` (top of `main.ps1`) holds the functions that existed before the run, with their script blocks. A function the run defines again gets a new script block, so it is still copied. This matters when an earlier `iwr ... | iex` run in the same console left its functions in the global scope.
   - A `DispatcherTimer` (`Update-BackgroundTaskStatus`) drives the status bar at the bottom of the window: `TaskStatusPanel`, `TaskStatusText`, `TaskProgressBar` and `TaskCancelButton` in the XAML.
   - When the task ends, `Complete-BackgroundTask` reports the outcome in the status bar and the console, and runs `OnComplete` on the UI thread.
-  - In headless mode (`-Config`), and when called from inside a task, `Start-BackgroundTask` runs the script block inline.
+  - In headless mode (`-Config`, `-Preset`), and when called from inside a task, `Start-BackgroundTask` runs the script block inline.
 - **`$branch`** (top of `scripts/main.ps1`) selects which GitHub branch the XAML, logo and icons are downloaded from. It is `"dev"` on `dev` and `"main"` on `main`. Two places hardcode the branch instead: `Invoke-ShortcutApp.ps1` and the cursor tweak scripts in `tweaks.json` (`raw/dev/cursor.zip`).
-- **Theme:** the window follows the Windows app mode (`AppsUseLightTheme` under `HKCU:\...\Themes\Personalize`).
+- **Theme:** the window follows the Windows app mode (`AppsUseLightTheme` under `HKCU:\...\Themes\Personalize`) until the user picks a theme for the app. There are two separate switches:
+  - `AppThemeButton` in the title bar changes only this window (`Invoke-AppThemeButton`): it writes nothing to the registry, and from then on, until the window closes, the window keeps that theme (`$script:AppThemeFollowsSystem = $false`). `Update-AppThemeButton` sets its state (checked is dark, moon; unchecked is light, sun) and tooltip.
+  - `ToggleDarkMode` is a normal `Toggle` tweak in the Appearance section of the OPTIMIZATION tab. It changes the Windows theme (apps and system) and restarts Explorer.
   - `MainWindow.xaml` holds both palettes: the top-level brushes are the dark palette and the default look, and the `LightPalette` dictionary holds the light brushes under the same keys.
-  - `Initialize-AppTheme` (called from `closure.ps1`) applies the current mode and checks it every 2 seconds, so the window also follows a change made while it is open, including through the `ToggleDarkMode` toggle.
+  - `Initialize-AppTheme` (called from `closure.ps1`) applies the current mode and checks it every 2 seconds. On a change it sets `ToggleDarkMode` to match and, while the app still follows Windows, switches the window's theme too.
   - `Set-AppTheme` swaps the brushes and the logos: `logo-light.png` (gold) in dark mode, `logo.png` (blue) in light mode.
 - **Text size:** the `FontSizeButton` in the title bar opens the `FontSizePopup` flyout, whose slider sets the text size from 80 to 150 %.
   - `MainWindow.xaml` keeps every text size in a `sys:Double` token (`FontSizeCaption`, `FontSizeBody`, ..., `LineHeightBody`).
@@ -98,18 +114,57 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
   - The flyout's own text has fixed sizes, so the slider does not move under the mouse while the window resizes its text.
 - **Search boxes:** both tabs use the same code. `CheckboxFilter` filters the INSTALL apps under `AppCatalog`, and `TweakFilter` filters the OPTIMIZATION tweaks under `TweaksList`.
   - `Initialize-SearchFilter` (called from `closure.ps1`, after the app checkboxes exist) reads each box's groups once into `$script:SearchFilters`. A group is an element with `Tag="SearchGroup"`: an app category, a card of tweaks or a section of switches.
-  - In a group, the first `TextBlock` is the title. A `CheckBox` is a row, and so is a `Border` that holds a plain `ToggleButton` (a switch row).
+  - In a group, the first `TextBlock` is the title. A `CheckBox` is a row, and so is a `Border` that holds a plain `ToggleButton` (a switch row), a dropdown, or a `DockPanel` with a `CheckBox` and a value (a Disk cleanup row, matched on the checkbox label only).
   - `Invoke-SearchFilter` runs on every keystroke. A row matches on its label, and on the tweaks its `tweaks.json` `Content` too. A group hides when no row matches, and shows whole when its title matches.
   - On the INSTALL tab, the search hides the group, while the category buttons and the header arrows hide the header and grid inside it. Keep those three on different elements, so they do not undo each other.
   - Space groups with a bottom margin, not a top margin, so a hidden first group leaves no gap.
   - `Set-SearchIcon` switches a box between the search glyph and the reset X.
+- **Collapsible groups (OPTIMIZATION tab):** each card and switch section has a title `Border` with `Tag="CollapseHeader"` (a `DockPanel` with a `CollapseArrow` `Path` and the title `TextBlock`), followed in the same panel by a `StackPanel` with `Tag="CollapseBody"` that holds the rows.
+  - `Initialize-CollapsibleGroups -RootName TweaksList` (called from `closure.ps1`) connects them into `$script:CollapsibleGroups`. A click runs `Set-CollapsibleGroup`, which hides or shows the body and turns the arrow.
+  - `Invoke-SearchFilter` opens every folded group while the box holds text, and folds it again when the box is cleared.
+  - A new card or section on that tab needs the same header and body, inside its `Tag="SearchGroup"` element.
+- **Tabs:** the sidebar button `Tab<N>BT` opens the TabItem named `Tab<N>`, by position (`Invoke-Tabs` selects `TabNav.Items[N-1]`). The order is INFO, INSTALL, OPTIMIZATION, DEBLOAT, UPDATES, STARTUP, CONFIG. A new tab needs its button and its TabItem at the same position, and the buttons and TabItems after it renumbered. `Invoke-TogglePreset` finds the OPTIMIZATION tab by its name (`Tab3`), and `Initialize-StartupApps` connects the Startup button (`Tab6BT`).
+- **STARTUP tab:** lists the apps that start with Windows, with a switch for each that applies at once.
+  - `Get-StartupEntries` reads the Run keys (HKCU, HKLM and WOW6432Node), the user and common Startup folders, and the scheduled tasks with a sign-in or startup trigger, except those under `\Microsoft\`. It returns plain objects, so it runs in a background task.
+  - A Run key value or Startup folder file is turned off in the `...\Explorer\StartupApproved\{Run,Run32,StartupFolder}` keys, as Task Manager does (`Set-StartupEntryState`, `Test-StartupApproved`). The entry itself is never deleted. A scheduled task is disabled or enabled.
+  - The list loads when the tab is first opened (`Initialize-StartupApps`, called from `closure.ps1`) and from the Refresh button, because reading the scheduled tasks takes a second or two.
+  - `Update-StartupList` builds the rows at run time, then calls `Initialize-SearchFilter` again: a second call reads the groups again but does not connect the box twice.
 - **App cards and icons:** `closure.ps1` makes each INSTALL app a `CheckBox` with the `AppCardStyle` style. The template shows the element in the `Tag` (the icon) in front of the name.
   - `config/icons/<app id>.png` holds the bundled icons: 48x48, at most 8 KB, about 1 KB each. `compile.ps1` embeds them as `$appIcons`, and `Get-AppIcon -Id` decodes one into a frozen image, or returns `$null`. They need no network request.
   - An app with no bundled icon shows the first letter of its name (the `AppIconLetter` style), while WPF downloads the favicon of its `link` from Google's favicon service. The favicon replaces the letter when it arrives. A link on a code host (GitHub, GitLab, Codeberg, SourceForge) is skipped, because its favicon is the host's logo.
   - The download needs `IgnoreImageCache` and a `BypassCache` policy: without them it never finishes on PowerShell 7. `$script:AppIconDownloads` keeps each running download, keyed by its `BitmapImage`, so its events find the card.
   - `Initialize-AppCards` gives the cards their icons and tooltips after the window has shown (`ContentRendered`), 40 at a time, so they do not slow the start.
   - The icons are added by hand, one file per app. Some come from another project under its licence: do not remove `THIRD-PARTY-NOTICES.md`.
+- **Power reports (INFO tab):** the Battery report and Energy report buttons run `powercfg /batteryreport` and `powercfg /energy` (60 seconds) in a task, write the HTML to `%TEMP%\win11deb-battery-report.html` or `win11deb-energy-report.html`, and open it in the browser (`Open-PowerReport`).
+  - `Invoke-PowercfgReport` starts powercfg as a process and polls it, so the status bar counts the seconds and Cancel works. A report file counts as success, not the exit code: `/energy` ends with a non-zero code when it finds problems.
+  - Ending powercfg leaves its ETW trace ("Power Efficiency Diagnostic Logger") running, and the next `/energy` then fails. `Stop-PowercfgProcess` stops that session too.
+  - The Battery report button is collapsed in the XAML and shown by `info.ps1` only when `Win32_Battery` returns a battery.
+- **Reliability history (INFO tab):** Load history (`ReliabilityRefresh`, `Invoke-ReliabilityHistory`) runs `Get-ReliabilityHistory -Days 30` in a task, and `Update-ReliabilityView` builds the groups in `ReliabilityList` with `SetResourceReference`.
+  - App crashes (`Application Error` 1000), hangs (`Application Hang` 1002) and failed updates (`WindowsUpdateClient` 20) come from `Win32_ReliabilityRecords`. When that is empty or fails (the `RacTask` scheduled task collects it and can be off), the same events come from the Application and System logs. Blue screens always come from the BugCheck events (`Microsoft-Windows-WER-SystemErrorReporting` 1001), by stop code.
+  - It loads only on the button, never at startup: the WMI query takes seconds and would hold the one task slot. Open Reliability Monitor runs `perfmon /rel`.
+- **Disk cleanup (OPTIMIZATION tab):** a card in the right column with a row per item: a `CheckBox` `Clean<Id>` and a size `TextBlock` `CleanSize<Id>` in a `Border` > `DockPanel`. `Get-DiskCleanupTargets` lists the items (Id, Name, Paths).
+  - Measure (`Invoke-DiskCleanupMeasure`) runs `Measure-DiskCleanup` in a task: `Get-DiskCleanupFolderSize` per path (System.IO, skips links). Nothing is measured until the button is pressed.
+  - Clean selected (`Invoke-DiskCleanupRun`) cleans the ticked items with `Invoke-DiskCleanupItem`, then measures them again. `$script:DiskCleanupSizes` keeps the last sizes, so the card can say how much was freed.
+  - Windows.old and the thumbnail cache go through `Invoke-CleanMgrHandler` (`cleanmgr /sagerun:777` with only that handler's `StateFlags0777` set), because Remove-Item cannot delete them. The Run Disk Cleanup row (`DiskCleanup`, not measured) runs every other handler, except `DownloadsFolder`, `User file versions` and `Windows ESD installation files`.
+  - The card replaced the tweaks `DblDeleteTempFiles`, `DblRecycleBin` and `DblDiskCleanup`, so the presets no longer clean the disk. The component store (DISM) is left out on purpose.
+  - These checkboxes are not tweaks: they are not in `tweaks.json`, and Run tweaks, Clear, presets and config export ignore them.
 - **About page, Version row:** shows the latest GitHub release, not `$ScriptVersion`. `Initialize-LatestRelease` (called from `closure.ps1`) asks the GitHub API with an async `HttpClient` request, and a `DispatcherTimer` runs `Update-LatestRelease` until the answer arrives, so no PowerShell code runs off the UI thread. Until then, or if the request fails, the row reads "Latest release" and links to `releases/latest`.
+- **Tweak snapshots (rollback):** Undo tweaks sets each tweak's `OriginalValue` (the Windows default). Restore puts back the values from before a change.
+  - `Save-TweakSnapshot -TweakNames -Action` reads what the given tweaks change and writes it to `%LOCALAPPDATA%\win11deb\history\<yyyy-MM-dd_HHmmss>.json`: each `registry` value with its real type, or `Exists: false` when it is missing; each `service` startup type; and each `ScheduledTask` state. It keeps the newest 10.
+  - It runs at the start of the background task of Run tweaks, Undo tweaks, a switch (`Invoke-ToggleButtons`) and a dropdown (`Invoke-TweakComboBox`), and before `-Config` or `-Preset` applies its tweaks. A new place that applies tweaks should call it first too.
+  - Scripts (`InvokeScript`, `UndoScript`) cannot be saved. The snapshot lists the tweaks that run them, and the restore names them in the console.
+  - The Restore... button (`TweakHistoryButton`) opens the `TweakHistoryPopup` flyout (`Invoke-TweakHistoryButton`, which lists `Get-TweakSnapshots`). Restore (`Invoke-TweakSnapshotRestore`) runs `Restore-TweakSnapshot` in a task. That first saves a snapshot itself, then deletes the values that were missing and sets the others back. `OnComplete` then reads the switches (`Get-ToggleStatus`) and dropdowns again.
+- **Preview (dry run):** the Preview button (`TweakPreviewButton`) next to Run tweaks opens the `TweakPreviewPopup` flyout, which lists what Run tweaks would change, without changing anything.
+  - `Get-SelectedTweakNames` reads the ticked tweaks on the UI thread. Run tweaks (`Invoke-OptimizationButton`) uses it too, so both always agree.
+  - `Get-TweakPreview -TweakNames [-Tweaks]` reads only `tweaks.json` and returns plain objects (`Name`, `Content`, `RequiresRestart`, `Changes` of `Kind` and `Text`): each registry value (or its deletion), service, scheduled task, firewall group, and each script by its first line. A Pester test covers it.
+  - `Invoke-TweakPreviewButton` builds the rows with `SetResourceReference`, so they follow the theme and the Text size slider. With nothing ticked it shows a status bar notice. The flyout's Run tweaks button (`TweakPreviewRun`) closes it and runs `Invoke-OptimizationButton`.
+- **Restart needed:** after a change that needs a restart, the status bar keeps a "Restart needed to finish: ..." notice with Restart and Later buttons (`TaskRestartButton`, `TaskRestartLaterButton`).
+  - Inside a task, `Request-Restart -Reason "..."` records a reason, and `Request-Restart -TweakNames` records each tweak whose `tweaks.json` entry has `RequiresRestart: true` (optional, a boolean). The reasons go to `$sync.RestartReasons`, a synchronized list. Run tweaks, Undo, a switch, a dropdown, Restore, `-Config` and `-Preset` call it, and so do Windows features, Repair Windows, the network reset and the Windows Update handlers. A new handler that needs a restart should call it too.
+  - When a task ends, `Complete-BackgroundTask` calls `Update-RestartNotice`. It adds those reasons, and each pending restart of `Get-PendingRestart` (`RebootPending`, `RebootRequired`, `PendingFileRenameOperations`) that is new or changed since the window opened (`Initialize-RestartNotice`, called from `closure.ps1`), to `$script:RestartReasons`. Reasons are only added.
+  - `Set-TaskStatusPanel -Mode Hidden` shows the notice instead of hiding the bar (`Mode Restart`), so it comes back after each task or notice. Later hides it until a new reason comes up.
+  - Restart asks for a second press (no message box), then runs `shutdown.exe /r /t 0`. Without `/f`, Windows asks the open apps to close first.
+  - In headless mode, `Invoke-ApplyConfigFile` names the reasons in the console.
+  - Before it is applied, a tweak with `RequiresRestart: true` shows a small restart icon (a circular arrow) after its label (`RestartBadge` in `MainWindow.xaml`, as tall as the body text), and its tooltip ends with "Takes effect after Windows restarts." (`Invoke-SetDynamicToolTip`). `Initialize-RestartBadges` (called from `closure.ps1`, before `Initialize-SearchFilter`) gives a checkbox the `RestartLabelTemplate`, so its `Content` stays the label text, and adds the badge to the label `TextBlock` of a switch or dropdown as an inline element, which leaves its `Text` unchanged for the search.
 - **Log:** `$env:TEMP\win11deb.log` (transcript).
 
 ## Coding rules and gotchas
@@ -133,6 +188,7 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
 - **No `try` around a whole task body:** with `SilentlyContinue` and StrictMode, a failing statement is skipped and the handler carries on. Inside a `try`, even `try/finally`, the first error aborts the whole block instead. Keep `try/catch` around single operations, as the existing code does.
 - **Running tweak code:** run JSON script strings through `Invoke-Scripts` (which builds a `[scriptblock]::Create`), not through `Invoke-Expression`.
 - **`Start-Sleep` is overridden:** `functions/private/helper/Start-Sleep.ps1` replaces the built-in with a progress-bar version that only accepts positional seconds. `Start-Sleep -Milliseconds` does not work in the compiled script. Use `[System.Threading.Thread]::Sleep()` instead.
+- **No `x:Null` in the XAML:** `main.ps1` replaces every `x:N` with `N` before loading (for `x:Name`), so `{x:Null}` becomes `{Null}` and the window fails to load. Leave the setter out, or use a resource (for focus, `{StaticResource FocusRing}`).
 - **Colours:** in `MainWindow.xaml`, use a brush token with `{DynamicResource XBrush}`. Do not use a hex value or `StaticResource`, because the element would then keep its dark colour in light mode. A new token needs an entry in both palettes (the top-level brushes and `LightPalette`). In code, use `$element.SetResourceReference(<property>, "XBrush")` (see `Set-TaskStatusPanel`). The red hover of the Close button is the only hardcoded colour, because Windows uses that red in both modes.
 - **Text sizes:** in `MainWindow.xaml`, give text a size with `{DynamicResource FontSize...}`, never a number, or it keeps its size when the Text size slider moves. The Text size flyout is the only exception, and so is the letter of an app icon (`AppIconLetter`), which a `Viewbox` fits to the icon. A new token only needs a `sys:Double` entry whose name starts with `FontSize` or `LineHeight`.
 - **Registry helpers:** use `Set-RegistryValue` for registry writes. Use `<RemoveEntry>` as the value to delete a registry value. Use `Set-WinService`, `Set-ScheduledTaskState` and `Set-FirewallRule` for the other kinds of change. Do not rename `Set-ScheduledTaskState` back to `Set-ScheduledTask`, because that name collides with the built-in ScheduledTasks module cmdlet.
@@ -152,7 +208,8 @@ The output is written with `-Encoding ascii`, so **any non-ASCII character turns
    - **Action keys:** `registry` (an object or an array of `{Path, Name, Value, OriginalValue, Type}`), `service` (`[{Name, StartupType, OriginalType}]`), `ScheduledTask` (`[{Name, State, OriginalState}]`), `InvokeScript` and `UndoScript` (arrays of script strings).
    - Write action keys with the exact casing shown here: `registry` and `service` are lowercase.
    - Always fill in the `Original*` and undo fields, because Undo and "Get Installed Tweaks" depend on them.
-2. Add a `<CheckBox Name="<same key>" .../>` to the OPTIMIZATION tab (`Tab4`) in `xaml/MainWindow.xaml`. Tweak checkboxes are **not** generated. Copy the attributes from a neighbouring checkbox. The tooltip is filled in from `Description` when the window loads. Put it in a card that has `Tag="SearchGroup"`, or the search box does not find it.
+   - Add `"RequiresRestart": true` when the change only takes effect after Windows restarts (a sign-out or an Explorer restart is not enough). Its label then shows a small restart icon, and applying or reverting the tweak shows the "Restart needed" notice. It works the same on switches and dropdowns.
+2. Add a `<CheckBox Name="<same key>" .../>` to the OPTIMIZATION tab (`Tab3`) in `xaml/MainWindow.xaml`. Tweak checkboxes are **not** generated. Copy the attributes from a neighbouring checkbox. The tooltip is filled in from `Description` when the window loads. Put it in a card that has `Tag="SearchGroup"`, or the search box does not find it.
 3. Optionally add the key to the presets in `config/preset.json`:
    - `fastPresetButton`: the recommended set for most users.
    - `megaPresetButton`: everything in Fast, plus PowerShell 7, OneDrive removal, Explorer and look tweaks, and UAC and hibernation off.

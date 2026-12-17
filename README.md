@@ -35,6 +35,14 @@ Save the exported configuration from the GUI to a file, for example `config.json
 & ([ScriptBlock]::Create((irm https://vukilis.com/win11deb))) -Config .\config.json
 ```
 
+Apply one of the OPTIMIZATION presets (`Fast`, `Mega` or `Ultra`) without a config file and without the GUI:
+
+```powershell
+& ([ScriptBlock]::Create((irm https://vukilis.com/win11deb))) -Preset Fast
+```
+
+`-Preset` applies the same tweaks as the preset's switch on the OPTIMIZATION tab followed by Run Tweaks. Run either command from a PowerShell window opened as administrator. Use `-Config` or `-Preset`, not both; to apply a preset together with apps, features or DNS, tick the preset in the GUI and export a config file. Both save a snapshot first, so the Restore... button of the OPTIMIZATION tab can put the previous values back, and both name the changes that need a Windows restart at the end.
+
 ---
 
 ## What Script Do?

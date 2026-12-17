@@ -288,15 +288,17 @@ foreach ($box in $checkbox){
 $sync = [hashtable]::Synchronized(@{
     configs = @{
         tweaks = $tweaks
-        preset = $preset
+        preset = $tweakPresets
         appPreset = $appPreset
         feature = $feature
         configuration = $configuration
         applications = $applications
     }
+    # Why Windows needs a restart, added by Request-Restart, also from a background task
+    RestartReasons = [System.Collections.ArrayList]::Synchronized((New-Object System.Collections.ArrayList))
 })
 
-# Headless (-Config) mode is switched on in closure.ps1
+# Headless (-Config or -Preset) mode is switched on in closure.ps1
 $script:HeadlessMode = $false
 
 # Background task state, used by the *BackgroundTask* helpers in functions/private/helper
@@ -307,12 +309,20 @@ $script:BackgroundTask = $null
 $script:BackgroundTaskTickActive = $false
 $script:TaskPanelHideAt = $null
 
+# "Restart needed" notice in the status bar (Update-RestartNotice, Set-TaskStatusPanel, Invoke-RestartNoticeButton)
+$script:RestartReasons = New-Object System.Collections.Generic.List[string]
+$script:PendingRestartBaseline = @{}     # the pending restarts when the window opened (Initialize-RestartNotice)
+$script:RestartNoticeDismissed = $false  # Later was pressed; a new reason shows the notice again
+$script:RestartArmed = $false            # Restart was pressed once; the second press restarts Windows
+
 # Theme state, used by Set-AppTheme and Initialize-AppTheme in functions/private/helper.
 # Set here because StrictMode makes reading an unset variable an error, which SilentlyContinue then hides.
 $script:AppTheme = "Dark"          # MainWindow.xaml opens with the dark palette
 $script:DarkPalette = $null        # the dark brushes, kept by the first Set-AppTheme call
 $script:ThemeLogos = @{}           # one logo image per theme, downloaded once
 $script:AppThemeTimer = $null
+$script:WindowsAppTheme = "Dark"   # the Windows app mode the timer last read (Initialize-AppTheme)
+$script:AppThemeFollowsSystem = $true   # false once the App theme button in the title bar picks a theme
 
 # Text size state, used by Set-FontScale and Initialize-FontScale in functions/private/helper
 $script:FontScale = 1.0            # 1 = the design sizes in MainWindow.xaml (100 %)
@@ -330,10 +340,18 @@ $script:LatestReleaseTimer = $null
 
 # Search box state, used by Initialize-SearchFilter and Invoke-SearchFilter in functions/private/helper
 $script:SearchFilters = @{}        # per search box name: the box, its icon and its Tag="SearchGroup" groups, read once at startup
+$script:CollapsibleGroups = New-Object System.Collections.Generic.List[object]   # foldable groups (Initialize-CollapsibleGroups): header, body, arrow, search group, Collapsed
 
 # App card state, used by Initialize-AppCards and Set-AppCardIcon in functions/private/installs
 $script:PendingAppCards = New-Object System.Collections.Generic.List[object]   # app cards that wait for their icon and tooltip: card and its applications.json entry
 $script:AppIconDownloads = [hashtable]::new()   # favicon downloads still running, keyed by their BitmapImage: card and app name
+
+# STARTUP tab state, used by Invoke-StartupRefresh, Update-StartupList and Invoke-StartupToggle in functions/*/startup
+$script:StartupLoaded = $false     # true once the list has been read (the tab loads it when first opened)
+$script:StartupEntries = @()       # the entries from Get-StartupEntries; Enabled follows the switches
+
+# Disk cleanup card (OPTIMIZATION tab), used by Update-DiskCleanupView and Invoke-DiskCleanupRun
+$script:DiskCleanupSizes = @{}     # per item Id: its size in bytes when last measured
 
 # Dropdown tweak state, used by Initialize-TweakComboBoxes and Invoke-TweakComboBox in functions/public/optimization
 $script:TweakComboState = @{}      # per dropdown name: the index of the option last applied (-1 when none matched at startup)
@@ -352,6 +370,7 @@ function Invoke-ToggleButtons {
     switch -Wildcard ($ToggleButton) {
         "wpf_AboutButton"    { Invoke-AboutButton }
         "wpf_FontSizeButton" { }   # opens FontSizePopup through its IsOpen binding (Initialize-FontScale)
+        "wpf_AppThemeButton" { Invoke-AppThemeButton -IsChecked $isChecked }   # this window only, not Windows
         "wpf_SettingsButton" { Invoke-SettingsButton }
         "wpf_fastPresetButton"  { Invoke-TogglePreset -Name "fastPresetButton" }
         "wpf_megaPresetButton"  { Invoke-TogglePreset -Name "megaPresetButton" }
@@ -382,6 +401,9 @@ function Invoke-ToggleButtons {
                 param($ToggleName, $IsChecked, $Action)
 
                 $toggleEntry = $sync.configs.tweaks.$toggleName
+
+                # Save the values this switch is about to change, for Restore
+                Save-TweakSnapshot -TweakNames @($ToggleName) -Action $Action | Out-Null
 
                 Write-Host "$action" -ForegroundColor Green
 
@@ -434,6 +456,9 @@ function Invoke-ToggleButtons {
                         }
                     }
                 }
+
+                # A switch with "RequiresRestart": true shows the "Restart needed" notice
+                Request-Restart -TweakNames @($ToggleName)
             }
 
             if (-not $started) {
@@ -460,10 +485,23 @@ $script:ButtonActions = @{
     'wpf_SelectDebloatAll' = { Invoke-SelectApplicationAll }
     'wpf_UnselectDebloatAll' = { Invoke-UnselectApplicationAll }
     'wpf_UninstallDebloat' = { Invoke-UninstallDebloat }
+    'wpf_StartupRefresh'   = { Invoke-StartupRefresh }
+    'wpf_BatteryReport'    = { Invoke-BatteryReport }
+    'wpf_EnergyReport'     = { Invoke-EnergyReport }
+    'wpf_ReliabilityRefresh' = { Invoke-ReliabilityHistory }
+    'wpf_ReliabilityMonitor' = { Invoke-ReliabilityMonitor }
     'wpf_optimizationButton' = { Invoke-optimizationButton }
     'wpf_optimizationUndoButton' = { Invoke-OptimizationUndo }
     'wpf_optimizationClearButton' = { Invoke-OptimizationClear }
     'wpf_GetInstalledTweaks' = { Invoke-GetInstalledTweaks }
+    'wpf_TweakHistoryButton' = { Invoke-TweakHistoryButton }     # opens the Restore flyout
+    'wpf_TweakHistoryRestore' = { Invoke-TweakSnapshotRestore }
+    'wpf_TweakHistoryFolder' = { Invoke-TweakHistoryFolder }
+    'wpf_TweakPreviewButton' = { Invoke-TweakPreviewButton }     # opens the Preview flyout
+    'wpf_CleanupMeasure' = { Invoke-DiskCleanupMeasure }
+    'wpf_CleanupRun' = { Invoke-DiskCleanupRun }
+    'wpf_TweakPreviewClose' = { $wpf_TweakPreviewPopup.IsOpen = $false }
+    'wpf_TweakPreviewRun' = { $wpf_TweakPreviewPopup.IsOpen = $false; Invoke-OptimizationButton }
     'wpf_ImportButton' = { Invoke-ImportConfig }
     'wpf_ExportButton' = { Invoke-ExportConfig }
     'wpf_ApplyDNS' = {
@@ -522,12 +560,21 @@ $script:ButtonActions = @{
     'wpf_FixesNetwork'     = { Start-BackgroundTask -Name "Reset network" -ScriptBlock { Invoke-FixesNetwork } }
     'wpf_FixesSound'       = { Start-BackgroundTask -Name "Restart audio service" -ScriptBlock { Invoke-FixesSound } }
     'wpf_RegistryBackup'   = { Invoke-RegistryBackup }
+    'wpf_RepairWindows'    = {
+        $checkDisk = $wpf_RepairWindowsChkdsk.IsChecked -eq $true
+        Start-BackgroundTask -Name "Repair Windows" -ArgumentList @{ CheckDisk = $checkDisk } -ScriptBlock {
+            param($CheckDisk)
+            Invoke-RepairWindows -CheckDisk:$CheckDisk
+        }
+    }
     'wpf_VsCodeMenu'       = { Start-BackgroundTask -Name "Add VS Code context menu" -ScriptBlock { Invoke-VsCodeMenu } }
     'wpf_VsCodeMenuRemove' = { Start-BackgroundTask -Name "Remove VS Code context menu" -ScriptBlock { Invoke-VsCodeMenuRemove } }
     'wpf_WingetConfig'     = { Set-WingetConfig }
     'wpf_FixesADB'         = { Invoke-FixADB }
     'wpf_ActivateWindows'  = { Invoke-ActivateWindows }
     'wpf_TaskCancelButton' = { Stop-BackgroundTask }
+    'wpf_TaskRestartButton'      = { Invoke-RestartNoticeButton -Action Restart }
+    'wpf_TaskRestartLaterButton' = { Invoke-RestartNoticeButton -Action Later }
     'wpf_FontSizeReset'    = { $wpf_FontSizeSlider.Value = 100 }   # the slider's ValueChanged applies it (Initialize-FontScale)
 }
 

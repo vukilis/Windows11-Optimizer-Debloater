@@ -15,6 +15,7 @@ function Invoke-FixesNetwork {
     Start-Process -NoNewWindow -FilePath "netsh" -ArgumentList "int", "ip", "reset"
 
     Write-Host "Process complete. Please reboot your computer." -ForegroundColor Green
+    Request-Restart -Reason "Network reset"
 
     Art -artN "
 ===============================================

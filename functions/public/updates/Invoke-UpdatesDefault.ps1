@@ -142,4 +142,5 @@ function Invoke-UpdatesDefault {
 " -ch Cyan
 
     Write-Host "Note: You must restart your system for all changes to take effect." -ForegroundColor Yellow
+    Request-Restart -Reason "Windows Update settings"
 }
