@@ -31,12 +31,18 @@ Write-output '
 param (
     [switch]$SmokeTest,
     [string]$Config,
-    [ValidateSet("Fast", "Mega", "Ultra")]
+    # No [ValidateSet()] here: under iwr | iex the param block runs as plain variable declarations,
+    # and the attribute rejects the empty $Preset ("The attribute cannot be added..."). Checked below instead.
     [string]$Preset
 )
 
 #requires -Version 5.1
 Set-StrictMode -Version Latest
+
+if ($Preset -and @("Fast", "Mega", "Ultra") -notcontains $Preset) {
+    Write-Error "Unknown -Preset ""$Preset"". Use Fast, Mega or Ultra."
+    return
+}
 
 # -Config and -Preset both apply tweaks without the GUI: refuse both together, before elevation asks anything.
 # return, not exit: from & ([ScriptBlock]::Create(...)) an exit would close the console.

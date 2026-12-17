@@ -31,6 +31,7 @@ Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis
 ### Fixed
 
 - When the script elevated itself, it lost `-Config`; it now passes `-Config` and `-Preset` on to the elevated PowerShell.
+- `iwr -useb vukilis.com/win11dev | iex` stopped at once with "The attribute cannot be added because variable Preset with value  would no longer be valid". Under `iex` the `param()` block runs as plain variable declarations, and the `[ValidateSet()]` on `-Preset` rejected its empty value. The header now checks the `-Preset` name itself.
 
 ## Release 2026.12.16 [DEV]
 
