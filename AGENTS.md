@@ -62,7 +62,8 @@ cursor.zip, edgeremoval.bat, *.ico, logo*.png   runtime assets, downloaded from 
 
 `compile.ps1` writes, in this order:
 
-1. The script header, with the `param([switch]$SmokeTest, [string]$Config, [ValidateSet("Fast", "Mega", "Ultra")][string]$Preset)` block, `#requires -Version 5.1`, `Set-StrictMode -Version Latest`, and a check that stops the script (with `return`, not `exit`) when both `-Config` and `-Preset` are given.
+1. The script header, with the `param([switch]$SmokeTest, [string]$Config, [string]$Preset)` block, `#requires -Version 5.1`, `Set-StrictMode -Version Latest`, and checks that stop the script (with `return`, not `exit`) when `-Preset` is not Fast, Mega or Ultra, or when both `-Config` and `-Preset` are given.
+   - Put no validation attribute (`[ValidateSet()]`, `[ValidateNotNullOrEmpty()]`, ...) on these parameters. Under `iwr | iex` the `param()` block runs as plain variable declarations, so the attribute checks the empty value and the script stops with "The attribute cannot be added because variable ... would no longer be valid". Check the value in code instead.
 2. The embedded JSON:
    - `$programs` and `$appx` are arrays of JSON **strings**, so each item needs `| ConvertFrom-Json`.
    - `$tweaks`, `$tweakPresets`, `$appPreset`, `$feature`, `$configuration` and `$applications` are parsed objects held in `@' ... '@` here-strings. Each is named after its file, except `preset.json`: PowerShell names ignore case, so `$preset` would be the `-Preset` parameter. Do not add a script-level variable named after a parameter.

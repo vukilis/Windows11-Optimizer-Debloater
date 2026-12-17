@@ -58,8 +58,11 @@ Describe "Config Validation" {
 
     It "validates every -Preset name in the script header maps to a preset list in preset.json" {
         $compile = Get-Content "compile.ps1" -Raw
-        $compile | Should -Match '\[ValidateSet\(([^)]*)\)\]\s*\r?\n\s*\[string\]\$Preset' -Because "the header needs a -Preset parameter with a ValidateSet"
-        $null = $compile -match '\[ValidateSet\(([^)]*)\)\]\s*\r?\n\s*\[string\]\$Preset'
+        # The header checks -Preset by hand: a [ValidateSet()] on it breaks iwr | iex
+        $compile | Should -Match '\[string\]\$Preset' -Because "the header needs a -Preset parameter"
+        $compile | Should -Not -Match '\[ValidateSet\([^)]*\)\]\s*\r?\n\s*\[string\]\$Preset' -Because "a ValidateSet on -Preset breaks iwr | iex"
+        $compile | Should -Match 'if \(\$Preset -and @\(([^)]*)\) -notcontains \$Preset\)' -Because "the header must check the -Preset name"
+        $null = $compile -match 'if \(\$Preset -and @\(([^)]*)\) -notcontains \$Preset\)'
         $names = @([regex]::Matches($Matches[1], '"([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
         $names.Count | Should -BeGreaterThan 0
         $presets = Get-Content "config\preset.json" -Raw | ConvertFrom-Json
