@@ -1308,6 +1308,7 @@ Describe "Restore point before -Preset" {
         function Assert-TaskNotCancelled { $script:log.Add("cancel check") }
         function Write-TaskProgress { param($Status, $Step, $Total) $script:log.Add("progress $Status") }
         function Update-TaskFailures { }
+        function Update-TweakSwitches { $script:log.Add("switches") }
         function Invoke-RemoveAppxPackages { param($Names) $script:log.Add("remove $(@($Names) -join ',')"); [PSCustomObject]@{ Name = "x"; Outcome = "Done"; Reason = ""; Item = "x" } }
         function Invoke-ManagePackages { param($Packages, $Manage) [PSCustomObject]@{ Name = "x"; Outcome = "Done"; Reason = ""; Item = "x" } }
         function Invoke-UninstallTeams { $script:log.Add("teams") }
@@ -1320,10 +1321,10 @@ Describe "Restore point before -Preset" {
 
     It "is not made when the DEBLOAT tab removes apps, also not for Retry failed" {
         Start-AppxRemovalTask -Names "A", "B"
-        @($script:log) | Should -Be @("remove A,B", "cancel check", "progress Removing Microsoft Teams", "teams", "results 1 A notice.")
+        @($script:log) | Should -Be @("remove A,B", "cancel check", "progress Removing Microsoft Teams", "teams", "switches", "results 1 A notice.")
         $script:log.Clear()
         Start-AppxRemovalTask -Names "A" -SkipTeams
-        @($script:log) | Should -Be @("remove A", "results 1 A notice.")
+        @($script:log) | Should -Be @("remove A", "switches", "results 1 A notice.")
     }
 
     It "passes the notices of an install task on to its results" {
@@ -1382,5 +1383,251 @@ Describe "Administrator rights" {
 
     It "has no warning bar for a window without the rights" {
         @(Get-ChildItem "scripts", "functions", "xaml" -Recurse -File | Select-String -Pattern 'ElevatorStatus|ElevatorMode').Count | Should -Be 0
+    }
+}
+
+Describe "Disable Telemetry" {
+    BeforeAll {
+        . "$PWD\functions\private\optimization\Get-RegistryEntryValue.ps1"
+        . "$PWD\functions\private\optimization\Set-RegistryValue.ps1"
+        . "$PWD\functions\private\optimization\Reset-OldTelemetryValues.ps1"
+
+        $script:fakeValues = @{}
+        $script:written = @{}
+        Mock Get-RegistryEntryValue {
+            if ($script:fakeValues.ContainsKey($Name)) { return [PSCustomObject]@{ Exists = $true; Value = $script:fakeValues[$Name] } }
+            [PSCustomObject]@{ Exists = $false; Value = $null }
+        }
+        Mock Set-RegistryValue { $script:written[$Name] = "$Type $Value" }
+    }
+
+    BeforeEach {
+        $script:fakeValues = @{}
+        $script:written = @{}
+    }
+
+    It "puts back the defaults after an earlier release: <case>" -TestCases @(
+        @{ case = "applied"; values = @{ SystemResponsiveness = 0; NetworkThrottlingIndex = 4294967295; IRPStackSize = 30; ContentDeliveryAllowed = 0; MenuShowDelay = 1; Start = 2 }
+           expected = @{ SystemResponsiveness = "DWord 20"; NetworkThrottlingIndex = "DWord 10"; IRPStackSize = "DWord <RemoveEntry>"; ContentDeliveryAllowed = "DWord 1"; MenuShowDelay = "String 400" } }
+        @{ case = "undone"; values = @{ SystemResponsiveness = 1; NetworkThrottlingIndex = 1; IRPStackSize = 20; ContentDeliveryAllowed = 1; MenuShowDelay = 1; Start = 1 }
+           expected = @{ SystemResponsiveness = "DWord 20"; NetworkThrottlingIndex = "DWord 10"; IRPStackSize = "DWord <RemoveEntry>"; MenuShowDelay = "String 400"; Start = "DWord 2" } }
+    ) {
+        $script:fakeValues = $values
+        Reset-OldTelemetryValues
+        $script:written.Count | Should -Be $expected.Count
+        foreach ($name in $expected.Keys) { $script:written[$name] | Should -Be $expected[$name] -Because $name }
+    }
+
+    It "changes nothing when <case>" -TestCases @(
+        @{ case = "the values are missing"; values = @{} }
+        @{ case = "Windows has its defaults"; values = @{ SystemResponsiveness = 20; NetworkThrottlingIndex = 10; ContentDeliveryAllowed = 1; MenuShowDelay = "400"; Start = 2 } }
+        @{ case = "the separate tweaks are applied"; values = @{ SystemResponsiveness = 10; NetworkThrottlingIndex = 4294967295; IRPStackSize = 30; MenuShowDelay = "200"; Start = 2 } }
+    ) {
+        $script:fakeValues = $values
+        Reset-OldTelemetryValues
+        $script:written.Count | Should -Be 0
+    }
+
+    It "shares no registry value with another checkbox or switch" {
+        $tweaks = Get-Content "config\tweaks.json" -Raw | ConvertFrom-Json
+        $own = @($tweaks.DblTelemetry.registry | ForEach-Object { "$($_.Path)\$($_.Name)" })
+        foreach ($prop in $tweaks.PSObject.Properties) {
+            if ($prop.Name -eq "DblTelemetry" -or $prop.Value.Type -eq "ComboBox" -or $prop.Value.PSObject.Properties.Name -notcontains 'registry') { continue }
+            foreach ($entry in @($prop.Value.registry)) {
+                $own | Should -Not -Contain "$($entry.Path)\$($entry.Name)" -Because "$($prop.Name) sets it too"
+            }
+        }
+    }
+
+    It "has a control in the XAML for every tweak in tweaks.json" {
+        $xaml = Get-Content "xaml\MainWindow.xaml" -Raw
+        foreach ($name in (Get-Content "config\tweaks.json" -Raw | ConvertFrom-Json).PSObject.Properties.Name) {
+            $xaml | Should -Match "Name=`"$name`""
+        }
+    }
+}
+
+Describe "Tweak values" {
+    BeforeAll {
+        . "$PSScriptRoot\..\functions\private\optimization\Get-TweakToggleState.ps1"
+        $tweaks = Get-Content "config\tweaks.json" -Raw | ConvertFrom-Json
+        $script:appInstalled = $true
+        function Test-AppxInstalled { param($Name) $script:appInstalled }    # not the state of this PC
+        $testKey = "HKCU:\Software\win11deb-test"
+        New-Item -Path $testKey -Force | Out-Null
+    }
+    AfterAll {
+        Remove-Item -Path "HKCU:\Software\win11deb-test" -Recurse -Force -ErrorAction SilentlyContinue
+    }
+
+    It "reads the switch <name>: off when the value is missing, else what the registry holds" -TestCases @(
+        @{ name = "ToggleVerboseLogon" }
+        @{ name = "ToggleDetailedBSoD" }
+        @{ name = "ToggleEndTask" }
+    ) {
+        $entry = $tweaks.$name | ConvertTo-Json -Depth 10 | ConvertFrom-Json
+        foreach ($reg in $entry.registry) { $reg.Path = "$testKey\$name" }
+        $first = $entry.registry[0]
+
+        Get-TweakToggleState -Entry $entry | Should -BeFalse
+        New-Item -Path $first.Path -Force | Out-Null
+        Set-ItemProperty -Path $first.Path -Name $first.Name -Type DWord -Value $first.Value
+        Get-TweakToggleState -Entry $entry | Should -BeTrue
+        Set-ItemProperty -Path $first.Path -Name $first.Name -Type DWord -Value $first.OriginalValue
+        Get-TweakToggleState -Entry $entry | Should -BeFalse
+    }
+
+    It "reads the Widgets switch: <case>" -TestCases @(
+        @{ case = "nothing set"; values = @{}; on = $true }
+        @{ case = "hidden by the policy Allow widgets"; values = @{ AllowNewsAndInterests = 0; TaskbarDa = 1 }; on = $false }
+        @{ case = "hidden in the Settings app"; values = @{ AllowNewsAndInterests = 1; TaskbarDa = 0 }; on = $false }
+        @{ case = "shown in the Settings app"; values = @{ TaskbarDa = 1 }; on = $true }
+    ) {
+        $entry = $tweaks.ToggleTaskbarWidgets | ConvertTo-Json -Depth 10 | ConvertFrom-Json
+        $path = "$testKey\Widgets"
+        Remove-Item -Path $path -Recurse -Force -ErrorAction SilentlyContinue
+        New-Item -Path $path -Force | Out-Null
+        foreach ($reg in $entry.registry) { $reg.Path = $path }
+        foreach ($name in $values.Keys) { Set-ItemProperty -Path $path -Name $name -Type DWord -Value $values[$name] }
+        Get-TweakToggleState -Entry $entry | Should -Be $on
+    }
+
+    It "the Widgets switch goes through the Group Policy only, and follows the result" {
+        foreach ($name in "Set-TweakToggle", "Set-RegistryValue", "Get-RegistryEntryValue") {
+            . "$PSScriptRoot\..\functions\private\optimization\$name.ps1"
+        }
+        function Invoke-Scripts { param($Name, $Script) }
+        function Request-Restart { param($Reason, $TweakNames) }
+        $script:warned = @()
+        function Write-TaskWarning { param($Message) $script:warned += $Message }
+        # Stand-in: does on the test key what Windows does once the policy is applied
+        $script:policies = @()
+        function Set-GroupPolicyValue {
+            param($Path, $Name, $Value)
+            $script:policies += "$Name $Value"
+            if ($Value -eq "<RemoveEntry>") { Remove-ItemProperty -Path $Path -Name $Name } else { Set-ItemProperty -Path $Path -Name $Name -Type DWord -Value $Value }
+        }
+
+        $entry = $tweaks.ToggleTaskbarWidgets | ConvertTo-Json -Depth 10 | ConvertFrom-Json
+        $path = "$testKey\WidgetsWrite"
+        New-Item -Path $path -Force | Out-Null
+        foreach ($reg in $entry.registry) { $reg.Path = $path }
+        $sync = @{ configs = @{ tweaks = [PSCustomObject]@{ ToggleTaskbarWidgets = $entry } } }
+
+        Set-TweakToggle -Name ToggleTaskbarWidgets -IsOn $false 6>$null
+        Get-TweakToggleState -Entry $entry | Should -BeFalse
+        Set-TweakToggle -Name ToggleTaskbarWidgets -IsOn $true 6>$null
+        Get-TweakToggleState -Entry $entry | Should -BeTrue
+        $script:policies | Should -Be @("AllowNewsAndInterests 0", "AllowNewsAndInterests <RemoveEntry>")
+        (Get-Item $path).GetValueNames() | Should -BeNullOrEmpty
+        $script:warned | Should -BeNullOrEmpty
+    }
+
+    It "the Widgets switch is off, and cannot be turned on, while Widgets are not installed" {
+        . "$PSScriptRoot\..\functions\private\optimization\Set-TweakToggle.ps1"
+        $script:warned = @()
+        $script:changed = 0
+        function Write-TaskWarning { param($Message) $script:warned += $Message }
+        function Set-GroupPolicyValue { param($Path, $Name, $Value) $script:changed++ }
+        function Invoke-Scripts { param($Name, $Script) $script:changed++ }
+
+        $entry = $tweaks.ToggleTaskbarWidgets | ConvertTo-Json -Depth 10 | ConvertFrom-Json
+        $path = "$testKey\WidgetsApp"
+        New-Item -Path $path -Force | Out-Null
+        Set-ItemProperty -Path $path -Name "TaskbarDa" -Type DWord -Value 1
+        foreach ($reg in $entry.registry) { $reg.Path = $path }
+        $sync = @{ configs = @{ tweaks = [PSCustomObject]@{ ToggleTaskbarWidgets = $entry } } }
+
+        Get-TweakToggleState -Entry $entry | Should -BeTrue
+        try {
+            $script:appInstalled = $false
+            Get-TweakToggleState -Entry $entry | Should -BeFalse
+            Set-TweakToggle -Name ToggleTaskbarWidgets -IsOn $true 6>$null
+        } finally { $script:appInstalled = $true }
+        $script:changed | Should -Be 0
+        @($script:warned).Count | Should -Be 1
+        $script:warned[0] | Should -Match "Remove Widgets"
+    }
+
+    It "defines no class in a tweak script, which fails when another script has defined it" {
+        foreach ($prop in $tweaks.PSObject.Properties) {
+            foreach ($field in "InvokeScript", "UndoScript", "DetectScript") {
+                if ($prop.Value.PSObject.Properties.Name -notcontains $field) { continue }
+                @($prop.Value.$field) -join "`n" | Should -Not -Match "Add-Type" -Because "$($prop.Name) $field must use Invoke-LoadNativeMethods"
+            }
+        }
+    }
+
+    It "compiles the Group Policy class" {
+        . "$PSScriptRoot\..\functions\private\helper\NativeMethods.ps1"
+        Invoke-LoadNativeMethods -Type GroupPolicy
+        "LocalGroupPolicy" -as [type] | Should -Not -BeNullOrEmpty
+    }
+
+    It "Set-TweakToggle skips read-only values, and warns when the state did not change" {
+        foreach ($name in "Set-TweakToggle", "Set-RegistryValue", "Get-RegistryEntryValue") {
+            . "$PSScriptRoot\..\functions\private\optimization\$name.ps1"
+        }
+        function Request-Restart { param($Reason, $TweakNames) }
+        $script:warned = @()
+        function Write-TaskWarning { param($Message) $script:warned += $Message }
+
+        $path = "$testKey\Toggle"
+        New-Item -Path $path -Force | Out-Null
+        $sync = @{ configs = @{ tweaks = [PSCustomObject]@{
+            ToggleOne = [PSCustomObject]@{ Content = "One"; registry = @([PSCustomObject]@{ Path = $path; Name = "One"; Type = "DWord"; Value = "<RemoveEntry>"; OriginalValue = "1"; DefaultState = "true" }) }
+            ToggleTwo = [PSCustomObject]@{ Content = "Two"; registry = @([PSCustomObject]@{ Path = $path; Name = "Two"; Type = "DWord"; Value = "1"; OriginalValue = "0"; DefaultState = "true"; ReadOnly = $true }) }
+        } } }
+
+        Set-TweakToggle -Name ToggleOne -IsOn $false 6>$null
+        (Get-Item $path).GetValue("One") | Should -Be 1
+        Set-TweakToggle -Name ToggleOne -IsOn $true 6>$null
+        (Get-Item $path).GetValueNames() | Should -BeNullOrEmpty
+        $script:warned | Should -BeNullOrEmpty
+
+        Set-TweakToggle -Name ToggleTwo -IsOn $false 6>$null
+        (Get-Item $path).GetValueNames() | Should -BeNullOrEmpty
+        @($script:warned).Count | Should -Be 1
+    }
+
+    It "has no registry name or path with a space at the start or end" {
+        foreach ($prop in $tweaks.PSObject.Properties) {
+            if ($prop.Value.PSObject.Properties.Name -notcontains 'registry') { continue }
+            foreach ($reg in @($prop.Value.registry)) {
+                $reg.Name | Should -BeExactly $reg.Name.Trim() -Because $prop.Name
+                $reg.Path | Should -BeExactly $reg.Path.Trim() -Because $prop.Name
+            }
+        }
+    }
+
+    It "Undo of Disable Windows Sounds gives each event the sound of its .Default key" {
+        $root = "$testKey\Sounds"
+        foreach ($sound in "SystemHand", "NoSound") {
+            New-Item -Path "$root\$sound\.Current", "$root\$sound\.Default" -Force | Out-Null
+            Set-ItemProperty -Path "$root\$sound\.Current" -Name "(Default)" -Value "wrong"
+        }
+        Set-ItemProperty -Path "$root\SystemHand\.Default" -Name "(Default)" -Value "C:\Windows\media\test.wav"
+
+        # Only the part that restores the sounds, on the test key
+        $script = ($tweaks.DblWindowsSound.UndoScript -join "`n") -replace "(?s)# Broadcast.*$", ""
+        $script = $script.Replace("HKCU:\AppEvents\Schemes\Apps\.Default", $root)
+        $script | Should -Match ([regex]::Escape($root))
+        & ([scriptblock]::Create($script))
+
+        (Get-Item -LiteralPath "$root\SystemHand\.Current").GetValue("") | Should -Be "C:\Windows\media\test.wav"
+        (Get-Item -LiteralPath "$root\NoSound\.Current").GetValue("") | Should -Be ""
+    }
+
+    It "leaves the services that Windows ships disabled alone, and Services - Default disables them" {
+        foreach ($name in "RemoteRegistry", "RemoteAccess", "ssh-agent", "NetTcpPortSharing") {
+            $tweaks.DblServicesManual.service.Name | Should -Not -Contain $name
+            ($tweaks.DblServicesDefault.service | Where-Object { $_.Name -eq $name }).StartupType | Should -Be "Disabled"
+        }
+        $tweaks.DblServicesManual.service.Name | Should -Not -Contain "lfsvc" -Because "only Disable Location Tracking changes it"
+    }
+
+    It "writes a full accent palette (8 colors of 4 bytes)" {
+        $line = @($tweaks.DblPersonalize.InvokeScript | Where-Object { $_ -match "AccentPalette" })[0]
+        [regex]::Matches($line, "0x[0-9A-F]{2}").Count | Should -Be 32
     }
 }

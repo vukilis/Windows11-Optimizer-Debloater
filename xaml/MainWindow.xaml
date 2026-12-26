@@ -22,7 +22,8 @@
         - Width/Height above are the design size. Initialize-WindowSize shrinks the window to small screens,
           sets the minimum size, and scales the content down only below the minimum layout size.
         - Initialize-ResponsiveLayout collapses the sidebar to icons on narrow windows (DockerPanel.Tag = "Compact")
-          and picks the number of app columns on the INSTALL tab from the width of AppCatalog.
+          and picks the number of app columns on the INSTALL tab from the width of AppCatalog, and of preset tiles on
+          the OPTIMIZATION tab from the width of PresetTiles.
         - Every tab scrolls on its own; nothing here scrolls horizontally.
         - Keep this file ASCII-only: use character references such as &#x2022; for other characters.
     -->
@@ -202,6 +203,12 @@
         <Geometry x:Key="IconClear">M6.5,6.5 L17.5,17.5 M17.5,6.5 L6.5,17.5</Geometry>
         <Geometry x:Key="IconArrowRight">M4.5,12 L19,12 M13,6 L19,12 L13,18</Geometry>
         <Geometry x:Key="IconRestore">M5.07,8 A8,8 0 1 0 12,4 M14.5,1.5 L12,4 L14.5,6.5</Geometry>
+        <Geometry x:Key="IconRun">M7.5,4.5 L19,12 L7.5,19.5 Z</Geometry>
+        <Geometry x:Key="IconUndo">M8.5,4.5 L4,9 L8.5,13.5 M4,9 L14.5,9 A5.25,5.25 0 0 1 14.5,19.5 L9,19.5</Geometry>
+        <Geometry x:Key="IconPreview">M2.5,12 C5,7.7 8.3,5.5 12,5.5 C15.7,5.5 19,7.7 21.5,12 C19,16.3 15.7,18.5 12,18.5 C8.3,18.5 5,16.3 2.5,12 Z M12,9 A3,3 0 1 1 11.99,9 Z</Geometry>
+        <Geometry x:Key="IconLayers">M12,3.5 L20.5,8 L12,12.5 L3.5,8 Z M3.5,12 L12,16.5 L20.5,12 M3.5,16 L12,20.5 L20.5,16</Geometry>
+        <Geometry x:Key="IconFlame">M12.5,2.5 C12.5,7 18,9.5 18,15 A6,6 0 0 1 6,15 C6,12.3 7.3,10.7 8.5,9 C9,10.8 9.8,11.6 10.8,12 C11.6,9 10.8,5.6 12.5,2.5 Z</Geometry>
+        <Geometry x:Key="IconLaptop">M5.5,5.5 L18.5,5.5 L18.5,15.5 L5.5,15.5 Z M2.5,19 L21.5,19</Geometry>
         <Geometry x:Key="IconCopy">M8.5,8.5 L19.5,8.5 L19.5,19.5 L8.5,19.5 Z M15.5,8.5 L15.5,4.5 L4.5,4.5 L4.5,15.5 L8.5,15.5</Geometry>
         <Geometry x:Key="IconWarning">M12,3 A9,9 0 1 1 11.99,3 Z M12,7.5 L12,13 M12,16.3 L12,16.6</Geometry>
         <Geometry x:Key="AboutIcon">M12,11.5 A3.75,3.75 0 1 1 12.01,11.5 Z M4.5,20 C5,16.5 8,14.5 12,14.5 C16,14.5 19,16.5 19.5,20</Geometry>
@@ -1068,6 +1075,77 @@
         </Style>
         <Style x:Key="ToggleSwitchStyleRed" TargetType="ToggleButton" BasedOn="{StaticResource ToggleSwitchStyle}">
             <Setter Property="Background" Value="{DynamicResource RedBrush}"/>
+        </Style>
+
+        <!--
+            Preset tile (OPTIMIZATION tab): a ToggleButton that looks like a card. Tag holds the icon, the content is the
+            name (PresetTileTitle) and a short line (PresetTileText), and Background is the preset's colour: the icon has it
+            always, the outline, the tint and the check mark when the preset is on.
+        -->
+        <Style x:Key="PresetTileStyle" TargetType="ToggleButton">
+            <Setter Property="Background" Value="{DynamicResource HighlightBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+            <Setter Property="MinHeight" Value="52"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Grid SnapsToDevicePixels="True">
+                            <Border x:Name="Tile" Background="{DynamicResource ControlFillBrush}" BorderBrush="{DynamicResource ControlBorderBrush}" BorderThickness="1" CornerRadius="8"/>
+                            <Border x:Name="Tint" Background="{TemplateBinding Background}" Opacity="0" CornerRadius="8"/>
+                            <DockPanel Margin="{TemplateBinding Padding}">
+                                <Viewbox DockPanel.Dock="Left" Width="20" Height="20" Margin="0,0,12,0" VerticalAlignment="Center">
+                                    <Canvas Width="24" Height="24">
+                                        <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{TemplateBinding Background}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                                <Grid DockPanel.Dock="Right" Width="18" Height="18" Margin="8,0,0,0" VerticalAlignment="Center">
+                                    <Ellipse x:Name="Ring" Stroke="{DynamicResource CheckBorderBrush}" StrokeThickness="1"/>
+                                    <Viewbox x:Name="Mark" Width="12" Height="12" Visibility="Collapsed">
+                                        <Canvas Width="24" Height="24">
+                                            <Path Data="{StaticResource IconCheck}" Stroke="{DynamicResource OnAccentBrush}" StrokeThickness="3.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                        </Canvas>
+                                    </Viewbox>
+                                </Grid>
+                                <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="False"/>
+                            </DockPanel>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Tile" Property="Background" Value="{DynamicResource ControlHoverBrush}"/>
+                                <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource CheckHoverBorderBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Tile" Property="Background" Value="{DynamicResource ControlPressedBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Tile" Property="BorderBrush" Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                <Setter TargetName="Tint" Property="Opacity" Value="0.12"/>
+                                <Setter TargetName="Ring" Property="Fill" Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                <Setter TargetName="Ring" Property="Stroke" Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PresetTileTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeBodyLarge}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+        <Style x:Key="PresetTileText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
         </Style>
 
         <!-- Slider (Windows 11 look): Foreground fills the track up to the thumb, Background is the rest of the track -->
@@ -2045,7 +2123,7 @@
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Margin="0,0,16,0">
                                         <TextBlock Text="Optimization" Style="{StaticResource PageTitle}"/>
-                                        <TextBlock Text="Tick tweaks and click Run tweaks. Switches under Windows settings apply as soon as you flip them." Style="{StaticResource PageSubtitle}"/>
+                                        <TextBlock Text="Pick a preset or tick tweaks, then click Run tweaks. Switches under Windows settings apply as soon as you flip them." Style="{StaticResource PageSubtitle}"/>
                                     </StackPanel>
                                     <!-- Tweak search (Initialize-SearchFilter, Invoke-SearchFilter) -->
                                     <Border Grid.Column="1" Width="280" Height="34" VerticalAlignment="Bottom" Style="{StaticResource SearchBoxFrame}" ToolTip="Type a tweak name to filter the tweaks below. Click the X to clear the filter.">
@@ -2071,93 +2149,128 @@
                                         </Grid>
                                     </Border>
                                 </Grid>
-                                <!-- Command bar -->
-                                <Border Style="{StaticResource Card}" Padding="14,8" Margin="0,16,0,0">
-                                    <DockPanel>
-                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,4,0,4">
-                                            <Button Name="GetInstalledTweaks" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Tick the tweaks that are already applied on this PC, and mark the ones that are only partly applied">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Viewbox Width="14" Height="14" Margin="0,0,8,0">
-                                                        <Canvas Width="24" Height="24">
-                                                            <Path Data="{StaticResource IconUpdates}" Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
-                                                        </Canvas>
-                                                    </Viewbox>
-                                                    <TextBlock Text="Detect applied" VerticalAlignment="Center"/>
+                                <!--
+                                    Command bar: the presets as tiles, then the actions. Initialize-ResponsiveLayout sets the columns of
+                                    PresetTiles (4, 2 or 1) from its width. The actions wrap one by one, so no button is cut off in a narrow
+                                    window or with large text; Preview and Run tweaks stay on the right.
+                                -->
+                                <Border Style="{StaticResource Card}" Padding="14,14,14,8" Margin="0,16,0,0">
+                                    <StackPanel>
+                                        <UniformGrid Name="PresetTiles" Columns="4" Margin="0,0,-8,0">
+                                            <ToggleButton Name="FastPresetButton" Style="{StaticResource PresetTileStyle}" Tag="{StaticResource IconOptimize}" Background="{DynamicResource SuccessBrush}" AutomationProperties.Name="Fast preset"
+                                                          ToolTip="Recommended for most users: privacy, telemetry, cleanup and service tweaks. Turns off location.">
+                                                <StackPanel>
+                                                    <TextBlock Text="Fast" Style="{StaticResource PresetTileTitle}"/>
+                                                    <TextBlock Text="Best for most PCs" Style="{StaticResource PresetTileText}"/>
                                                 </StackPanel>
-                                            </Button>
-                                            <Button Name="TweakHistoryButton" Content="Restore..." Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Put back the values from before an earlier change"/>
-                                            <!--
-                                                Restore flyout (Invoke-TweakHistoryButton fills it). Every change of a tweak first saves
-                                                the values it changes as a snapshot (Save-TweakSnapshot); Restore puts one back.
-                                            -->
-                                            <Popup Name="TweakHistoryPopup" PlacementTarget="{Binding ElementName=TweakHistoryButton}" Placement="Bottom" VerticalOffset="4"
-                                                   StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
-                                                <Border Width="440" Background="{DynamicResource FlyoutBrush}" BorderBrush="{DynamicResource FlyoutBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16,14,16,16">
-                                                    <StackPanel>
-                                                        <TextBlock Text="Restore from a snapshot" FontSize="{DynamicResource FontSizeBodyLarge}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                                        <TextBlock Text="Before a tweak changes anything, its current values are saved. The last 10 snapshots are kept. Restoring puts them back: registry values, services and scheduled tasks. Scripts that tweaks ran are not undone." FontSize="{DynamicResource FontSizeCaption}" Foreground="{DynamicResource TextTertiaryBrush}" TextWrapping="Wrap" Margin="0,2,0,10"/>
-                                                        <ListBox Name="TweakHistoryList" Style="{StaticResource FlyoutListStyle}" MaxHeight="260"/>
-                                                        <TextBlock Name="TweakHistoryEmpty" Text="No snapshots yet. One is saved each time you run, undo or switch a tweak." FontSize="{DynamicResource FontSizeBody}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4" Visibility="Collapsed"/>
-                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-                                                            <Button Name="TweakHistoryFolder" Content="Open folder" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Open the folder that holds the snapshots"/>
-                                                            <Button Name="TweakHistoryRestore" Content="Restore" Style="{StaticResource AccentButtonStyle}" MinWidth="90" ToolTip="Put back the values saved in the selected snapshot"/>
-                                                        </StackPanel>
+                                            </ToggleButton>
+                                            <ToggleButton Name="megaPresetButton" Style="{StaticResource PresetTileStyle}" Tag="{StaticResource IconLayers}" Background="{DynamicResource PurpleBrush}" AutomationProperties.Name="Mega preset"
+                                                          ToolTip="Fast, plus PowerShell 7, the classic right-click menu, a cleaner Explorer, best-performance visual effects and a modern cursor. Removes OneDrive and turns off UAC, hibernation and Windows sounds.">
+                                                <StackPanel>
+                                                    <TextBlock Text="Mega" Style="{StaticResource PresetTileTitle}"/>
+                                                    <TextBlock Text="Fast + a cleaner look" Style="{StaticResource PresetTileText}"/>
+                                                </StackPanel>
+                                            </ToggleButton>
+                                            <ToggleButton Name="ultraPresetButton" Style="{StaticResource PresetTileStyle}" Tag="{StaticResource IconFlame}" Background="{DynamicResource RedBrush}" AutomationProperties.Name="Ultra preset"
+                                                          ToolTip="Mega, plus Edge and Brave debloat. Turns off Copilot, Store suggestions, Windows Search indexing, notifications, Game Bar, IPv6 and Teredo, and the warning for unsigned RDP files. Sets the clock to UTC for dual boot.">
+                                                <StackPanel>
+                                                    <TextBlock Text="Ultra" Style="{StaticResource PresetTileTitle}"/>
+                                                    <TextBlock Text="Mega + deep debloat" Style="{StaticResource PresetTileText}"/>
+                                                </StackPanel>
+                                            </ToggleButton>
+                                            <ToggleButton Name="laptopPresetButton" Style="{StaticResource PresetTileStyle}" Tag="{StaticResource IconLaptop}" Background="{DynamicResource BlueBrush}" AutomationProperties.Name="Laptop preset"
+                                                          ToolTip="For laptops: the privacy and service tweaks of Fast, plus longer battery life: it stops Store apps running in the background. Keeps location on, for the time zone and Find my device.">
+                                                <StackPanel>
+                                                    <TextBlock Text="Laptop" Style="{StaticResource PresetTileTitle}"/>
+                                                    <TextBlock Text="Longer battery life" Style="{StaticResource PresetTileText}"/>
+                                                </StackPanel>
+                                            </ToggleButton>
+                                        </UniformGrid>
+                                        <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,4,0,6"/>
+                                        <DockPanel>
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="8,4,0,4">
+                                                <Button Name="TweakPreviewButton" Style="{StaticResource ButtonStyle}" Margin="0,0,8,0" ToolTip="See what Run tweaks would change, without changing anything">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Viewbox Width="14" Height="14" Margin="0,0,8,0"><Canvas Width="24" Height="24"><Path Data="{StaticResource IconPreview}" Style="{StaticResource ButtonIcon}"/></Canvas></Viewbox>
+                                                        <TextBlock Text="Preview" VerticalAlignment="Center"/>
                                                     </StackPanel>
-                                                </Border>
-                                            </Popup>
-                                            <Button Name="optimizationClearButton" Content="Clear" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Untick every tweak"/>
-                                            <Button Name="optimizationUndoButton" Content="Undo tweaks" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Undo the ticked tweaks"/>
-                                            <Button Name="TweakPreviewButton" Content="Preview" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="See what Run tweaks would change, without changing anything"/>
-                                            <!--
-                                                Preview flyout (Invoke-TweakPreviewButton fills TweakPreviewList from Get-TweakPreview):
-                                                the registry values, services, scheduled tasks, firewall groups and scripts of the ticked tweaks.
-                                            -->
-                                            <Popup Name="TweakPreviewPopup" PlacementTarget="{Binding ElementName=TweakPreviewButton}" Placement="Bottom" VerticalOffset="4"
-                                                   StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
-                                                <Border Width="560" Background="{DynamicResource FlyoutBrush}" BorderBrush="{DynamicResource FlyoutBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16,14,16,16">
-                                                    <StackPanel>
-                                                        <TextBlock Text="Preview: what Run tweaks will change" FontSize="{DynamicResource FontSizeBodyLarge}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                                        <TextBlock Name="TweakPreviewSummary" FontSize="{DynamicResource FontSizeCaption}" Foreground="{DynamicResource TextTertiaryBrush}" TextWrapping="Wrap" Margin="0,2,0,10"/>
-                                                        <ScrollViewer Name="TweakPreviewScroll" MaxHeight="360" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                                                            <StackPanel Name="TweakPreviewList" Margin="0,0,8,0"/>
-                                                        </ScrollViewer>
-                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-                                                            <Button Name="TweakPreviewClose" Content="Close" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Close the preview without changing anything"/>
-                                                            <Button Name="TweakPreviewRun" Content="Run tweaks" Style="{StaticResource AccentButtonStyle}" MinWidth="90" ToolTip="Apply the ticked tweaks"/>
+                                                </Button>
+                                                <!--
+                                                    Preview flyout (Invoke-TweakPreviewButton fills TweakPreviewList from Get-TweakPreview):
+                                                    the registry values, services, scheduled tasks, firewall groups and scripts of the ticked tweaks.
+                                                -->
+                                                <Popup Name="TweakPreviewPopup" PlacementTarget="{Binding ElementName=TweakPreviewButton}" Placement="Bottom" VerticalOffset="4"
+                                                       StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                                                    <Border Width="560" Background="{DynamicResource FlyoutBrush}" BorderBrush="{DynamicResource FlyoutBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16,14,16,16">
+                                                        <StackPanel>
+                                                            <TextBlock Text="Preview: what Run tweaks will change" FontSize="{DynamicResource FontSizeBodyLarge}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                            <TextBlock Name="TweakPreviewSummary" FontSize="{DynamicResource FontSizeCaption}" Foreground="{DynamicResource TextTertiaryBrush}" TextWrapping="Wrap" Margin="0,2,0,10"/>
+                                                            <ScrollViewer Name="TweakPreviewScroll" MaxHeight="360" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                                                <StackPanel Name="TweakPreviewList" Margin="0,0,8,0"/>
+                                                            </ScrollViewer>
+                                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                                                                <Button Name="TweakPreviewClose" Content="Close" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Close the preview without changing anything"/>
+                                                                <Button Name="TweakPreviewRun" Content="Run tweaks" Style="{StaticResource AccentButtonStyle}" MinWidth="90" ToolTip="Apply the ticked tweaks"/>
+                                                            </StackPanel>
                                                         </StackPanel>
+                                                    </Border>
+                                                </Popup>
+                                                <Button Name="optimizationButton" Style="{StaticResource AccentButtonStyle}" Margin="0" ToolTip="Apply the ticked tweaks">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Viewbox Width="14" Height="14" Margin="0,0,8,0"><Canvas Width="24" Height="24"><Path Data="{StaticResource IconRun}" Style="{StaticResource ButtonIcon}"/></Canvas></Viewbox>
+                                                        <TextBlock Text="Run tweaks" VerticalAlignment="Center"/>
                                                     </StackPanel>
-                                                </Border>
-                                            </Popup>
-                                            <Button Name="optimizationButton" Content="Run tweaks" Style="{StaticResource AccentButtonStyle}" MinWidth="110" ToolTip="Apply the ticked tweaks"/>
-                                        </StackPanel>
-                                        <!-- Three groups (two pairs of presets, then the checkboxes), so a narrow window wraps them as pairs -->
-                                        <WrapPanel VerticalAlignment="Center">
-                                            <StackPanel Orientation="Horizontal" Margin="0,0,24,0">
-                                                <StackPanel Orientation="Horizontal" Margin="0,4,20,4" ToolTip="Recommended for most users: privacy, telemetry, cleanup and service tweaks. Turns off location and empties the Recycle Bin.">
-                                                    <TextBlock Text="Fast preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
-                                                    <ToggleButton Name="FastPresetButton" Style="{StaticResource ToggleSwitchStyleGreen}"/>
-                                                </StackPanel>
-                                                <StackPanel Orientation="Horizontal" Margin="0,4,0,4" ToolTip="Fast, plus PowerShell 7, the classic right-click menu, a cleaner Explorer, best-performance visual effects and a modern cursor. Removes OneDrive and turns off UAC, hibernation and Windows sounds.">
-                                                    <TextBlock Text="Mega preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
-                                                    <ToggleButton Name="megaPresetButton" Style="{StaticResource ToggleSwitchStylePurple}"/>
-                                                </StackPanel>
+                                                </Button>
                                             </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Margin="0,0,24,0">
-                                                <StackPanel Orientation="Horizontal" Margin="0,4,20,4" ToolTip="Mega, plus Edge and Brave debloat. Turns off Copilot, Store suggestions, Windows Search indexing, notifications, Game Bar, IPv6 and Teredo, and the warning for unsigned RDP files. Sets the clock to UTC for dual boot.">
-                                                    <TextBlock Text="Ultra preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
-                                                    <ToggleButton Name="ultraPresetButton" Style="{StaticResource ToggleSwitchStyleRed}"/>
-                                                </StackPanel>
-                                                <StackPanel Orientation="Horizontal" Margin="0,4,0,4" ToolTip="For laptops: the privacy and service tweaks of Fast, plus longer battery life. Sets hibernation as the default sleep, so standby does not drain the battery, and stops Store apps running in the background. Keeps location on, for the time zone and Find my device.">
-                                                    <TextBlock Text="Laptop preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
-                                                    <ToggleButton Name="laptopPresetButton" Style="{StaticResource ToggleSwitchStyleBlue}"/>
-                                                </StackPanel>
-                                            </StackPanel>
-                                            <StackPanel Orientation="Horizontal">
-                                                <CheckBox Name="DblSystemRestore" Content="System Restore Point" IsChecked="True" VerticalAlignment="Center" Margin="0,6,16,6"/>
-                                                <CheckBox Name="DblRestartPC" Content="Restart Computer" VerticalAlignment="Center" Margin="0,6,0,6"/>
-                                            </StackPanel>
-                                        </WrapPanel>
-                                    </DockPanel>
+                                            <WrapPanel VerticalAlignment="Center">
+                                                <Button Name="GetInstalledTweaks" Style="{StaticResource ButtonStyle}" Margin="0,4,8,4" ToolTip="Tick the tweaks that are already applied on this PC, and mark the ones that are only partly applied">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Viewbox Width="14" Height="14" Margin="0,0,8,0"><Canvas Width="24" Height="24"><Path Data="{StaticResource IconCheck}" Style="{StaticResource ButtonIcon}"/></Canvas></Viewbox>
+                                                        <TextBlock Text="Detect applied" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button Name="TweakHistoryButton" Style="{StaticResource ButtonStyle}" Margin="0,4,8,4" ToolTip="Put back the values from before an earlier change">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Viewbox Width="14" Height="14" Margin="0,0,8,0"><Canvas Width="24" Height="24"><Path Data="{StaticResource IconRestore}" Style="{StaticResource ButtonIcon}"/></Canvas></Viewbox>
+                                                        <TextBlock Text="Restore..." VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <!--
+                                                    Restore flyout (Invoke-TweakHistoryButton fills it). Every change of a tweak first saves
+                                                    the values it changes as a snapshot (Save-TweakSnapshot); Restore puts one back.
+                                                -->
+                                                <Popup Name="TweakHistoryPopup" PlacementTarget="{Binding ElementName=TweakHistoryButton}" Placement="Bottom" VerticalOffset="4"
+                                                       StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                                                    <Border Width="440" Background="{DynamicResource FlyoutBrush}" BorderBrush="{DynamicResource FlyoutBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16,14,16,16">
+                                                        <StackPanel>
+                                                            <TextBlock Text="Restore from a snapshot" FontSize="{DynamicResource FontSizeBodyLarge}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                            <TextBlock Text="Before a tweak changes anything, its current values are saved. The last 10 snapshots are kept. Restoring puts them back: registry values, services and scheduled tasks. Scripts that tweaks ran are not undone." FontSize="{DynamicResource FontSizeCaption}" Foreground="{DynamicResource TextTertiaryBrush}" TextWrapping="Wrap" Margin="0,2,0,10"/>
+                                                            <ListBox Name="TweakHistoryList" Style="{StaticResource FlyoutListStyle}" MaxHeight="260"/>
+                                                            <TextBlock Name="TweakHistoryEmpty" Text="No snapshots yet. One is saved each time you run, undo or switch a tweak." FontSize="{DynamicResource FontSizeBody}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4" Visibility="Collapsed"/>
+                                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                                                                <Button Name="TweakHistoryFolder" Content="Open folder" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Open the folder that holds the snapshots"/>
+                                                                <Button Name="TweakHistoryRestore" Content="Restore" Style="{StaticResource AccentButtonStyle}" MinWidth="90" ToolTip="Put back the values saved in the selected snapshot"/>
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </Popup>
+                                                <Button Name="optimizationUndoButton" Style="{StaticResource ButtonStyle}" Margin="0,4,8,4" ToolTip="Undo the ticked tweaks">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Viewbox Width="14" Height="14" Margin="0,0,8,0"><Canvas Width="24" Height="24"><Path Data="{StaticResource IconUndo}" Style="{StaticResource ButtonIcon}"/></Canvas></Viewbox>
+                                                        <TextBlock Text="Undo tweaks" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button Name="optimizationClearButton" Style="{StaticResource ButtonStyle}" Margin="0,4,16,4" ToolTip="Untick every tweak">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Viewbox Width="14" Height="14" Margin="0,0,8,0"><Canvas Width="24" Height="24"><Path Data="{StaticResource IconClear}" Style="{StaticResource ButtonIcon}"/></Canvas></Viewbox>
+                                                        <TextBlock Text="Clear" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <CheckBox Name="DblSystemRestore" Content="System Restore Point" IsChecked="True" VerticalAlignment="Center" Margin="0,8,16,4"/>
+                                                <CheckBox Name="DblRestartPC" Content="Restart Computer" VerticalAlignment="Center" Margin="0,8,0,4"/>
+                                            </WrapPanel>
+                                        </DockPanel>
+                                    </StackPanel>
                                 </Border>
                             </StackPanel>
 
@@ -2200,7 +2313,6 @@
                                                     <CheckBox Name="DblPowershell7" Content="PowerShell 5 -&gt; PowerShell 7"/>
                                                     <CheckBox Name="DblPS7Telemetry" Content="Disable Powershell 7 Telemetry"/>
                                                     <CheckBox Name="DblRecallOff" Content="Disable Recall"/>
-                                                    <CheckBox Name="DblLaptopHibernation" Content="Set Hibernation as default (laptops)"/>
                                                     <CheckBox Name="DblLocTrack" Content="Disable LocationTracking"/>
                                                     <CheckBox Name="DblStorage" Content="Disable Storage Sense"/>
                                                     <CheckBox Name="DblHiber" Content="Disable Hibernation"/>
@@ -2242,6 +2354,7 @@
                                                     <CheckBox Name="DblUTC" Content="Time UTC (Dual Boot)"/>
                                                     <CheckBox Name="DblToggleCopilot" Content="Disable Microsoft Copilot"/>
                                                     <CheckBox Name="DblRemoveCortana" Content="Remove Cortana (deprecated)"/>
+                                                    <CheckBox Name="DblRemoveWidgets" Content="Remove Widgets"/>
                                                     <CheckBox Name="DblBackgroundApps" Content="Disable Background Apps"/>
                                                     <CheckBox Name="DblFullscreenOptimizations" Content="Disable Fullscreen Optimizations"/>
                                                     <CheckBox Name="DblRemoveHome" Content="Remove Home from Explorer"/>
@@ -2254,6 +2367,7 @@
                                                     <CheckBox Name="DblDebloatBrave" Content="Debloat Brave Browser"/>
                                                     <CheckBox Name="DblReservedStorage" Content="Disable Reserved Storage"/>
                                                     <CheckBox Name="DblSvcHostSplit" Content="Disable svchost.exe Splitting"/>
+                                                    <CheckBox Name="DblIRPStackSize" Content="Larger IRP Stack for Shared Folders"/>
                                                     <CheckBox Name="DblOneDrive" Content="Remove OneDrive &#x26A0;" Foreground="{DynamicResource CriticalTextBrush}"/>
                                                 </StackPanel>
                                             </StackPanel>
@@ -2305,6 +2419,7 @@
                                                 <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleExt" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Show File Extensions" Style="{StaticResource RowText}"/></DockPanel></Border>
                                                 <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleHiddenFiles" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Show Hidden Files" Style="{StaticResource RowText}"/></DockPanel></Border>
                                                 <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleExplorerAds" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Hide OneDrive and Microsoft 365 Ads" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleCopyDetails" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Detailed File Copy Dialog" Style="{StaticResource RowText}"/></DockPanel></Border>
                                             </StackPanel>
                                         </StackPanel>
 
@@ -2360,6 +2475,8 @@
                                                 <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleLongPaths" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Enable Long Paths" Style="{StaticResource RowText}"/></DockPanel></Border>
                                                 <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleGameMode" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Game Mode" Style="{StaticResource RowText}"/></DockPanel></Border>
                                                 <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleNoAutoReboot" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="No Automatic Restart for Updates" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleRemoteAssistance" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Remote Assistance" Style="{StaticResource RowText}"/></DockPanel></Border>
+                                                <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleSetupReminders" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Reminders to Finish Setting Up the PC" Style="{StaticResource RowText}"/></DockPanel></Border>
                                                 <Border Style="{StaticResource SettingRow}"><DockPanel><ToggleButton Name="ToggleEdgeBackground" Style="{StaticResource ToggleSwitchStyle}" DockPanel.Dock="Right"/><TextBlock Text="Stop Edge Running in the Background" Style="{StaticResource RowText}"/></DockPanel></Border>
                                             </StackPanel>
                                         </StackPanel>
@@ -2377,6 +2494,7 @@
                                                 </Border>
                                                 <StackPanel Tag="CollapseBody" Margin="0,10,0,0">
                                                     <CheckBox Name="DblPower" Content="Disable Power Throttling"/>
+                                                    <CheckBox Name="DblNetworkThrottling" Content="Disable Network Throttling for Multimedia"/>
                                                     <CheckBox Name="DblDisplay" Content="Visual Effects - Set to Best Performance"/>
                                                     <CheckBox Name="DblDisableUAC" Content="Disable UAC"/>
                                                     <CheckBox Name="DblCoreIsolation" Content="Disable Core Isolation"/>

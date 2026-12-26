@@ -15,7 +15,7 @@
     "DisableMessage": "Disabling BitLocker...",
     "DetectScript": "if (Get-Command Get-BitLockerVolume -ErrorAction Ignore) {\n    @('FullyDecrypted', 'DecryptionInProgress') -contains \"$((Get-BitLockerVolume -MountPoint $Env:SystemDrive -ErrorAction Stop).VolumeStatus)\"\n}",
     "InvokeScript": [
-      "Disable-BitLocker -MountPoint $Env:SystemDrive"
+      "\n            $bitLockerVolume = Get-BitLockerVolume -MountPoint $Env:SystemDrive -ErrorAction Stop\n\n            if ($bitLockerVolume.VolumeStatus -eq 'FullyDecrypted') {\n                Write-Host \"BitLocker is already disabled on $($Env:SystemDrive).\"\n            } else {\n                Disable-BitLocker -MountPoint $Env:SystemDrive -ErrorAction Stop\n            }\n            "
     ],
     "UndoScript": [
       "Enable-BitLocker -MountPoint $Env:SystemDrive"
@@ -27,7 +27,7 @@
     "Description": "Stops Windows from using your bandwidth to upload updates to other PCs on the internet or local network.",
     "DisableMessage": "Disabling Delivery Optimization...",
     "registry": {
-      "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config",
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
       "OriginalValue": "<RemoveEntry>",
       "Name": "DODownloadMode",
       "Value": "0",
@@ -37,7 +37,7 @@
   "DblTelemetry": {
     "Type": "CheckBox",
     "Content": "Disable Telemetry",
-    "Description": "Disables Windows telemetry and data collection services, and sets the Diagnostic data level to Security (Home and Pro treat it as Required).",
+    "Description": "Disables Windows telemetry: the diagnostic data service, error reporting and the scheduled tasks that collect data, plus the advertising ID, typing and inking data, tailored experiences, feedback requests, automatic Defender sample submission and PowerShell 7 telemetry. Sets the Diagnostic data level to Security (Home and Pro treat it as Required).",
     "DisableMessage": "Disable Telemetry...",
     "ScheduledTask": [
       {
@@ -111,6 +111,18 @@
         "OriginalState": "Enabled"
       }
     ],
+    "service": [
+      {
+        "Name": "DiagTrack",
+        "StartupType": "Disabled",
+        "OriginalType": "Automatic"
+      },
+      {
+        "Name": "WerSvc",
+        "StartupType": "Disabled",
+        "OriginalType": "Manual"
+      }
+    ],
     "registry": [
       {
         "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
@@ -127,88 +139,32 @@
         "OriginalValue": "<RemoveEntry>"
       },
       {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "OriginalValue": "1",
-        "Name": "ContentDeliveryAllowed",
-        "Value": "0",
-        "Type": "DWord"
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "Name": "DoNotShowFeedbackNotifications",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
       },
       {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "OriginalValue": "1",
-        "Name": "OemPreInstalledAppsEnabled",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "OriginalValue": "1",
-        "Name": "PreInstalledAppsEnabled",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "OriginalValue": "1",
-        "Name": "PreInstalledAppsEverEnabled",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "OriginalValue": "1",
-        "Name": "SilentInstalledAppsEnabled",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "OriginalValue": "1",
-        "Name": "SubscribedContent-338387Enabled",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "OriginalValue": "1",
-        "Name": "SubscribedContent-338388Enabled",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "OriginalValue": "1",
-        "Name": "SubscribedContent-338389Enabled",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "OriginalValue": "1",
-        "Name": "SubscribedContent-353698Enabled",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
-        "OriginalValue": "1",
-        "Name": "SystemPaneSuggestionsEnabled",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Siuf\\Rules",
+        "Path": "HKCU:\\Software\\Microsoft\\Siuf\\Rules",
         "Name": "NumberOfSIUFInPeriod",
         "Value": "0",
         "Type": "DWord",
         "OriginalValue": "<RemoveEntry>"
       },
       {
-        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
-        "OriginalValue": "0",
-        "Name": "DoNotShowFeedbackNotifications",
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "Name": "Enabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo",
+        "Name": "DisabledByGroupPolicy",
         "Value": "1",
-        "Type": "DWord"
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
       },
       {
         "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
@@ -239,6 +195,13 @@
         "OriginalValue": "<RemoveEntry>"
       },
       {
+        "Path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+        "Name": "RestrictImplicitTextCollection",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
         "Path": "HKCU:\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
         "Name": "HarvestContacts",
         "Value": "0",
@@ -253,34 +216,6 @@
         "OriginalValue": "<RemoveEntry>"
       },
       {
-        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo",
-        "OriginalValue": "0",
-        "Name": "DisabledByGroupPolicy",
-        "Value": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
-        "OriginalValue": "0",
-        "Name": "Disabled",
-        "Value": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
-        "OriginalValue": "1",
-        "Name": "fAllowToGetHelp",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\OperationStatusManager",
-        "OriginalValue": "0",
-        "Name": "EnthusiastMode",
-        "Value": "1",
-        "Type": "DWord"
-      },
-      {
         "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
         "Name": "Start_TrackProgs",
         "Value": "0",
@@ -288,124 +223,36 @@
         "OriginalValue": "<RemoveEntry>"
       },
       {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\People",
-        "OriginalValue": "1",
-        "Name": "PeopleBand",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-        "OriginalValue": "1",
-        "Name": "LaunchTo",
+        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+        "Name": "Disabled",
         "Value": "1",
-        "Type": "DWord"
-      },
-      {
-        "_Comment": "Driver searching is a function that should be left in",
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching",
-        "OriginalValue": "1",
-        "Name": "SearchOrderConfig",
-        "Value": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
-        "OriginalValue": "1",
-        "Name": "SystemResponsiveness",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
-        "OriginalValue": "1",
-        "Name": "NetworkThrottlingIndex",
-        "Value": "4294967295",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\Control Panel\\Desktop",
-        "OriginalValue": "1",
-        "Name": "MenuShowDelay",
-        "Value": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
-        "OriginalValue": "0",
-        "Name": "ClearPageFileAtShutdown",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SYSTEM\\ControlSet001\\Services\\Ndu",
-        "OriginalValue": "1",
-        "Name": "Start",
-        "Value": "2",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\Control Panel\\Mouse",
-        "OriginalValue": "400",
-        "Name": "MouseHoverTime",
-        "Value": "400",
-        "Type": "String"
-      },
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
-        "OriginalValue": "20",
-        "Name": "IRPStackSize",
-        "Value": "30",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds",
-        "OriginalValue": "1",
-        "Name": "EnableFeeds",
-        "Value": "0",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Feeds",
-        "OriginalValue": "1",
-        "Name": "ShellFeedsTaskbarViewMode",
-        "Value": "2",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
-        "OriginalValue": "1",
-        "Name": "HideSCAMeetNow",
-        "Value": "1",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
-        "OriginalValue": "1",
-        "Name": "ScoobeSystemSettingEnabled",
-        "Value": "0",
-        "Type": "DWord"
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
       }
     ],
     "InvokeScript": [
-      "\n            # Disable Defender Auto Sample Submission\n            Set-MpPreference -SubmitSamplesConsent 2\n\n            # Disable (Connected User Experiences and Telemetry) Service\n            Set-Service -Name diagtrack -StartupType Disabled\n\n            # Disable (Windows Error Reporting) Service\n            Set-Service -Name WerSvc -StartupType Disabled\n\n            # Disable PowerShell 7 telemetry\n            [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'Machine')\n\n            Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Siuf\\Rules\" -Name PeriodInNanoSeconds\n            "
+      "# Disable Defender automatic sample submission\ntry {\n    Set-MpPreference -SubmitSamplesConsent 2 -ErrorAction Stop\n} catch {\n    Write-Warning \"Defender sample submission was not changed (Defender can be off or replaced by another antivirus): $($_.Exception.Message)\"\n}",
+      "# Disable PowerShell 7 telemetry\n[Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'Machine')",
+      "# Remove the feedback period\nRemove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Siuf\\Rules' -Name PeriodInNanoSeconds -ErrorAction Ignore"
     ],
     "UndoScript": [
-      "\n            # Enable Defender Auto Sample Submission\n            Set-MpPreference -SubmitSamplesConsent 1\n\n            # Enable (Connected User Experiences and Telemetry) Service\n            Set-Service -Name diagtrack -StartupType Automatic\n\n            # Enable (Windows Error Reporting) Service, Manual is its Windows default\n            Set-Service -Name WerSvc -StartupType Manual\n\n            # Enable PowerShell 7 telemetry\n            [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '', 'Machine')\n            "
+      "# Enable Defender automatic sample submission\ntry {\n    Set-MpPreference -SubmitSamplesConsent 1 -ErrorAction Stop\n} catch {\n    Write-Warning \"Defender sample submission was not changed (Defender can be off or replaced by another antivirus): $($_.Exception.Message)\"\n}",
+      "# Enable PowerShell 7 telemetry\n[Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '', 'Machine')",
+      "# Put back what this tweak also changed in earlier releases\nReset-OldTelemetryValues"
     ]
   },
   "DblAH": {
     "Type": "CheckBox",
     "Content": "Disable Activity History",
-    "Description": "This erases recent docs, clipboard, and run history.",
+    "Description": "Stops Windows from publishing or uploading user activities while preserving clipboard history.",
     "DisableMessage": "Disabling Activity History...",
     "registry": [
       {
         "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
         "Name": "EnableActivityFeed",
-        "Value": 0,
-        "OriginalValue": 1,
-        "Type": "DWord"
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
       },
       {
         "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
@@ -417,9 +264,9 @@
       {
         "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
         "Name": "UploadUserActivities",
-        "Value": 0,
-        "OriginalValue": 1,
-        "Type": "DWord"
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
       }
     ]
   },
@@ -510,10 +357,10 @@
       }
     ],
     "InvokeScript": [
-      "\n            $RazerPath = \"$Env:SystemRoot\\Installer\\Razer\"\n\n            if (Test-Path $RazerPath) {\n                Remove-Item $RazerPath\\* -Recurse -Force\n            } else {\n                New-Item -Path $RazerPath -ItemType Directory\n            }\n\n            icacls $RazerPath /deny \"Everyone:(W)\"\n            "
+      "\n            $RazerPath = \"$Env:SystemRoot\\Installer\\Razer\"\n\n            if (Test-Path $RazerPath) {\n                Remove-Item $RazerPath\\* -Recurse -Force\n            } else {\n                New-Item -Path $RazerPath -ItemType Directory\n            }\n\n            icacls $RazerPath /deny \"*S-1-1-0:(W)\"\n            "
     ],
     "UndoScript": [
-      "\n            icacls \"$Env:SystemRoot\\Installer\\Razer\" /remove:d Everyone\n            "
+      "\n            icacls \"$Env:SystemRoot\\Installer\\Razer\" /remove:d \"*S-1-1-0\"\n            "
     ]
   },
   "DblLogitech": {
@@ -574,35 +421,7 @@
       }
     ],
     "InvokeScript": [
-      "\n            $Appx = (Get-AppxPackage MicrosoftWindows.Client.CoreAI).PackageFullName\n            $Sid = (Get-LocalUser $Env:UserName).Sid.Value\n\n            New-Item \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Appx\\AppxAllUserStore\\EndOfLife\\$Sid\\$Appx\" -Force | Out-Null\n\n            Get-AppxPackage -AllUsers \"*Copilot*\" | Remove-AppxPackage -AllUsers\n            # winget is missing on some systems (LTSC, fresh installs); a missing command aborts the rest of this script\n            if (Get-Command winget -ErrorAction SilentlyContinue) {\n                winget uninstall -e --name \"Copilot\" --silent --force --accept-source-agreements 2>$null\n            }\n            Get-AppxPackage -AllUsers Microsoft.MicrosoftOfficeHub | Remove-AppxPackage -AllUsers\n\n            if ($Appx) {\n                Remove-AppxPackage $Appx\n            }\n\n            # WSAIFabricSvc only exists on some Windows 11 builds\n            if (Get-Service -Name WSAIFabricSvc -ErrorAction SilentlyContinue) {\n                Set-Service -Name WSAIFabricSvc -StartupType Disabled\n            }\n\n            # Disable Recall in Windows PowerShell 5.1: in the Store/MSIX build of PowerShell 7, DISM can hang or fail COM activation.\n            # The child reports its own error as output, because a 5.1 parent drops its error records.\n            $RecallCommand = {\n                try { Disable-WindowsOptionalFeature -FeatureName Recall -Online -NoRestart -ErrorAction Stop | Out-Null }\n                catch { Write-Output $_.Exception.Message; exit 1 }\n            }\n            $RecallOutput = powershell.exe -NoProfile -NonInteractive -Command $RecallCommand 2>&1\n            if ($LASTEXITCODE -ne 0) {\n                throw \"Failed to disable Recall (exit code $LASTEXITCODE): $(($RecallOutput | Out-String).Trim())\"\n            }\n            $RecallOutput | ForEach-Object { Write-Host $_ }\n\n            Write-Host \"Windows AI Disabled\"\n            "
-    ]
-  },
-  "DblLaptopHibernation": {
-    "Type": "CheckBox",
-    "Content": "Set Hibernation as default (laptops)",
-    "Description": "Most modern laptops have connected standby enabled which drains the battery, this sets hibernation as default which will not drain the battery.",
-    "EnableMessage": "Setting Hibernation as default...",
-    "registry": [
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerSettings\\238C9FA8-0AAD-41ED-83F4-97BE242C8F20\\7bc4a2f9-d8fc-4469-b07b-33eb785aaca0",
-        "OriginalValue": "1",
-        "Name": "Attributes",
-        "Value": "2",
-        "Type": "DWord"
-      },
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerSettings\\abfc2519-3608-4c2a-94ea-171b0ed546ab\\94ac6d29-73ce-41a6-809f-6363ba21b47e",
-        "OriginalValue": "0",
-        "Name": "Attributes ",
-        "Value": "2",
-        "Type": "DWord"
-      }
-    ],
-    "InvokeScript": [
-      "\n            Write-Host \"Turn on Hibernation\"\n            Start-Process -FilePath powercfg -ArgumentList \"/hibernate on\" -NoNewWindow -Wait\n\n            # Set hibernation as the default action\n            Start-Process -FilePath powercfg -ArgumentList \"/change standby-timeout-ac 60\" -NoNewWindow -Wait\n            Start-Process -FilePath powercfg -ArgumentList \"/change standby-timeout-dc 60\" -NoNewWindow -Wait\n            Start-Process -FilePath powercfg -ArgumentList \"/change monitor-timeout-ac 10\" -NoNewWindow -Wait\n            Start-Process -FilePath powercfg -ArgumentList \"/change monitor-timeout-dc 1\" -NoNewWindow -Wait\n            "
-    ],
-    "UndoScript": [
-      "\n            Write-Host \"Turn off Hibernation\"\n            Start-Process -FilePath powercfg -ArgumentList \"/hibernate off\" -NoNewWindow -Wait\n\n            # Set standby to detault values\n            Start-Process -FilePath powercfg -ArgumentList \"/change standby-timeout-ac 15\" -NoNewWindow -Wait\n            Start-Process -FilePath powercfg -ArgumentList \"/change standby-timeout-dc 15\" -NoNewWindow -Wait\n            Start-Process -FilePath powercfg -ArgumentList \"/change monitor-timeout-ac 15\" -NoNewWindow -Wait\n            Start-Process -FilePath powercfg -ArgumentList \"/change monitor-timeout-dc 15\" -NoNewWindow -Wait\n            "
+      "\n            # Not every PC has this package. Reading a property of a missing package aborts the rest of this script (StrictMode)\n            $Appx = Get-AppxPackage MicrosoftWindows.Client.CoreAI | Select-Object -First 1 -ExpandProperty PackageFullName\n            if ($Appx) {\n                $Sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value\n                New-Item \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Appx\\AppxAllUserStore\\EndOfLife\\$Sid\\$Appx\" -Force | Out-Null\n            }\n\n            Get-AppxPackage -AllUsers \"*Copilot*\" | Remove-AppxPackage -AllUsers\n            # winget is missing on some systems (LTSC, fresh installs); a missing command aborts the rest of this script\n            if (Get-Command winget -ErrorAction SilentlyContinue) {\n                winget uninstall -e --name \"Copilot\" --silent --force --accept-source-agreements 2>$null\n            }\n            Get-AppxPackage -AllUsers Microsoft.MicrosoftOfficeHub | Remove-AppxPackage -AllUsers\n\n            if ($Appx) {\n                Remove-AppxPackage $Appx\n            }\n\n            # WSAIFabricSvc only exists on some Windows 11 builds\n            if (Get-Service -Name WSAIFabricSvc -ErrorAction SilentlyContinue) {\n                Set-Service -Name WSAIFabricSvc -StartupType Disabled\n            }\n\n            # Disable Recall in Windows PowerShell 5.1: in the Store/MSIX build of PowerShell 7, DISM can hang or fail COM activation.\n            # The child reports its own error as output, because a 5.1 parent drops its error records.\n            $RecallCommand = {\n                try { Disable-WindowsOptionalFeature -FeatureName Recall -Online -NoRestart -ErrorAction Stop | Out-Null }\n                catch { Write-Output $_.Exception.Message; exit 1 }\n            }\n            $RecallOutput = powershell.exe -NoProfile -NonInteractive -Command $RecallCommand 2>&1\n            if ($LASTEXITCODE -ne 0) {\n                throw \"Failed to disable Recall (exit code $LASTEXITCODE): $(($RecallOutput | Out-String).Trim())\"\n            }\n            $RecallOutput | ForEach-Object { Write-Host $_ }\n\n            Write-Host \"Windows AI Disabled\"\n            "
     ]
   },
   "DblStoreSearch": {
@@ -748,7 +567,7 @@
   "DblLocTrack": {
     "Type": "CheckBox",
     "Content": "Disable Location Tracking",
-    "Description": "Disables location tracking... :(",
+    "Description": "Disables Location Tracking.",
     "DisableMessage": "Disabling Location Tracking...",
     "registry": [
       {
@@ -766,18 +585,18 @@
         "OriginalValue": "1"
       },
       {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\lfsvc\\Service\\Configuration",
-        "Name": "Status",
-        "Type": "DWord",
-        "Value": "0",
-        "OriginalValue": "1"
-      },
-      {
         "Path": "HKLM:\\SYSTEM\\Maps",
         "Name": "AutoUpdateEnabled",
         "Type": "DWord",
         "Value": "0",
         "OriginalValue": "1"
+      }
+    ],
+    "service": [
+      {
+        "Name": "lfsvc",
+        "StartupType": "Disabled",
+        "OriginalType": "Manual"
       }
     ]
   },
@@ -899,7 +718,7 @@
   "DblConsumerFeatures": {
     "Type": "CheckBox",
     "Content": "Disable ConsumerFeatures",
-    "Description": "Windows 10 will not automatically install any games, third-party apps, or application links from the Windows Store for the signed-in user. Some default Apps will be inaccessible (eg. Phone Link)",
+    "Description": "Windows no longer installs games and third-party apps on its own, and shows no app suggestions in Start and Settings and no tips on the lock screen. Some default apps can become unavailable (for example Phone Link).",
     "DisableMessage": "Disabling ConsumerFeatures...",
     "registry": [
       {
@@ -908,6 +727,69 @@
         "Type": "DWord",
         "Value": 1,
         "OriginalValue": 0
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "OemPreInstalledAppsEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "PreInstalledAppsEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "PreInstalledAppsEverEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "SilentInstalledAppsEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "SystemPaneSuggestionsEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "SubscribedContent-338387Enabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "SubscribedContent-338388Enabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "SubscribedContent-338389Enabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "SubscribedContent-353698Enabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
       }
     ]
   },
@@ -1097,6 +979,19 @@
       "Get-AppXPackage *Microsoft.549981C3F5F10* -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\"}"
     ]
   },
+  "DblRemoveWidgets": {
+    "Type": "CheckBox",
+    "Content": "Remove Widgets",
+    "Description": "Removes the annoying widgets in the bottom left of the Taskbar.",
+    "DisableMessage": "Removing Widgets...",
+    "DetectScript": "# Windows ships it, so its absence does say that it was removed\n$count = (Invoke-WindowsPowerShell -Script '@(Get-AppxPackage -AllUsers MicrosoftWindows.Client.WebExperience).Count').Trim()\nif ($count -match '^\\d+$') { [int]$count -eq 0 }",
+    "InvokeScript": [
+      "\n            # The removal can fail while the Widgets process is running\n            Get-Process -Name *Widget* -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue\n            Get-AppxPackage Microsoft.WidgetsPlatformRuntime -AllUsers | Remove-AppxPackage -AllUsers\n            Get-AppxPackage MicrosoftWindows.Client.WebExperience -AllUsers | Remove-AppxPackage -AllUsers\n\n            Invoke-ExplorerUpdate\n            Write-Host \"Removed widgets\"\n            "
+    ],
+    "UndoScript": [
+      "\n            Write-Host \"Installing Widgets\"\n            # winget is missing on some systems (LTSC, fresh installs)\n            if (Get-Command winget -ErrorAction SilentlyContinue) {\n                # Widgets Platform Runtime, then Windows Web Experience Pack\n                winget install --id 9N3RK8ZV2ZR8 --source msstore --accept-package-agreements --accept-source-agreements --silent\n                winget install --id 9MSSGKG348SP --source msstore --accept-package-agreements --accept-source-agreements --silent\n            } else {\n                Write-Warning \"winget is not available. Install Windows Web Experience Pack from the Microsoft Store.\"\n            }\n            "
+    ]
+  },
   "DblBackgroundApps": {
     "Type": "CheckBox",
     "Content": "Disable Background Apps",
@@ -1272,6 +1167,22 @@
       "\n            # Windows client default (0x380000, 3.5 GB): splitting back on\n            Set-RegistryValue -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name \"SvcHostSplitThresholdInKB\" -Value 3670016 -Type \"DWord\"\n            "
     ]
   },
+  "DblIRPStackSize": {
+    "Type": "CheckBox",
+    "Content": "Larger IRP Stack for Shared Folders",
+    "Description": "Raises IRPStackSize from 15 to 30. Fixes the error 'Not enough server storage is available to process this command' when other PCs open the shared folders of this PC. Without that error you do not need it.",
+    "EnableMessage": "Raising the IRP stack size for shared folders...",
+    "RequiresRestart": true,
+    "registry": [
+      {
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+        "Name": "IRPStackSize",
+        "Value": "30",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
   "DblOneDrive": {
     "Type": "CheckBox",
     "Content": "Remove OneDrive",
@@ -1289,7 +1200,7 @@
     "Type": "CheckBox",
     "Content": "Disable Power Throttling",
     "RequiresRestart": true,
-    "Description": "This is mainly for Laptops, It disables Power Throttling and will use more battery.",
+    "Description": "Stops Windows from slowing down background apps to save energy (Power Throttling), and also turns off Fast Startup. Laptops use more battery.",
     "DisableMessage": "Disabling Power Throttling...",
     "registry": [
       {
@@ -1305,6 +1216,29 @@
         "Type": "DWord",
         "Value": 0,
         "OriginalValue": 1
+      }
+    ]
+  },
+  "DblNetworkThrottling": {
+    "Type": "CheckBox",
+    "Content": "Disable Network Throttling for Multimedia",
+    "Description": "While sound or video plays, Windows limits how many network packets it handles and reserves 20% of the processor for background work. This removes the network limit and lowers the reserve to 10%. It can help fast networks and games; it can also cause crackling sound on slow PCs.",
+    "DisableMessage": "Disabling network throttling for multimedia...",
+    "RequiresRestart": true,
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "Name": "NetworkThrottlingIndex",
+        "Value": "4294967295",
+        "Type": "DWord",
+        "OriginalValue": "10"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "Name": "SystemResponsiveness",
+        "Value": "10",
+        "Type": "DWord",
+        "OriginalValue": "20"
       }
     ]
   },
@@ -1502,7 +1436,7 @@
         "Path": "HKCU:\\AppEvents\\Schemes",
         "Name": "(Default)",
         "Value": ".None",
-        "OriginalValue": "",
+        "OriginalValue": ".Default",
         "Type": "String"
       }
     ],
@@ -1510,13 +1444,13 @@
       "\n            # Disable all current sound events\n            $schemePath = 'HKCU:\\AppEvents\\Schemes\\Apps\\.Default'\n            Get-ChildItem -Path $schemePath -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -eq '.Current' } | ForEach-Object { Set-ItemProperty -Path $_.PSPath -Name '(Default)' -Value '' }\n\n            # Broadcast settings change so it applies immediately\n            Invoke-LoadNativeMethods -Type RefreshSystem\n            $HWND_BROADCAST = [IntPtr]0xffff\n            $WM_SETTINGCHANGE = 0x1A\n            $SMTO_ABORTIFHUNG = 0x2\n            [UIntPtr]$result = [UIntPtr]::Zero\n            [RefreshSystem]::SendMessageTimeout($HWND_BROADCAST, $WM_SETTINGCHANGE, [UIntPtr]::Zero, 'AppEvents', $SMTO_ABORTIFHUNG, 5000, [ref]$result)\n            "
     ],
     "UndoScript": [
-      "\n            # Restore all current sound events to their default association\n            $appsPath = 'HKCU:\\AppEvents\\Schemes\\Apps\\.Default'\n            Get-ChildItem -Path $appsPath -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -eq '.Current' } | ForEach-Object {\n                Set-ItemProperty -Path $_.PSPath -Name '(Default)' -Value '.Default'\n            }\n\n            # Broadcast settings change so it applies immediately\n            Invoke-LoadNativeMethods -Type RefreshSystem\n            $HWND_BROADCAST = [IntPtr]0xffff\n            $WM_SETTINGCHANGE = 0x1A\n            $SMTO_ABORTIFHUNG = 0x2\n            [UIntPtr]$result = [UIntPtr]::Zero\n            [RefreshSystem]::SendMessageTimeout($HWND_BROADCAST, $WM_SETTINGCHANGE, [UIntPtr]::Zero, 'AppEvents', $SMTO_ABORTIFHUNG, 5000, [ref]$result)\n            "
+      "\n            # Give every sound event the sound of the Windows default scheme: the .Default key next to its .Current key\n            $appsPath = 'HKCU:\\AppEvents\\Schemes\\Apps\\.Default'\n            Get-ChildItem -Path $appsPath -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -eq '.Current' } | ForEach-Object {\n                $sound = ''\n                $defaultKey = Get-Item -LiteralPath \"$($_.PSParentPath)\\.Default\" -ErrorAction SilentlyContinue\n                if ($defaultKey) { $sound = [string]$defaultKey.GetValue('') }\n                Set-ItemProperty -LiteralPath $_.PSPath -Name '(Default)' -Value $sound\n            }\n\n            # Broadcast settings change so it applies immediately\n            Invoke-LoadNativeMethods -Type RefreshSystem\n            $HWND_BROADCAST = [IntPtr]0xffff\n            $WM_SETTINGCHANGE = 0x1A\n            $SMTO_ABORTIFHUNG = 0x2\n            [UIntPtr]$result = [UIntPtr]::Zero\n            [RefreshSystem]::SendMessageTimeout($HWND_BROADCAST, $WM_SETTINGCHANGE, [UIntPtr]::Zero, 'AppEvents', $SMTO_ABORTIFHUNG, 5000, [ref]$result)\n            "
     ]
   },
   "DblPersonalize": {
     "Type": "CheckBox",
     "Content": "Personalization Settings",
-    "Description": "Hide search icon, show transparency effects, color adjustments, lock screen adjustments and turn off the display to 20min..",
+    "Description": "Hides the Task View button and turns off transparency effects, the lock screen, Windows Spotlight on it, and app suggestions. Also sets the accent colors and turns off the display after 20 minutes. Restarts Explorer.",
     "EnableMessage": "Enabling Personalization Settings...",
     "registry": [
       {
@@ -1727,11 +1661,11 @@
         "Name": "DisableLogonBackgroundImage",
         "Type": "DWord",
         "Value": 0,
-        "OriginalValue": 1
+        "OriginalValue": "<RemoveEntry>"
       }
     ],
     "InvokeScript": [
-      "Set-RegistryValue -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Accent\" -Name \"AccentPalette\" -Type Binary -Value ([byte[]](0x99,0xEB,0xFF,0x00,0x41,0xF8,0x00,0x00,0x78,0xD4,0x00,0x00,0x67,0xC0,0x00,0x00,0x3E,0x92,0x00,0x00,0x1A,0x68,0x00,0xF7,0x63,0x0C,0x00))",
+      "Set-RegistryValue -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Accent\" -Name \"AccentPalette\" -Type Binary -Value ([byte[]](0x99,0xEB,0xFF,0x00,0x4C,0xC2,0xFF,0x00,0x00,0x91,0xF8,0x00,0x00,0x78,0xD4,0x00,0x00,0x67,0xC0,0x00,0x00,0x3E,0x92,0x00,0x00,0x1A,0x68,0x00,0xF7,0x63,0x0C,0x00))",
       "powercfg -x -disk-timeout-ac 0",
       "powercfg -x -disk-timeout-dc 0",
       "powercfg -x -monitor-timeout-ac 20",
@@ -1756,7 +1690,7 @@
     "EnableMessage": "Enabling Modern Cursor Dark...",
     "DetectScript": "\"$((Get-RegistryEntryValue -Path 'HKCU:\\Control Panel\\Cursors' -Name 'Arrow').Value)\" -like '*Windows_11_dark_v2*'",
     "InvokeScript": [
-      "\n                $downloadUrl = \"https://github.com/vukilis/Windows11-Optimizer-Debloater/raw/dev/cursor.zip\" #github link\n                $outputPath = \"$env:TEMP\\win11app\"\n\n                # Check if the file already exists\n                if (-not (Test-Path -Path \"$outputPath\\cursor.zip\")) {\n                # File does not exist, download it\n                New-Item -ItemType Directory -Force -Path $outputPath\n                Invoke-WebRequest -Uri $downloadUrl -OutFile \"$outputPath\\cursor.zip\"\n                Write-Host \"File downloaded to: $outputPath\" -ForegroundColor Green\n                } else {\n                Write-Host \"File already exists at: $outputPath\" -ForegroundColor Magenta\n                }\n\n                # Unzip the downloaded file\n                Write-Host \"Unziping content...\" -ForegroundColor Green\n                Expand-Archive -Path \"$outputPath\\cursor.zip\" -DestinationPath $outputPath -Force\n\n                Write-Host \"Installing cursor...\" -ForegroundColor Green   \n                # Step 2: Run install.inf\n                $infPath = Join-Path $outputPath \"dark\\Install.inf\"\n                # Check if the install.inf file exists\n                if (Test-Path $infPath) {\n                # Run the installation file\n                Start-Process \"C:\\Windows\\System32\\rundll32.exe\" -ArgumentList \"advpack.dll,LaunchINFSection $infPath,DefaultInstall\"\n                } else {\n                Write-Host \"Install.inf not found in the specified location.\"\n                }\n\n                # Set the cursor scheme values\n                Write-Host \"Seting cursor...\" -ForegroundColor Green\n                $cursorScheme = \"C:\\Windows\\Cursors\\Windows_11_dark_v2\\pointer.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\help.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\working.ani,C:\\Windows\\Cursors\\Windows_11_dark_v2\\busy.ani,C:\\Windows\\Cursors\\Windows_11_dark_v2\\precision.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\beam.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\handwriting.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\unavailable.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\vert.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\horz.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\dgn1.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\dgn2.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\move.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\alternate.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\link.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\person.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\pin.cur\"\n\n\n                # Define the Registry path for the cursor scheme\n                $registryPath = \"HKCU:\\Control Panel\\Cursors\"\n\n                # Set the new cursor scheme for each individual cursor type\n                $cursorTypes = @(\"AppStarting\", \"Arrow\", \"Crosshair\", \"Hand\", \"Help\", \"IBeam\", \"No\", \"NWPen\", \"SizeAll\", \"SizeNESW\", \"SizeNS\", \"SizeNWSE\", \"SizeWE\", \"UpArrow\", \"Wait\")\n                \n                Write-Host \"Updating cursor...\" -ForegroundColor Green\n                foreach ($cursorType in $cursorTypes) {\n                Set-ItemProperty -Path $registryPath -Name $cursorType -Value $cursorScheme\n                }\n\n                Start-Sleep 1\n\n                Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public class SystemParamInfo { [DllImport(\"user32.dll\", CharSet = CharSet.Unicode)] public static extern int SystemParametersInfo(int uAction, int uParam, string lpvParam, int fuWinIni); }' -Language CSharp\n\n                [SystemParamInfo]::SystemParametersInfo(0x0057, 0, $null, 0)\n            "
+      "\n                $downloadUrl = \"https://github.com/vukilis/Windows11-Optimizer-Debloater/raw/dev/cursor.zip\" #github link\n                $outputPath = \"$env:TEMP\\win11app\"\n\n                # Check if the file already exists\n                if (-not (Test-Path -Path \"$outputPath\\cursor.zip\")) {\n                # File does not exist, download it\n                New-Item -ItemType Directory -Force -Path $outputPath\n                Invoke-WebRequest -Uri $downloadUrl -OutFile \"$outputPath\\cursor.zip\"\n                Write-Host \"File downloaded to: $outputPath\" -ForegroundColor Green\n                } else {\n                Write-Host \"File already exists at: $outputPath\" -ForegroundColor Magenta\n                }\n\n                # Unzip the downloaded file\n                Write-Host \"Unziping content...\" -ForegroundColor Green\n                Expand-Archive -Path \"$outputPath\\cursor.zip\" -DestinationPath $outputPath -Force\n\n                Write-Host \"Installing cursor...\" -ForegroundColor Green   \n                # Step 2: Run install.inf\n                $infPath = Join-Path $outputPath \"dark\\Install.inf\"\n                # Check if the install.inf file exists\n                if (Test-Path $infPath) {\n                # Run the installation file\n                Start-Process \"C:\\Windows\\System32\\rundll32.exe\" -ArgumentList \"advpack.dll,LaunchINFSection $infPath,DefaultInstall\"\n                } else {\n                Write-Host \"Install.inf not found in the specified location.\"\n                }\n\n                # Set the cursor scheme values\n                Write-Host \"Seting cursor...\" -ForegroundColor Green\n                $cursorScheme = \"C:\\Windows\\Cursors\\Windows_11_dark_v2\\pointer.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\help.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\working.ani,C:\\Windows\\Cursors\\Windows_11_dark_v2\\busy.ani,C:\\Windows\\Cursors\\Windows_11_dark_v2\\precision.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\beam.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\handwriting.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\unavailable.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\vert.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\horz.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\dgn1.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\dgn2.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\move.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\alternate.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\link.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\person.cur,C:\\Windows\\Cursors\\Windows_11_dark_v2\\pin.cur\"\n\n\n                # Define the Registry path for the cursor scheme\n                $registryPath = \"HKCU:\\Control Panel\\Cursors\"\n\n                # Set the new cursor scheme for each individual cursor type\n                $cursorTypes = @(\"AppStarting\", \"Arrow\", \"Crosshair\", \"Hand\", \"Help\", \"IBeam\", \"No\", \"NWPen\", \"SizeAll\", \"SizeNESW\", \"SizeNS\", \"SizeNWSE\", \"SizeWE\", \"UpArrow\", \"Wait\")\n                \n                Write-Host \"Updating cursor...\" -ForegroundColor Green\n                foreach ($cursorType in $cursorTypes) {\n                Set-ItemProperty -Path $registryPath -Name $cursorType -Value $cursorScheme\n                }\n\n                Start-Sleep 1\n\n                Invoke-LoadNativeMethods -Type SystemParamInfo\n\n                [SystemParamInfo]::SystemParametersInfo(0x0057, 0, $null, 0)\n            "
     ],
     "UndoScript": [
       "\n                # Remove the cursor scheme\n                $registryPath = \"HKCU:\\Control Panel\\Cursors\"\n                $schemeRegPath = \"HKCU:\\Control Panel\\Cursors\\Schemes\"\n                $cursorTypes = @(\"AppStarting\", \"Arrow\", \"Crosshair\", \"Hand\", \"Help\", \"IBeam\", \"No\", \"NWPen\", \"SizeAll\", \"SizeNESW\", \"SizeNS\", \"SizeNWSE\", \"SizeWE\", \"UpArrow\", \"Wait\")\n                \n                Write-Host \"Removing cursor...\" -ForegroundColor Green\n                foreach ($cursorType in $cursorTypes) {\n                    Remove-ItemProperty -Path $registryPath -Name $cursorType -ErrorAction SilentlyContinue\n                }\n\n                Write-Host \"Set cursor to defalt...\" -ForegroundColor Green\n                Set-ItemProperty -Path $registryPath -Name \"AppStarting\" -Value \"%SystemRoot%\\cursors\\aero_working.ani\"\n                Set-ItemProperty -Path $registryPath -Name \"Arrow\" -Value \"%SystemRoot%\\cursors\\aero_arrow.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"Crosshair\" -Value \"%SystemRoot%\\cursors\\aero_cross.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"Hand\" -Value \"%SystemRoot%\\cursors\\aero_link.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"Help\" -Value \"%SystemRoot%\\cursors\\aero_helpsel.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"IBeam\" -Value \"%SystemRoot%\\cursors\\aero_iva.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"No\" -Value \"%SystemRoot%\\cursors\\aero_no.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"NWPen\" -Value \"%SystemRoot%\\cursors\\aero_pen.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"SizeAll\" -Value \"%SystemRoot%\\cursors\\aero_move.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"SizeNESW\" -Value \"%SystemRoot%\\cursors\\aero_nesw.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"SizeNS\" -Value \"%SystemRoot%\\cursors\\aero_ns.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"SizeNWSE\" -Value \"%SystemRoot%\\cursors\\aero_nwse.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"SizeWE\" -Value \"%SystemRoot%\\cursors\\aero_we.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"UpArrow\" -Value \"%SystemRoot%\\cursors\\aero_up.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"Wait\" -Value \"%SystemRoot%\\cursors\\aero_busy.ani\"\n\n                # Set default scheme to system default\n                Set-ItemProperty -Path $registryPath -Name '(Default)' -Value 'Windows Default (system scheme)' -Force\n\n                Start-Sleep 1\n                Invoke-LoadNativeMethods -Type SystemParamInfo\n                [SystemParamInfo]::SystemParametersInfo(0x0057, 0, $null, 0)\n                Write-Host 'Restored Windows default mouse cursors.' -ForegroundColor Green\n            "
@@ -1769,7 +1703,7 @@
     "EnableMessage": "Enabling Modern Cursor Light...",
     "DetectScript": "\"$((Get-RegistryEntryValue -Path 'HKCU:\\Control Panel\\Cursors' -Name 'Arrow').Value)\" -like '*Windows_11_light_v2*'",
     "InvokeScript": [
-      "\n                $downloadUrl = \"https://github.com/vukilis/Windows11-Optimizer-Debloater/raw/dev/cursor.zip\" #github link\n                $outputPath = \"$env:TEMP\\win11app\"\n\n                # Check if the file already exists\n                if (-not (Test-Path -Path \"$outputPath\\cursor.zip\")) {\n                # File does not exist, download it\n                New-Item -ItemType Directory -Force -Path $outputPath\n                Invoke-WebRequest -Uri $downloadUrl -OutFile \"$outputPath\\cursor.zip\"\n                Write-Host \"File downloaded to: $outputPath\" -ForegroundColor Green\n                } else {\n                Write-Host \"File already exists at: $outputPath\" -ForegroundColor Magenta\n                }\n\n                # Unzip the downloaded file\n                Write-Host \"Unziping content...\" -ForegroundColor Green\n                Expand-Archive -Path \"$outputPath\\cursor.zip\" -DestinationPath $outputPath -Force\n\n                Write-Host \"Installing cursor...\" -ForegroundColor Green   \n                # Step 2: Run install.inf\n                $infPath = Join-Path $outputPath \"light\\Install.inf\"\n                # Check if the install.inf file exists\n                if (Test-Path $infPath) {\n                # Run the installation file\n                Start-Process \"C:\\Windows\\System32\\rundll32.exe\" -ArgumentList \"advpack.dll,LaunchINFSection $infPath,DefaultInstall\"\n                } else {\n                Write-Host \"Install.inf not found in the specified location.\"\n                }\n\n                # Set the cursor scheme values\n                Write-Host \"Seting cursor...\" -ForegroundColor Green\n                $cursorScheme = \"C:\\Windows\\Cursors\\Windows_11_light_v2\\pointer.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\help.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\working.ani,C:\\Windows\\Cursors\\Windows_11_light_v2\\busy.ani,C:\\Windows\\Cursors\\Windows_11_light_v2\\precision.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\beam.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\handwriting.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\unavailable.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\vert.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\horz.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\dgn1.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\dgn2.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\move.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\alternate.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\link.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\person.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\pin.cur\"\n\n\n                # Define the Registry path for the cursor scheme\n                $registryPath = \"HKCU:\\Control Panel\\Cursors\"\n\n                # Set the new cursor scheme for each individual cursor type\n                $cursorTypes = @(\"AppStarting\", \"Arrow\", \"Crosshair\", \"Hand\", \"Help\", \"IBeam\", \"No\", \"NWPen\", \"SizeAll\", \"SizeNESW\", \"SizeNS\", \"SizeNWSE\", \"SizeWE\", \"UpArrow\", \"Wait\")\n                \n                Write-Host \"Updating cursor...\" -ForegroundColor Green\n                foreach ($cursorType in $cursorTypes) {\n                Set-ItemProperty -Path $registryPath -Name $cursorType -Value $cursorScheme\n                }\n\n                Start-Sleep 1\n\n                Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public class SystemParamInfo { [DllImport(\"user32.dll\", CharSet = CharSet.Unicode)] public static extern int SystemParametersInfo(int uAction, int uParam, string lpvParam, int fuWinIni); }' -Language CSharp\n\n                [SystemParamInfo]::SystemParametersInfo(0x0057, 0, $null, 0)\n            "
+      "\n                $downloadUrl = \"https://github.com/vukilis/Windows11-Optimizer-Debloater/raw/dev/cursor.zip\" #github link\n                $outputPath = \"$env:TEMP\\win11app\"\n\n                # Check if the file already exists\n                if (-not (Test-Path -Path \"$outputPath\\cursor.zip\")) {\n                # File does not exist, download it\n                New-Item -ItemType Directory -Force -Path $outputPath\n                Invoke-WebRequest -Uri $downloadUrl -OutFile \"$outputPath\\cursor.zip\"\n                Write-Host \"File downloaded to: $outputPath\" -ForegroundColor Green\n                } else {\n                Write-Host \"File already exists at: $outputPath\" -ForegroundColor Magenta\n                }\n\n                # Unzip the downloaded file\n                Write-Host \"Unziping content...\" -ForegroundColor Green\n                Expand-Archive -Path \"$outputPath\\cursor.zip\" -DestinationPath $outputPath -Force\n\n                Write-Host \"Installing cursor...\" -ForegroundColor Green   \n                # Step 2: Run install.inf\n                $infPath = Join-Path $outputPath \"light\\Install.inf\"\n                # Check if the install.inf file exists\n                if (Test-Path $infPath) {\n                # Run the installation file\n                Start-Process \"C:\\Windows\\System32\\rundll32.exe\" -ArgumentList \"advpack.dll,LaunchINFSection $infPath,DefaultInstall\"\n                } else {\n                Write-Host \"Install.inf not found in the specified location.\"\n                }\n\n                # Set the cursor scheme values\n                Write-Host \"Seting cursor...\" -ForegroundColor Green\n                $cursorScheme = \"C:\\Windows\\Cursors\\Windows_11_light_v2\\pointer.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\help.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\working.ani,C:\\Windows\\Cursors\\Windows_11_light_v2\\busy.ani,C:\\Windows\\Cursors\\Windows_11_light_v2\\precision.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\beam.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\handwriting.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\unavailable.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\vert.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\horz.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\dgn1.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\dgn2.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\move.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\alternate.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\link.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\person.cur,C:\\Windows\\Cursors\\Windows_11_light_v2\\pin.cur\"\n\n\n                # Define the Registry path for the cursor scheme\n                $registryPath = \"HKCU:\\Control Panel\\Cursors\"\n\n                # Set the new cursor scheme for each individual cursor type\n                $cursorTypes = @(\"AppStarting\", \"Arrow\", \"Crosshair\", \"Hand\", \"Help\", \"IBeam\", \"No\", \"NWPen\", \"SizeAll\", \"SizeNESW\", \"SizeNS\", \"SizeNWSE\", \"SizeWE\", \"UpArrow\", \"Wait\")\n                \n                Write-Host \"Updating cursor...\" -ForegroundColor Green\n                foreach ($cursorType in $cursorTypes) {\n                Set-ItemProperty -Path $registryPath -Name $cursorType -Value $cursorScheme\n                }\n\n                Start-Sleep 1\n\n                Invoke-LoadNativeMethods -Type SystemParamInfo\n\n                [SystemParamInfo]::SystemParametersInfo(0x0057, 0, $null, 0)\n            "
     ],
     "UndoScript": [
       "\n                # Remove the cursor scheme\n                $registryPath = \"HKCU:\\Control Panel\\Cursors\"\n                $schemeRegPath = \"HKCU:\\Control Panel\\Cursors\\Schemes\"\n                $cursorTypes = @(\"AppStarting\", \"Arrow\", \"Crosshair\", \"Hand\", \"Help\", \"IBeam\", \"No\", \"NWPen\", \"SizeAll\", \"SizeNESW\", \"SizeNS\", \"SizeNWSE\", \"SizeWE\", \"UpArrow\", \"Wait\")\n                \n                Write-Host \"Removing cursor...\" -ForegroundColor Green\n                foreach ($cursorType in $cursorTypes) {\n                    Remove-ItemProperty -Path $registryPath -Name $cursorType -ErrorAction SilentlyContinue\n                }\n\n                Write-Host \"Set cursor to defalt...\" -ForegroundColor Green\n                Set-ItemProperty -Path $registryPath -Name \"AppStarting\" -Value \"%SystemRoot%\\cursors\\aero_working.ani\"\n                Set-ItemProperty -Path $registryPath -Name \"Arrow\" -Value \"%SystemRoot%\\cursors\\aero_arrow.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"Crosshair\" -Value \"%SystemRoot%\\cursors\\aero_cross.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"Hand\" -Value \"%SystemRoot%\\cursors\\aero_link.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"Help\" -Value \"%SystemRoot%\\cursors\\aero_helpsel.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"IBeam\" -Value \"%SystemRoot%\\cursors\\aero_iva.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"No\" -Value \"%SystemRoot%\\cursors\\aero_no.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"NWPen\" -Value \"%SystemRoot%\\cursors\\aero_pen.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"SizeAll\" -Value \"%SystemRoot%\\cursors\\aero_move.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"SizeNESW\" -Value \"%SystemRoot%\\cursors\\aero_nesw.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"SizeNS\" -Value \"%SystemRoot%\\cursors\\aero_ns.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"SizeNWSE\" -Value \"%SystemRoot%\\cursors\\aero_nwse.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"SizeWE\" -Value \"%SystemRoot%\\cursors\\aero_we.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"UpArrow\" -Value \"%SystemRoot%\\cursors\\aero_up.cur\"\n                Set-ItemProperty -Path $registryPath -Name \"Wait\" -Value \"%SystemRoot%\\cursors\\aero_busy.ani\"\n\n                # Set default scheme to system default\n                Set-ItemProperty -Path $registryPath -Name '(Default)' -Value 'Windows Default (system scheme)' -Force\n\n                Start-Sleep 1\n                Invoke-LoadNativeMethods -Type SystemParamInfo\n                [SystemParamInfo]::SystemParametersInfo(0x0057, 0, $null, 0)\n                Write-Host 'Restored Windows default mouse cursors.' -ForegroundColor Green\n            "
@@ -1792,7 +1726,7 @@
   "ToggleBingSearchMenu": {
     "Type": "Toggle",
     "Content": "Bing Search in Start Menu",
-    "Description": "Disables Bing search results in the Start Menu.",
+    "Description": "Toggles Bing web search results in Windows Search.",
     "EnableMessage": "Enable Bing Search in Start Menu...",
     "DisableMessage": "Disable Bing Search in Start Menu...",
     "registry": [
@@ -1801,39 +1735,7 @@
         "Name": "BingSearchEnabled",
         "Value": 1,
         "OriginalValue": 0,
-        "Type": "Dword",
-        "DefaultState": "true"
-      },
-      {
-        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
-        "Name": "CortanaConsent",
-        "Value": 1,
-        "OriginalValue": 0,
-        "Type": "Dword",
-        "DefaultState": "true"
-      },
-      {
-        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
-        "Name": "IsDynamicSearchBoxEnabled",
-        "Value": 1,
-        "OriginalValue": 0,
-        "Type": "Dword",
-        "DefaultState": "true"
-      },
-      {
-        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
-        "Name": "IsAADCloudSearchEnabled",
-        "Value": 1,
-        "OriginalValue": 0,
-        "Type": "Dword",
-        "DefaultState": "true"
-      },
-      {
-        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
-        "Name": "IsMSACloudSearchEnabled",
-        "Value": 1,
-        "OriginalValue": 0,
-        "Type": "Dword",
+        "Type": "DWord",
         "DefaultState": "true"
       }
     ]
@@ -1890,8 +1792,8 @@
     "Type": "Toggle",
     "Content": "Show File Extensions",
     "Description": "Enables file extensions to be visible in File Explorer.",
-    "EnableMessage": "Enable Search Box in Taskbar...",
-    "DisableMessage": "Disable Search Box in Taskbar...",
+    "EnableMessage": "Show File Extensions...",
+    "DisableMessage": "Hide File Extensions...",
     "registry": [
       {
         "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
@@ -1996,7 +1898,7 @@
   "ToggleSnapFlyout": {
     "Type": "Toggle",
     "Content": "Snap Assist Flyout",
-    "Description": "If enabled then Snap preview is disabled when maximize button is hovered.",
+    "Description": "If enabled, the snap layouts are shown when you hover over the maximize button of a window.",
     "EnableMessage": "Enable Snap Assist Flyout...",
     "DisableMessage": "Disable Snap Assist Flyout...",
     "registry": [
@@ -2075,23 +1977,23 @@
         "Value": 1,
         "OriginalValue": 0,
         "Type": "Dword",
-        "DefaultState": "true"
+        "DefaultState": "false"
       }
     ]
   },
   "ToggleSticky": {
     "Type": "Toggle",
     "Content": "Sticky Keys",
-    "Description": "Disables Sticky Keys feature in Windows.",
+    "Description": "Toggles the Sticky Keys, which activate when clicking shift rapidly.",
     "EnableMessage": "Enable Sticky Keys...",
     "DisableMessage": "Disable Sticky Keys...",
     "registry": [
       {
         "Path": "HKCU:\\Control Panel\\Accessibility\\StickyKeys",
         "Name": "Flags",
-        "Value": 510,
-        "OriginalValue": 58,
-        "Type": "Dword",
+        "Value": "506",
+        "Type": "DWord",
+        "OriginalValue": "58",
         "DefaultState": "true"
       }
     ]
@@ -2109,7 +2011,7 @@
         "Value": 1,
         "OriginalValue": 0,
         "Type": "Dword",
-        "DefaultState": "true"
+        "DefaultState": "false"
       }
     ],
     "InvokeScript": [
@@ -2157,7 +2059,7 @@
         "Value": "1",
         "OriginalValue": "0",
         "Type": "DWord",
-        "DefaultState": "true"
+        "DefaultState": "false"
       },
       {
         "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl",
@@ -2165,7 +2067,7 @@
         "Value": "1",
         "OriginalValue": "0",
         "Type": "DWord",
-        "DefaultState": "true"
+        "DefaultState": "false"
       }
     ]
   },
@@ -2189,18 +2091,36 @@
   "ToggleTaskbarWidgets": {
     "Type": "Toggle",
     "Content": "Widgets Button in Taskbar",
-    "Description": "If Enabled then Widgets Button in Taskbar will be shown.",
-    "EnableMessage": "Enable Widgets Button in Taskbar...",
-    "DisableMessage": "Disable Widgets Button in Taskbar...",
+    "Description": "Shows or hides Widgets on the taskbar, with the Group Policy 'Allow widgets'. While they are hidden, Widgets are off everywhere, and Settings shows that your organization manages them. The app stays installed; to uninstall it, use Remove Widgets. Restarts Explorer. Not for Windows Home, which has no Group Policy.",
+    "EnableMessage": "Show Widgets in Taskbar...",
+    "DisableMessage": "Hide Widgets in Taskbar...",
+    "AppxPackage": "MicrosoftWindows.Client.WebExperience",
+    "AppxHint": "To install it again, tick Remove Widgets and press Undo.",
     "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+        "Name": "AllowNewsAndInterests",
+        "Value": "<RemoveEntry>",
+        "Type": "DWord",
+        "OriginalValue": "0",
+        "DefaultState": "true",
+        "GroupPolicy": true,
+        "_Comment": "Windows (the UCPD driver) refuses direct writes to this value and to TaskbarDa, the button setting of the Settings app. So this one is set through the local Group Policy, and TaskbarDa is only read"
+      },
       {
         "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
         "Name": "TaskbarDa",
         "Value": "1",
-        "OriginalValue": "0",
         "Type": "DWord",
-        "DefaultState": "true"
+        "OriginalValue": "0",
+        "ReadOnly": true
       }
+    ],
+    "InvokeScript": [
+      "\nWrite-Host \"Restarting Explorer to apply Tweak...\" -ForegroundColor Green\nInvoke-ExplorerUpdate\n"
+    ],
+    "UndoScript": [
+      "\nWrite-Host \"Restarting Explorer to apply Tweak...\" -ForegroundColor Green\nInvoke-ExplorerUpdate\n"
     ]
   },
   "ToggleStartMenuRecommendations": {
@@ -2247,7 +2167,7 @@
   "ToggleHideSettingsHome": {
     "Type": "Toggle",
     "Content": "Settings Home Page",
-    "Description": "Removes the Home page in the Windows Settings app.",
+    "Description": "Toggles the Home Page in the Windows Settings app.",
     "EnableMessage": "Enable Settings Home Page...",
     "DisableMessage": "Disable Settings Home Page...",
     "registry": [
@@ -2704,6 +2624,23 @@
       }
     ]
   },
+  "ToggleCopyDetails": {
+    "Type": "Toggle",
+    "Content": "Detailed File Copy Dialog",
+    "Description": "Opens the window for copying, moving and deleting files with all details (speed graph, items left), as if you had pressed More details.",
+    "EnableMessage": "Show details in the file copy dialog...",
+    "DisableMessage": "Show the short file copy dialog...",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\OperationStatusManager",
+        "Name": "EnthusiastMode",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "0",
+        "DefaultState": "false"
+      }
+    ]
+  },
   "ToggleNoAutoReboot": {
     "Type": "Toggle",
     "Content": "No Automatic Restart for Updates When Signed In",
@@ -2718,6 +2655,40 @@
         "Type": "DWord",
         "OriginalValue": "<RemoveEntry>",
         "DefaultState": "false"
+      }
+    ]
+  },
+  "ToggleRemoteAssistance": {
+    "Type": "Toggle",
+    "Content": "Remote Assistance",
+    "Description": "Lets someone you invite see or control this PC with Windows Remote Assistance. Turn it off if you do not use it. Quick Assist and Remote Desktop are not affected.",
+    "EnableMessage": "Allow Remote Assistance...",
+    "DisableMessage": "Turn off Remote Assistance...",
+    "registry": [
+      {
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+        "Name": "fAllowToGetHelp",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "0",
+        "DefaultState": "true"
+      }
+    ]
+  },
+  "ToggleSetupReminders": {
+    "Type": "Toggle",
+    "Content": "Reminders to Finish Setting Up the PC",
+    "Description": "The full-screen 'Let's finish setting up your PC' page and the suggestions to get more out of Windows. The same setting as in Settings > System > Notifications > Additional settings.",
+    "EnableMessage": "Show reminders to finish setting up the PC...",
+    "DisableMessage": "Hide reminders to finish setting up the PC...",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+        "Name": "ScoobeSystemSettingEnabled",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "0",
+        "DefaultState": "true"
       }
     ]
   },
@@ -2774,11 +2745,14 @@
       {
         "Name": "SharedAccess",
         "StartupType": "Disabled",
-        "OriginalType": "Automatic"
+        "OriginalType": "Manual"
       }
     ],
     "InvokeScript": [
-      "\n        $Memory = (Get-CimInstance Win32_PhysicalMemory | Measure-Object Capacity -Sum).Sum / 1KB\n        Set-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name SvcHostSplitThresholdInKB -Value $Memory\n        "
+      "\n            # A threshold at or above the installed memory turns svchost service splitting off\n            $Memory = [int]((Get-CimInstance Win32_PhysicalMemory | Measure-Object Capacity -Sum).Sum / 1KB)\n            if ($Memory -gt 0) {\n                Set-RegistryValue -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name \"SvcHostSplitThresholdInKB\" -Value $Memory -Type \"DWord\"\n            } else {\n                Write-Warning \"Could not read the installed memory, svchost.exe splitting was not changed.\"\n            }\n            "
+    ],
+    "UndoScript": [
+      "\n            # Windows client default (0x380000, 3.5 GB): splitting back on\n            Set-RegistryValue -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name \"SvcHostSplitThresholdInKB\" -Value 3670016 -Type \"DWord\"\n            "
     ]
   },
   "DblServicesManual": {
@@ -2888,11 +2862,6 @@
         "OriginalType": "Automatic"
       },
       {
-        "Name": "lfsvc",
-        "StartupType": "Disabled",
-        "OriginalType": "Manual"
-      },
-      {
         "Name": "lmhosts",
         "StartupType": "Manual",
         "OriginalType": "Manual"
@@ -2918,11 +2887,6 @@
         "OriginalType": "Automatic"
       },
       {
-        "Name": "NetTcpPortSharing",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
-      },
-      {
         "Name": "PcaSvc",
         "StartupType": "Manual",
         "OriginalType": "Manual"
@@ -2944,16 +2908,6 @@
       },
       {
         "Name": "QWAVE",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
-      },
-      {
-        "Name": "RemoteAccess",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
-      },
-      {
-        "Name": "RemoteRegistry",
         "StartupType": "Manual",
         "OriginalType": "Manual"
       },
@@ -2984,11 +2938,6 @@
       },
       {
         "Name": "SharedAccess",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
-      },
-      {
-        "Name": "ssh-agent",
         "StartupType": "Manual",
         "OriginalType": "Manual"
       },
@@ -3142,8 +3091,8 @@
       },
       {
         "Name": "edgeupdatem",
-        "StartupType": "Automatic",
-        "OriginalType": "Automatic"
+        "StartupType": "Manual",
+        "OriginalType": "Manual"
       },
       {
         "Name": "Fax",
@@ -3157,8 +3106,8 @@
       },
       {
         "Name": "FontCache",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
+        "StartupType": "Automatic",
+        "OriginalType": "Automatic"
       },
       {
         "Name": "gupdate",
@@ -3197,8 +3146,8 @@
       },
       {
         "Name": "HvHost",
-        "StartupType": "Automatic",
-        "OriginalType": "Automatic"
+        "StartupType": "Manual",
+        "OriginalType": "Manual"
       },
       {
         "Name": "lfsvc",
@@ -3212,8 +3161,8 @@
       },
       {
         "Name": "MapsBroker",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
+        "StartupType": "Automatic",
+        "OriginalType": "Automatic"
       },
       {
         "Name": "MicrosoftEdgeElevationService",
@@ -3232,13 +3181,13 @@
       },
       {
         "Name": "NetTcpPortSharing",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
+        "StartupType": "Disabled",
+        "OriginalType": "Disabled"
       },
       {
         "Name": "PcaSvc",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
+        "StartupType": "Automatic",
+        "OriginalType": "Automatic"
       },
       {
         "Name": "PerfHost",
@@ -3262,13 +3211,13 @@
       },
       {
         "Name": "RemoteAccess",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
+        "StartupType": "Disabled",
+        "OriginalType": "Disabled"
       },
       {
         "Name": "RemoteRegistry",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
+        "StartupType": "Disabled",
+        "OriginalType": "Disabled"
       },
       {
         "Name": "RetailDemo",
@@ -3302,8 +3251,8 @@
       },
       {
         "Name": "ssh-agent",
-        "StartupType": "Manual",
-        "OriginalType": "Manual"
+        "StartupType": "Disabled",
+        "OriginalType": "Disabled"
       },
       {
         "Name": "stisvc",

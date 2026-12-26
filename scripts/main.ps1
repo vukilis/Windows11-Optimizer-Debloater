@@ -409,6 +409,10 @@ function Invoke-ToggleButtons {
                 # Save the values this switch is about to change, for Restore
                 Save-TweakSnapshot -TweakNames @($ToggleName) -Action $Action | Out-Null
                 Set-TweakToggle -Name $ToggleName -IsOn $IsChecked
+            } -OnComplete {
+                param($Task)
+                # Show what the system has now, also when the change was refused
+                Update-TweakSwitches
             }
 
             if (-not $started) {

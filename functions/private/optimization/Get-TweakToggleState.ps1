@@ -6,6 +6,7 @@ function Get-TweakToggleState {
     .DESCRIPTION
         The first registry entry that holds its Value (on) or its OriginalValue (off) decides. When none does, the
         DefaultState of the first entry counts. It reads only: it never creates a key.
+        A switch with AppxPackage is off when the user does not have that app, whatever the registry holds.
 
     .PARAMETER Entry
         The tweak entry from $sync.configs.tweaks.
@@ -16,6 +17,8 @@ function Get-TweakToggleState {
     param(
         [Parameter(Mandatory)]$Entry
     )
+
+    if ($Entry.PSObject.Properties.Name -contains 'AppxPackage' -and -not (Test-AppxInstalled -Name $Entry.AppxPackage)) { return $false }
 
     $entries = @()
     if ($Entry.PSObject.Properties.Name -contains 'registry') { $entries = @($Entry.registry | Where-Object { $_ }) }

@@ -8,11 +8,11 @@ Releases are named by their date, as `Release YYYY.MM.DD`. Releases up to 5.0 us
 
 Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis.com/win11dev`) that were not published as a full release. A release that is merged into `main` is a full release and carries no `[DEV]` mark.
 
-## Release 2026.12.26 [DEV]
+## Release 2026.12.26
 
 ### Added
 
-- Optimization: Laptop preset, a fourth preset switch next to Fast, Mega and Ultra. It ticks the privacy and service tweaks of Fast plus two for battery life: Set Hibernation as default (laptops), so standby no longer drains the battery, and Disable Background Apps. It leaves out what costs battery or matters on a laptop: Disable Hibernation, Disable Power Throttling, the Ultimate Performance plan, Disable BitLocker and Disable Location Tracking (time zone and Find my device need location). It is a separate list (`laptopPresetButton` in `preset.json`), not part of the Fast, Mega, Ultra chain, and works from the command line too: `-Preset Laptop`.
+- Optimization: Laptop preset, a fourth preset switch next to Fast, Mega and Ultra. It ticks the privacy and service tweaks of Fast plus Disable Background Apps, for battery life. It leaves out what costs battery or matters on a laptop: Disable Hibernation, Disable Power Throttling, the Ultimate Performance plan, Disable BitLocker and Disable Location Tracking (time zone and Find my device need location). It is a separate list (`laptopPresetButton` in `preset.json`), not part of the Fast, Mega, Ultra chain, and works from the command line too: `-Preset Laptop`.
 - Install: Check for upgrades button. It lists every app on the PC that has a newer version, also apps that are not in the catalog, with the installed and the available version, at the top of the app list. It uses the package manager picked on the tab: winget (the `Microsoft.WinGet.Client` module when it is installed, otherwise `winget upgrade --include-unknown`) or Chocolatey (`choco outdated`). It replaces the old Upgrade button (see Removed). Upgrade selected and Upgrade all upgrade the apps one by one, with progress and Cancel, and take the upgraded apps off the list. The search box filters the list too. New files: `ConvertFrom-WingetUpgradeTable`, `Get-AvailableUpgrades` and `Invoke-PackageUpgrade` in `functions/private/installs`, and `Invoke-CheckUpgrades`, `Invoke-UpgradeAvailable` and `Update-UpgradesView` in `functions/public/installs`.
 - Debloat: Restore apps... button. It lists the apps of the removal list that are not installed for your account, such as Calculator, Photos or Snipping Tool, and brings back the ticked ones: when the app's files are still on the PC it registers them again (`Add-AppxPackage -Register`), otherwise it installs the app from the Microsoft Store with winget. `msAppxDebloat.json` has a new optional `storeId` field for that, filled in for every app that the Store offers. New files: `Get-RemovedAppx`, `Restore-WinDebloatAPPX` and `Invoke-WindowsPowerShell` in `functions/private/debloat`, and `Invoke-RestoreDebloat`, `Invoke-RestoreDebloatRun` and `Update-RestoreDebloatView` in `functions/public/debloat`.
 - Debloat: Recommended preset, above the Gaming preset. It ticks every app except the ones most people use (Calculator, Camera, Clock, Notepad, Paint, Photos, Snipping Tool, Terminal, Sound Recorder, Media Player, Sticky Notes, Outlook, Phone Link, Quick Assist, Family Safety, Microsoft Copilot, Movies & TV, and the Xbox app with its sign-in parts and Game Bar), so it removes Widgets, news and weather, Clipchamp, To Do and the apps Windows installed for you. Only one preset is on at a time, and Select all and Clear turn them off. The apps it keeps have the new `essential` field in `msAppxDebloat.json`. New file: `functions/public/debloat/Invoke-ToggleRecommendedPreset.ps1`.
@@ -30,21 +30,42 @@ Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis
 
 ### Changed
 
+- Optimization: new layout for the presets and action buttons. The presets are now tiles with an icon, a short description and a check mark, in one row or in two when the window is narrow or the text is large. The action buttons have icons and move to a second row when they do not fit; Preview and Run tweaks stay on the right.
+- Optimization: Disable Telemetry now changes only telemetry and privacy settings. It also turns off the advertising ID for your account and the collection of typed text. The `DiagTrack` and `WerSvc` services are now part of the tweak instead of a script, so snapshots, Restore and Detect applied cover them. What did not belong there has moved:
+  - App suggestions and automatic app installs are now part of Disable ConsumerFeatures, which is in every preset.
+  - New checkbox Disable Network Throttling for Multimedia (in Fast, Mega and Ultra, not in Laptop). It sets `SystemResponsiveness` to 10: Windows treats the old value 0 as its default, 20.
+  - New checkbox Larger IRP Stack for Shared Folders, for the "Not enough server storage" error. It is in no preset.
+  - New switches Remote Assistance, Reminders to Finish Setting Up the PC, and Detailed File Copy Dialog. Presets no longer change these three.
+  - The menu delay stays in Visual Effects, and opening File Explorer on This PC stays in Remove Home from Explorer.
 - Config: Import applies the switches and dropdowns of the file at once, like a click on them; apps, tweaks, features and the removal list are still only selected. It does not change Windows Update: when the file holds an update mode, the status bar names the button to press on the UPDATES tab.
 - Optimization: Restart Computer no longer forces apps to close, so Windows first asks the ones with unsaved work.
 - Install: Install / Upgrade and Uninstall ask you to tick an app first when none is ticked, instead of running an empty task.
 - Debloat: the Actions card is laid out as the steps you take, numbered: 1 Pick apps (Select all and Clear side by side, and the Recommended and Gaming presets), 2 Check the list (Update removal list, with an arrow to the list), 3 Uninstall (a red button, "Uninstall apps on the list", with what it removes), then Undo with Restore apps.... The buttons have icons, and each step says what it does. The counter moved to the Removal list card, and the left card is now "Removable apps". New styles in `MainWindow.xaml`: `ButtonIcon`, `StepBadge`, `StepNumber` and `StepTitle`, and the icons `IconCheck`, `IconClear`, `IconArrowRight` and `IconRestore`.
 - The script no longer runs without administrator rights, and it does not ask for them itself. It says how to open PowerShell as administrator and stops, before the window, `-Preset` or `-Config`. Before, `win11deb.ps1` run from a file showed a UAC prompt, and a run from memory (`iwr ... | iex`) went on without the rights, so many changes failed without an error.
 - Optimization: Remove OneDrive first checks whether OneDrive is still in use. It is skipped while OneDrive backs up Desktop, Documents, Pictures, Music or Videos, or while some files are only in the cloud, and the status bar says what to do first. The check downloads nothing, and works with `-Preset` and `-Config` too. New files: `Get-OneDriveSkipReason`, `Get-OneDriveBlocker`, `Find-CloudOnlyItem` and `Test-PathInside` in `functions/private/optimization`.
+- Optimization: new checkbox Remove Widgets, which uninstalls the Widgets apps; Undo installs them again from the Microsoft Store. The switch Widgets Button in Taskbar stays, and now sets the Group Policy "Allow widgets", because Windows refuses the old setting. It does not work on Windows Home, which has no Group Policy. The switch is off while Widgets are not installed. New files: `Set-GroupPolicyValue` and `Test-AppxInstalled` in `functions/private/optimization`.
+- Optimization: when Windows refuses the change of a switch, the status bar says so.
+- Optimization: Services - Set to Manual no longer changes the location service, nor the services that Windows ships disabled (Remote Registry, Routing and Remote Access, OpenSSH agent, Net.Tcp Port Sharing). Disable Location Tracking now turns the location service off.
+- Optimization: smaller changes to what some tweaks set:
+  - Disable Activity History no longer sets the policy `EnableActivityFeed` to 0, so clipboard history keeps working. Undo removes its policies instead of setting them to 1.
+  - Disable BitLocker does nothing when the system drive is not encrypted.
+  - Bing Search in Start Menu sets only `BingSearchEnabled`. It no longer changes the Cortana consent, search highlights and cloud search.
+  - Sticky Keys sets the flags 506 instead of 510 when you turn it on.
+- Optimization: clearer descriptions for Activity History, Location Tracking, Power Throttling, Personalization Settings, Bing Search, Sticky Keys, Snap Assist Flyout and Settings Home Page.
 
 ### Removed
 
+- Optimization: the tweak Set Hibernation as default (laptops). It did not make laptops hibernate, only sleep after 60 minutes. Disable Hibernation stays, for desktop PCs. Config files that still hold the old tweak get a warning, and it is skipped.
+- Optimization: Disable Telemetry no longer sets the Windows 10 leftovers (People, News and interests, Meet Now), nor values that only repeated the Windows default (driver search, page file at shutdown, mouse hover time, network usage driver).
 - Install: the Upgrade button, which upgraded only the ticked catalog apps. Check for upgrades lists every app that has a newer version, catalog apps included, and upgrades the ticked ones or all of them. Install / Upgrade still upgrades a ticked app that is already installed.
 - Optimization: the six Mullvad DNS providers (`Mulvad...`) of the DNS card. Mullvad discontinued its public DNS service on November 2, 2026, and its servers only took encrypted DNS, so applying one could leave the PC without name resolution. If you applied one, pick another provider or Default and press Apply DNS. A config file that still names one gets a warning, and its DNS setting is skipped.
 - The "Not running as administrator" bar in the window, which can no longer show.
 
 ### Fixed
 
+- Optimization: the preset switches were cut off or disappeared when the window was made narrower.
+- Optimization: the tooltip of the Fast preset still said that it empties the Recycle Bin, which it no longer does.
+- Optimization: Undo of Disable Telemetry wrote wrong defaults for `NetworkThrottlingIndex`, `SystemResponsiveness`, `MenuShowDelay`, `IRPStackSize` and the network usage driver (`Ndu`). Undo now also repairs what an earlier release left on the PC. New file: `functions/private/optimization/Reset-OldTelemetryValues.ps1`.
 - Optimization: the `AdGuard_Ads_Trackers_Malware_Adult` DNS provider had servers that do not answer. It now uses AdGuard's Family protection servers, `94.140.14.15` and `94.140.15.16`.
 - Install: the status bar said "finished" even when winget or Chocolatey could not install or uninstall an app. It now checks each exit code and sums up the run, such as "8 installed, 2 failed". An app that is already up to date does not count as a failure, and one that needs a restart shows the "Restart needed" notice.
 - Debloat: removing an app hid every error and did not wait for the removal for your account. It now waits, and checks that the app is really gone.
@@ -61,6 +82,16 @@ Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis
 - Updates: with some regional formats (Thai, Finnish), the pause dates were written in a form that Windows cannot read.
 - Config: the export left out, without a word, that an ended pause still keeps updates off. It now says so and names the button to press.
 - Optimization: System Restore Point reported success also when Windows had skipped the restore point. It now checks that a new one exists.
+- Optimization: Services - Default did not restore the Windows defaults of nine services. It now does, and disables again the four services that Services - Set to Manual had set to Manual.
+- Optimization: Undo of Disable Windows Sounds left the sounds silent. It now restores the sounds of the Windows default scheme.
+- Optimization: Disable & Remove WindowsAI stopped at its first line on a PC without the CoreAI package, so Copilot and Recall stayed.
+- Optimization: Disable Delivery Optimization wrote to an old place in the registry. It now sets the policy that Microsoft documents.
+- Optimization: Power Throttling did not say that it also turns off Fast Startup, and Show File Extensions wrote the messages of another switch.
+- Optimization: Verbose Logon Messages, Detailed BSoD and End Task showed as on when Windows had no value for them, which means off, and the config export wrote them as on. The switches also read the system again after every switch, Run tweaks and Undo.
+- Optimization: Personalization Settings wrote an incomplete accent palette, and its Undo turned off the picture on the sign-in screen.
+- Optimization: Services - Smart Startup had no Undo for the svchost.exe threshold, and its Undo set Internet Connection Sharing to Automatic instead of Manual.
+- Optimization: Disable Razer Software Auto-Install did not block the folder on a Windows that is not in English.
+- Optimization: Modern Cursor Dark and Light failed with "Cannot add type" when you applied one after an Undo in the same session.
 
 ## Release 2026.12.17
 

@@ -37,5 +37,9 @@ function Invoke-RestoreDebloatRun {
             if (Restore-WinDebloatAPPX -App $Apps[$i]) { $restored++ }
         }
         Write-Host "Restored $restored of $($Apps.Count) app(s)" -ForegroundColor DarkCyan
+    } -OnComplete {
+        param($Task)
+        # The switch of a restored app shows its state again (Widgets)
+        Update-TweakSwitches
     } | Out-Null
 }

@@ -38,6 +38,8 @@ function Start-AppxRemovalTask {
         [PSCustomObject]@{ Results = $results }
     } -OnComplete {
         param($Task)
+        # A switch of a removed app goes off (Widgets), also when the task was cancelled halfway
+        Update-TweakSwitches
         if ($Task.Status -ne "Completed" -or -not $Task.Result) { return }
 
         # The list of failed apps shows the names the tab shows, not the package names

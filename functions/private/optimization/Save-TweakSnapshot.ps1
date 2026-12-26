@@ -52,11 +52,13 @@ function Save-TweakSnapshot {
 
         if ($fields -contains 'registry' -and $tweak.registry) {
             foreach ($regEntry in @($tweak.registry)) {
+                if ($regEntry.PSObject.Properties.Name -contains 'ReadOnly' -and $regEntry.ReadOnly) { continue }   # the tweak never writes it
                 $key = "registry|$($regEntry.Path)|$($regEntry.Name)".ToLowerInvariant()
                 if ($seen.ContainsKey($key)) { continue }
                 $seen[$key] = $true
 
                 $record = [ordered]@{ Path = $regEntry.Path; Name = $regEntry.Name; Exists = $false; Type = $regEntry.Type; Value = $null }
+                if ($regEntry.PSObject.Properties.Name -contains 'GroupPolicy' -and $regEntry.GroupPolicy) { $record.GroupPolicy = $true }
                 # The registry API names the default value "", the registry provider "(Default)"
                 $valueName = $regEntry.Name
                 if ($valueName -eq '(Default)') { $valueName = '' }

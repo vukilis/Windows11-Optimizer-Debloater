@@ -25,13 +25,31 @@ function Set-TweakToggle {
     $entry = $sync.configs.tweaks.$Name
     $fields = @($entry.PSObject.Properties.Name)
 
+    # Nothing to turn on: the app of this switch was removed
+    if ($IsOn -and $fields -contains 'AppxPackage' -and -not (Test-AppxInstalled -Name $entry.AppxPackage)) {
+        $hint = if ($fields -contains 'AppxHint') { " $($entry.AppxHint)" } else { "" }
+        Write-TaskWarning "'$($entry.Content)' cannot be turned on, because its app is not installed.$hint"
+        return
+    }
+
     $messageName = if ($IsOn) { "EnableMessage" } else { "DisableMessage" }
     $message = if ($fields -contains $messageName) { "$($entry.$messageName)" } else { "$($entry.Content)" }
     Write-Host $message -ForegroundColor Green
 
     if ($fields -contains 'registry') {
         foreach ($regEntry in $entry.registry) {
+            # "ReadOnly": Windows refuses writes to it, it only tells the state (Get-TweakToggleState)
+            if ($regEntry.PSObject.Properties.Name -contains 'ReadOnly' -and $regEntry.ReadOnly) { continue }
+
             $value = if ($IsOn) { $regEntry.Value } else { $regEntry.OriginalValue }
+            if ("$value" -eq "<RemoveEntry>") {
+                $current = Get-RegistryEntryValue -Path $regEntry.Path -Name $regEntry.Name
+                if ($current -and -not $current.Exists) { continue }   # already gone
+            }
+            if ($regEntry.PSObject.Properties.Name -contains 'GroupPolicy' -and $regEntry.GroupPolicy) {
+                Set-GroupPolicyValue -Path $regEntry.Path -Name $regEntry.Name -Value $value
+                continue
+            }
             try { Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $value } catch {
                 Write-Warning "Failed to set registry value at $($regEntry.Path)\$($regEntry.Name): $_"
             }
@@ -64,6 +82,12 @@ function Set-TweakToggle {
                 Write-Warning "Failed to modify firewall rule group '$($fw.Group)': $_"
             }
         }
+    }
+
+    # The switch goes back when Windows refused the change, so say why
+    if ($fields -contains 'registry' -and (Get-TweakToggleState -Entry $entry) -ne $IsOn) {
+        $wanted = if ($IsOn) { "on" } else { "off" }
+        Write-TaskWarning "Windows did not let the app turn '$($entry.Content)' $wanted. Do it in the Settings app."
     }
 
     # A switch with "RequiresRestart": true shows the "Restart needed" notice

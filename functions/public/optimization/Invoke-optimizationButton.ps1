@@ -77,5 +77,7 @@ function Invoke-OptimizationButton {
         param($Task)
         # "Partly applied" is no longer known for these tweaks; Detect applied reads them again
         if (@($Task.State).Count -gt 0) { Set-TweakPartialMark -Names @($Task.State) }
+        # Some tweaks set the same values as a switch or dropdown
+        Update-TweakSwitches
     }
 }

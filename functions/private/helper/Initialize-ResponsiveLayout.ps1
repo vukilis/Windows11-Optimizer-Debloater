@@ -2,7 +2,7 @@ function Initialize-ResponsiveLayout {
     <#
     .SYNOPSIS
         Adapts the layout to the window width: collapses the sidebar to icons on narrow windows and
-        sets how many app columns the INSTALL tab shows.
+        sets how many columns the INSTALL apps, the OPTIMIZATION presets and the CONFIG tools use.
 
     .DESCRIPTION
         - When the main grid is narrower than $script:CompactSidebarWidth, DockerPanel.Tag is set to
@@ -11,6 +11,8 @@ function Initialize-ResponsiveLayout {
         - When AppCatalog changes width, every Category*Panel UniformGrid on the INSTALL tab gets as
           many columns as fit at $script:AppColumnMinWidth each.
         - ClassicToolsGrid on the CONFIG tab does the same with $script:ToolColumnMinWidth.
+        - PresetTiles on the OPTIMIZATION tab shows its presets in 4, 2 or 1 columns, with
+          $script:PresetColumnMinWidth times the text size (Set-FontScale) as the least width of each.
 
         Widths are in layout units, before the fallback scale Initialize-WindowSize applies on very
         small screens. Call it once, before ShowDialog() (see closure.ps1). UI thread only.
@@ -19,6 +21,7 @@ function Initialize-ResponsiveLayout {
     $script:CompactSidebarWidth = 1180
     $script:AppColumnMinWidth = 240    # an app card: checkbox, icon and a name of about 23 characters before it is trimmed
     $script:ToolColumnMinWidth = 190
+    $script:PresetColumnMinWidth = 200 # a preset tile: icon, name with a short line, and the check mark
     $script:AppCatalogPanels = @(
         $wpf_CategoryDevelopmentPanel, $wpf_CategoryMicrosoftToolsPanel, $wpf_CategoryBrowsersPanel,
         $wpf_CategoryCommunicationsPanel, $wpf_CategoryGamingLaunchersPanel, $wpf_CategoryProToolsPanel,
@@ -54,6 +57,19 @@ function Initialize-ResponsiveLayout {
             param($source, $e)
             $columns = Get-ResponsiveColumnCount -Width $e.NewSize.Width -MinColumnWidth $script:ToolColumnMinWidth
             if ($columns -ge 1 -and $source.Columns -ne $columns) { $source.Columns = $columns }
+        })
+    }
+
+    # Preset tiles on the OPTIMIZATION tab. A new text size changes their height, so it raises SizeChanged too.
+    $presetTiles = Get-Variable -Name wpf_PresetTiles -ValueOnly -ErrorAction Ignore
+    if ($presetTiles) {
+        $presetTiles.Add_SizeChanged({
+            param($source, $e)
+            $columns = Get-ResponsiveColumnCount -Width $e.NewSize.Width -MinColumnWidth ($script:PresetColumnMinWidth * $script:FontScale)
+            if ($columns -lt 1) { return }
+            # Four presets: three columns would leave one alone in the second row
+            $columns = if ($columns -ge 4) { 4 } elseif ($columns -ge 2) { 2 } else { 1 }
+            if ($source.Columns -ne $columns) { $source.Columns = $columns }
         })
     }
 }
