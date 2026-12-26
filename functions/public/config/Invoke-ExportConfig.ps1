@@ -43,12 +43,15 @@ function Invoke-ExportConfig {
         }
     }
 
-    # Export update mode
-    if ($wpf_Updatesdefault.IsChecked) { $config.updates = @{ mode = "default" } }
-    elseif ($wpf_PauseUpdate.IsChecked) { $config.updates = @{ mode = "pause" } }
-    elseif ($wpf_FixesUpdate.IsChecked) { $config.updates = @{ mode = "fixes" } }
-    elseif ($wpf_Updatesdisable.IsChecked) { $config.updates = @{ mode = "disable" } }
-    elseif ($wpf_Updatessecurity.IsChecked) { $config.updates = @{ mode = "security" } }
+    # Export the switches and dropdowns, as they are on the system
+    $switches = Get-TweakSwitchStates
+    $config.toggles = $switches.toggles
+    $config.dropdowns = $switches.dropdowns
+
+    # Export the update mode. The Windows default is left out, so that the file does not reset the update policies
+    # of the PC it is applied to. An ended pause that still keeps updates off is no mode to apply: the user is told below.
+    $updateMode = Get-UpdateMode
+    if ($updateMode -ne "default" -and $updateMode -ne "pauseExpired") { $config.updates = @{ mode = $updateMode } }
 
     # Export features
     $config.features = @{}
@@ -84,6 +87,12 @@ function Invoke-ExportConfig {
     if ($saveFileDialog.ShowDialog() -eq $true) {
         $config | ConvertTo-Json -Depth 10 | Out-File -FilePath $saveFileDialog.FileName -Encoding UTF8
         Write-Host "Configuration exported to: $($saveFileDialog.FileName)" -ForegroundColor Green
-        Show-TaskStatusNotice -Text "Configuration exported to $($saveFileDialog.FileName)"
+        if ($updateMode -eq "pauseExpired") {
+            $button = Get-UpdatePauseButton
+            Write-Warning "The file has no Windows Update mode: the pause has ended, but automatic updates are still off. Press '$button' on the Updates page to turn them on again, then export again."
+            Show-TaskStatusNotice -Mode Warning -Seconds 20 -Text "Exported without an update mode: updates are still off after a pause that has ended. Press '$button' on the Updates page."
+        } else {
+            Show-TaskStatusNotice -Text "Configuration exported to $($saveFileDialog.FileName)"
+        }
     }
 }

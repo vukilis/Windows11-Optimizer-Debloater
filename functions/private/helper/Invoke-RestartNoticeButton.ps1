@@ -5,7 +5,7 @@ function Invoke-RestartNoticeButton {
 
     .DESCRIPTION
         The app shows no message boxes, so Restart asks for a second click: the first one turns it
-        into "Confirm restart", the second restarts Windows with shutdown.exe /r /t 0. Without /f,
+        into "Confirm restart", the second restarts Windows (Invoke-RestartWindows). Without /f,
         Windows asks the open apps to close, so an app with unsaved work can still stop the restart.
 
         Later hides the notice until a new reason for a restart comes up.
@@ -41,11 +41,8 @@ function Invoke-RestartNoticeButton {
     }
 
     $script:RestartArmed = $false
-    Write-Host "Restarting Windows..." -ForegroundColor Yellow
-    $shutdown = Join-Path $env:SystemRoot "System32\shutdown.exe"
-    & $shutdown /r /t 0
-    if ($LASTEXITCODE -ne 0) {
-        Write-Warning "shutdown.exe could not restart Windows (exit code $LASTEXITCODE). Restart it from the Start menu."
-        Show-TaskStatusNotice -Mode Failed -Text "Windows could not be restarted (exit code $LASTEXITCODE). Restart it from the Start menu."
+    $exitCode = Invoke-RestartWindows
+    if ($exitCode) {
+        Show-TaskStatusNotice -Mode Failed -Text "Windows could not be restarted (exit code $exitCode). Restart it from the Start menu."
     }
 }

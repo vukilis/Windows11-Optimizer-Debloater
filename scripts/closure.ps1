@@ -9,16 +9,6 @@ if ($psVersion.Major -eq 7 -and $psVersion.Minor -ge 1) {
     Write-Host "You are running a different version of PowerShell. Versions from 1.0 to 5.0 not supported!" -ForegroundColor Red
 }
 
-if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    Write-Host "################################################################################################" -ForegroundColor Red
-    Write-Host "Not running as administrator. Please run the script as an administrator!" -ForegroundColor Red
-    Write-Host "If you continue to use as non-admin user, it will result to script creates unexpected behaviour!" -ForegroundColor Red
-    Write-Host "################################################################################################" -ForegroundColor Red
-
-    $wpf_ElevatorStatus.Visibility = "Visible"
-    $wpf_ElevatorMode.Content = "Not running as administrator. Please run the script as an administrator!!!"
-} 
-
 # If -Config or -Preset is provided, apply it and exit without GUI (the header refuses both together)
 if ($Config -or $Preset) {
     $script:HeadlessMode = $true
@@ -262,6 +252,7 @@ Initialize-RestartBadges
 # The search boxes filter the INSTALL apps and the OPTIMIZATION tweaks by name. The app checkboxes exist from here on.
 Initialize-SearchFilter -TextBoxName CheckboxFilter -IconName SearchIconPath -RootName AppCatalog
 Initialize-SearchFilter -TextBoxName TweakFilter -IconName TweakSearchIconPath -RootName TweaksList -Config $sync.configs.tweaks
+Initialize-SearchFilter -TextBoxName DebloatFilter -IconName DebloatSearchIconPath -RootName GetDebloat -Config $script:AppxSearchConfig
 
 # Clicking a card or section title on the OPTIMIZATION tab folds or unfolds it
 Initialize-CollapsibleGroups -RootName TweaksList
@@ -298,6 +289,9 @@ Initialize-BackgroundTasks
 
 # The restarts Windows already waits for: after a task, only a new one shows the "Restart needed" notice
 Initialize-RestartNotice
+
+# Once the window has shown: say so when an ended pause of an earlier version still keeps automatic updates off
+$psform.Add_ContentRendered({ Initialize-UpdatePauseNotice })
 
 # Check if the window is already opened or not
 if ($psform.IsVisible -eq $false -or $psform.IsLoaded -eq $false) {

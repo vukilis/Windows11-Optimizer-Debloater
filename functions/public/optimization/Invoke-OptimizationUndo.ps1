@@ -37,7 +37,7 @@ function Invoke-OptimizationUndo {
         }
     }
 
-    Start-BackgroundTask -Name "Undo tweaks" -ArgumentList @{ TweakNames = $selectedTweaks.ToArray() } -ScriptBlock {
+    Start-BackgroundTask -Name "Undo tweaks" -ArgumentList @{ TweakNames = $selectedTweaks.ToArray() } -State $selectedTweaks.ToArray() -ScriptBlock {
         param($TweakNames)
 
         # Save the values these tweaks are about to change, for Restore
@@ -91,5 +91,11 @@ function Invoke-OptimizationUndo {
             # Reverting a tweak with "RequiresRestart": true needs a restart too
             Request-Restart -TweakNames @($toggleName)
         }
+    } -OnComplete {
+        param($Task)
+        # "Partly applied" is no longer known for these tweaks; Detect applied reads them again
+        if (@($Task.State).Count -gt 0) { Set-TweakPartialMark -Names @($Task.State) }
+        # Some tweaks set the same values as a switch or dropdown
+        Update-TweakSwitches
     }
 }

@@ -67,6 +67,14 @@ function Restore-TweakSnapshot {
         $step++
         Write-TaskProgress "Restoring $($record.Path)\$($record.Name)" -Step $step -Total $total
 
+        # Set through the local Group Policy, because Windows refuses a direct write
+        if ($record.PSObject.Properties.Name -contains 'GroupPolicy' -and $record.GroupPolicy) {
+            $value = if ($record.Exists) { $record.Value } else { "<RemoveEntry>" }
+            Set-GroupPolicyValue -Path $record.Path -Name $record.Name -Value $value | Out-Null
+            $restored++
+            continue
+        }
+
         if ($record.Exists) {
             $value = $record.Value
             switch ([string]$record.Type) {

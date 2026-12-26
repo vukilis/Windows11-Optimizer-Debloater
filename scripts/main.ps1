@@ -308,6 +308,7 @@ $script:BackgroundTaskTimer = $null
 $script:BackgroundTask = $null
 $script:BackgroundTaskTickActive = $false
 $script:TaskPanelHideAt = $null
+$script:FailedTaskItems = $null          # what Retry failed runs again: Action and Items (Update-TaskFailures)
 
 # "Restart needed" notice in the status bar (Update-RestartNotice, Set-TaskStatusPanel, Invoke-RestartNoticeButton)
 $script:RestartReasons = New-Object System.Collections.Generic.List[string]
@@ -345,6 +346,10 @@ $script:CollapsibleGroups = New-Object System.Collections.Generic.List[object]  
 # App card state, used by Initialize-AppCards and Set-AppCardIcon in functions/private/installs
 $script:PendingAppCards = New-Object System.Collections.Generic.List[object]   # app cards that wait for their icon and tooltip: card and its applications.json entry
 $script:AppIconDownloads = [hashtable]::new()   # favicon downloads still running, keyed by their BitmapImage: card and app name
+$script:UpgradesManager = "winget"   # the package manager of the Available upgrades list (Update-UpgradesView)
+$script:AppxDisplayNames = @{}     # DEBLOAT: per AppX package name, the name the tab shows (Invoke-Debloat.ps1)
+$script:RemovedAppx = @()            # DEBLOAT: the Get-RemovedAppx entries the Restore apps flyout shows
+$script:AppxSearchConfig = [PSCustomObject]@{}   # DEBLOAT: per checkbox name, { Content = name shown }, so the search finds it
 
 # STARTUP tab state, used by Invoke-StartupRefresh, Update-StartupList and Invoke-StartupToggle in functions/*/startup
 $script:StartupLoaded = $false     # true once the list has been read (the tab loads it when first opened)
@@ -358,7 +363,7 @@ $script:TweakComboState = @{}      # per dropdown name: the index of the option 
 
 # OPTIMIZATION presets, used by Invoke-TogglePreset and Invoke-OptimizationClear in functions/public/optimization.
 # Each name is the preset switch name and its list in preset.json.
-$script:PresetNames = @("fastPresetButton", "megaPresetButton", "ultraPresetButton")
+$script:PresetNames = @("fastPresetButton", "megaPresetButton", "ultraPresetButton", "laptopPresetButton")
 
 # INSTALL presets, used by Invoke-ToggleAppPreset and Invoke-ClearProgramsButton in functions/public/installs.
 # Each name is the preset switch name and its list of app ids in appPreset.json.
@@ -375,6 +380,7 @@ function Invoke-ToggleButtons {
         "wpf_fastPresetButton"  { Invoke-TogglePreset -Name "fastPresetButton" }
         "wpf_megaPresetButton"  { Invoke-TogglePreset -Name "megaPresetButton" }
         "wpf_ultraPresetButton" { Invoke-TogglePreset -Name "ultraPresetButton" }
+        "wpf_laptopPresetButton" { Invoke-TogglePreset -Name "laptopPresetButton" }
         "wpf_litePresetButton"   { Invoke-ToggleAppPreset -Name "litePresetButton" }
         "wpf_devPresetButton"    { Invoke-ToggleAppPreset -Name "devPresetButton" }
         "wpf_gamingPresetButton" { Invoke-ToggleAppPreset -Name "gamingPresetButton" }
@@ -400,65 +406,13 @@ function Invoke-ToggleButtons {
             $started = Start-BackgroundTask -Name $action -ArgumentList @{ ToggleName = $toggleName; IsChecked = $isChecked; Action = $action } -ScriptBlock {
                 param($ToggleName, $IsChecked, $Action)
 
-                $toggleEntry = $sync.configs.tweaks.$toggleName
-
                 # Save the values this switch is about to change, for Restore
                 Save-TweakSnapshot -TweakNames @($ToggleName) -Action $Action | Out-Null
-
-                Write-Host "$action" -ForegroundColor Green
-
-                foreach ($regEntry in $toggleEntry.registry) {
-                    $value = if ($isChecked) { $regEntry.Value } else { $regEntry.OriginalValue }
-                    try { Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $value } catch {
-                        Write-Warning "Failed to set registry value at $($regEntry.Path)\$($regEntry.Name): $_"
-                    }
-                }
-
-                $scriptType = if ($isChecked) { "InvokeScript" } else { "UndoScript" }
-                if ($toggleEntry.PSObject.Properties.Name -contains $scriptType) {
-                    foreach ($script in $toggleEntry.$scriptType) {
-                        try {
-                            Write-Host "Running $scriptType for '$toggleName'" -ForegroundColor Cyan
-                            # Invoke-Expression $script
-                            Invoke-Scripts -Name $toggleEntry.Content -Script $script
-                        } catch {
-                            Write-Warning "Failed to run $scriptType for '$toggleName': $_"
-                        }
-                    }
-                }
-
-                if ($toggleEntry.PSObject.Properties.Name -contains 'service') {
-                    foreach ($svc in $toggleEntry.service) {
-                        try {
-                            $service = Get-Service -Name $svc.Name -ErrorAction Stop
-                            $desiredType = if ($isChecked) { $svc.StartupType } else { $svc.OriginalType }
-
-                            Write-Host "Setting service $($svc.Name) startup type to $desiredType" -ForegroundColor Yellow
-                            Set-WinService -Name $svc.Name -StartupType $desiredType
-                        }
-                        catch {
-                            Write-Warning "Service $($svc.Name) not found or could not be modified: $_"
-                        }
-                    }
-                }
-
-                if ($toggleEntry.PSObject.Properties.Name -contains 'firewall') {
-                    foreach ($fw in $toggleEntry.firewall) {
-                        try {
-                            $desiredAction = if ($isChecked) { $fw.Action } else { 
-                                if ($fw.Action -eq "Disable") { "Enable" } else { "Disable" }
-                            }
-                            Write-Host "Setting firewall group '$($fw.Group)' on profile '$($fw.Profile)' to $desiredAction" -ForegroundColor Cyan
-                            Set-FirewallRule -Group $fw.Group -Profile $fw.Profile -Action $desiredAction
-                        }
-                        catch {
-                            Write-Warning "Failed to modify firewall rule group '$($fw.Group)': $_"
-                        }
-                    }
-                }
-
-                # A switch with "RequiresRestart": true shows the "Restart needed" notice
-                Request-Restart -TweakNames @($ToggleName)
+                Set-TweakToggle -Name $ToggleName -IsOn $IsChecked
+            } -OnComplete {
+                param($Task)
+                # Show what the system has now, also when the change was refused
+                Update-TweakSwitches
             }
 
             if (-not $started) {
@@ -485,11 +439,18 @@ $script:ButtonActions = @{
     'wpf_SelectDebloatAll' = { Invoke-SelectApplicationAll }
     'wpf_UnselectDebloatAll' = { Invoke-UnselectApplicationAll }
     'wpf_UninstallDebloat' = { Invoke-UninstallDebloat }
+    'wpf_RestoreDebloat'   = { Invoke-RestoreDebloat }        # finds the removed apps, then opens the Restore apps flyout
+    'wpf_AppxRestoreRun'   = { Invoke-RestoreDebloatRun }
+    'wpf_AppxRestoreClose' = { $wpf_AppxRestorePopup.IsOpen = $false }
     'wpf_StartupRefresh'   = { Invoke-StartupRefresh }
+    'wpf_CopySystemInfo'   = { Invoke-CopySystemInfo }
     'wpf_BatteryReport'    = { Invoke-BatteryReport }
     'wpf_EnergyReport'     = { Invoke-EnergyReport }
     'wpf_ReliabilityRefresh' = { Invoke-ReliabilityHistory }
     'wpf_ReliabilityMonitor' = { Invoke-ReliabilityMonitor }
+    'wpf_BootHistoryRefresh' = { Invoke-BootHistory }
+    'wpf_ReliabilityHide'    = { Switch-CardList -List $wpf_ReliabilityList -Button $wpf_ReliabilityHide }
+    'wpf_BootHistoryHide'    = { Switch-CardList -List $wpf_BootHistoryList -Button $wpf_BootHistoryHide }
     'wpf_optimizationButton' = { Invoke-optimizationButton }
     'wpf_optimizationUndoButton' = { Invoke-OptimizationUndo }
     'wpf_optimizationClearButton' = { Invoke-OptimizationClear }
@@ -515,6 +476,7 @@ $script:ButtonActions = @{
             Invoke-ApplyDNS -Provider $Provider
         }
     }
+    'wpf_DnsBenchmark'     = { Invoke-DnsBenchmark }
     'wpf_Updatesdefault'   = { Start-BackgroundTask -Name "Set updates to default" -ScriptBlock { Invoke-UpdatesDefault } }
     'wpf_PauseUpdate'      = { Start-BackgroundTask -Name "Pause Windows Update" -ScriptBlock { Invoke-PauseUpdate } }
     'wpf_FixesUpdate'      = { Start-BackgroundTask -Name "Reset Windows Update" -ScriptBlock { Invoke-FixesUpdate } }
@@ -545,8 +507,11 @@ $script:ButtonActions = @{
     'wpf_DblInstall'       = { Invoke-installButton }
     'wpf_DblGetInstalled'  = { Invoke-getInstallButton }
     'wpf_DblUninstall'     = { Invoke-UninstallButton }
-    'wpf_DblUpgrade'       = { Invoke-UpgradeButton }
     'wpf_DblClearPrograms' = { Invoke-ClearProgramsButton }
+    'wpf_CheckUpgrades'    = { Invoke-CheckUpgrades }
+    'wpf_UpgradesRunSelected' = { Invoke-UpgradeAvailable }
+    'wpf_UpgradesRunAll'   = { Invoke-UpgradeAvailable -All }
+    'wpf_UpgradesHide'     = { $wpf_UpgradesPanel.Visibility = "Collapsed" }
     'wpf_DblChocoInstall'  = { Start-BackgroundTask -Name "Install Chocolatey" -ScriptBlock { Invoke-ChocoInstall } }
     'wpf_DblChocoUpgrade'  = { Start-BackgroundTask -Name "Upgrade Chocolatey" -ScriptBlock { Invoke-ChocoUpgrade } }
     'wpf_DblChocoUninstall' = { Start-BackgroundTask -Name "Uninstall Chocolatey" -ScriptBlock { Invoke-ChocoUninstall } }
@@ -573,6 +538,8 @@ $script:ButtonActions = @{
     'wpf_FixesADB'         = { Invoke-FixADB }
     'wpf_ActivateWindows'  = { Invoke-ActivateWindows }
     'wpf_TaskCancelButton' = { Stop-BackgroundTask }
+    'wpf_TaskFailuresRetry' = { Invoke-RetryFailed }
+    'wpf_TaskFailuresClose' = { Update-TaskFailures }        # without items it hides the panel
     'wpf_TaskRestartButton'      = { Invoke-RestartNoticeButton -Action Restart }
     'wpf_TaskRestartLaterButton' = { Invoke-RestartNoticeButton -Action Later }
     'wpf_FontSizeReset'    = { $wpf_FontSizeSlider.Value = 100 }   # the slider's ValueChanged applies it (Initialize-FontScale)
@@ -605,6 +572,7 @@ function Invoke-Button {
 
 $script:CheckboxActions = @{
     'wpf_ToggleXboxPreset'  = { Invoke-ToggleXboxPreseta }
+    'wpf_ToggleRecommendedPreset' = { Invoke-ToggleRecommendedPreset }
 }
 
 function Invoke-Checkbox {

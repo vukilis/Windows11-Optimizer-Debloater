@@ -18,6 +18,9 @@ function Invoke-OptimizationClear {
             }
         }
     }
+
+    # The "Partly applied" marks of Detect applied
+    Set-TweakPartialMark
 }
 
 

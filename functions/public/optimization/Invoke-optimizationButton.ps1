@@ -11,7 +11,7 @@ function Invoke-OptimizationButton {
     # Read the checkboxes on the UI thread; the background task only gets the tweak names
     $selectedTweaks = Get-SelectedTweakNames
 
-    Start-BackgroundTask -Name "Apply tweaks" -ArgumentList @{ TweakNames = $selectedTweaks } -ScriptBlock {
+    Start-BackgroundTask -Name "Apply tweaks" -ArgumentList @{ TweakNames = $selectedTweaks } -State $selectedTweaks -ScriptBlock {
         param($TweakNames)
 
         # Save the values these tweaks are about to change, for Restore
@@ -73,5 +73,11 @@ function Invoke-OptimizationButton {
             # A tweak with "RequiresRestart": true shows the "Restart needed" notice
             Request-Restart -TweakNames @($toggleName)
         }
+    } -OnComplete {
+        param($Task)
+        # "Partly applied" is no longer known for these tweaks; Detect applied reads them again
+        if (@($Task.State).Count -gt 0) { Set-TweakPartialMark -Names @($Task.State) }
+        # Some tweaks set the same values as a switch or dropdown
+        Update-TweakSwitches
     }
 }

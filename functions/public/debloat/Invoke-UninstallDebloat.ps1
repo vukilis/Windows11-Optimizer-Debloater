@@ -6,7 +6,7 @@ function Invoke-UninstallDebloat {
 
     .DESCRIPTION
         The selection is read and checked on the UI thread; the APPX packages and Teams are
-        removed in the background runspace.
+        removed in the background runspace (Start-AppxRemovalTask).
     #>
 
     $DblSelectPanel = $psform.FindName("SetDebloat")
@@ -48,17 +48,5 @@ function Invoke-UninstallDebloat {
         return
     }
 
-    Start-BackgroundTask -Name "Remove APPX packages" -ArgumentList @{ AppxNames = $appxNames.ToArray() } -ScriptBlock {
-        param($AppxNames)
-
-        for ($i = 0; $i -lt $AppxNames.Count; $i++) {
-            Assert-TaskNotCancelled
-            Write-TaskProgress "Removing $($AppxNames[$i])" -Step ($i + 1) -Total $AppxNames.Count
-            Remove-WinDebloatAPPX -Name $AppxNames[$i]
-        }
-
-        Assert-TaskNotCancelled
-        Write-TaskProgress "Removing Microsoft Teams"
-        Invoke-UninstallTeams
-    }
+    Start-AppxRemovalTask -Names $appxNames.ToArray()
 }

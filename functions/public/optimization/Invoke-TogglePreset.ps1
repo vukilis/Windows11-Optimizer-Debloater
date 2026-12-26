@@ -6,7 +6,7 @@ function Invoke-TogglePreset {
         the preset that was on and unticks its tweaks, before it ticks its own.
 
     .PARAMETER Name
-        The preset switch name, which is also its list in preset.json: fastPresetButton, megaPresetButton or ultraPresetButton.
+        The preset switch name, which is also its list in preset.json: fastPresetButton, megaPresetButton, ultraPresetButton or laptopPresetButton.
 
     .EXAMPLE
         Invoke-TogglePreset -Name "ultraPresetButton"

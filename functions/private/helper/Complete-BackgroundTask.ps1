@@ -83,10 +83,21 @@ function Complete-BackgroundTask {
         }
     }
 
+    # What Write-TaskWarning recorded: the user must see it without opening the console, so it stays longer
+    $notices = @($context.Notices)
+    if ($notices.Count -gt 0) {
+        if ($status -eq "Completed") {
+            $text = "$($context.Name): finished in $time. $($notices -join ' ')"
+            $mode = "Warning"
+        } else {
+            $text = "$text. $($notices -join ' ')"
+        }
+    }
+
     # Quick tasks that went well leave no trace in the status bar
     if ($task.Shown -or $mode -ne "Completed") {
         Set-TaskStatusPanel -Mode $mode -Percent 100 -Text $text
-        $seconds = if ($mode -eq "Completed") { 5 } else { 12 }
+        $seconds = if ($notices.Count -gt 0) { 30 } elseif ($mode -eq "Completed") { 5 } else { 12 }
         $script:TaskPanelHideAt = [DateTime]::Now.AddSeconds($seconds)
     } else {
         Set-TaskStatusPanel -Mode Hidden
@@ -100,6 +111,7 @@ function Complete-BackgroundTask {
             Output   = $output
             Error    = $errorText
             Warnings = $warningCount
+            Notices  = $notices
             Duration = $duration
             State    = $task.State
         }

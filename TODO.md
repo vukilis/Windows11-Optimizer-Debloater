@@ -2,81 +2,47 @@
 
 Planned features for Windows 11 Optimizer & Debloater. Agents: read the "Task list" section of `AGENTS.md` before you pick up or change a task here.
 
-Each task has a status box: `[ ]` open, `[~]` in progress, `[x]` done. Tasks are grouped by priority; within a group, take them in order.
+Each task has a status box: `[ ]` open, `[~]` in progress, `[x]` done. Done tasks leave their group: "Shipped" sums them up in one line per release, newest last. Open tasks are grouped by priority; within a group, take them in order.
+
+## Shipped
+
+- **Release 2026.12.16 [DEV]** (tasks 1-4): tweak snapshots with a Restore... flyout (rollback to the values from before a change), Repair Windows (DISM + SFC, optional chkdsk) on the CONFIG tab, STARTUP tab with a switch per startup app, "Restart needed" notice in the status bar and a restart icon on tweaks that need one.
+- **Release 2026.12.17** (tasks 5-8, 13, 15, 18): dropdowns for feature update version, diagnostic data level and DNS over HTTPS, Preview (dry run) of Run tweaks, `-Preset Fast|Mega|Ultra` from the command line, battery and energy reports, four new switches (clock seconds, Explorer ads, no auto restart for updates, Edge in the background), Disk cleanup card with sizes, reliability and crash history on the INFO tab.
+- **Release 2026.12.26** (tasks 20-23, 26, 29-35, 37, 38): Available upgrades on the INSTALL tab (every app with a newer version, from winget or Chocolatey, upgrade selected or all; replaces the old Upgrade button), Restore apps on the DEBLOAT tab (register the package again, or install it from the Microsoft Store by `storeId`). Boot time history on the INFO tab (the last 20 full boots as bars, the boots after the first tweak marked, with the averages before and after; the first tweak time is kept in `first-tweak.txt`). Copy system info on the INFO tab (a plain-text summary for a bug report, nothing personal). DNS speed test on the DNS card (median response time per provider, fastest first, `timeout` for a server that does not answer). DNS providers that do not answer fixed (right AdGuard Family servers, Mullvad removed). Real results after install, uninstall and debloat ("8 installed, 2 failed", the failed apps with the reason, Retry failed). Detect applied compares everything a tweak sets, marks half-applied tweaks as "Partly applied", and checks script-only tweaks with `DetectScript`. Restart Computer always runs last and is not forced. `-Config` applies everything in the config file: Windows features, the update mode, and the switches and dropdowns, which the export now holds. Also: Laptop preset on the OPTIMIZATION tab (and `-Preset Laptop`); DEBLOAT redesign (numbered steps with icons, search box, everyday app names above the package names, 19 more apps including the ones Windows installs or pins in Start, 51 in all) and a Recommended preset that keeps the everyday apps (`essential` in `msAppxDebloat.json`). OPTIMIZATION command bar redesign: the presets are tiles (4, 2 or 1 columns by window width and text size), and the action buttons have icons and wrap, so nothing is cut off in a narrow window. Safety: Pause updates ends after 5 weeks, and the app names the button that repairs a PC where an earlier pause left updates off; Remove OneDrive is skipped while OneDrive backs up user folders or holds cloud-only files; a restore point before `-Preset`; the script does not run without administrator rights: it says how to open an administrator terminal and stops (it shows no UAC prompt itself). Tweak review (no task number): Services - Default restores the real Windows defaults, Services - Set to Manual leaves alone the location service and the services that Windows ships disabled, Undo of Disable Windows Sounds brings the sounds back, and Remove WindowsAI, Delivery Optimization, Personalization Settings, Services - Smart Startup, Razer and the modern cursors are fixed. The switches show the real state after every change and say when Windows refused one. Widgets: a Remove Widgets checkbox, and a taskbar switch that works through the local Group Policy. The tweak Set Hibernation as default (laptops) is gone.
 
 ## High priority
 
-### [x] 1. True rollback (snapshot before applying) (Release 2026.12.16 [DEV])
+### [ ] 39. Real results for Run tweaks and Undo
 
-Done as a Restore... flyout in the OPTIMIZATION command bar. See "Tweak snapshots" in `AGENTS.md`. Undo tweaks, Run tweaks, `-Config` and every restore save a snapshot too. Scripts (`InvokeScript`) and firewall rules are not saved.
+Install, uninstall and debloat say what really happened ("8 installed, 2 failed", with Retry failed). Run tweaks and Undo do not: `Set-RegistryValue`, `Set-WinService`, `Set-ScheduledTaskState` and `Invoke-Scripts` only write a warning to the console, so the status bar reports success even when a change was refused. The switches already do it: `Set-TweakToggle` reads the state back and warns (`Write-TaskWarning`).
 
-Undo restores each tweak's `OriginalValue`, the Windows default, not the value the user had before the run.
+- Return one result per tweak from both tasks, in the shape the other tasks use (`Name`, `Outcome`, `Reason`, `Item`), and show them with `Show-TaskResults`: "12 applied, 1 failed", the failed tweaks with the reason in `TaskFailuresPanel`, and Retry failed. `Format-ResultSummary`, `Update-TaskFailures` and `Invoke-RetryFailed` need the new actions (applying, reverting).
+- Run tweaks: read the tweak back with `Get-TweakState`. `Applied` is `Done`, `Partial` and `NotApplied` are `Failed` ("9 of 12 settings applied"). `Unknown` (nothing to compare) is not a failure. Undo needs the same check against `OriginalValue`, `OriginalType` and `OriginalState`.
+- Check each tweak right after it ran, not at the end: a later tweak in the same run can change the same value on purpose (`DblDisableTeredo` and `DblIPv6`).
+- A tweak that was skipped on purpose (Remove OneDrive) must show its own reason, not a general failure.
+- `-Config` and `-Preset` use the same results and list them in the console with `Write-ResultSummary`.
 
-- Before Run Tweaks applies anything, save the current values of everything the ticked tweaks will change (registry values, service startup types, scheduled task states) to `%LOCALAPPDATA%\win11deb\history\<yyyy-MM-dd_HHmmss>.json`.
-- Record a missing registry value as missing, so the rollback deletes it (`<RemoveEntry>`).
-- Add a "Restore from..." action on the OPTIMIZATION tab that lists the saved snapshots and restores the chosen one in a background task.
-- Do the same for dropdown and toggle tweaks, which apply at once.
-- Files: `Invoke-optimizationButton.ps1`, `Invoke-OptimizationUndo.ps1`, a new `functions/private/optimization/Save-TweakSnapshot.ps1` and `Restore-TweakSnapshot.ps1`.
+### [ ] 40. Mark tweaks that lower security
 
-### [x] 2. Repair Windows (DISM + SFC) (Release 2026.12.16 [DEV])
+Some tweaks turn off a protection of Windows, and nothing sets them apart from the harmless ones. Mega and Ultra turn UAC off, and its description only says "Disables User Account Control (UAC) prompts".
 
-Done as a "Repair Windows (DISM + SFC)" button under "Fixes and backups" on the CONFIG tab (`Invoke-RepairWindows`). The "Also scan the drive (chkdsk)" checkbox next to it adds `chkdsk <system drive> /scan`.
+- Add an optional `Risk` field to `tweaks.json`: one short sentence that says what the user loses. First candidates: `DblDisableUAC`, `DblCoreIsolation`, `DblDisableBitLocker` (it decrypts the system drive) and `DblWarningForUnsignedRdp`.
+- Show a small warning icon after the label and add the sentence to the tooltip, like the restart icon (`Initialize-RestartBadges`, `RestartLabelTemplate`, `Invoke-SetDynamicToolTip`). A tweak can need both icons. The colour needs a token in both palettes.
+- Show the sentence in the Preview flyout too (`Get-TweakPreview`), so a user who ticks a preset sees it before Run tweaks.
+- Update the descriptions of these tweaks, and decide with the maintainer whether `DblDisableUAC` stays in the Mega preset.
+- Pester: `Risk` is a non-empty text wherever it is present.
 
-- Add a "Repair Windows" button on the CONFIG tab, under Fixes.
-- In one background task: `DISM /Online /Cleanup-Image /RestoreHealth`, then `sfc /scannow`, then optionally `chkdsk C: /scan`.
-- Call `Write-TaskProgress` per step and `Assert-TaskNotCancelled` between steps.
-- Follow the recipes "Add a config-panel button" and "Run a slow handler in the background" in `AGENTS.md`.
+### [ ] 41. Gaming card on the OPTIMIZATION tab
 
-### [x] 3. Startup apps manager (Release 2026.12.16 [DEV])
+The gaming settings are spread over the tab, and the ones Windows 11 has under Settings > Display > Graphics are missing.
 
-Done as a STARTUP tab between UPDATES and CONFIG (`functions/*/startup`). See "STARTUP tab" in `AGENTS.md`.
-
-- List startup entries from `HKCU` and `HKLM` `...\CurrentVersion\Run`, the user and common Startup folders, and scheduled tasks with a logon trigger.
-- Give each entry a switch. Disable entries through the `...\Explorer\StartupApproved\Run` (and `StartupFolder`) keys, as Task Manager does, so the change can be undone. Do not delete entries.
-- Read the list in a background task; build the rows in `OnComplete`.
-
-### [x] 4. "Restart needed" indicator (Release 2026.12.16 [DEV])
-
-Done as a notice in the status bar with Restart (press twice) and Later buttons, plus a small restart icon after the label of each tweak with `RequiresRestart`. See "Restart needed" in `AGENTS.md`. A pending restart that already existed when the window opened does not count, so the notice only follows changes made by the app.
-
-- After a task that needs a restart, keep a "Restart needed" notice with a Restart button in the status bar.
-- Detect it from the pending reboot keys (`...\Component Based Servicing\RebootPending`, `...\WindowsUpdate\Auto Update\RebootRequired`, `PendingFileRenameOperations`), and from an optional `RequiresRestart: true` field in `tweaks.json`.
-- `RequiresRestart` is optional: guard it with `PSObject.Properties.Name -contains`.
+- Add a "Gaming" group and move the existing settings into it: `ToggleGameMode`, `DblGameBar`, `DblFullscreenOptimizations`, `ComboMultiplaneOverlay`. Keep their names, so presets and exported configs still work.
+- New switch: Hardware-accelerated GPU scheduling, `HwSchMode` under `HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers` (2 on, 1 off), with `RequiresRestart`. Hide or disable it when the graphics driver does not support it.
+- New switches: Optimizations for windowed games (`SwapEffectUpgradeEnable`) and Variable refresh rate (`VRROptimizeEnable`). Both are parts of one string, `DirectXUserGlobalSettings` under `HKCU:\Software\Microsoft\DirectX\UserGpuPreferences` ("SwapEffectUpgradeEnable=1;VRROptimizeEnable=1;"). Change only the one part and keep the rest; a plain `registry` entry would overwrite the other settings, and the code that reads a switch compares whole values.
+- New switch: Background recording, `AppCaptureEnabled` under `HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR` and `GameDVR_Enabled` under `HKCU:\System\GameConfigStore`. `DblGameBar` only sets `UseNexusForGameBarEnabled` (the controller button), so correct its label or description too.
+- Check the registry values against the Settings app on a current build before adding them. Leave the new switches out of the presets: a preset can only hold `CheckBox` tweaks.
 
 ## Medium priority
-
-### [x] 5. New dropdown tweaks (Release 2026.12.17 [DEV])
-
-Done as three dropdowns: "Windows feature update version" (No limit, 24H2, 25H2, 26H2) and "Diagnostic data level" (Windows default, Security, Required, Optional) in the Essential tweaks card, and "DNS over HTTPS" (Default, Off, Allow, Require) in the DNS card. DoH also writes the policy key `HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient`. `DblTelemetry` now also sets the `AllowTelemetry` policy to 0, so the dropdown shows Security after it.
-
-Use the recipe "Add a dropdown tweak" in `AGENTS.md`.
-
-- `ComboFeatureUpdateVersion`: `TargetReleaseVersion` and `TargetReleaseVersionInfo` under `HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate`. Options: No limit, 24H2, 25H2 (check which versions are current when you implement it).
-- `ComboDnsOverHttps`: `DoHPolicy` under `HKLM:\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters`. Options: Off, Allow, Require.
-- `ComboTelemetryLevel`: `AllowTelemetry` under `HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection`. Options: Security (0), Required (1), Optional (3). Check that it does not conflict with `DblTelemetry`.
-
-### [x] 6. Preview before applying (dry run) (Release 2026.12.17 [DEV])
-
-Done as a Preview button and flyout (`TweakPreviewPopup`) in the OPTIMIZATION command bar. `Get-TweakPreview` builds the list from `tweaks.json` only; `Get-SelectedTweakNames` is shared with Run tweaks.
-
-- Add a "Preview" button next to Run Tweaks.
-- It lists what the ticked tweaks will change: registry paths and values, services, scheduled tasks, firewall rules, and the names of the scripts they run.
-- All the data is in `tweaks.json`; this is mostly UI. Show it inside the window (no message box).
-
-### [x] 7. Headless preset from the command line (Release 2026.12.17 [DEV])
-
-Done. `-Config` and `-Preset` share `Invoke-ApplyConfig`; giving both is refused. `preset.json` is now embedded as `$tweakPresets`, because `$preset` collided with the parameter. Self-elevation now passes `-Config` and `-Preset` on.
-
-- Add `-Preset Fast|Mega|Ultra` next to `-Config`, so one command can apply a preset without a JSON file.
-- Reuse `Invoke-ApplyConfigFile` and the lists in `config/preset.json`.
-- Add the parameter to the header that `compile.ps1` writes, and document it in `README.md`.
-
-### [x] 8. Battery and energy report (Release 2026.12.17 [DEV])
-
-Done as a Power reports card on the INFO tab. The energy report runs for 60 seconds with a countdown, and Cancel also stops its ETW trace.
-
-- On the INFO tab, add buttons for `powercfg /batteryreport` and `powercfg /energy`. Write the report to `%TEMP%` and open it in the browser.
-- Show the battery button only when the machine has a battery.
 
 ### [ ] 12. Re-apply tweaks after a feature update
 
@@ -87,39 +53,48 @@ Windows feature updates (24H2 -> 25H2 and so on) reset many policies and registr
 - The task must run a local copy of `win11deb.ps1` (save it next to the config), not `iwr | iex`, so it never runs code that changed since the user chose it.
 - Turning the switch off removes the task and the files. Log each run to `%LOCALAPPDATA%\win11deb\autoapply.log`.
 
-### [x] 13. New tweaks (toggles) (Release 2026.12.17 [DEV])
-
-Done as four switches on the OPTIMIZATION tab: "Seconds in Taskbar Clock" (restarts Explorer) in Start menu and taskbar, "Hide OneDrive and Microsoft 365 Ads" in File Explorer, and "No Automatic Restart for Updates" and "Stop Edge Running in the Background" in System. No other tweak wrote these values. `ToggleNoAutoReboot` stayed on the OPTIMIZATION tab, with the other switches, so the search box finds it.
-
-Use the recipe "Add a toggle tweak" in `AGENTS.md`. Check first that no existing tweak writes the same value (grep `tweaks.json`).
-
-- `ToggleClockSeconds`: show seconds in the taskbar clock (`ShowSecondsInSystemClock` under `HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`).
-- `ToggleExplorerAds`: hide sync provider notifications (OneDrive/M365 ads) in File Explorer (`ShowSyncProviderNotifications`, same key).
-- `ToggleNoAutoReboot`: do not restart automatically for updates while a user is signed in (`NoAutoRebootWithLoggedOnUsers` under `HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU`). It may fit better on the UPDATES tab.
-- `ToggleEdgeBackground`: stop Edge from running in the background and preloading at sign-in (`StartupBoostEnabled` and `BackgroundModeEnabled` under `HKLM:\SOFTWARE\Policies\Microsoft\Edge`). Check that `DblDebloatEdge` does not already set them.
-
 ### [ ] 14. Driver backup
 
 - Add a "Back up drivers" button under "Fixes and backups" on the CONFIG tab, next to Registry backup.
 - In a background task, run `pnputil /export-driver * <folder>` (or `Export-WindowsDriver -Online`) into `%USERPROFILE%\Documents\win11deb\drivers\<yyyy-MM-dd>`, then open the folder.
 - Show the driver count in the status bar. Useful before a clean install, because the drivers can be restored with `pnputil /add-driver <folder>\*.inf /subdirs /install`.
 
-### [x] 15. Disk space cleanup view (Release 2026.12.17 [DEV])
+### [ ] 24. Battery health on the INFO tab
 
-Done as a Disk cleanup card on the OPTIMIZATION tab (right column) with Measure and Clean selected buttons. Windows.old and the thumbnail cache are cleaned through the Disk Cleanup handlers (`cleanmgr /sagerun`), because Remove-Item cannot delete them. Nothing is measured until Measure is pressed. At the maintainer's request the component store (DISM) was left out, and the Essential tweaks `DblDeleteTempFiles`, `DblRecycleBin` and `DblDiskCleanup` were removed (also from the presets): the card replaces them, and its "Run Disk Cleanup" row runs the cleanmgr handlers that no other row covers.
+The battery report needs a browser and the user has to find the numbers.
 
-`DblDeleteTempFiles`, `DblDiskCleanup` and `DblRecycleBin` clean blindly; the user does not see how much space they free.
+- In the Power reports card, show the battery wear directly: `FullChargedCapacity` (`BatteryFullChargedCapacity`) against `DesignedCapacity` (`BatteryStaticData`), both in the `root\wmi` namespace, as a percentage, plus the cycle count (`BatteryCycleCount`) when the driver reports it.
+- Show it only when the machine has a battery, like the Battery report button. Some drivers return nothing: then hide the row instead of showing 0 %.
 
-- A card (CONFIG tab or a new section on OPTIMIZATION) that measures, in a background task, the size of: user and Windows temp folders, Windows Update cache (`SoftwareDistribution\Download`), Delivery Optimization cache, Recycle Bin, `Windows.old`, thumbnail cache, crash dumps, and the component store (`DISM /Online /Cleanup-Image /AnalyzeComponentStore`).
-- Each row shows its size and a checkbox; a "Clean selected" button cleans them in one task with progress and cancel, then measures again.
-- Reuse the commands of the existing cleanup tweaks where they fit.
+### [ ] 25. Third-party services view
+
+- List the services that are not from Microsoft (Adobe, updaters, RGB and vendor tools): name, display name, startup type, status. Tell them apart by the publisher of the service binary (`Get-AuthenticodeSignature` or the file's `CompanyName`), not by name.
+- Give each a switch (Automatic or Manual / Disabled) that applies at once through `Set-WinService`, and save a snapshot first, like the other places that change services.
+- Read the list in a background task; build the rows in `OnComplete`, like the STARTUP tab.
+
+### [ ] 36. Warn when the app runs under another account
+
+When a standard user starts the app and signs in to the UAC prompt with a different administrator account, the app runs as that administrator. Everything per user (`HKCU` tweaks, AppX removal, startup apps, the OneDrive removal, snapshots in `%LOCALAPPDATA%`) then changes the administrator's account, and the app reports success while the user sees no change.
+
+- At startup, compare the SID of the app's account with the owner of `explorer.exe` in the same session (`Win32_Process`, `GetOwnerSid`). When no `explorer.exe` runs in the session, skip the check.
+- When they differ, show a warning that stays visible in the window and names both accounts: settings for the whole PC work, settings per user go to the administrator's account. In headless mode, write it to the console.
+- Only warn in the first step. Applying the per-user part to the signed-in user (through `HKEY_USERS\<SID>`) can come later as its own task.
+
+### [ ] 42. Tweaks that still do not do what they say
+
+Found in the tweak review of 2026.12.26. Decide each one with the maintainer first.
+
+- `ToggleSticky` writes `Flags` as `DWord`. Windows expects a `String`: with the `DWord` 510 in the registry, the session had the flags 0, so the switch cannot turn Sticky Keys on.
+- Undo of `DblDisableBitLocker` calls `Enable-BitLocker` without a protector, which it requires (for example `-TpmProtector` together with a recovery password), so it does not turn BitLocker on again.
+- Undo of the modern cursors names four files that Windows does not have (`aero_cross.cur`, `aero_iva.cur`, `aero_no.cur`, `aero_we.cur`). The default profile uses `aero_unavail.cur` for `No`, `aero_ew.cur` for `SizeWE`, and an empty value for `Crosshair` and `IBeam`.
+- Applying a modern cursor writes the whole list of files to every cursor, and works only because `Install.inf` overwrites it afterwards. Wait for the INF and drop the loop.
 
 ## Low priority
 
 ### [ ] 9. Health check
 
 - A view that shows which tweaks of the Fast preset are not applied yet, with an "Apply missing" button.
-- Reuse the detection in `Invoke-GetInstalledTweaks`.
+- Reuse `Get-TweakState`, which Detect applied uses too. List `Partial` tweaks as missing.
 
 ### [ ] 10. Context menu manager
 
@@ -145,20 +120,22 @@ The INSTALL tab only uninstalls apps it knows from `applications.json`, and DEBL
 - Each app gets a switch that sets its `Value` to `Allow` or `Deny`.
 - Read-only first; the switches can come in a second step.
 
-### [x] 18. Reliability and crash history (Release 2026.12.17 [DEV])
-
-Done as a Reliability history card on the INFO tab with Load history and Open Reliability Monitor buttons. It loads on demand, not at startup, so the slow WMI query does not take the one task slot when the window opens. When Win32_ReliabilityRecords is empty (RacTask off), the same events are read from the Application and System logs. App hangs are a group of their own.
-
-- On the INFO tab, show the last 30 days of app crashes, BSODs and failed updates from `Win32_ReliabilityRecords` (and `BugCheck` events in the System log), grouped by source.
-- A "Open Reliability Monitor" link runs `perfmon /rel`.
-- Load it in a background task, because the WMI query is slow.
-
 ### [ ] 19. More Pester tests
 
 - Test `Get-TweakComboSelection` with fake registry readings (each option matches, none matches, `DefaultValue` vs `<RemoveEntry>`).
 - Test `Save-TweakSnapshot` and `Restore-TweakSnapshot` as a round trip on a throwaway key under `HKCU:\Software\win11deb-test`, and remove the key in `AfterAll`.
-- Test that every `Toggle` tweak has `DefaultState` in its first `registry` entry, and that every XAML control named after a `tweaks.json` key exists (and the reverse).
+- Test that every `Toggle` tweak has `DefaultState` in its first `registry` entry, and that every tweak control in the XAML has a `tweaks.json` entry (the reverse is tested). `Get-TweakToggleState` has tests for the switches that are off without a value, and for Widgets.
 - Run the tests with `Set-StrictMode -Version Latest` and `$ErrorActionPreference = 'SilentlyContinue'`, like the compiled script.
+
+### [ ] 27. Largest folders finder
+
+- Extend the Disk cleanup card with a "Find large folders" action that lists, in a background task, the 20 largest folders under the user profile (and optionally the whole system drive), reusing `Get-DiskCleanupFolderSize`.
+- Each row shows the size and opens the folder in Explorer. It never deletes anything.
+
+### [ ] 28. New version notice
+
+- The About page already reads the latest GitHub release (`Initialize-LatestRelease`). When `$ScriptVersion` is older than that release (compare the dates in `Release YYYY.MM.DD`), show a status bar notice once, with a link to the release.
+- Only for a local copy: a run through `iwr | iex` is always current.
 
 ## Not planned
 

@@ -37,8 +37,8 @@ Function Invoke-UltimatePerformance {
                 }
 
                 if (-not $guid) {
-                    Write-Output "No GUID found in the duplicateOutput. Check the output format."
-                    exit 1
+                    Write-Warning "powercfg returned no GUID for the Ultimate Performance plan, so it was not added."
+                    return
                 }
 
                 # Change the name of the power plan and set its description

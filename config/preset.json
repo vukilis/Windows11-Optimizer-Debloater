@@ -9,6 +9,7 @@
         "DblAutoAdjustVolume",
         "DblWPBT",
         "DblConsumerFeatures",
+        "DblNetworkThrottling",
         "DblClassicAltTab",
         "DblServicesManual"
     ],
@@ -29,6 +30,7 @@
         "DblRemoveHome",
         "DblRemoveGallery",
         "DblOneDrive",
+        "DblNetworkThrottling",
         "DblDisplay",
         "DblDisableUAC",
         "DblClassicAltTab",
@@ -63,6 +65,7 @@
         "DblRemoveGallery",
         "DblDebloatBrave",
         "DblOneDrive",
+        "DblNetworkThrottling",
         "DblDisplay",
         "DblDisableUAC",
         "DblDisableNotifications",
@@ -70,6 +73,18 @@
         "DblGameBar",
         "DblWindowsSound",
         "DblModernCursorLight",
+        "DblServicesManual"
+    ],
+    "laptopPresetButton": [
+        "DblDisableDeliveryOptimization",
+        "DblTelemetry",
+        "DblAH",
+        "DblExplorerAutoDiscovery",
+        "DblRecallOff",
+        "DblAutoAdjustVolume",
+        "DblWPBT",
+        "DblConsumerFeatures",
+        "DblBackgroundApps",
         "DblServicesManual"
     ]
 }
