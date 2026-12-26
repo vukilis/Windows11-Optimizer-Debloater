@@ -6,13 +6,8 @@ function Invoke-installButton {
         Support winget and choco packages
 
     .DESCRIPTION
-        The selection is read on the UI thread; the installs run in the background runspace.
+        The selection is read on the UI thread; the installs run in the background runspace (Start-PackageTask).
     #>
 
-    $packages = @(Get-SelectedPackages)
-
-    Start-BackgroundTask -Name "Install applications" -ArgumentList @{ Packages = $packages } -ScriptBlock {
-        param($Packages)
-        Invoke-ManagePackages -Packages $Packages -Manage "Installing"
-    }
+    Start-PackageTask -Packages @(Get-SelectedPackages) -Manage "Installing"
 }

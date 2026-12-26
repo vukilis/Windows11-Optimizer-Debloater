@@ -17,6 +17,9 @@ function Show-TaskStatusNotice {
     .PARAMETER Mode
         Completed (shown for 5 seconds), Warning or Failed (shown for 12 seconds).
 
+    .PARAMETER Seconds
+        Optional. How long to show it instead, for a longer text.
+
     .EXAMPLE
         Show-TaskStatusNotice -Mode Warning -Text "Select the APPX packages to remove first."
     #>
@@ -25,14 +28,16 @@ function Show-TaskStatusNotice {
         [string]$Text,
 
         [ValidateSet("Completed", "Warning", "Failed")]
-        [string]$Mode = "Completed"
+        [string]$Mode = "Completed",
+
+        [int]$Seconds = 0
     )
 
     if ($script:HeadlessMode -or (Get-BackgroundTaskContext) -or $script:BackgroundTask -or -not $script:BackgroundTaskTimer) { return }
 
     Set-TaskStatusPanel -Mode $Mode -Percent 100 -Text $Text
-    $seconds = if ($Mode -eq "Completed") { 5 } else { 12 }
+    if ($Seconds -le 0) { $Seconds = if ($Mode -eq "Completed") { 5 } else { 12 } }
     # Update-BackgroundTaskStatus hides the notice at this time, then stops the timer
-    $script:TaskPanelHideAt = [DateTime]::Now.AddSeconds($seconds)
+    $script:TaskPanelHideAt = [DateTime]::Now.AddSeconds($Seconds)
     $script:BackgroundTaskTimer.Start()
 }

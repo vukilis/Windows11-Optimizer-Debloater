@@ -28,19 +28,7 @@ function Invoke-TweakSnapshotRestore {
         param($Task)
 
         # The restore may have changed what the switches and dropdowns show
-        Get-ToggleStatus
-        foreach ($name in $sync.configs.tweaks.PSObject.Properties.Name) {
-            $entry = $sync.configs.tweaks.$name
-            if ($entry.Type -ne "ComboBox") { continue }
-            $combo = $psform.FindName($name)
-            if ($combo -isnot [System.Windows.Controls.ComboBox]) { continue }
-
-            $selected = Get-TweakComboSelection -Entry $entry
-            $index = -1
-            if ($null -ne $selected) { $index = [array]::IndexOf(@($entry.ComboItems), $selected) }
-            # Set the state first, so Invoke-TweakComboBox sees no new choice and applies nothing
-            $script:TweakComboState[$name] = $index
-            $combo.SelectedIndex = $index
-        }
+        Update-TweakSwitches
+        Set-TweakPartialMark    # and what Detect applied marked as partly applied
     }
 }

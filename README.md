@@ -15,7 +15,7 @@ This Utility show basic system information, install programs, debloat and optimi
 
 ## Usage:
 
-Requires you to launch PowerShell or Windows Terminal As ADMINISTRATOR!
+Requires you to launch PowerShell or Windows Terminal As ADMINISTRATOR! Without administrator rights, the script says so and stops.
 
 Stable Branch (recommended):
 ```
@@ -41,7 +41,7 @@ Apply one of the OPTIMIZATION presets (`Fast`, `Mega`, `Ultra` or `Laptop`) with
 & ([ScriptBlock]::Create((irm https://vukilis.com/win11deb))) -Preset Fast
 ```
 
-`-Preset` applies the same tweaks as the preset's switch on the OPTIMIZATION tab followed by Run Tweaks. Run either command from a PowerShell window opened as administrator. Use `-Config` or `-Preset`, not both; to apply a preset together with apps, features or DNS, tick the preset in the GUI and export a config file. Both save a snapshot first, so the Restore... button of the OPTIMIZATION tab can put the previous values back, and both name the changes that need a Windows restart at the end.
+`-Preset` applies the same tweaks as the preset's switch on the OPTIMIZATION tab followed by Run Tweaks. Run either command from a PowerShell window opened as administrator. Use `-Config` or `-Preset`, not both; to apply a preset together with apps, features or DNS, tick the preset in the GUI and export a config file. A config file also holds the state of the switches and dropdowns of the OPTIMIZATION tab and the Windows Update setting of the PC it was exported on, and `-Config` applies those too. Both save a snapshot first, so the Restore... button of the OPTIMIZATION tab can put the previous values back, and both name the changes that need a Windows restart at the end.
 
 ---
 

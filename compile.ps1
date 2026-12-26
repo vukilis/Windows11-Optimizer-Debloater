@@ -44,7 +44,7 @@ if ($Preset -and @("Fast", "Mega", "Ultra", "Laptop") -notcontains $Preset) {
     return
 }
 
-# -Config and -Preset both apply tweaks without the GUI: refuse both together, before elevation asks anything.
+# -Config and -Preset both apply tweaks without the GUI: refuse both together, before anything else runs.
 # return, not exit: from & ([ScriptBlock]::Create(...)) an exit would close the console.
 if ($Config -and $Preset) {
     Write-Error "Use either -Config or -Preset, not both. To apply a preset and more, tick the preset in the GUI and export a config file."

@@ -308,6 +308,7 @@ $script:BackgroundTaskTimer = $null
 $script:BackgroundTask = $null
 $script:BackgroundTaskTickActive = $false
 $script:TaskPanelHideAt = $null
+$script:FailedTaskItems = $null          # what Retry failed runs again: Action and Items (Update-TaskFailures)
 
 # "Restart needed" notice in the status bar (Update-RestartNotice, Set-TaskStatusPanel, Invoke-RestartNoticeButton)
 $script:RestartReasons = New-Object System.Collections.Generic.List[string]
@@ -405,65 +406,9 @@ function Invoke-ToggleButtons {
             $started = Start-BackgroundTask -Name $action -ArgumentList @{ ToggleName = $toggleName; IsChecked = $isChecked; Action = $action } -ScriptBlock {
                 param($ToggleName, $IsChecked, $Action)
 
-                $toggleEntry = $sync.configs.tweaks.$toggleName
-
                 # Save the values this switch is about to change, for Restore
                 Save-TweakSnapshot -TweakNames @($ToggleName) -Action $Action | Out-Null
-
-                Write-Host "$action" -ForegroundColor Green
-
-                foreach ($regEntry in $toggleEntry.registry) {
-                    $value = if ($isChecked) { $regEntry.Value } else { $regEntry.OriginalValue }
-                    try { Set-RegistryValue -Path $regEntry.Path -Name $regEntry.Name -Type $regEntry.Type -Value $value } catch {
-                        Write-Warning "Failed to set registry value at $($regEntry.Path)\$($regEntry.Name): $_"
-                    }
-                }
-
-                $scriptType = if ($isChecked) { "InvokeScript" } else { "UndoScript" }
-                if ($toggleEntry.PSObject.Properties.Name -contains $scriptType) {
-                    foreach ($script in $toggleEntry.$scriptType) {
-                        try {
-                            Write-Host "Running $scriptType for '$toggleName'" -ForegroundColor Cyan
-                            # Invoke-Expression $script
-                            Invoke-Scripts -Name $toggleEntry.Content -Script $script
-                        } catch {
-                            Write-Warning "Failed to run $scriptType for '$toggleName': $_"
-                        }
-                    }
-                }
-
-                if ($toggleEntry.PSObject.Properties.Name -contains 'service') {
-                    foreach ($svc in $toggleEntry.service) {
-                        try {
-                            $service = Get-Service -Name $svc.Name -ErrorAction Stop
-                            $desiredType = if ($isChecked) { $svc.StartupType } else { $svc.OriginalType }
-
-                            Write-Host "Setting service $($svc.Name) startup type to $desiredType" -ForegroundColor Yellow
-                            Set-WinService -Name $svc.Name -StartupType $desiredType
-                        }
-                        catch {
-                            Write-Warning "Service $($svc.Name) not found or could not be modified: $_"
-                        }
-                    }
-                }
-
-                if ($toggleEntry.PSObject.Properties.Name -contains 'firewall') {
-                    foreach ($fw in $toggleEntry.firewall) {
-                        try {
-                            $desiredAction = if ($isChecked) { $fw.Action } else { 
-                                if ($fw.Action -eq "Disable") { "Enable" } else { "Disable" }
-                            }
-                            Write-Host "Setting firewall group '$($fw.Group)' on profile '$($fw.Profile)' to $desiredAction" -ForegroundColor Cyan
-                            Set-FirewallRule -Group $fw.Group -Profile $fw.Profile -Action $desiredAction
-                        }
-                        catch {
-                            Write-Warning "Failed to modify firewall rule group '$($fw.Group)': $_"
-                        }
-                    }
-                }
-
-                # A switch with "RequiresRestart": true shows the "Restart needed" notice
-                Request-Restart -TweakNames @($ToggleName)
+                Set-TweakToggle -Name $ToggleName -IsOn $IsChecked
             }
 
             if (-not $started) {
@@ -589,6 +534,8 @@ $script:ButtonActions = @{
     'wpf_FixesADB'         = { Invoke-FixADB }
     'wpf_ActivateWindows'  = { Invoke-ActivateWindows }
     'wpf_TaskCancelButton' = { Stop-BackgroundTask }
+    'wpf_TaskFailuresRetry' = { Invoke-RetryFailed }
+    'wpf_TaskFailuresClose' = { Update-TaskFailures }        # without items it hides the panel
     'wpf_TaskRestartButton'      = { Invoke-RestartNoticeButton -Action Restart }
     'wpf_TaskRestartLaterButton' = { Invoke-RestartNoticeButton -Action Later }
     'wpf_FontSizeReset'    = { $wpf_FontSizeSlider.Value = 100 }   # the slider's ValueChanged applies it (Initialize-FontScale)

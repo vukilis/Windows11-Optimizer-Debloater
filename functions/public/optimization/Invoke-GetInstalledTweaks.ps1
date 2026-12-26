@@ -1,142 +1,64 @@
 function Invoke-GetInstalledTweaks {
     <#
     .SYNOPSIS
-        Checks all tweaks that were previously applied by checking actual system state (registry, scheduled tasks, services).
+        Detect applied button of the OPTIMIZATION tab: ticks the tweaks that are applied on this PC.
 
     .DESCRIPTION
-        The system state is read in the background runspace. The checkboxes are updated on the UI
-        thread when the check has finished.
+        Get-TweakState reads the state of each checkbox tweak in the background runspace. Then, on the UI thread:
+        - Applied: the checkbox is ticked;
+        - Partial: it is not ticked, and gets a "Partly applied: 12 of 33" mark (Set-TweakPartialMark), so the user
+          can tick it and run it again;
+        - NotApplied and Unknown (nothing to compare, see DetectScript in tweaks.json): it is not ticked.
+        The status bar and the console sum it up.
     #>
 
     # Only tweaks with a CheckBox on the OPTIMIZATION tab can be shown; find them on the UI thread
     $checkBoxes = @{}
-    $skippedCount = 0
-    foreach ($toggleName in $sync.configs.tweaks.PSObject.Properties.Name) {
-        $controlVar = Get-Variable -Name "wpf_$toggleName" -ErrorAction SilentlyContinue
-        if ($controlVar -and $controlVar.Value -is [System.Windows.Controls.CheckBox]) {
-            $checkBoxes[$toggleName] = $controlVar.Value
-        } else {
-            $skippedCount++
+    $tweakNames = New-Object System.Collections.Generic.List[string]
+    foreach ($name in $sync.configs.tweaks.PSObject.Properties.Name) {
+        $control = Get-Variable -Name "wpf_$name" -ValueOnly -ErrorAction SilentlyContinue
+        if ($control -is [System.Windows.Controls.CheckBox]) {
+            $checkBoxes[$name] = $control
+            $tweakNames.Add($name)
         }
     }
 
-    $tweakNames = @($checkBoxes.Keys)
-    Start-BackgroundTask -Name "Detect applied tweaks" -ArgumentList @{ TweakNames = $tweakNames } -State @{ CheckBoxes = $checkBoxes; SkippedCount = $skippedCount } -ScriptBlock {
+    Start-BackgroundTask -Name "Detect applied tweaks" -ArgumentList @{ TweakNames = $tweakNames.ToArray() } -State $checkBoxes -ScriptBlock {
         param($TweakNames)
 
-        $appliedTweaks = New-Object System.Collections.Generic.List[string]
-
+        $states = New-Object System.Collections.Generic.List[object]
         for ($i = 0; $i -lt $TweakNames.Count; $i++) {
             Assert-TaskNotCancelled
-
-            $toggleName = $TweakNames[$i]
-            $tweak = $sync.configs.tweaks.$toggleName
-            $isApplied = $false
-            Write-TaskProgress "Checking $($tweak.Content)" -Step ($i + 1) -Total $TweakNames.Count
-
-            # Check registry tweaks
-            if ($tweak.PSObject.Properties.Name -contains 'registry' -and $tweak.registry) {
-                $registryEntries = @($tweak.registry)
-                foreach ($regEntry in $registryEntries) {
-                    try {
-                        if (Test-Path $regEntry.Path) {
-                            $regValue = Get-ItemProperty -Path $regEntry.Path -Name $regEntry.Name -ErrorAction SilentlyContinue
-                            if ($null -ne $regValue) {
-                                $currentValue = $regValue.($regEntry.Name)
-                                if ($currentValue -eq $regEntry.Value) {
-                                    $isApplied = $true
-                                    break
-                                }
-                            }
-                        }
-                    } catch {
-                        # Skip registry read errors
-                    }
-                }
-            }
-
-            # Check scheduled task tweaks
-            if (-not $isApplied -and $tweak.PSObject.Properties.Name -contains 'ScheduledTask' -and $tweak.ScheduledTask) {
-                $allTasksMatch = $true
-                $matchedTasks = 0
-                foreach ($task in $tweak.ScheduledTask) {
-                    try {
-                        $taskName = Split-Path -Path $task.Name -Leaf
-                        $taskFolder = Split-Path -Path $task.Name -Parent
-                        if ([string]::IsNullOrWhiteSpace($taskFolder)) {
-                            $taskPath = "\"
-                        } else {
-                            $taskPath = "\" + $taskFolder.Trim("\") + "\"
-                        }
-
-                        $scheduledTask = Get-ScheduledTask -TaskPath $taskPath -TaskName $taskName -ErrorAction SilentlyContinue
-                        # Tasks differ between Windows builds, skip the ones that are not present
-                        if (-not $scheduledTask) {
-                            continue
-                        }
-
-                        $matchedTasks++
-                        if ($scheduledTask.State -ne $task.State) {
-                            $allTasksMatch = $false
-                            break
-                        }
-                    } catch {
-                        $allTasksMatch = $false
-                        break
-                    }
-                }
-                if ($allTasksMatch -and $matchedTasks -gt 0) {
-                    $isApplied = $true
-                }
-            }
-
-            # Check service tweaks
-            if (-not $isApplied -and $tweak.PSObject.Properties.Name -contains 'service' -and $tweak.service) {
-                $allServicesMatch = $true
-                foreach ($service in $tweak.service) {
-                    try {
-                        $svc = Get-Service -Name $service.Name -ErrorAction SilentlyContinue
-                        if ($svc -and $svc.StartType -ne $service.StartupType) {
-                            $allServicesMatch = $false
-                            break
-                        }
-                    } catch {
-                        $allServicesMatch = $false
-                        break
-                    }
-                }
-                if ($allServicesMatch) {
-                    $isApplied = $true
-                }
-            }
-
-            if ($isApplied) {
-                $appliedTweaks.Add($toggleName)
-            }
+            Write-TaskProgress "Checking $($sync.configs.tweaks.($TweakNames[$i]).Content)" -Step ($i + 1) -Total $TweakNames.Count
+            $states.Add((Get-TweakState -TweakName $TweakNames[$i]))
         }
 
-        [PSCustomObject]@{ AppliedTweaks = $appliedTweaks.ToArray() }
+        [PSCustomObject]@{ States = $states.ToArray() }
     } -OnComplete {
         param($Task)
 
         if ($Task.Status -ne "Completed" -or -not $Task.Result) { return }
 
-        $appliedTweaks = @($Task.Result.AppliedTweaks)
-        $checkedCount = 0
-        $skippedCount = $Task.State.SkippedCount
+        $counts = @{ Applied = 0; Partial = 0; NotApplied = 0; Unknown = 0 }
+        foreach ($item in $Task.Result.States) {
+            $counts[$item.State]++
+            $Task.State[$item.Name].IsChecked = ($item.State -eq "Applied")
 
-        # Update checkbox state
-        foreach ($toggleName in $Task.State.CheckBoxes.Keys) {
-            $isApplied = $appliedTweaks -contains $toggleName
-            $Task.State.CheckBoxes[$toggleName].IsChecked = $isApplied
-            if ($isApplied) {
-                # Write-Host "Checked: $toggleName" -ForegroundColor Green
-                $checkedCount++
-            } else {
-                $skippedCount++
+            $mark = ""
+            if ($item.State -eq "Partial") {
+                $mark = "Partly applied: $($item.Matched) of $($item.Total)"
+                Write-Host "$($sync.configs.tweaks.($item.Name).Content): partly applied, $($item.Matched) of $($item.Total) settings" -ForegroundColor Yellow
+            } elseif ($item.State -eq "Unknown") {
+                Write-Host "$($sync.configs.tweaks.($item.Name).Content): cannot be checked" -ForegroundColor DarkGray
             }
+            Set-TweakPartialMark -Names $item.Name -Text $mark
         }
 
-        Write-Host "$checkedCount installed tweaks loaded, $skippedCount skipped." -ForegroundColor Cyan
-    }
+        $summary = "$($counts.Applied) applied"
+        if ($counts.Partial -gt 0) { $summary += ", $($counts.Partial) partly applied" }
+        $summary += ", $($counts.NotApplied) not applied"
+        if ($counts.Unknown -gt 0) { $summary += ", $($counts.Unknown) cannot be checked" }
+        Write-Host "Tweaks: $summary" -ForegroundColor Cyan
+        Show-TaskStatusNotice -Text "$($Task.Name): $summary"
+    } | Out-Null
 }

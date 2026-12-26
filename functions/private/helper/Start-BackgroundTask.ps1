@@ -35,7 +35,7 @@ function Start-BackgroundTask {
     .PARAMETER OnComplete
         Optional. Runs on the UI thread when the task has ended, with one argument: an object with
         Name, Status (Completed, Cancelled or Failed), Result (the last object the task output),
-        Output (all output), Error, Warnings (count), Duration and State. Update controls here.
+        Output (all output), Error, Warnings (count), Notices (Write-TaskWarning), Duration and State. Update controls here.
 
     .PARAMETER State
         Optional. UI-side data for OnComplete, for example controls. It is not passed to the worker.
@@ -78,6 +78,7 @@ function Start-BackgroundTask {
                 Output   = $output
                 Error    = $null
                 Warnings = 0
+                Notices  = @()
                 Duration = [DateTime]::Now - $startedAt
                 State    = $State
             }
@@ -127,6 +128,8 @@ function Start-BackgroundTask {
         Percent         = -1
         CancelRequested = $false
         PowerShell      = $powershell
+        # What Write-TaskWarning tells the user when the task has ended
+        Notices         = [System.Collections.ArrayList]::Synchronized((New-Object System.Collections.ArrayList))
     })
 
     # A script block belongs to the runspace that created it, so the worker gets its text and

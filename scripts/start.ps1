@@ -10,45 +10,13 @@
 #requires -Version 5.1
 Set-StrictMode -Version Latest
 
-# Self-elevate if not running as administrator
+# Without administrator rights, say so and stop: most changes need the rights and would fail without an error on
+# screen. The script does not ask for the rights itself (no UAC prompt); the user opens an administrator terminal.
+# Stop with return, not exit: in a run from memory (iwr | iex), exit would close the user's console.
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    if ($PSCommandPath) {
-        # Start the same PowerShell (5.1 or 7) elevated, with the script's own parameters. $args holds only the
-        # arguments the param block did not bind, so -Config and -Preset come from $PSBoundParameters.
-        $elevatedArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass')
-        if ($PSBoundParameters.ContainsKey('Config') -or $PSBoundParameters.ContainsKey('Preset')) {
-            # Headless mode: keep the elevated console open so its output can be read
-            $elevatedArgs += '-NoExit'
-        }
-        $elevatedArgs += @('-File', ('"{0}"' -f $PSCommandPath))
-        foreach ($boundName in @($PSBoundParameters.Keys)) {
-            $boundValue = $PSBoundParameters[$boundName]
-            if ($boundValue -is [System.Management.Automation.SwitchParameter]) {
-                if ($boundValue.IsPresent) { $elevatedArgs += "-$boundName" }
-            } else {
-                $boundText = [string]$boundValue
-                # The elevated process starts in another folder, so a relative config path is made absolute
-                if ($boundName -eq 'Config') {
-                    try { $boundText = (Resolve-Path -LiteralPath $boundText -ErrorAction Stop).ProviderPath } catch { Write-Warning "Config file not found: $boundText" }
-                }
-                $elevatedArgs += @("-$boundName", ('"{0}"' -f $boundText))
-            }
-        }
-        $elevatedArgs += @($args)
-        $psi = New-Object System.Diagnostics.ProcessStartInfo
-        $psi.FileName = (Get-Process -Id $PID).Path
-        $psi.Arguments = $elevatedArgs -join ' '
-        $psi.Verb = 'runas'
-        $psi.UseShellExecute = $true
-        try {
-            [System.Diagnostics.Process]::Start($psi) | Out-Null
-        } catch {
-            Write-Warning "Administrator elevation was cancelled or failed. The application may not work correctly."
-        }
-        exit
-    } else {
-        Write-Warning "Script was invoked from memory (e.g., via iex). Cannot self-elevate. Please restart as administrator."
-    }
+    Write-Host "This tool needs administrator rights, so it has stopped. Nothing was changed." -ForegroundColor Red
+    Write-Host "Right-click the Start button, choose Terminal (Admin) or PowerShell (Admin), and run the same command there." -ForegroundColor Yellow
+    return
 }
 
 Add-Type -AssemblyName PresentationFramework

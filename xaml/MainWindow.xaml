@@ -357,6 +357,25 @@
         <DataTemplate x:Key="RestartLabelTemplate">
             <TextBlock><Run Text="{Binding Mode=OneWay}"/><InlineUIContainer BaselineAlignment="Center"><ContentControl Style="{StaticResource RestartBadge}"/></InlineUIContainer></TextBlock>
         </DataTemplate>
+        <!-- "Partly applied: 12 of 33" after the label of a tweak checkbox, from its Tag (Set-TweakPartialMark, set by Detect applied).
+             PartialRestartLabelTemplate is for a tweak that has the restart icon too. -->
+        <Style x:Key="PartialMark" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource HighlightSubtleBrush}"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="7,0,7,1"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+            <Setter Property="ToolTip" Value="Only some settings of this tweak are applied. Tick it and press Run tweaks to apply all of them."/>
+        </Style>
+        <Style x:Key="PartialMarkText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}"/>
+        </Style>
+        <DataTemplate x:Key="PartialLabelTemplate">
+            <TextBlock TextWrapping="Wrap"><Run Text="{Binding Mode=OneWay}"/><InlineUIContainer BaselineAlignment="Center"><Border Style="{StaticResource PartialMark}"><TextBlock Style="{StaticResource PartialMarkText}" Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=CheckBox}}"/></Border></InlineUIContainer></TextBlock>
+        </DataTemplate>
+        <DataTemplate x:Key="PartialRestartLabelTemplate">
+            <TextBlock TextWrapping="Wrap"><Run Text="{Binding Mode=OneWay}"/><InlineUIContainer BaselineAlignment="Center"><ContentControl Style="{StaticResource RestartBadge}"/></InlineUIContainer><InlineUIContainer BaselineAlignment="Center"><Border Style="{StaticResource PartialMark}"><TextBlock Style="{StaticResource PartialMarkText}" Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=CheckBox}}"/></Border></InlineUIContainer></TextBlock>
+        </DataTemplate>
         <Style x:Key="BulletDot" TargetType="Ellipse">
             <Setter Property="Width" Value="5"/>
             <Setter Property="Height" Value="5"/>
@@ -1475,7 +1494,7 @@
             </DockPanel.Style>
             <StackPanel DockPanel.Dock="Bottom">
                 <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="8,0,8,8"/>
-                <Button Name="ImportButton" Content="Import config" Tag="{StaticResource IconImport}" Style="{StaticResource NavActionButtonStyle}" ToolTip="Import configuration from JSON"/>
+                <Button Name="ImportButton" Content="Import config" Tag="{StaticResource IconImport}" Style="{StaticResource NavActionButtonStyle}" ToolTip="Import configuration from JSON. Switches and dropdowns in the file apply at once; the rest is only selected."/>
                 <Button Name="ExportButton" Content="Export config" Tag="{StaticResource IconExport}" Style="{StaticResource NavActionButtonStyle}" ToolTip="Export configuration to JSON"/>
             </StackPanel>
             <Grid>
@@ -1503,31 +1522,7 @@
         <!-- ============================== Content layer ============================== -->
         <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource LayerBrush}" BorderBrush="{DynamicResource LayerBorderBrush}" BorderThickness="1,1,0,0" CornerRadius="8,0,0,0">
             <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-
-                <!-- Shown by closure.ps1 when the script does not run as administrator -->
-                <StatusBar Name="ElevatorStatus" Grid.Row="0" Visibility="Collapsed" Background="{DynamicResource CriticalFillBrush}" BorderBrush="{DynamicResource CriticalBorderBrush}" BorderThickness="1" Margin="24,16,24,0" Padding="12,6">
-                    <StatusBar.Template>
-                        <ControlTemplate TargetType="StatusBar">
-                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
-                                <DockPanel>
-                                    <Viewbox Width="16" Height="16" Margin="0,0,10,0" DockPanel.Dock="Left">
-                                        <Canvas Width="24" Height="24">
-                                            <Path Data="{StaticResource IconWarning}" Stroke="{DynamicResource CriticalTextBrush}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-                                        </Canvas>
-                                    </Viewbox>
-                                    <ItemsPresenter/>
-                                </DockPanel>
-                            </Border>
-                        </ControlTemplate>
-                    </StatusBar.Template>
-                    <StatusBarItem Name="ElevatorMode" Content="" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="{DynamicResource FontSizeBody}" Padding="0"/>
-                </StatusBar>
-
-                <TabControl Name="TabNav" Grid.Row="1" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" Padding="0" Foreground="{DynamicResource TextPrimaryBrush}">
+                <TabControl Name="TabNav" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" Padding="0" Foreground="{DynamicResource TextPrimaryBrush}">
 
                     <!-- ============================== INFO ============================== -->
                     <TabItem Header="INFO" Visibility="Collapsed" Name="Tab1">
@@ -2080,7 +2075,7 @@
                                 <Border Style="{StaticResource Card}" Padding="14,8" Margin="0,16,0,0">
                                     <DockPanel>
                                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,4,0,4">
-                                            <Button Name="GetInstalledTweaks" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Tick the tweaks that are already applied on this PC">
+                                            <Button Name="GetInstalledTweaks" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Tick the tweaks that are already applied on this PC, and mark the ones that are only partly applied">
                                                 <StackPanel Orientation="Horizontal">
                                                     <Viewbox Width="14" Height="14" Margin="0,0,8,0">
                                                         <Canvas Width="24" Height="24">
@@ -2430,12 +2425,6 @@
                                                         <ComboBoxItem Content="Quad9"/>
                                                         <ComboBoxItem Content="AdGuard_Ads_Trackers"/>
                                                         <ComboBoxItem Content="AdGuard_Ads_Trackers_Malware_Adult"/>
-                                                        <ComboBoxItem Content="Mulvad"/>
-                                                        <ComboBoxItem Content="Mulvad_Ads_Trackers"/>
-                                                        <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware"/>
-                                                        <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware_Social"/>
-                                                        <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware_Adult_Gambling"/>
-                                                        <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware_Adult_Gambling_Social"/>
                                                     </ComboBox>
                                                     <WrapPanel Margin="0,10,0,0">
                                                         <Button Name="ApplyDNS" Content="Apply DNS" Style="{StaticResource ButtonStyle}" Margin="0,0,8,4"/>
@@ -3071,23 +3060,40 @@
             </Grid>
         </Grid>
 
-        <!-- ============================== Task status bar (Set-TaskStatusPanel) ============================== -->
-        <Border Name="TaskStatusPanel" Grid.Row="2" Grid.ColumnSpan="2" Background="{DynamicResource StatusBarBrush}" BorderBrush="{DynamicResource StatusBarBorderBrush}" BorderThickness="0,1,0,0" Padding="16,8" Visibility="Collapsed">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="240"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Name="TaskStatusText" Grid.Column="0" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource FontSizeBody}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                <ProgressBar Name="TaskProgressBar" Grid.Column="1" Style="{StaticResource SlimProgressBar}" Margin="16,0" Minimum="0" Maximum="100" IsIndeterminate="True" VerticalAlignment="Center"/>
-                <Button Name="TaskCancelButton" Grid.Column="2" Content="Cancel" MinWidth="96" Style="{StaticResource ButtonStyle}" ToolTip="Stop the running task after its current step. Press again to stop it right away."/>
-                <!-- "Restart needed" notice (Invoke-RestartNoticeButton): Restart asks for a second press -->
-                <Button Name="TaskRestartButton" Grid.Column="3" Content="Restart" MinWidth="96" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" ToolTip="Restart Windows to finish the changes. Press again to confirm. Windows asks the open apps to close first."/>
-                <Button Name="TaskRestartLaterButton" Grid.Column="4" Content="Later" MinWidth="96" Margin="8,0,0,0" Style="{StaticResource ButtonStyle}" Visibility="Collapsed" ToolTip="Hide this notice until another change needs a restart."/>
-            </Grid>
-        </Border>
+        <!-- ============================== Failed items and task status bar ============================== -->
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2">
+            <!-- The items that failed in an install, uninstall or debloat task (Update-TaskFailures fills TaskFailuresList). It stays until
+                 Close or Retry failed (Invoke-RetryFailed) is pressed, or another of these tasks starts. -->
+            <Border Name="TaskFailuresPanel" Background="{DynamicResource StatusBarBrush}" BorderBrush="{DynamicResource StatusBarBorderBrush}" BorderThickness="0,1,0,0" Padding="16,10" Visibility="Collapsed">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top" Margin="16,0,0,0">
+                        <Button Name="TaskFailuresRetry" Content="Retry failed" MinWidth="96" Style="{StaticResource AccentButtonStyle}" ToolTip="Run only the failed apps again"/>
+                        <Button Name="TaskFailuresClose" Content="Close" MinWidth="96" Margin="8,0,0,0" Style="{StaticResource ButtonStyle}" ToolTip="Hide this list"/>
+                    </StackPanel>
+                    <TextBlock Name="TaskFailuresTitle" DockPanel.Dock="Top" FontSize="{DynamicResource FontSizeBody}" FontWeight="SemiBold" Foreground="{DynamicResource CriticalTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                    <ScrollViewer Name="TaskFailuresScroll" MaxHeight="140" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Name="TaskFailuresList" Margin="0,0,8,0"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+            <!-- Task status bar (Set-TaskStatusPanel) -->
+            <Border Name="TaskStatusPanel" Background="{DynamicResource StatusBarBrush}" BorderBrush="{DynamicResource StatusBarBorderBrush}" BorderThickness="0,1,0,0" Padding="16,8" Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="240"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Name="TaskStatusText" Grid.Column="0" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource FontSizeBody}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <ProgressBar Name="TaskProgressBar" Grid.Column="1" Style="{StaticResource SlimProgressBar}" Margin="16,0" Minimum="0" Maximum="100" IsIndeterminate="True" VerticalAlignment="Center"/>
+                    <Button Name="TaskCancelButton" Grid.Column="2" Content="Cancel" MinWidth="96" Style="{StaticResource ButtonStyle}" ToolTip="Stop the running task after its current step. Press again to stop it right away."/>
+                    <!-- "Restart needed" notice (Invoke-RestartNoticeButton): Restart asks for a second press -->
+                    <Button Name="TaskRestartButton" Grid.Column="3" Content="Restart" MinWidth="96" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" ToolTip="Restart Windows to finish the changes. Press again to confirm. Windows asks the open apps to close first."/>
+                    <Button Name="TaskRestartLaterButton" Grid.Column="4" Content="Later" MinWidth="96" Margin="8,0,0,0" Style="{StaticResource ButtonStyle}" Visibility="Collapsed" ToolTip="Hide this notice until another change needs a restart."/>
+                </Grid>
+            </Border>
+        </StackPanel>
     </Grid>
 </Window>

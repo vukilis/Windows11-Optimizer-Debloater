@@ -24,7 +24,7 @@ cd Windows11-Optimizer-Debloater
 .
 ├── compile.ps1              # Build script that compiles source into win11deb.ps1
 ├── scripts/
-│   ├── start.ps1            # Entry point: elevation, logging, parameters
+│   ├── start.ps1            # Entry point: administrator check, logging, parameters
 │   ├── main.ps1             # WPF UI initialization and event routing
 │   └── closure.ps1          # Finalization: version check, window display
 ├── functions/
