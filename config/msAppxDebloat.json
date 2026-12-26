@@ -1,130 +1,326 @@
 [
     {
+        "id": "Appx2FE3CB00PicsArtPhotoStudio",
+        "name": "2FE3CB00.PicsArt-PhotoStudio",
+        "content": "Picsart",
+        "storeId": "9WZDNCRFJ10M"
+    },
+    {
+        "id": "Appx4DF9E0F8Netflix",
+        "name": "4DF9E0F8.Netflix",
+        "content": "Netflix",
+        "storeId": "9WZDNCRFJ3TJ"
+    },
+    {
+        "id": "Appx5319275AWhatsAppDesktop",
+        "name": "5319275A.WhatsAppDesktop",
+        "content": "WhatsApp",
+        "storeId": "9NKSQGP7F2NH"
+    },
+    {
+        "id": "Appx7EE7776CLinkedInforWindows",
+        "name": "7EE7776C.LinkedInforWindows",
+        "content": "LinkedIn",
+        "storeId": "9WZDNCRFJ4Q7"
+    },
+    {
+        "id": "AdobeSystemsIncorporatedAdobePhotoshopExpress",
+        "name": "AdobeSystemsIncorporated.AdobePhotoshopExpress",
+        "content": "Adobe Express Photos",
+        "storeId": "9WZDNCRFJ27N"
+    },
+    {
+        "id": "AmazonVideoPrimeVideo",
+        "name": "AmazonVideo.PrimeVideo",
+        "content": "Prime Video",
+        "storeId": "9P6RC76MSMMJ"
+    },
+    {
+        "id": "BytedancePteLtdTikTok",
+        "name": "BytedancePte.Ltd.TikTok",
+        "content": "TikTok",
+        "storeId": "9NH2GPH4JZS4"
+    },
+    {
         "id": "ClipchampClipchamp",
-        "name": "Clipchamp.Clipchamp"
+        "name": "Clipchamp.Clipchamp",
+        "content": "Clipchamp",
+        "storeId": "9P1J8S7CCWWT"
+    },
+    {
+        "id": "D5EA27B7DuolingoLearnLanguagesforFree",
+        "name": "D5EA27B7.Duolingo-LearnLanguagesforFree",
+        "content": "Duolingo",
+        "storeId": "9WZDNCRCV5XN"
+    },
+    {
+        "id": "Disney37853FC22B2CE",
+        "name": "Disney.37853FC22B2CE",
+        "content": "Disney+",
+        "storeId": "9NXQXXLFST89"
+    },
+    {
+        "id": "Facebook317180B0BB486",
+        "name": "Facebook.317180B0BB486",
+        "content": "Messenger",
+        "storeId": "9WZDNCRF0083"
+    },
+    {
+        "id": "FacebookInstagramBeta",
+        "name": "Facebook.InstagramBeta",
+        "content": "Instagram",
+        "storeId": "9NBLGGH5L9XT"
+    },
+    {
+        "id": "kingcomCandyCrushSaga",
+        "name": "king.com.CandyCrushSaga",
+        "content": "Candy Crush Saga",
+        "storeId": "9NBLGGH18846"
+    },
+    {
+        "id": "kingcomCandyCrushSodaSaga",
+        "name": "king.com.CandyCrushSodaSaga",
+        "content": "Candy Crush Soda Saga"
     },
     {
         "id": "MicrosoftBingNews",
-        "name": "Microsoft.BingNews"
+        "name": "Microsoft.BingNews",
+        "content": "Microsoft News",
+        "storeId": "9WZDNCRFHVFW"
     },
     {
         "id": "MicrosoftBingSearch",
-        "name": "Microsoft.BingSearch"
+        "name": "Microsoft.BingSearch",
+        "content": "Microsoft Bing",
+        "storeId": "9NZBF4GT040C"
     },
     {
         "id": "MicrosoftBingWeather",
-        "name": "Microsoft.BingWeather"
+        "name": "Microsoft.BingWeather",
+        "content": "MSN Weather",
+        "storeId": "9WZDNCRFJ3Q2"
     },
     {
         "id": "MicrosoftCopilot",
-        "name": "Microsoft.Copilot"
+        "name": "Microsoft.Copilot",
+        "content": "Microsoft Copilot",
+        "essential": true,
+        "storeId": "9NHT9RB2F4HD"
+    },
+    {
+        "id": "MicrosoftEdgeGameAssist",
+        "name": "Microsoft.Edge.GameAssist",
+        "content": "Edge Game Assist"
     },
     {
         "id": "MicrosoftGamingApp",
-        "name": "Microsoft.GamingApp"
+        "name": "Microsoft.GamingApp",
+        "content": "Xbox",
+        "essential": true,
+        "storeId": "9MV0B5HZVK9Z"
     },
     {
         "id": "MicrosoftGetHelp",
-        "name": "Microsoft.GetHelp"
+        "name": "Microsoft.GetHelp",
+        "content": "Get Help",
+        "storeId": "9PKDZBMV1H3T"
+    },
+    {
+        "id": "MicrosoftGetstarted",
+        "name": "Microsoft.Getstarted",
+        "content": "Tips",
+        "storeId": "9WZDNCRDTBJJ"
     },
     {
         "id": "MicrosoftMicrosoftOfficeHub",
-        "name": "Microsoft.MicrosoftOfficeHub"
+        "name": "Microsoft.MicrosoftOfficeHub",
+        "content": "Microsoft 365 Copilot (Office)",
+        "storeId": "9WZDNCRD29V9"
     },
     {
         "id": "MicrosoftMicrosoftSolitaireCollection",
-        "name": "Microsoft.MicrosoftSolitaireCollection"
+        "name": "Microsoft.MicrosoftSolitaireCollection",
+        "content": "Microsoft Solitaire Collection"
     },
     {
         "id": "MicrosoftMicrosoftStickyNotes",
-        "name": "Microsoft.MicrosoftStickyNotes"
+        "name": "Microsoft.MicrosoftStickyNotes",
+        "content": "Sticky Notes",
+        "essential": true,
+        "storeId": "9NBLGGH4QGHW"
     },
     {
         "id": "MicrosoftOutlookForWindows",
-        "name": "Microsoft.OutlookForWindows"
+        "name": "Microsoft.OutlookForWindows",
+        "content": "Outlook (new)",
+        "essential": true,
+        "storeId": "9NRX63209R7B"
     },
     {
         "id": "MicrosoftPaint",
-        "name": "Microsoft.Paint"
+        "name": "Microsoft.Paint",
+        "content": "Paint",
+        "essential": true,
+        "storeId": "9PCFS5B6T72H"
     },
     {
         "id": "MicrosoftPowerAutomateDesktop",
-        "name": "Microsoft.PowerAutomateDesktop"
+        "name": "Microsoft.PowerAutomateDesktop",
+        "content": "Power Automate",
+        "storeId": "9NFTCH6J7FHV"
     },
     {
         "id": "MicrosoftScreenSketch",
-        "name": "Microsoft.ScreenSketch"
+        "name": "Microsoft.ScreenSketch",
+        "content": "Snipping Tool",
+        "essential": true,
+        "storeId": "9MZ95KL8MR0L"
     },
     {
         "id": "MicrosoftTodos",
-        "name": "Microsoft.Todos"
+        "name": "Microsoft.Todos",
+        "content": "Microsoft To Do",
+        "storeId": "9NBLGGH5R558"
     },
     {
         "id": "MicrosoftWindowsPhotos",
-        "name": "Microsoft.Windows.Photos"
+        "name": "Microsoft.Windows.Photos",
+        "content": "Photos",
+        "essential": true,
+        "storeId": "9WZDNCRFJBH4"
     },
     {
         "id": "MicrosoftWindowsAlarms",
-        "name": "Microsoft.WindowsAlarms"
+        "name": "Microsoft.WindowsAlarms",
+        "content": "Clock",
+        "essential": true,
+        "storeId": "9WZDNCRFJ3PR"
     },
     {
         "id": "MicrosoftWindowsCalculator",
-        "name": "Microsoft.WindowsCalculator"
+        "name": "Microsoft.WindowsCalculator",
+        "content": "Calculator",
+        "essential": true,
+        "storeId": "9WZDNCRFHVN5"
     },
     {
         "id": "MicrosoftWindowsCamera",
-        "name": "Microsoft.WindowsCamera"
+        "name": "Microsoft.WindowsCamera",
+        "content": "Camera",
+        "essential": true,
+        "storeId": "9WZDNCRFJBBG"
     },
     {
         "id": "MicrosoftWindowsFeedbackHub",
-        "name": "Microsoft.WindowsFeedbackHub"
+        "name": "Microsoft.WindowsFeedbackHub",
+        "content": "Feedback Hub",
+        "storeId": "9NBLGGH4R32N"
     },
     {
         "id": "MicrosoftWindowsNotepad",
-        "name": "Microsoft.WindowsNotepad"
+        "name": "Microsoft.WindowsNotepad",
+        "content": "Notepad",
+        "essential": true,
+        "storeId": "9MSMLRH6LZF3"
     },
     {
         "id": "MicrosoftWindowsSoundRecorder",
-        "name": "Microsoft.WindowsSoundRecorder"
+        "name": "Microsoft.WindowsSoundRecorder",
+        "content": "Sound Recorder",
+        "essential": true,
+        "storeId": "9WZDNCRFHWKN"
     },
     {
         "id": "MicrosoftWindowsTerminal",
-        "name": "Microsoft.WindowsTerminal"
+        "name": "Microsoft.WindowsTerminal",
+        "content": "Terminal",
+        "essential": true,
+        "storeId": "9N0DX20HK701"
     },
     {
         "id": "MicrosoftXboxTCUI",
-        "name": "Microsoft.Xbox.TCUI"
+        "name": "Microsoft.Xbox.TCUI",
+        "content": "Xbox Live in-game experience",
+        "essential": true,
+        "storeId": "9NKNC0LD5NN6"
     },
     {
         "id": "MicrosoftXboxGamingOverlay",
-        "name": "Microsoft.XboxGamingOverlay"
+        "name": "Microsoft.XboxGamingOverlay",
+        "content": "Game Bar",
+        "essential": true,
+        "storeId": "9NZKPSTSNW4P"
     },
     {
         "id": "MicrosoftXboxIdentityProvider",
-        "name": "Microsoft.XboxIdentityProvider"
+        "name": "Microsoft.XboxIdentityProvider",
+        "content": "Xbox Identity Provider (sign-in)",
+        "essential": true,
+        "storeId": "9WZDNCRD1HKW"
     },
     {
         "id": "MicrosoftXboxSpeechToTextOverlay",
-        "name": "Microsoft.XboxSpeechToTextOverlay"
+        "name": "Microsoft.XboxSpeechToTextOverlay",
+        "content": "Xbox Game Speech Window",
+        "essential": true,
+        "storeId": "9P086NHDNB9W"
     },
     {
         "id": "MicrosoftYourPhone",
-        "name": "Microsoft.YourPhone"
+        "name": "Microsoft.YourPhone",
+        "content": "Phone Link",
+        "essential": true,
+        "storeId": "9NMPJ99VJBWV"
     },
     {
         "id": "MicrosoftZuneMusic",
-        "name": "Microsoft.ZuneMusic"
+        "name": "Microsoft.ZuneMusic",
+        "content": "Media Player",
+        "essential": true,
+        "storeId": "9WZDNCRFJ3PT"
+    },
+    {
+        "id": "MicrosoftZuneVideo",
+        "name": "Microsoft.ZuneVideo",
+        "content": "Movies & TV",
+        "essential": true,
+        "storeId": "9WZDNCRFJ3P2"
+    },
+    {
+        "id": "MicrosoftCorporationIIMicrosoftFamily",
+        "name": "MicrosoftCorporationII.MicrosoftFamily",
+        "content": "Microsoft Family Safety",
+        "essential": true,
+        "storeId": "9PDJDJS743XF"
     },
     {
         "id": "MicrosoftCorporationIIQuickAssist",
-        "name": "MicrosoftCorporationII.QuickAssist"
+        "name": "MicrosoftCorporationII.QuickAssist",
+        "content": "Quick Assist",
+        "essential": true,
+        "storeId": "9P7BP5VNWKX5"
     },
     {
         "id": "MicrosoftWindowsClientWebExperience",
-        "name": "MicrosoftWindows.Client.WebExperience"
+        "name": "MicrosoftWindows.Client.WebExperience",
+        "content": "Widgets (Windows Web Experience Pack)",
+        "storeId": "9MSSGKG348SP"
     },
     {
         "id": "MicrosoftWindowsCrossDevice",
-        "name": "MicrosoftWindows.CrossDevice"
+        "name": "MicrosoftWindows.CrossDevice",
+        "content": "Cross Device Experience Host (phone in Start)",
+        "essential": true
+    },
+    {
+        "id": "ROBLOXCorporationROBLOX",
+        "name": "ROBLOXCorporation.ROBLOX",
+        "content": "Roblox"
+    },
+    {
+        "id": "SpotifyABSpotifyMusic",
+        "name": "SpotifyAB.SpotifyMusic",
+        "content": "Spotify",
+        "storeId": "9NCBCSZSJRSB"
     }
 ]

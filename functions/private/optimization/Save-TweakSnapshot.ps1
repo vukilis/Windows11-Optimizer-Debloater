@@ -153,6 +153,15 @@ function Save-TweakSnapshot {
     }
     Write-Host "Snapshot saved: $path ($($registry.Count) registry values, $($services.Count) services, $($tasks.Count) scheduled tasks)" -ForegroundColor DarkGray
 
+    # The time of the first tweak, kept once: the boot history (Get-BootHistory) compares the boots before and after it.
+    # The snapshots cannot tell, because only the newest 10 are kept.
+    $marker = Join-Path $env:LOCALAPPDATA "win11deb\first-tweak.txt"
+    if (-not (Test-Path -LiteralPath $marker)) {
+        try { Set-Content -LiteralPath $marker -Value $snapshot.Created -Encoding ASCII -ErrorAction Stop } catch {
+            Write-Warning "Snapshot: could not write $marker : $($_.Exception.Message)"
+        }
+    }
+
     # Keep the newest 10
     $old = @(Get-ChildItem -LiteralPath $folder -Filter *.json -File | Sort-Object LastWriteTime -Descending | Select-Object -Skip 10)
     foreach ($file in $old) {

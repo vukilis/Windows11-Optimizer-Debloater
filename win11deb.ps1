@@ -17,8 +17,8 @@ param (
 #requires -Version 5.1
 Set-StrictMode -Version Latest
 
-if ($Preset -and @("Fast", "Mega", "Ultra") -notcontains $Preset) {
-    Write-Error "Unknown -Preset ""$Preset"". Use Fast, Mega or Ultra."
+if ($Preset -and @("Fast", "Mega", "Ultra", "Laptop") -notcontains $Preset) {
+    Write-Error "Unknown -Preset ""$Preset"". Use Fast, Mega, Ultra or Laptop."
     return
 }
 
@@ -36,8 +36,8 @@ if ($Config -and $Preset) {
 ###                                                                                                          ###
 ################################################################################################################
 
-$programs = @('{"id":"DblInstallDotnet6","choco":"dotnet-6.0-runtime","link":"https://dotnet.microsoft.com/","winget":"Microsoft.DotNet.DesktopRuntime.6","description":".NET Desktop Runtime 6 is a runtime environment required for running applications developed with .NET 6.","category":"Microsoft Tools","content":".NET Desktop Runtime 6"}','{"id":"DblInstallDotnet7","choco":"dotnet-7.0-runtime","link":"https://dotnet.microsoft.com/","winget":"Microsoft.DotNet.DesktopRuntime.7","description":".NET Desktop Runtime 7 is a runtime environment required for running applications developed with .NET 7.","category":"Microsoft Tools","content":".NET 7 Desktop Runtime"}','{"id":"DblInstallDotnet8","choco":"dotnet-8.0-runtime","link":"https://dotnet.microsoft.com/","winget":"Microsoft.DotNet.DesktopRuntime.8","description":".NET Desktop Runtime 8 is a runtime environment required for running applications developed with .NET 8.","category":"Microsoft Tools","content":".NET 8 Desktop Runtime"}','{"id":"DblInstallDotnet9","choco":"dotnet-9.0-runtime","link":"https://dotnet.microsoft.com/","winget":"Microsoft.DotNet.DesktopRuntime.9","description":".NET Desktop Runtime 9 is a runtime environment required for running applications developed with .NET 9.","category":"Microsoft Tools","content":".NET 9 Desktop Runtime"}','{"id":"DblInstallDotnet10","choco":"dotnet-10.0-runtime","link":"https://dotnet.microsoft.com/","winget":"Microsoft.DotNet.DesktopRuntime.10","description":".NET Desktop Runtime 10 is a runtime environment required for running applications developed with .NET 10.","category":"Microsoft Tools","content":".NET 10 Desktop Runtime"}','{"id":"DblInstall1Password","choco":"1password","link":"https://1password.com/","winget":"AgileBits.1Password","description":"1Password is a password manager that allows you to store and manage your passwords securely.","category":"Utilities","content":"1Password"}','{"id":"DblInstall7zip","choco":"7zip","link":"https://7-zip.org/","winget":"7zip.7zip","description":"7-Zip is a free and open-source file archiver utility. It supports several compression formats and provides a high compression ratio, making it a popular choice for file compression.","category":"Utilities","content":"7-zip"}','{"id":"DblInstallAdobe","choco":"adobereader","link":"https://www.adobe.com/acrobat/pdf-reader.html","winget":"Adobe.Acrobat.Reader.64-bit","description":"Adobe Acrobat Reader is a free PDF viewer with essential features for viewing, printing, and annotating PDF documents.","category":"Document","content":"Adobe"}','{"id":"DblInstallAdvancedipscanner","choco":"advanced-ip-scanner","link":"https://www.advanced-ip-scanner.com/","winget":"Famatech.AdvancedIPScanner","description":"Advanced IP Scanner is a fast and easy-to-use network scanner. It is designed to analyze LAN networks and provides information about connected devices.","category":"Pro Tools","content":"Advanced IP Scanner"}','{"id":"DblInstallMsiafterburner","choco":"msiafterburner","link":"https://www.msi.com/Landing/afterburner/graphics-cards","winget":"Guru3D.Afterburner","description":"MSI Afterburner is a graphics card overclocking utility with advanced features.","category":"Utilities","content":"Afterburner"}','{"id":"DblInstallAimpmusicplayer","choco":"aimp","link":"https://www.aimp.ru/","winget":"AIMP.AIMP","description":"AIMP is a feature-rich music player with support for various audio formats, playlists, and customizable user interface.","category":"Multimedia Tools","content":"AIMP (Music Player)"}','{"id":"DblInstallAlacritty","choco":"alacritty","link":"https://alacritty.org/","winget":"Alacritty.Alacritty","description":"Alacritty is a fast, cross-platform, GPU-accelerated terminal emulator.","category":"Utilities","content":"Alacritty"}','{"id":"DblInstallAmazoncorretto21lts","choco":"corretto21jdk","link":"https://aws.amazon.com/corretto/","winget":"Amazon.Corretto.21.JDK","description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","category":"Development","content":"Amazon Corretto 21 (LTS)"}','{"id":"DblInstallAmazoncorretto25lts","choco":"corretto25jdk","link":"https://aws.amazon.com/corretto/","winget":"Amazon.Corretto.25.JDK","description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","category":"Development","content":"Amazon Corretto 25 (LTS)"}','{"id":"DblInstallAmazoncorretto8lts","choco":"corretto8jdk","link":"https://aws.amazon.com/corretto/","winget":"Amazon.Corretto.8.JDK","description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","category":"Development","content":"Amazon Corretto 8 (LTS)"}','{"id":"DblInstallADB","choco":"googleplatformtools","link":"https://developer.android.com/tools/releases/platform-tools","winget":"Google.PlatformTools","description":"Android Debug Bridge (ADB) is a versatile command-line tool that lets you communicate with a device.","category":"Utilities","content":"Android Debug Bridge"}','{"id":"DblInstallAngryipscanner","choco":"angryip","link":"https://angryip.org/","winget":"angryziber.AngryIPScanner","description":"Angry IP Scanner is an open-source and cross-platform network scanner. It is used to scan IP addresses and ports, providing information about network connectivity.","category":"Pro Tools","content":"Angry IP Scanner"}','{"id":"DblInstallAnki","choco":"anki","link":"https://apps.ankiweb.net/","winget":"Anki.Anki","description":"Anki is a spaced repetition flashcard program that makes memorization more efficient.","category":"Document","content":"Anki"}','{"id":"DblInstallAnydesk","choco":"anydesk","link":"https://anydesk.com/","winget":"AnyDesk.AnyDesk","description":"AnyDesk is a remote desktop software that enables users to access and control computers remotely. It is known for its fast connection and low latency.","category":"Utilities","content":"AnyDesk"}','{"id":"DblInstallAnydo","choco":"anydo","link":"https://www.any.do/","winget":"Anydo.Anydo","description":"Any.do is a task management and to-do list application that helps users organize their tasks, set reminders, and collaborate with others.","category":"Utilities","content":"Anydo"}','{"id":"DblInstallAudacity","choco":"Audacity","link":"https://www.audacityteam.org/","winget":"Audacity.Audacity","description":"Audacity is a free and open-source audio editing software known for its powerful recording and editing capabilities.","category":"Multimedia Tools","content":"Audacity"}','{"id":"DblInstallAutohotkey","choco":"autohotkey","link":"https://www.autohotkey.com/","winget":"autohotkey","description":"AutoHotkey is a scripting language for Windows that allows users to create custom automation scripts and macros. It is often used for automating repetitive tasks and customizing keyboard shortcuts.","category":"Utilities","content":"AutoHotkey"}','{"id":"DblInstallAutoruns","choco":"autoruns","link":"https://learn.microsoft.com/sysinternals/downloads/autoruns","winget":"Microsoft.Sysinternals.Autoruns","description":"This utility shows you what programs are configured to run during system bootup or login.","category":"Microsoft Tools","content":"Autoruns"}','{"id":"DblInstallAV1","choco":null,"link":"https://apps.microsoft.com/detail/9mvzqvxjbq9v","winget":"9MVZQVXJBQ9V","description":"AV1 Video Extension provides support for the AV1 video codec in Windows.","category":"Multimedia Tools","content":"AV1 Video Extension"}','{"id":"DblInstallBattlenet","choco":null,"link":"https://download.battle.net/en-us/desktop","winget":"Blizzard.BattleNet","description":"Battle.net is a launcher for games created and developed by Activision Blizzard","category":"Games","content":"Battle.net"}','{"id":"DblInstallBetterbird","choco":"betterbird","link":"https://www.betterbird.eu/","winget":"Betterbird.Betterbird","description":"Betterbird is a fork of Mozilla Thunderbird with additional features and bugfixes.","category":"Communications","content":"Betterbird"}','{"id":"DblInstallBitwarden","choco":"bitwarden","link":"https://bitwarden.com/","winget":"Bitwarden.Bitwarden","description":"Bitwarden is an open-source password management solution. It allows users to store and manage their passwords in a secure and encrypted vault, accessible across multiple devices.","category":"Utilities","content":"Bitwarden"}','{"id":"DblInstallBlender","choco":"blender","link":"https://www.blender.org/","winget":"BlenderFoundation.Blender","description":"Blender is a powerful open-source 3D creation suite, offering modeling, sculpting, animation, and rendering tools.","category":"Multimedia Tools","content":"Blender"}','{"id":"DblInstallBluestacks","choco":"bluestacks","link":"https://www.bluestacks.com/","winget":"BlueStack.BlueStacks","description":"BlueStacks is an Android emulator that lets you run Android apps and games on Windows.","category":"Gaming Launchers","content":"Bluestacks"}','{"id":"DblInstallBlurautoclicker","choco":null,"link":"https://github.com/Blur009/Blur-AutoClicker","winget":"Blur009.BlurAutoClicker","description":"An Auto-clicker with a few advanced features and generally better performance than popular alternatives.","category":"Utilities","content":"BlurAutoClicker"}','{"id":"DblInstallBrave","choco":"brave","link":"https://brave.com/","winget":"Brave.Brave","description":"Brave is a privacy-focused web browser that blocks ads and trackers, offering a faster and safer browsing experience.","category":"Browsers","content":"Brave"}','{"id":"DblInstallBruno","choco":"bruno","link":"https://www.usebruno.com/","winget":"Bruno.Bruno","description":"Bruno is a local-first API client that stores collections as plain text files for version control and collaboration.","category":"Development","content":"Bruno"}','{"id":"DblInstallBulkcrapuninstaller","choco":"bulk-crap-uninstaller","link":"https://www.bcuninstaller.com/","winget":"Klocman.BulkCrapUninstaller","description":"Bulk Crap Uninstaller is a free and open-source uninstaller utility for Windows. It helps users remove unwanted programs and clean up their system by uninstalling multiple applications at once.","category":"Utilities","content":"Bulk Crap Uninstaller"}','{"id":"DblInstallCalibre","choco":"calibre","link":"https://calibre-ebook.com/","winget":"calibre.calibre","description":"Calibre is a powerful and easy-to-use e-book manager, viewer, and converter.","category":"Multimedia Tools","content":"Calibre"}','{"id":"DblInstallCemu","choco":"cemu","link":"https://cemu.info/","winget":"Cemu.Cemu","description":"Cemu is a highly experimental software to emulate Wii U applications on PC.","category":"Gaming Launchers","content":"Cemu"}','{"id":"DblInstallChatgptdesktop","choco":null,"link":"https://chatgpt.com/","winget":"msstore:9NT1R1C2HH7J","description":"The official ChatGPT desktop app for Windows, distributed through the Microsoft Store.","category":"Development","content":"ChatGPT Desktop"}','{"id":"DblInstallChatterino","choco":"chatterino","link":"https://chatterino.com/","winget":"ChatterinoTeam.Chatterino","description":"Chatterino is a chat client for Twitch chat that offers a clean and customizable interface for a better streaming experience.","category":"Utilities","content":"Chatterino"}','{"id":"DblInstallChromium","choco":"chromium","link":"https://github.com/ungoogled-software/ungoogled-chromium","winget":"eloston.ungoogled-chromium","description":"Chromium is the open-source project that serves as the foundation for various web browsers, including Chrome.","category":"Browsers","content":"Chromium"}','{"id":"DblInstallCider","choco":null,"link":"https://cider.sh/","winget":"CiderCollective.Cider","description":"Cider is an open-source Apple Music client for Windows.","category":"Multimedia Tools","content":"Cider"}','{"id":"DblInstallCinebenchr23","choco":null,"link":"https://www.maxon.net/en/cinebench","winget":"Maxon.CinebenchR23","description":"Cinebench R23 is a benchmark tool for comparing CPU rendering performance across systems.","category":"Pro Tools","content":"Cinebench R23"}','{"id":"DblInstallClasicMixer","choco":null,"link":"https://github.com/popeen/Classic-Volume-Mixer","winget":"PopeenCom.ClassicVolumeMixer","description":"Classic Volume Mixer provides quick access to the classic volume mixer in Windows.","category":"Utilities","content":"ClassicVolumeMixer"}','{"id":"DblInstallClaudecode","choco":"claude-code","link":"https://claude.com/product/claude-code","winget":"Anthropic.ClaudeCode","description":"Anthropics agentic coding tool for terminal and IDE development workflows.","category":"Development","content":"Claude Code"}','{"id":"DblInstallClaudedesktop","choco":"claude","link":"https://claude.ai/download","winget":"Anthropic.Claude","description":"Anthropics Claude desktop application for focused AI-assisted work and chat.","category":"Development","content":"Claude Desktop"}','{"id":"DblInstallCloudflarewarp","choco":"warp","link":"https://one.one.one.one/","winget":"Cloudflare.Warp","description":"WARP is a freemium VPN service provided by Cloudflare. Includes usage of Cloudflares DNS","category":"Utilities","content":"Cloudflare WARP"}','{"id":"DblInstallCmake","choco":"cmake","link":"https://cmake.org/","winget":"Kitware.CMake","description":"CMake is an open-source, cross-platform family of tools designed to build, test and package software.","category":"Development","content":"CMake"}','{"id":"DblInstallCodex","choco":"codex","link":"https://openai.com/codex/","winget":"OpenAI.Codex","description":"Codex CLI is an OpenAI coding agent that runs locally in your terminal.","category":"Development","content":"Codex"}','{"id":"DblInstallCpuz","choco":"cpu-z","link":"https://www.cpuid.com/softwares/cpu-z.html","winget":"CPUID.CPU-Z","description":"CPU-Z is a system monitoring and diagnostic tool for Windows. It provides detailed information about the computers hardware components, including the CPU, memory, and motherboard.","category":"Pro Tools","content":"CPU-Z"}','{"id":"DblInstallCryptomator","choco":"cryptomator","link":"https://cryptomator.org/","winget":"Cryptomator.Cryptomator","description":"Cryptomator is a free and open-source tool for encrypting cloud storage files.","category":"Utilities","content":"Cryptomator"}','{"id":"DblInstallCrystaldiskinfo","choco":"crystaldiskinfo","link":"https://crystalmark.info/en/software/crystaldiskinfo/","winget":"CrystalDewWorld.CrystalDiskInfo","description":"Crystal Disk Info is a disk health monitoring tool that provides information about the status and performance of hard drives. It helps users anticipate potential issues and monitor drive health.","category":"Utilities","content":"Crystal Disk Info"}','{"id":"DblInstallCrystaldiskmark","choco":"crystaldiskmark","link":"https://crystalmark.info/en/software/crystaldiskmark/","winget":"CrystalDewWorld.CrystalDiskMark","description":"Crystal Disk Mark is a disk benchmarking tool that measures the read and write speeds of storage devices. It helps users assess the performance of their hard drives and SSDs.","category":"Utilities","content":"Crystal Disk Mark"}','{"id":"DblInstallCursor","choco":"cursoride","link":"https://cursor.com/","winget":"Anysphere.Cursor","description":"AI-powered code editor (VS Code-based) with agentic coding features and integrated AI assistance for development workflows.","category":"Development","content":"Cursor"}','{"id":"DblInstallDeskflow","choco":"deskflow","link":"https://github.com/deskflow/deskflow","winget":"Deskflow.Deskflow","description":"Deskflow is a free and open-source software KVM that lets you share a single keyboard and mouse across multiple computers.","category":"Utilities","content":"Deskflow"}','{"id":"DblInstallDiscord","choco":"discord","link":"https://discord.com/","winget":"Discord.Discord","description":"Discord is a popular communication platform with voice, video, and text chat, designed for gamers but used by a wide range of communities.","category":"Communications","content":"Discord"}','{"id":"DblInstallDismtools","choco":"dismtools","link":"https://github.com/CodingWonders/DISMTools","winget":"CodingWondersSoftware.DISMTools.Stable","description":"DISMTools is a fast, customizable GUI for the DISM utility, supporting Windows images from Windows 7 onward. It handles installations on any drive, offers project support, and lets users tweak settings like color modes, language, and DISM versions; powered by both native DISM and a managed DISM API.","category":"Microsoft Tools","content":"DISMTools"}','{"id":"DblInstallDdu","choco":"ddu","link":"https://www.wagnardsoft.com/display-driver-uninstaller-ddu","winget":"Wagnardsoft.DisplayDriverUninstaller","description":"Display Driver Uninstaller (DDU) is a tool for completely uninstalling graphics drivers from NVIDIA, AMD, and Intel. It is useful for troubleshooting graphics driver-related issues.","category":"Pro Tools","content":"Display Driver Uninstaller"}','{"id":"DblInstallDockerdesktop","choco":"docker-desktop","link":"https://www.docker.com/products/docker-desktop/","winget":"Docker.DockerDesktop","description":"Docker Desktop provides a local environment for building, running, and testing containerized applications on Windows.","category":"Development","content":"Docker Desktop"}','{"id":"DblInstallDorion","choco":"dorion","link":"https://github.com/SpikeHD/Dorion","winget":"SpikeHD.Dorion","description":"Tiny alternative Discord client with a smaller footprint, snappier startup, themes, plugins and more!","category":"Communications","content":"Dorion"}','{"id":"DblInstallDrawio","choco":"drawio","link":"https://www.drawio.com/","winget":"JGraph.Draw","description":"draw.io is a free online diagramming tool for creating flowcharts, mind maps, and more.","category":"Utilities","content":"Draw.io"}','{"id":"DblInstallDropbox","choco":"dropbox","link":"https://www.dropbox.com/","winget":"Dropbox.Dropbox","description":"Dropbox is a cloud storage client for syncing files, sharing content, and keeping documents available across devices.","category":"Utilities","content":"Dropbox"}','{"id":"DblInstallEaapp","choco":"ea-app","link":"https://www.ea.com/ea-app","winget":"ElectronicArts.EADesktop","description":"EA App is a platform for accessing and playing Electronic Arts games.","category":"Gaming Launchers","content":"EA Desktop App"}','{"id":"DblInstallEartrumpetaudio","choco":"eartrumpet","link":"https://eartrumpet.app/","winget":"File-New-Project.EarTrumpet","description":"EarTrumpet is an audio control app for Windows, providing a simple and intuitive interface for managing sound settings.","category":"Multimedia Tools","content":"EarTrumpet (Audio)"}','{"id":"DblInstallEdge","choco":"microsoft-edge","link":"https://www.microsoft.com/edge","winget":"Microsoft.Edge","description":"Microsoft Edge is a modern web browser built on Chromium, offering performance, security, and integration with Microsoft services.","category":"Browsers","content":"Edge"}','{"id":"DblInstallMatrix","choco":"element-desktop","link":"https://element.io/","winget":"Element.Element","description":"Element is a client for Matrix; an open network for secure, decentralized communication.","category":"Communications","content":"Element (Matrix)"}','{"id":"DblInstallEmulationstation","choco":null,"link":"https://es-de.org/","winget":"ES-DE.EmulationStation-DE","description":"EmulationStation Desktop Edition is a frontend for browsing and launching games from your multi-platform game collection.","category":"Gaming Launchers","content":"EmulationStation Desktop Edition"}','{"id":"DblInstallEnteauth","choco":"ente-auth","link":"https://ente.io/auth/","winget":"ente-io.auth-desktop","description":"Ente Auth is a free, cross-platform, end-to-end encrypted authenticator app.","category":"Utilities","content":"Ente Auth"}','{"id":"DblInstallEpicgames","choco":"epicgameslauncher","link":"https://store.epicgames.com/","winget":"EpicGames.EpicGamesLauncher","description":"Epic Games Launcher is the client for accessing and playing games from the Epic Games Store.","category":"Gaming Launchers","content":"Epic Games Store"}','{"id":"DblInstallEsearch","choco":"everything","link":"https://www.voidtools.com/","winget":"oidtools.Everything","description":"Everything is a search engine that locates files and folders by filename instantly for Windows. Unlike Windows search Everything initially displays every file and folder on your computer (hence the name Everything). You type in a search filter to limit what files and folders are displayed.","category":"Utilities","content":"Everything"}','{"id":"DblInstallFlux","choco":"flux","link":"https://justgetflux.com/","winget":"flux.flux","description":"f.lux adjusts the color temperature of your screen to reduce eye strain during nighttime use.","category":"Utilities","content":"F.lux"}','{"id":"DblInstallFastnodemanager","choco":"fnm","link":"https://github.com/Schniz/fnm","winget":"Schniz.fnm","description":"Fast Node Manager (fnm) is a fast, cross-platform tool for installing and switching between Node.js versions.","category":"Development","content":"Fast Node Manager"}','{"id":"DblInstallFFmpeg","choco":"ffmpeg","link":"https://ffmpeg.org/","winget":"Gyan.FFmpeg","description":"FFmpeg is a complete, cross-platform solution for recording, converting, and streaming audio and video.","category":"Multimedia Tools","content":"FFmpeg"}','{"id":"DblInstallFigma","choco":"figma","link":"https://www.figma.com/","winget":"Figma.Figma","description":"Figma is a web-based vector graphics editor and prototyping tool for collaborative design.","category":"Multimedia Tools","content":"Figma"}','{"id":"DblInstallFiles","choco":"files","link":"https://files.community/","winget":"FilesCommunity.Files","description":"Alternative file explorer.","category":"Utilities","content":"Files"}','{"id":"DblInstallFirefoxesr","choco":"FirefoxESR","link":"https://www.mozilla.org/firefox/enterprise/","winget":"Mozilla.Firefox.ESR","description":"Mozilla Firefox is an open-source web browser known for its customization options, privacy features, and extensions. Firefox ESR (Extended Support Release) receives major updates every 42 weeks with minor updates such as crash fixes, security fixes and policy updates as needed, but at least every four weeks.","category":"Browsers","content":"Firefox ESR"}','{"id":"DblInstallFloorp","choco":"floorp","link":"https://floorp.app/","winget":"Ablaze.Floorp","description":"Floorp is an open-source web browser project that aims to provide a simple and fast browsing experience.","category":"Browsers","content":"Floorp"}','{"id":"DblInstallFoobar2000musicplayer","choco":"foobar2000","link":"https://www.foobar2000.org/","winget":"PeterPawlowski.foobar2000","description":"foobar2000 is a highly customizable and extensible music player for Windows, known for its modular design and advanced features.","category":"Multimedia Tools","content":"foobar2000 (Music Player)"}','{"id":"DblInstallFoxitpdfreader","choco":"foxitreader","link":"https://www.foxit.com/pdf-reader/","winget":"Foxit.FoxitReader","description":"Foxit PDF Reader is a free PDF viewer with a familiar ribbon-style interface.","category":"Document","content":"Foxit PDF Reader"}','{"id":"DblInstallGimpimageeditor","choco":"gimp","link":"https://www.gimp.org/","winget":"GIMP.GIMP.3","description":"GIMP is a versatile open-source raster graphics editor used for tasks such as photo retouching, image editing, and image composition.","category":"Multimedia Tools","content":"GIMP (Image Editor)"}','{"id":"DblInstallGit","choco":"git","link":"https://git-scm.com/","winget":"Git.Git","description":"Git is a distributed version control system widely used for tracking changes in source code during software development.","category":"Development","content":"Git"}','{"id":"DblInstallGitextensions","choco":"gitextensions","link":"https://gitextensions.github.io/","winget":"GitExtensionsTeam.GitExtensions","description":"Git Extensions is a graphical Git client for Windows with repository, history, and commit management tools.","category":"Development","content":"Git Extensions"}','{"id":"DblInstallGithubcli","choco":"gh","link":"https://cli.github.com/","winget":"GitHub.cli","description":"GitHub CLI brings pull requests, issues, releases, and other GitHub workflows to the terminal.","category":"Development","content":"GitHub CLI"}','{"id":"DblInstallGithubdesktop","choco":"git;github-desktop","link":"https://desktop.github.com/","winget":"GitHub.GitHubDesktop","description":"GitHub Desktop is a visual Git client that simplifies collaboration on GitHub repositories with an easy-to-use interface.","category":"Development","content":"GitHub Desktop"}','{"id":"DblInstallGlazewm","choco":"glazewm","link":"https://github.com/glzr-io/glazewm","winget":"glzr-io.glazewm","description":"GlazeWM is a tiling window manager for Windows inspired by i3 and Polybar.","category":"Utilities","content":"GlazeWM"}','{"id":"DblInstallGolang","choco":"golang","link":"https://go.dev/","winget":"GoLang.Go","description":"Go (or Golang) is a statically typed, compiled programming language designed for simplicity, reliability, and efficiency.","category":"Development","content":"Go Programming Language"}','{"id":"DblInstallGodotEngine","choco":"godot --pre","link":"https://godotengine.org/","winget":"GodotEngine.GodotEngine","description":"Godot Engine is a free and open-source game engine for 2D and 3D game development.","category":"Development","content":"Godot Engine"}','{"id":"DblInstallGog","choco":"goggalaxy","link":"https://www.gog.com/galaxy","winget":"GOG.Galaxy","description":"GOG Galaxy is a gaming client that offers DRM-free games, additional content, and more.","category":"Gaming Launchers","content":"GOG Galaxy"}','{"id":"DblInstallChrome","choco":"googlechrome","link":"https://www.google.com/chrome/","winget":"Google.Chrome","description":"Google Chrome is a widely used web browser known for its speed, simplicity, and seamless integration with Google services.","category":"Browsers","content":"Google Chrome"}','{"id":"DblInstallGoogleDrive","choco":"googledrive","link":"https://www.google.com/drive/","winget":"Google.GoogleDrive","description":"File syncing across devices all tied to your Google account.","category":"Utilities","content":"Google Drive"}','{"id":"DblInstallGpuz","choco":"gpu-z","link":"https://www.techpowerup.com/gpuz/","winget":"TechPowerUp.GPU-Z","description":"GPU-Z provides detailed information about your graphics card and GPU.","category":"Pro Tools","content":"GPU-Z"}','{"id":"DblInstallGreenshot","choco":"greenshot","link":"https://getgreenshot.org/","winget":"Greenshot.Greenshot","description":"Greenshot is a free and open-source screenshot tool for Windows.","category":"Multimedia Tools","content":"Greenshot"}','{"id":"DblInstallGsudo","choco":"gsudo","link":"https://gerardog.github.io/gsudo/","winget":"gerardog.gsudo","description":"gsudo is a sudo equivalent for Windows. It allows you to run commands with elevated administrative privileges directly within the current console window.","category":"Pro Tools","content":"gsudo"}','{"id":"DblInstallHandbrake","choco":"handbrake","link":"https://handbrake.fr/","winget":"HandBrake.HandBrake","description":"HandBrake is an open-source video transcoder, allowing you to convert video from nearly any format to a selection of widely supported codecs.","category":"Multimedia Tools","content":"Handbrake"}','{"id":"DblInstallHeidisql","choco":"heidisql","link":"https://www.heidisql.com/","winget":"HeidiSQL.HeidiSQL","description":"HeidiSQL is a free and open-source database management tool for MySQL, MariaDB, and more.","category":"Development","content":"HeidiSQL"}','{"id":"DblInstallHelium","choco":"helium","link":"https://helium.computer/","winget":"ImputNet.Helium","description":"Private, fast, and honest web browser.","category":"Browsers","content":"Helium"}','{"id":"DblInstallHeroic","choco":"heroic-games-launcher","link":"https://heroicgameslauncher.com/","winget":"HeroicGamesLauncher.HeroicGamesLauncher","description":"Heroic Games Launcher is an open-source alternative game launcher for Epic Games Store.","category":"Gaming Launchers","content":"Heroic Games Launcher"}','{"id":"DblInstallHugo","choco":"hugo-extended","link":"https://gohugo.io/","winget":"Hugo.Hugo.Extended","description":"The worlds fastest framework for building websites.","category":"Utilities","content":"Hugo"}','{"id":"DblInstallHwinfo","choco":"hwinfo","link":"https://www.hwinfo.com/","winget":"REALiX.HWiNFO","description":"HWiNFO provides comprehensive hardware information and diagnostics for Windows.","category":"Pro Tools","content":"HWiNFO"}','{"id":"DblInstallHwmonitor","choco":"hwmonitor","link":"https://www.cpuid.com/softwares/hwmonitor.html","winget":"CPUID.HWMonitor","description":"HWMonitor is a hardware monitoring program that reads PC systems main health sensors.","category":"Pro Tools","content":"HWMonitor"}','{"id":"DblInstallHxD","choco":"HxD","link":"https://mh-nexus.de/en/hxd/","winget":"MHNexus.HxD","description":"HxD is a free hex editor that allows you to edit, view, search, and analyze binary files.","category":"Microsoft Tools","content":"HxD Hex Editor"}','{"id":"DblInstallNGENUITY","choco":null,"link":"https://hyperx.com/pages/ngenuity","winget":"9P1TBXR6QDCX","description":"HyperX NGENUITY is a configuration software for HyperX peripherals.","category":"Utilities","content":"HyperX NGENUITY"}','{"id":"DblInstallImageglass","choco":"imageglass","link":"https://imageglass.org/","winget":"DuongDieuPhap.ImageGlass","description":"ImageGlass is a versatile image viewer with support for various image formats and a focus on simplicity and speed.","category":"Multimedia Tools","content":"ImageGlass"}','{"id":"DblInstallInternetdownloadmanager","choco":"internet-download-manager","link":"https://www.internetdownloadmanager.com/","winget":"Tonec.InternetDownloadManager","description":"Internet Download Manager is a download manager for accelerating, resuming, and scheduling file downloads.","category":"Utilities","content":"Internet Download Manager"}','{"id":"DblInstallIrfanview","choco":"irfanview","link":"https://www.irfanview.com/","winget":"IrfanSkiljan.IrfanView","description":"IrfanView is a lightweight, fast, and free image viewer and editor. Supports multiple formats, batch processing, and powerful plugins.","category":"Multimedia Tools","content":"IrfanView"}','{"id":"DblInstallItch","choco":"itch","link":"https://itch.io/app","winget":"ItchIo.Itch","description":"Itch.io is a digital distribution platform for indie games and creative projects.","category":"Gaming Launchers","content":"itch.io"}','{"id":"DblInstallItunes","choco":"itunes","link":"https://www.apple.com/itunes/","winget":"Apple.iTunes","description":"iTunes is a media player, media library, and online radio broadcaster application developed by Apple Inc.","category":"Multimedia Tools","content":"iTunes"}','{"id":"DblInstallJava11","choco":null,"link":"https://adoptium.net/","winget":"EclipseAdoptium.Temurin.11.JRE","description":"Java 11 is a long-term support release of the Java Development Kit.","category":"Development","content":"Java 11"}','{"id":"DblInstallJava8","choco":"corretto8jdk","link":"https://aws.amazon.com/corretto/","winget":"Amazon.Corretto.8.JDK","description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","category":"Development","content":"Amazon Corretto 8 (LTS)"}','{"id":"DblInstallJava21","choco":"corretto21jdk","link":"https://aws.amazon.com/corretto/","winget":"Amazon.Corretto.21.JDK","description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","category":"Development","content":"Amazon Corretto 21 (LTS)"}','{"id":"DblInstallJava25","choco":"corretto25jdk","link":"https://aws.amazon.com/corretto/","winget":"Amazon.Corretto.25.JDK","description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","category":"Development","content":"Amazon Corretto 25 (LTS)"}','{"id":"DblInstallJdownloader","choco":"jdownloader","link":"https://jdownloader.org/","winget":"AppWork.JDownloader","description":"JDownloader is a free, open-source download manager that simplifies downloading files from hosting sites.","category":"Utilities","content":"JDownloader"}','{"id":"DblInstallJellyfinmediaplayer","choco":"jellyfin-media-player","link":"https://jellyfin.org/","winget":"Jellyfin.JellyfinMediaPlayer","description":"Jellyfin Media Player is a client application for the Jellyfin media server, providing access to your media library.","category":"Selfhosted Tools","content":"Jellyfin Media Player"}','{"id":"DblInstallJellyfinserver","choco":"jellyfin","link":"https://jellyfin.org/","winget":"Jellyfin.Server","description":"Jellyfin Server is an open-source media server software, allowing you to organize and stream your media library.","category":"Selfhosted Tools","content":"Jellyfin Server"}','{"id":"DblInstallJetbrainstoolbox","choco":"jetbrainstoolbox","link":"https://www.jetbrains.com/toolbox-app/","winget":"JetBrains.Toolbox","description":"Jetbrains Toolbox is a platform for easy installation and management of JetBrains developer tools.","category":"Development","content":"Jetbrains Toolbox"}','{"id":"DblInstallJoplin","choco":"joplin","link":"https://joplinapp.org/","winget":"Joplin.Joplin","description":"Joplin is an open-source note-taking and to-do application with synchronization capabilities.","category":"Document","content":"Joplin"}','{"id":"DblInstallJpegview","choco":"jpegview","link":"https://github.com/sylikc/jpegview","winget":"sylikc.JPEGView","description":"JPEGView is a lean, fast and highly configurable viewer/editor for JPEG, BMP, PNG, WEBP, TGA, GIF, JXL, HEIC, HEIF, AVIF, and TIFF images with a minimal GUI.","category":"Utilities","content":"JPEG View"}','{"id":"DblInstallKlite","choco":"k-litecodecpackstandard","link":"https://codecguide.com/","winget":"CodecGuide.K-LiteCodecPack.Standard","description":"K-Lite Codec Pack Standard is a collection of audio and video codecs and related tools, providing essential components for media playback.","category":"Multimedia Tools","content":"K-Lite Codec Pack"}','{"id":"DblInstallKDEConnect","choco":"kdeconnect","link":"https://kdeconnect.kde.org/","winget":"KDE.KDEConnect","description":"KDE Connect is a tool that enables communication between your Linux desktop and Android device.","category":"Utilities","content":"KDE Connect"}','{"id":"DblInstallKeepass","choco":"keepassxc","link":"https://keepassxc.org/","winget":"KeePassXCTeam.KeePassXC","description":"KeePassXC is a modern, secure, and open-source password manager that stores and manages your most sensitive information. You can run KeePassXC on Windows, macOS, and Linux systems. KeePassXC is for people with extremely high demands of secure personal data management. It saves many different types of information, such as usernames, passwords, URLs, attachments, and notes in an offline, encrypted file that can be stored in any location, including private and public cloud solutions. For easy identification and management, user-defined titles and icons can be specified for entries. In addition, entries are sorted into customizable groups. An integrated search function allows you to use advanced patterns to easily find any entry in your database. A customizable, fast, and easy-to-use password generator utility allows you to create passwords with any combination of characters or easy to remember passphrases.","category":"Utilities","content":"KeePassXC"}','{"id":"DblInstallKodi","choco":"kodi","link":"https://kodi.tv/","winget":"XBMCFoundation.Kodi","description":"Kodi is an open-source media center application that allows you to play and view most videos, music, podcasts, and other digital media files.","category":"Selfhosted Tools","content":"Kodi"}','{"id":"DblInstallLazygit","choco":"lazygit","link":"https://github.com/jesseduffield/lazygit","winget":"JesseDuffield.lazygit","description":"Simple terminal UI for git commands.","category":"Development","content":"Lazygit"}','{"id":"DblInstallLibreoffice","choco":"libreoffice-fresh","link":"https://www.libreoffice.org/","winget":"TheDocumentFoundation.LibreOffice","description":"LibreOffice is a powerful and free office suite, compatible with other major office suites.","category":"Document","content":"LibreOffice"}','{"id":"DblInstallLibrewolf","choco":"librewolf","link":"https://librewolf.net/","winget":"Librewolf.Librewolf","description":"LibreWolf is a privacy-focused web browser based on Firefox, with additional privacy and security enhancements.","category":"Browsers","content":"Librewolf"}','{"id":"DblInstallLocalsend","choco":"localsend.install","link":"https://localsend.org/","winget":"LocalSend.LocalSend","description":"An open-source cross-platform alternative to AirDrop.","category":"Selfhosted Tools","content":"LocalSend"}','{"id":"DblInstallLua","choco":"lua","link":"https://github.com/rjpcomputing/luaforwindows","winget":"rjpcomputing.luaforwindows","description":"A batteries included environment for the Lua scripting language on Windows.","category":"Development","content":"Lua"}','{"id":"DblInstallMedal","choco":null,"link":"https://medal.tv/","winget":"MedalB.V.Medal","description":"Medal is a screen recording and sharing app for gamers.","category":"Gaming Launchers","content":"Medal"}','{"id":"DblInstallMediaplayerclassichomecinema","choco":"mpc-hc-clsid2","link":"https://github.com/clsid2/mpc-hc","winget":"clsid2.mpc-hc","description":"Media Player Classic - Home Cinema (MPC-HC) is a free and open-source video and audio player for Windows. MPC-HC is based on the original Guliverkli project and contains many additional features and bug fixes.","category":"Multimedia Tools","content":"Media Player Classic - Home Cinema"}','{"id":"DblInstallMediaInfo","choco":"mediainfo","link":"https://mediaarea.net/MediaInfo","winget":"MediaArea.MediaInfo.GUI","description":"MediaInfo is a tool that provides detailed information about video and audio files.","category":"Multimedia Tools","content":"MediaInfo"}','{"id":"DblInstallTeams","choco":"teams","link":"https://www.microsoft.com/microsoft-teams/","winget":"Microsoft.Teams","description":"Microsoft Teams is a collaboration platform that integrates with Office 365 and offers chat, video conferencing, file sharing, and more.","category":"Communications","content":"Microsoft Teams"}','{"id":"DblInstallMinitoolpartitionwizard","choco":"minitoolpartitionwizard","link":"https://www.partitionwizard.com/","winget":"MiniTool.PartitionWizard.Free","description":"Comprehensive free partition manager that performs advanced operations Windows natively cannot, such as merging partitions, converting file systems, and organizing disk capacity.","category":"Utilities","content":"MiniTool Partition Wizard"}','{"id":"DblInstallMKVToolNix","choco":"mkvtoolnix","link":"https://mkvtoolnix.download/","winget":"MoritzBunkus.MKVToolNix","description":"MKVToolNix is a set of tools for creating, altering, and inspecting Matroska (MKV) files.","category":"Multimedia Tools","content":"MKVToolNix"}','{"id":"DblInstallModrinthapp","choco":"modrinth-app","link":"https://modrinth.com/app","winget":"Modrinth.ModrinthApp","description":"Modrinth App is a desktop application for managing Minecraft mods and modpacks.","category":"Games","content":"Modrinth App"}','{"id":"DblInstallMoonlight","choco":"moonlight-qt","link":"https://moonlight-stream.org/","winget":"MoonlightGameStreamingProject.Moonlight","description":"Moonlight/GameStream Client allows you to stream PC games to other devices over your local network.","category":"Selfhosted Tools","content":"Moonlight Stream Client"}','{"id":"DblInstallFirefox","choco":"firefox","link":"https://www.mozilla.org/firefox/","winget":"Mozilla.Firefox","description":"Mozilla Firefox is an open-source web browser known for its customization options, privacy features, and extensions.","category":"Browsers","content":"Mozilla Firefox"}','{"id":"DblInstallMpcqt","choco":"mediainfo","link":"https://github.com/mpc-qt/mpc-qt","winget":"mpc-qt.mpc-qt","description":"Media Player Classic Qute Theater","category":"Multimedia Tools","content":"mpc-qt"}','{"id":"DblInstallMpv","choco":"mpvio","link":"https://mpv.io/","winget":"shinchiro.mpv","description":"mpv is a free, open source, and cross-platform media player supporting a wide variety of media formats, codecs, and subtitle types.","category":"Multimedia Tools","content":"mpv"}','{"id":"DblInstallMsedgeredirect","choco":"msedgeredirect","link":"https://github.com/rcmaehl/MSEdgeRedirect","winget":"rcmaehl.MSEdgeRedirect","description":"A Tool to Redirect News, Search, Widgets, Weather, and More to your default browser.","category":"Utilities","content":"MSEdgeRedirect"}','{"id":"DblInstallMullvad","choco":"null","link":"https://mullvad.net/browser","winget":"MullvadVPN.MullvadBrowser","description":"Mullvad Browser is a privacy-focused web browser, developed in partnership with the Tor Project.","category":"Browsers","content":"Mullvad Browser"}','{"id":"DblInstallMullvadvpn","choco":"mullvad-app","link":"https://mullvad.net/","winget":"MullvadVPN.MullvadVPN","description":"This is the VPN client software for the Mullvad VPN service.","category":"Pro Tools","content":"Mullvad VPN"}','{"id":"DblInstallMySQL","choco":"mysql","link":"https://www.mysql.com/","winget":"Oracle.MySQL","description":"MySQL is a popular open-source relational database management system.","category":"Development","content":"MySQL"}','{"id":"DblInstallNanazip","choco":"nanazip","link":"https://github.com/M2Team/NanaZip","winget":"M2Team.NanaZip","description":"NanaZip is a fast and efficient file compression and decompression tool.","category":"Utilities","content":"NanaZip"}','{"id":"DblInstallNaps2scanner","choco":"naps2","link":"https://www.naps2.com/","winget":"Cyanfish.NAPS2","description":"NAPS2 is a document scanning application that simplifies the process of creating electronic documents.","category":"Document","content":"NAPS2 (Scanner)"}','{"id":"DblInstallNeovim","choco":"neovim","link":"https://neovim.io/","winget":"Neovim.Neovim","description":"Neovim is a highly extensible text editor and an improvement over the original Vim editor.","category":"Document","content":"Neovim"}','{"id":"DblInstallNeovim","choco":"neovim","link":"https://neovim.io/","winget":"Neovim.Neovim","description":"Neovim Nightly is the bleeding-edge build of the Neovim text editor.","category":"Document","content":"Neovim"}','{"id":"DblInstallNetbird","choco":"netbird","link":"https://netbird.io/","winget":"Netbird.Netbird","description":"NetBird is an open-source alternative comparable to TailScale that can be connected to a self-hosted server.","category":"Selfhosted Tools","content":"NetBird"}','{"id":"DblInstallNextclouddesktop","choco":"nextcloud-client","link":"https://nextcloud.com/","winget":"Nextcloud.NextcloudDesktop","description":"Nextcloud Desktop is the official desktop client for the Nextcloud file synchronization and sharing platform.","category":"Selfhosted Tools","content":"Nextcloud Desktop"}','{"id":"DblInstallNilesoftshell","choco":"nilesoft-shell","link":"https://nilesoft.org/","winget":"Nilesoft.Shell","description":"Shell is an expanded context menu tool that adds extra functionality and customization options to the Windows context menu.","category":"Utilities","content":"Nilesoft Shell"}','{"id":"DblInstallNmap","choco":"nmap","link":"https://nmap.org","winget":"Insecure.Nmap","description":"Nmap (Network Mapper) is an open-source tool for network exploration and security auditing. It discovers devices on a network and provides information about their ports and services.","category":"Pro Tools","content":"Nmap"}','{"id":"DblInstallNodemanager","choco":"nvm.install","link":"https://github.com/coreybutler/nvm-windows","winget":"CoreyButler.NVMforWindows","description":"Node Version Manager (NVM) allows you to install and switch between multiple Node.js versions.","category":"Development","content":"Node Version Manager (NVM)"}','{"id":"DblInstallNodejs","choco":"nodejs","link":"https://nodejs.org/","winget":"OpenJS.NodeJS","description":"NodeJS is a JavaScript runtime built on Chromes V8 JavaScript engine for building server-side and networking applications.","category":"Development","content":"Node.js"}','{"id":"DblInstallNodejslts","choco":"nodejs-lts","link":"https://nodejs.org/","winget":"OpenJS.NodeJS.LTS","description":"NodeJS LTS provides Long-Term Support releases for stable and reliable server-side JavaScript development.","category":"Development","content":"Node.js LTS"}','{"id":"DblInstallNomacs","choco":"nomacs","link":"https://nomacs.org/","winget":"nomacs.nomacs","description":"nomacs is a free, open-source image viewer, which supports multiple platforms. You can use it for viewing all common image formats, including RAW and .psd images.","category":"Multimedia Tools","content":"nomacs"}','{"id":"DblInstallNotepadplus","choco":"notepadplusplus","link":"https://notepad-plus-plus.org/","winget":"Notepad++.Notepad++","description":"Notepad++ is a free, open-source code editor and Notepad replacement with support for multiple languages.","category":"Document","content":"Notepad"}','{"id":"DblInstallNotepadsApp","choco":null,"link":"https://www.notepadsapp.com/","winget":"JackieLiu.NotepadsApp","description":"Notepads is a modern, lightweight text editor for Windows.","category":"Document","content":"Notepads"}','{"id":"DblInstallNotion","choco":"notion","link":"https://www.notion.com/","winget":"Notion.Notion","description":"Notion is an all-in-one workspace for notes, tasks, wikis, and databases.","category":"Document","content":"Notion"}','{"id":"DblInstallNtlite","choco":"ntlite-free","link":"https://www.ntlite.com/","winget":"Nlitesoft.NTLite","description":"Integrate updates, drivers, automate Windows and application setup, speedup Windows deployment process and have it all set for the next time.","category":"Microsoft Tools","content":"NTLite"}','{"id":"DblInstallNTop","choco":"ntop","link":"https://github.com/gsass1/NTop","winget":"gsass1.NTop","description":"NTop is a network monitoring tool that provides real-time traffic analysis.","category":"Utilities","content":"NTop"}','{"id":"DblInstallNuget","choco":"nuget.commandline","link":"https://www.nuget.org/","winget":"Microsoft.NuGet","description":"NuGet is a package manager for the .NET framework, enabling developers to manage and share libraries in their .NET applications.","category":"Microsoft Tools","content":"NuGet"}','{"id":"DblInstallNvclean","choco":null,"link":"https://www.techpowerup.com/nvcleanstall/","winget":"TechPowerUp.NVCleanstall","description":"NVCleanstall is a tool designed to customize NVIDIA driver installations, allowing advanced users to control more aspects of the installation process.","category":"Utilities","content":"NVCleanstall"}','{"id":"DblInstallGeforcenow","choco":"nvidia-geforce-now","link":"https://www.nvidia.com/geforce-now/","winget":"Nvidia.GeforceNOW","description":"GeForce NOW is a cloud gaming service that allows you to play high-quality PC games on your device.","category":"Gaming Launchers","content":"NVIDIA GeForce NOW"}','{"id":"DblInstallObs","choco":"obs-studio","link":"https://obsproject.com/","winget":"OBSProject.OBSStudio","description":"OBS Studio is a free and open-source software for video recording and live streaming. It supports real-time video/audio capturing and mixing, making it popular among content creators.","category":"Multimedia Tools","content":"OBS Studio"}','{"id":"DblInstallObsidian","choco":"obsidian","link":"https://obsidian.md/","winget":"Obsidian.Obsidian","description":"Obsidian is a powerful note-taking and knowledge management application.","category":"Document","content":"Obsidian"}','{"id":"DblInstallOfgbohfrickgoback","choco":"ofgb","link":"https://github.com/xM4ddy/OFGB","winget":"xM4ddy.OFGB","description":"GUI Tool to remove ads from various places around Windows 11","category":"Utilities","content":"OFGB (Oh Frick Go Back)"}','{"id":"DblInstallOhmyposh","choco":"oh-my-posh","link":"https://ohmyposh.dev/","winget":"JanDeDobbeleer.OhMyPosh","description":"Oh My Posh is a cross-platform prompt theme engine for any shell.","category":"Development","content":"Oh My Posh (Prompt)"}','{"id":"DblInstallOkular","choco":"okular","link":"https://okular.kde.org/","winget":"KDE.Okular","description":"Okular is a versatile document viewer with advanced features.","category":"Document","content":"Okular"}','{"id":"DblInstallOnedrive","choco":"onedrive","link":"https://www.microsoft.com/microsoft-365/onedrive/","winget":"Microsoft.OneDrive","description":"OneDrive is a cloud storage service provided by Microsoft, allowing users to store and share files securely across devices.","category":"Microsoft Tools","content":"OneDrive"}','{"id":"DblInstallOnlyoffice","choco":"onlyoffice","link":"https://www.onlyoffice.com/desktop.aspx","winget":"ONLYOFFICE.DesktopEditors","description":"ONLYOFFICE Desktop is a comprehensive office suite for document editing and collaboration.","category":"Document","content":"OnlyOffice Desktop"}','{"id":"DblInstallOpautoclicker","choco":"autoclicker","link":"https://www.opautoclicker.com/","winget":"OPAutoClicker.OPAutoClicker","description":"A full-fledged autoclicker with two modes of autoclicking, at your dynamic cursor location or at a prespecified location.","category":"Utilities","content":"OPAutoClicker"}','{"id":"DblInstallOpenrgb","choco":"openrgb","link":"https://openrgb.org/","winget":"CalcProgrammer1.OpenRGB","description":"OpenRGB is an open-source RGB lighting control software designed to manage and control RGB lighting for various components and peripherals.","category":"Utilities","content":"OpenRGB"}','{"id":"DblInstallOpenvpnconnect","choco":"openvpn-connect","link":"https://openvpn.net/client/","winget":"OpenVPNTechnologies.OpenVPNConnect","description":"OpenVPN Connect is a VPN client that allows you to connect securely to a VPN server. It provides a secure and encrypted connection for protecting your online privacy.","category":"Pro Tools","content":"OpenVPN Connect"}','{"id":"DblInstallOverwolf","choco":"overwolf","link":"https://www.curseforge.com/","winget":"Overwolf.CurseForge","description":"Popular platform for game overlays and companion apps (mod managers, trackers, etc.), widely used by gamers.","category":"Games","content":"Overwolf"}','{"id":"DblInstallPaintnet","choco":"paint.net","link":"https://www.getpaint.net/","winget":"dotPDN.PaintDotNet","description":"Paint.NET is a free image and photo editing software for Windows. It features an intuitive user interface and supports a wide range of powerful editing tools.","category":"Multimedia Tools","content":"Paint.NET"}','{"id":"DblInstallParsec","choco":"parsec","link":"https://parsec.app/","winget":"Parsec.Parsec","description":"Parsec is a low-latency, high-quality remote desktop sharing application for collaborating and gaming across devices.","category":"Utilities","content":"Parsec"}','{"id":"DblInstallPdfxchangeeditor","choco":"pdfxchangeeditor","link":"https://www.pdf-xchange.com/product/pdf-xchange-editor","winget":"TrackerSoftware.PDF-XChangeEditor","description":"A comprehensive Windows-based software suite and editor for creating, viewing, editing, annotating, and signing PDF files.","category":"Document","content":"PDF-XChange Editor"}','{"id":"DblInstallPdf24creator","choco":"pdf24","link":"https://www.pdf24.org/","winget":"geeksoftwareGmbH.PDF24Creator","description":"Free and easy-to-use online/desktop PDF tools that make you more productive","category":"Document","content":"PDF24 Creator"}','{"id":"DblInstallPdfgear","choco":"pdfgear","link":"https://www.pdfgear.com/","winget":"PDFgear.PDFgear","description":"PDFgear is a piece of full-featured PDF management software for Windows, macOS, and mobile, and its completely free to use.","category":"Document","content":"PDFgear"}','{"id":"DblInstallPdfsambasic","choco":"pdfsam","link":"https://pdfsam.org/","winget":"PDFsam.PDFsam","description":"PDFsam Basic is a free and open-source tool for splitting, merging, and rotating PDF files.","category":"Document","content":"PDFsam Basic"}','{"id":"DblInstallPeazip","choco":"peazip","link":"https://peazip.github.io/","winget":"Giorgiotani.Peazip","description":"PeaZip is a free, open-source file archiver utility that supports multiple archive formats and provides encryption features.","category":"Utilities","content":"PeaZip"}','{"id":"DblInstallPlaynite","choco":"playnite","link":"https://playnite.link/","winget":"Playnite.Playnite","description":"Playnite is an open-source video game library manager with one simple goal: To provide a unified interface for all of your games.","category":"Gaming Launchers","content":"Playnite"}','{"id":"DblInstallPlex","choco":"plex","link":"https://www.plex.tv/","winget":"Plex.Plex","description":"Plex Desktop for Windows is the front end for Plex Media Server.","category":"Selfhosted Tools","content":"Plex Desktop"}','{"id":"DblInstallPlexServer","choco":"plexmediaserver","link":"https://www.plex.tv/","winget":"Plex.PlexMediaServer","description":"Plex Media Server is a media server software that allows you to organize and stream your media library. It supports various media formats and offers a wide range of features.","category":"Selfhosted Tools","content":"Plex Media Server"}','{"id":"DblInstallPnpm","choco":"pnpm","link":"https://pnpm.io/","winget":"pnpm.pnpm","description":"pnpm is a fast and disk space efficient package manager for JavaScript and Node.js applications.","category":"Development","content":"pnpm"}','{"id":"DblInstallPodman","choco":null,"link":"https://podman.io/","winget":"RedHat.Podman","description":"Podman is a daemonless container engine for developing, managing, and running containers.","category":"Development","content":"Podman"}','{"id":"DblInstallPolicyplus","choco":null,"link":"https://github.com/Fleex255/PolicyPlus","winget":"Fleex255.PolicyPlus","description":"Local Group Policy Editor plus more, for all Windows editions.","category":"Utilities","content":"Policy Plus"}','{"id":"DblInstallPostbox","choco":null,"link":"https://www.postbox-inc.com/","winget":"Postbox.Postbox","description":"Postbox is a powerful email client for professionals and enthusiasts.","category":"Utilities","content":"Postbox"}','{"id":"DblInstallPostman","choco":"postman","link":"https://www.postman.com/","winget":"Postman.Postman","description":"Postman is an API platform and desktop client for designing, testing, documenting, and collaborating on APIs.","category":"Development","content":"Postman"}','{"id":"DblInstallPowershell","choco":"powershell-core","link":"https://github.com/PowerShell/PowerShell","winget":"Microsoft.PowerShell","description":"PowerShell is a task automation framework and scripting language designed for system administrators, offering powerful command-line capabilities.","category":"Microsoft Tools","content":"PowerShell"}','{"id":"DblInstallPowertoys","choco":"powertoys","link":"https://github.com/microsoft/PowerToys","winget":"Microsoft.PowerToys","description":"PowerToys is a set of utilities for power users to enhance productivity, featuring tools like FancyZones, PowerRename, and more.","category":"Microsoft Tools","content":"PowerToys"}','{"id":"DblInstallPrism","choco":"prismlauncher","link":"https://prismlauncher.org/","winget":"PrismLauncher.PrismLauncher","description":"Prism Launcher is an open-source Minecraft launcher with the ability to manage multiple instances, accounts, and mods.","category":"Gaming Launchers","content":"Prism Launcher"}','{"id":"DblInstallProcessExplorer","choco":"procexp","link":"https://learn.microsoft.com/sysinternals/downloads/process-explorer","winget":"Microsoft.Sysinternals.ProcessExplorer","description":"Process Explorer is a task manager and system monitor.","category":"Microsoft Tools","content":"Process Explorer"}','{"id":"DblInstallProcesslasso","choco":"processlasso","link":"https://bitsum.com/","winget":"BitSum.ProcessLasso","description":"Process Lasso is a system optimization and automation tool that improves system responsiveness and stability by adjusting process priorities and CPU affinities.","category":"Utilities","content":"Process Lasso"}','{"id":"DblInstallProcessmonitor","choco":"procexp","link":"https://learn.microsoft.com/sysinternals/downloads/procmon","winget":"Microsoft.Sysinternals.ProcessMonitor","description":"SysInternals Process Monitor is an advanced monitoring tool that shows real-time file system, registry, and process/thread activity.","category":"Microsoft Tools","content":"Process Monitor"}','{"id":"DblInstallProtonauthenticator","choco":"protonauth","link":"https://proton.me/authenticator","winget":"Proton.ProtonAuthenticator","description":"2FA app from Proton to securely sync and backup 2FA codes.","category":"Utilities","content":"Proton Authenticator"}','{"id":"DblInstallProtondrive","choco":"protondrive","link":"https://proton.me/drive","winget":"Proton.ProtonDrive","description":"Proton Drive is an end-to-end encrypted Swiss vault for your files that protects your data.","category":"Utilities","content":"Proton Drive"}','{"id":"DblInstallProtonmail","choco":"protonmail","link":"https://proton.me/mail","winget":"Proton.ProtonMail","description":"Proton Mail is an end-to-end encrypted email service by Proton, protecting your privacy with zero-access encryption.","category":"Communications","content":"Proton Mail"}','{"id":"DblInstallProtonpass","choco":"protonpass","link":"https://proton.me/pass","winget":"Proton.ProtonPass","description":"Proton Pass is a cloud-based password manager with end-to-end encryption and unique email aliases.","category":"Utilities","content":"Proton Pass"}','{"id":"DblInstallProtonvpn","choco":"protonvpn","link":"https://protonvpn.com/","winget":"Proton.ProtonVPN","description":"Proton VPN is a no-logs VPN service that protects your privacy online with features like Secure Core and Tor over VPN.","category":"Pro Tools","content":"Proton VPN"}','{"id":"DblInstallProxyman","choco":"proxyman","link":"https://proxyman.com/","winget":"ProxymanLLC.Proxyman","description":"Proxyman is a native, high-performance macOS proxy server app for capturing and inspecting HTTP/HTTPS traffic.","category":"Utilities","content":"Proxyman"}','{"id":"DblInstallPutty","choco":"putty","link":"https://www.chiark.greenend.org.uk/~sgtatham/putty/","winget":"PuTTY.PuTTY","description":"PuTTY is a free and open-source terminal emulator, serial console, and network file transfer application. It supports various network protocols such as SSH, Telnet, and SCP.","category":"Pro Tools","content":"PuTTY"}','{"id":"DblInstallPython3","choco":"python","link":"https://www.python.org/","winget":"Python.Python.3.14","description":"Python is a versatile programming language used for web development, data analysis, artificial intelligence, and more.","category":"Development","content":"Python3"}','{"id":"DblInstallQbittorrent","choco":"qbittorrent","link":"https://www.qbittorrent.org/","winget":"qBittorrent.qBittorrent","description":"qBittorrent is a free and open-source BitTorrent client that aims to provide a feature-rich and lightweight alternative to other torrent clients.","category":"Utilities","content":"qBittorrent"}','{"id":"DblInstallQownnotes","choco":"qownnotes","link":"https://www.qownnotes.org/","winget":"pbek.QOwnNotes","description":"QOwnNotes is a free open-source note-taking app with Nextcloud/ownCloud integration.","category":"Document","content":"QOwnNotes"}','{"id":"DblInstallQtox","choco":"qtox","link":"https://github.com/TokTok/qTox","winget":"Tox.qTox","description":"QTox is a free and open-source messaging app that prioritizes user privacy and security in its design.","category":"Communications","content":"QTox"}','{"id":"DblInstallRclone","choco":"rclone","link":"https://rclone.org/","winget":"Rclone.Rclone","description":"Rclone is a command-line program to manage files on cloud storage.","category":"Utilities","content":"Rclone"}','{"id":"DblInstallRdcman","choco":"rdcman","link":"https://learn.microsoft.com/sysinternals/downloads/rdcman","winget":"Microsoft.Sysinternals.RDCMan","description":"RDCMan manages multiple remote desktop connections. It is useful for managing server labs where you need regular access to each machine such as automated checkin systems and data centers.","category":"Microsoft Tools","content":"RDCMan"}','{"id":"DblInstallRevo","choco":"revo-uninstaller","link":"https://www.revouninstaller.com/","winget":"RevoUninstaller.RevoUninstaller","description":"Revo Uninstaller is an advanced uninstaller tool that helps you remove unwanted software and clean up your system.","category":"Utilities","content":"Revo Uninstaller"}','{"id":"DblInstallRoblox","choco":null,"link":"https://www.roblox.com/","winget":"Roblox.Roblox","description":"Roblox is a platform and game creation system that allows users to create and play games developed by the community.","category":"Games","content":"Roblox"}','{"id":"DblInstallRuby","choco":"ruby","link":"https://rubyinstaller.org/","winget":"RubyInstallerTeam.Ruby.4.0","description":"A Ruby language execution environment with a MSYS2 installation.","category":"Development","content":"Ruby"}','{"id":"DblInstallRufus","choco":"rufus","link":"https://rufus.ie/","winget":"Rufus.Rufus","description":"Rufus is a utility that helps format and create bootable USB drives, such as USB keys or pen drives.","category":"Utilities","content":"Rufus"}','{"id":"DblInstallRust","choco":"rust","link":"https://www.rust-lang.org/","winget":"Rustlang.Rust.MSVC","description":"Rust is a programming language designed for safety and performance, particularly focused on systems programming.","category":"Development","content":"Rust"}','{"id":"DblInstallSharex","choco":"sharex","link":"https://getsharex.com/","winget":"ShareX.ShareX","description":"ShareX is a free and open-source screen capture and file sharing tool. It supports various capture methods and offers advanced features for editing and sharing screenshots.","category":"Multimedia Tools","content":"ShareX (Screenshots)"}','{"id":"DblInstallSideQuest","choco":null,"link":"https://sidequestvr.com/","winget":"SideQuestVR.SideQuest","description":"SideQuest is a platform for discovering and managing VR apps for standalone headsets.","category":"Gaming Launchers","content":"SideQuestVR"}','{"id":"DblInstallSignal","choco":"signal","link":"https://signal.org/","winget":"OpenWhisperSystems.Signal","description":"Signal is a privacy-focused messaging app that offers end-to-end encryption for secure and private communication.","category":"Communications","content":"Signal"}','{"id":"DblInstallSignalrgb","choco":null,"link":"https://www.signalrgb.com/","winget":"WhirlwindFX.SignalRgb","description":"SignalRGB lets you control and sync your favorite RGB devices with one free application.","category":"Utilities","content":"SignalRGB"}','{"id":"DblInstallSimplenote","choco":"simplenote","link":"https://simplenote.com/","winget":"Automattic.Simplenote","description":"Simplenote is an easy way to keep notes, lists, ideas and more.","category":"Document","content":"Simplenote"}','{"id":"DblInstallSimplewall","choco":"simplewall","link":"https://github.com/henrypp/simplewall","winget":"Henry++.simplewall","description":"Simplewall is a free and open-source firewall application for Windows. It allows users to control and manage the inbound and outbound network traffic of applications.","category":"Pro Tools","content":"Simplewall"}','{"id":"DblInstallSlack","choco":"slack","link":"https://slack.com/","winget":"SlackTechnologies.Slack","description":"Slack is a collaboration hub that connects teams and facilitates communication through channels, messaging, and file sharing.","category":"Communications","content":"Slack"}','{"id":"DblInstallSnappydriverinstallerorigin","choco":"sdio","link":"https://www.glenn.delahoy.com/snappy-driver-installer-origin/","winget":"GlennDelahoy.SnappyDriverInstallerOrigin","description":"Snappy Driver Installer Origin is a free and open-source driver updater with a vast driver database for Windows.","category":"Utilities","content":"Snappy Driver Installer Origin"}','{"id":"DblInstallSpeedtest","choco":null,"link":"https://www.speedtest.net/apps/windows","winget":"Ookla.Speedtest.Desktop","description":"Speedtest by Ookla is a tool for measuring internet connection speed.","category":"Utilities","content":"Speedtest by Ookla"}','{"id":"DblInstallSpotify","choco":"spotify","link":"https://www.spotify.com/","winget":"9NCBCSZSJRSB","description":"Spotify is a digital music service that gives you access to millions of songs.","category":"Multimedia Tools","content":"Spotify"}','{"id":"DblInstallSQLServer2022","choco":null,"link":"https://www.microsoft.com/sql-server/","winget":"Microsoft.SQLServer.2022.Developer","description":"SQL Server 2022 Developer is a free edition of Microsoft SQL Server for development.","category":"Development","content":"SQL Server 2022 Developer"}','{"id":"DblInstallSQLite","choco":null,"link":"https://sqlitebrowser.org/","winget":"DBBrowserForSQLite.DBBrowserForSQLite","description":"SQLite is a lightweight, file-based SQL database engine.","category":"Development","content":"SQLite"}','{"id":"DblInstallStarshipshellprompt","choco":"starship","link":"https://starship.rs/","winget":"Starship.Starship","description":"Starship is a fast, customizable, cross-platform prompt for PowerShell and other shells.","category":"Development","content":"Starship (Shell Prompt)"}','{"id":"DblInstallStartallback","choco":"StartAllBack","link":"https://www.startallback.com/","winget":"StartIsBack.StartAllBack","description":"StartAllBack restores and improves Windows taskbar, Start menu, File Explorer, and shell UI behavior.","category":"Utilities","content":"StartAllBack"}','{"id":"DblInstallSteam","choco":"steam","link":"https://store.steampowered.com/","winget":"Valve.Steam","description":"Steam is a digital distribution platform for purchasing and playing video games, offering multiplayer gaming, video streaming, and more.","category":"Gaming Launchers","content":"Steam"}','{"id":"DblInstallSublimetext","choco":"sublimetext4","link":"https://www.sublimetext.com/","winget":"SublimeHQ.SublimeText.4","description":"Sublime Text is a sophisticated text editor for code, markup, and prose.","category":"Development","content":"Sublime Text"}','{"id":"DblInstallSumatra","choco":"sumatrapdf","link":"https://www.sumatrapdfreader.org/","winget":"SumatraPDF.SumatraPDF","description":"Sumatra PDF is a lightweight and fast PDF viewer with minimalistic design.","category":"Document","content":"Sumatra PDF"}','{"id":"DblInstallSunshine","choco":"sunshine","link":"https://github.com/LizardByte/Sunshine","winget":"LizardByte.Sunshine","description":"Sunshine is a GameStream server that allows you to remotely play PC games on Android devices, offering low-latency streaming.","category":"Selfhosted Tools","content":"Sunshine Stream Server"}','{"id":"DblInstallSysteminformer","choco":"systeminformer","link":"https://system-informer.com/","winget":"WinsiderSS.SystemInformer","description":"A free, powerful, multi-purpose tool that helps you monitor system resources, debug software and detect malware.","category":"Development","content":"System Informer"}','{"id":"DblInstallTailscale","choco":"tailscale","link":"https://tailscale.com/","winget":"Tailscale.Tailscale","description":"The Tailscale client allows you to connect all your devices using WireGuard??, without the hassle. Tailscale makes it as easy as installing an app and signing in.","category":"Utilities","content":"Tailscale"}','{"id":"DblInstallTcpview","choco":"tcpview","link":"https://learn.microsoft.com/sysinternals/downloads/tcpview","winget":"Microsoft.Sysinternals.TCPView","description":"SysInternals TCPView is a network monitoring tool that displays a detailed list of all TCP and UDP endpoints on your system.","category":"Microsoft Tools","content":"TCPView"}','{"id":"DblInstallTeamspeak3","choco":"teamspeak","link":"https://www.teamspeak.com/","winget":"TeamSpeakSystems.TeamSpeakClient","description":"TEAMSPEAK. YOUR TEAM. YOUR RULES. Use crystal clear sound to communicate with your teammates cross-platform with military-grade security, lag-free performance & unparalleled reliability and uptime.","category":"Communications","content":"TeamSpeak 3"}','{"id":"DblInstallTeamspeak6","choco":null,"link":"https://www.teamspeak.com/","winget":"TeamSpeakSystems.TeamSpeakClient.Beta.6","description":"TEAMSPEAK. YOUR TEAM. YOUR RULES. Use crystal clear sound to communicate with your teammates cross-platform with military-grade security, lag-free performance & unparalleled reliability and uptime.","category":"Communications","content":"TeamSpeak 6"}','{"id":"DblInstallTeamviewer","choco":"teamviewer9","link":"https://www.teamviewer.com/","winget":"TeamViewer.TeamViewer","description":"TeamViewer is a popular remote access and support software that allows you to connect to and control remote devices.","category":"Utilities","content":"TeamViewer"}','{"id":"DblInstallTelegram","choco":"telegram","link":"https://desktop.telegram.org/","winget":"Telegram.TelegramDesktop","description":"Telegram is a cloud-based instant messaging app known for its security features, speed, and simplicity.","category":"Communications","content":"Telegram"}','{"id":"DblInstallThorium","choco":"thorium","link":"https://thorium.rocks/","winget":"Alex313031.Thorium","description":"Thorium is a privacy-focused browser based on Chromium.","category":"Browsers","content":"Thorium"}','{"id":"DblInstallThoriumAVX","choco":null,"link":"https://thorium.rocks/","winget":"Alex313031.Thorium.AVX2","description":"Thorium AVX2 is a performance-optimized build of the Thorium browser.","category":"Browsers","content":"Thorium AVX2"}','{"id":"DblInstallThunderbird","choco":"thunderbird","link":"https://www.thunderbird.net/","winget":"Mozilla.Thunderbird","description":"Mozilla Thunderbird is a free and open-source email client, news client, and chat client with advanced features.","category":"Utilities","content":"Thunderbird"}','{"id":"DblInstallTightvnc","choco":"TightVNC","link":"https://www.tightvnc.com/","winget":"GlavSoft.TightVNC","description":"TightVNC is a free and open-source remote desktop software that lets you access and control a computer over the network. With its intuitive interface, you can interact with the remote screen as if you were sitting in front of it. You can open files, launch applications, and perform other actions on the remote desktop almost as if you were physically there.","category":"Utilities","content":"TightVNC"}','{"id":"DblInstallTor","choco":"tor-browser","link":"https://www.torproject.org/","winget":"TorProject.TorBrowser","description":"Tor Browser is designed for anonymous web browsing, utilizing the Tor network to protect user privacy and security.","category":"Browsers","content":"Tor Browser"}','{"id":"DblInstallTotalcommander","choco":"TotalCommander","link":"https://www.ghisler.com/","winget":"Ghisler.TotalCommander","description":"Total Commander is a file manager for Windows that provides a powerful and intuitive interface for file management.","category":"Utilities","content":"Total Commander"}','{"id":"DblInstallTranslucenttb","choco":"translucenttb","link":"https://github.com/TranslucentTB/TranslucentTB","winget":"CharlesMilette.TranslucentTB","description":"TranslucentTB is a tool that allows you to customize the transparency of the Windows Taskbar.","category":"Utilities","content":"TranslucentTB"}','{"id":"DblInstallTreesizefree","choco":"treesizefree","link":"https://www.jam-software.com/treesize_free","winget":"JAMSoftware.TreeSize.Free","description":"TreeSize Free is a disk space manager that helps you analyze and visualize the space usage on your drives.","category":"Utilities","content":"TreeSize Free"}','{"id":"DblInstallTtaskbar","choco":"translucent-taskbar","link":"https://github.com/TranslucentTB/TranslucentTB","winget":"9PF4KZ2VN4W9","description":"TranslucentTB allows you to customize the transparency and appearance of the Windows taskbar.","category":"Utilities","content":"Ttaskbar"}','{"id":"DblInstallUbisoft","choco":null,"link":"https://ubisoftconnect.com/","winget":"Ubisoft.Connect","description":"Ubisoft Connect is Ubisofts digital distribution and online gaming service, providing access to Ubisofts games and services.","category":"Gaming Launchers","content":"Ubisoft Connect"}','{"id":"DblInstallUngoogled","choco":"ungoogled-chromium","link":"https://github.com/ungoogled-software/ungoogled-chromium","winget":"eloston.ungoogled-chromium","description":"Ungoogled Chromium is a version of Chromium without Googles integration for enhanced privacy and control.","category":"Browsers","content":"Ungoogled Chromium"}','{"id":"DblInstallUnigetui","choco":"wingetui","link":"https://devolutions.net/unigetui/","winget":"Devolutions.UniGetUI","description":"UniGetUI is a GUI for WinGet, Chocolatey, and other Windows CLI package managers.","category":"Utilities","content":"UniGetUI"}','{"id":"DblInstallUnity","choco":"unityhub","link":"https://unity.com/unity-hub","winget":"Unity.UnityHub","description":"Unity is a powerful game development platform for creating 2D, 3D, augmented reality, and virtual reality games.","category":"Development","content":"Unity Game Engine"}','{"id":"DblInstallUv","choco":"uv","link":"https://docs.astral.sh/uv/","winget":"astral-sh.uv","description":"uv is a fast Python package and project manager written in Rust.","category":"Development","content":"uv"}','{"id":"DblInstallVagrant","choco":"vagrant","link":"https://developer.hashicorp.com/vagrant","winget":"Hashicorp.Vagrant","description":"Vagrant builds and manages reproducible virtual machine development environments from declarative configuration.","category":"Development","content":"Vagrant"}','{"id":"DblInstallVentoy","choco":"ventoy","link":"https://www.ventoy.net/","winget":"Ventoy.Ventoy","description":"Ventoy is an open-source tool for creating bootable USB drives. It supports multiple ISO files on a single USB drive, making it a versatile solution for installing operating systems.","category":"Pro Tools","content":"Ventoy"}','{"id":"DblInstallVesktop","choco":null,"link":"https://github.com/Vencord/Vesktop","winget":"Vencord.Vesktop","description":"A cross-platform electron-based desktop app aiming to give you a snappier Discord experience with Vencord pre-installed.","category":"Communications","content":"Vesktop"}','{"id":"DblInstallViber","choco":"viber","link":"https://www.viber.com/","winget":"Viber.Viber","description":"Viber is a free messaging and calling app with features like group chats, video calls, and more.","category":"Communications","content":"Viber"}','{"id":"DblInstallVirtualdesktopstreamer","choco":null,"link":"https://www.vrdesktop.net/","winget":"VirtualDesktop.Streamer","description":"Virtual Desktop Streamer is a tool that allows you to stream your desktop screen to VR devices.","category":"Games","content":"Virtual Desktop Streamer"}','{"id":"DblInstallOVirtualBox","choco":"virtualbox","link":"https://www.virtualbox.org/","winget":"Oracle.VirtualBox","description":"Oracle VirtualBox is a powerful and free open-source virtualization tool for x86 and AMD64/Intel64 architectures.","category":"Utilities","content":"VirtualBox"}','{"id":"DblInstallvc2015_32","choco":"vcredist2015","link":"https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist","winget":"Microsoft.VCRedist.2015+.x86","description":"Visual C++ 2015-2022 32-bit redistributable package installs runtime components of Visual C++ libraries required to run 32-bit applications.","category":"Microsoft Tools","content":"Visual C++ 2015-2022 32-bit"}','{"id":"DblInstallvc2015_64","choco":"vcredist2015","link":"https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist","winget":"Microsoft.VCRedist.2015+.x64","description":"Visual C++ 2015-2022 64-bit redistributable package installs runtime components of Visual C++ libraries required to run 64-bit applications.","category":"Microsoft Tools","content":"Visual C++ 2015-2022 64-bit"}','{"id":"DblInstallVisualstudio2022","choco":"visualstudio2022community","link":"https://visualstudio.microsoft.com/","winget":"Microsoft.VisualStudio.2022.Community","description":"Visual Studio 2022 is an integrated development environment (IDE) for building, debugging, and deploying applications.","category":"Development","content":"Visual Studio 2022"}','{"id":"DblInstallVisualstudio2026","choco":"visualstudio2026community","link":"https://visualstudio.microsoft.com/","winget":"Microsoft.VisualStudio.Community","description":"Visual Studio 2026 is an integrated development environment (IDE) for building, debugging, and deploying applications.","category":"Development","content":"Visual Studio 2026"}','{"id":"DblInstallCode","choco":"vscode","link":"https://code.visualstudio.com/","winget":"Microsoft.VisualStudioCode","description":"Visual Studio Code is a free, open-source code editor with support for multiple programming languages.","category":"Development","content":"VS Code"}','{"id":"DblInstallVivaldi","choco":"vivaldi","link":"https://vivaldi.com/","winget":"VivaldiTechnologies.Vivaldi","description":"Vivaldi is a highly customizable web browser with a focus on user personalization and productivity features.","category":"Browsers","content":"Vivaldi"}','{"id":"DblInstallVlc","choco":"vlc","link":"https://www.videolan.org/vlc/","winget":"VideoLAN.VLC","description":"VLC Media Player is a free and open-source multimedia player that supports a wide range of audio and video formats. It is known for its versatility and cross-platform compatibility.","category":"Multimedia Tools","content":"VLC Media Player"}','{"id":"DblInstallVP9","choco":null,"link":"https://apps.microsoft.com/detail/9n4d0msmp0pt","winget":"9N4D0MSMP0PT","description":"VP9 Video Extensions provides support for the VP9 video codec in Windows.","category":"Multimedia Tools","content":"VP9 Video Extensions"}','{"id":"DblInstallVscodium","choco":"vscodium","link":"https://vscodium.com/","winget":"VSCodium.VSCodium","description":"VSCodium is a community-driven, freely-licensed binary distribution of Microsofts VS Code.","category":"Development","content":"VS Codium"}','{"id":"DblInstallWargaming","choco":null,"link":"https://wargaming.net/wgc","winget":"Wargaming.GameCenter","description":"Wargaming Game Center is a launcher for Wargaming.net games.","category":"Gaming Launchers","content":"Wargaming Game Center"}','{"id":"DblInstallWaterfox","choco":"waterfox","link":"https://www.waterfox.net/","winget":"Waterfox.Waterfox","description":"Waterfox is a fast, privacy-focused web browser based on Firefox, designed to preserve user choice and privacy.","category":"Browsers","content":"Waterfox"}','{"id":"DblInstallWhatsappdesktop","choco":null,"link":"https://www.whatsapp.com/","winget":"msstore:9NKSQGP7F2NH","description":"WhatsApp Desktop is the official Windows desktop messaging app from Meta, distributed through the Microsoft Store.","category":"Communications","content":"WhatsApp Desktop"}','{"id":"DblInstallTerminal","choco":"microsoft-windows-terminal","link":"https://learn.microsoft.com/windows/terminal/","winget":"Microsoft.WindowsTerminal","description":"Windows Terminal is a modern, fast, and efficient terminal application for command-line users, supporting multiple tabs, panes, and more.","category":"Microsoft Tools","content":"Windows Terminal"}','{"id":"DblInstallWingetUI","choco":"wingetui","link":"https://devolutions.net/unigetui/","winget":"Devolutions.UniGetUI","description":"WingetUI is a GUI for managing packages with WinGet, Chocolatey, and other package managers.","category":"Utilities","content":"UniGetUI"}','{"id":"DblInstallWinmerge","choco":"winmerge","link":"https://winmerge.org/","winget":"WinMerge.WinMerge","description":"WinMerge is a free and open-source file comparison and merging tool.","category":"Document","content":"WinMerge"}','{"id":"DblInstallWinrar","choco":"winrar","link":"https://www.win-rar.com/","winget":"RARLab.WinRAR","description":"WinRAR is a powerful archive manager that allows you to create, manage, and extract compressed files.","category":"Utilities","content":"WinRAR"}','{"id":"DblInstallWinscp","choco":"winscp","link":"https://winscp.net/","winget":"WinSCP.WinSCP","description":"WinSCP is a popular open-source SFTP, FTP, and SCP client for Windows. It allows secure file transfers between a local and a remote computer.","category":"Pro Tools","content":"WinSCP"}','{"id":"DblInstallWireguard","choco":"wireguard","link":"https://www.wireguard.com/","winget":"WireGuard.WireGuard","description":"WireGuard is a fast and modern VPN (Virtual Private Network) protocol. It aims to be simpler and more efficient than other VPN protocols, providing secure and reliable connections.","category":"Pro Tools","content":"WireGuard"}','{"id":"DblInstallWireshark","choco":"wireshark","link":"https://www.wireshark.org/","winget":"WiresharkFoundation.Wireshark","description":"Wireshark is a widely-used open-source network protocol analyzer. It allows users to capture and analyze network traffic in real-time, providing detailed insights into network activities.","category":"Pro Tools","content":"Wireshark"}','{"id":"DblInstallWiseprogramuninstallerwisecleaner","choco":null,"link":"https://www.wisecleaner.com/wise-program-uninstaller.html","winget":"WiseCleaner.WiseProgramUninstaller","description":"Wise Program Uninstaller is the perfect solution for uninstalling Windows programs, allowing you to uninstall applications quickly and completely using its simple and user-friendly interface.","category":"Utilities","content":"WiseCleaner Uninstaller"}','{"id":"DblInstallWiztree","choco":"wiztree","link":"https://diskanalyzer.com/","winget":"AntibodySoftware.WizTree","description":"WizTree is a fast disk space analyzer that helps you quickly find the files and folders consuming the most space on your hard drive.","category":"Utilities","content":"WizTree"}','{"id":"DblInstallWPS","choco":null,"link":"https://www.wps.com/","winget":"Kingsoft.WPSOffice","description":"WPS Office is a free office suite with word processing, spreadsheets, and presentations.","category":"Document","content":"WPS Office"}','{"id":"DblInstallXemu","choco":null,"link":"https://xemu.app/","winget":"xemu-project.xemu","description":"XEMU is an open-source emulator for the original Microsoft Xbox console.","category":"Gaming Launchers","content":"XEMU"}','{"id":"DblInstallXournal","choco":"xournalplusplus","link":"https://xournalpp.github.io/","winget":"Xournal++.Xournal++","description":"Xournal++ is an open-source handwriting notetaking software with PDF annotation capabilities.","category":"Document","content":"Xournal++"}','{"id":"DblInstallYarn","choco":"yarn","link":"https://yarnpkg.com/","winget":"Yarn.Yarn","description":"Yarn is a fast, reliable, and secure dependency management tool for JavaScript projects.","category":"Development","content":"Yarn"}','{"id":"DblInstallYtdlp","choco":"yt-dlp","link":"https://github.com/yt-dlp/yt-dlp","winget":"yt-dlp.yt-dlp","description":"yt-dlp is a command-line program for downloading videos from YouTube and other sites.","category":"Multimedia Tools","content":"yt-dlp"}','{"id":"DblInstallZed","choco":"zed","link":"https://zed.dev/","winget":"ZedIndustries.Zed","description":"Zed is a modern, high-performance code editor designed from the ground up for speed and collaboration.","category":"Development","content":"Zed"}','{"id":"DblInstallZenbrowser","choco":"zen-browser","link":"https://zen-browser.app/","winget":"Zen-Team.Zen-Browser","description":"The modern, privacy-focused, performance-driven browser built on Firefox.","category":"Browsers","content":"Zen Browser"}','{"id":"DblInstallZoom","choco":"zoom","link":"https://zoom.us/","winget":"Zoom.Zoom","description":"Zoom is a popular video conferencing and web conferencing service for online meetings, webinars, and collaborative projects.","category":"Communications","content":"Zoom"}','{"id":"DblInstallZotero","choco":"zotero","link":"https://www.zotero.org/","winget":"DigitalScholar.Zotero","description":"Zotero is a free, easy-to-use tool to help you collect, organize, cite, and share your research materials.","category":"Document","content":"Zotero"}')
-$appx = @('{"id":"ClipchampClipchamp","name":"Clipchamp.Clipchamp"}','{"id":"MicrosoftBingNews","name":"Microsoft.BingNews"}','{"id":"MicrosoftBingSearch","name":"Microsoft.BingSearch"}','{"id":"MicrosoftBingWeather","name":"Microsoft.BingWeather"}','{"id":"MicrosoftCopilot","name":"Microsoft.Copilot"}','{"id":"MicrosoftGamingApp","name":"Microsoft.GamingApp"}','{"id":"MicrosoftGetHelp","name":"Microsoft.GetHelp"}','{"id":"MicrosoftMicrosoftOfficeHub","name":"Microsoft.MicrosoftOfficeHub"}','{"id":"MicrosoftMicrosoftSolitaireCollection","name":"Microsoft.MicrosoftSolitaireCollection"}','{"id":"MicrosoftMicrosoftStickyNotes","name":"Microsoft.MicrosoftStickyNotes"}','{"id":"MicrosoftOutlookForWindows","name":"Microsoft.OutlookForWindows"}','{"id":"MicrosoftPaint","name":"Microsoft.Paint"}','{"id":"MicrosoftPowerAutomateDesktop","name":"Microsoft.PowerAutomateDesktop"}','{"id":"MicrosoftScreenSketch","name":"Microsoft.ScreenSketch"}','{"id":"MicrosoftTodos","name":"Microsoft.Todos"}','{"id":"MicrosoftWindowsPhotos","name":"Microsoft.Windows.Photos"}','{"id":"MicrosoftWindowsAlarms","name":"Microsoft.WindowsAlarms"}','{"id":"MicrosoftWindowsCalculator","name":"Microsoft.WindowsCalculator"}','{"id":"MicrosoftWindowsCamera","name":"Microsoft.WindowsCamera"}','{"id":"MicrosoftWindowsFeedbackHub","name":"Microsoft.WindowsFeedbackHub"}','{"id":"MicrosoftWindowsNotepad","name":"Microsoft.WindowsNotepad"}','{"id":"MicrosoftWindowsSoundRecorder","name":"Microsoft.WindowsSoundRecorder"}','{"id":"MicrosoftWindowsTerminal","name":"Microsoft.WindowsTerminal"}','{"id":"MicrosoftXboxTCUI","name":"Microsoft.Xbox.TCUI"}','{"id":"MicrosoftXboxGamingOverlay","name":"Microsoft.XboxGamingOverlay"}','{"id":"MicrosoftXboxIdentityProvider","name":"Microsoft.XboxIdentityProvider"}','{"id":"MicrosoftXboxSpeechToTextOverlay","name":"Microsoft.XboxSpeechToTextOverlay"}','{"id":"MicrosoftYourPhone","name":"Microsoft.YourPhone"}','{"id":"MicrosoftZuneMusic","name":"Microsoft.ZuneMusic"}','{"id":"MicrosoftCorporationIIQuickAssist","name":"MicrosoftCorporationII.QuickAssist"}','{"id":"MicrosoftWindowsClientWebExperience","name":"MicrosoftWindows.Client.WebExperience"}','{"id":"MicrosoftWindowsCrossDevice","name":"MicrosoftWindows.CrossDevice"}')
+$programs = @('{"description":".NET Desktop Runtime 6 is a runtime environment required for running applications developed with .NET 6.","choco":"dotnet-6.0-runtime","category":"Microsoft Tools","content":".NET Desktop Runtime 6","link":"https://dotnet.microsoft.com/","id":"DblInstallDotnet6","winget":"Microsoft.DotNet.DesktopRuntime.6"}','{"description":".NET Desktop Runtime 7 is a runtime environment required for running applications developed with .NET 7.","choco":"dotnet-7.0-runtime","category":"Microsoft Tools","content":".NET 7 Desktop Runtime","link":"https://dotnet.microsoft.com/","id":"DblInstallDotnet7","winget":"Microsoft.DotNet.DesktopRuntime.7"}','{"description":".NET Desktop Runtime 8 is a runtime environment required for running applications developed with .NET 8.","choco":"dotnet-8.0-runtime","category":"Microsoft Tools","content":".NET 8 Desktop Runtime","link":"https://dotnet.microsoft.com/","id":"DblInstallDotnet8","winget":"Microsoft.DotNet.DesktopRuntime.8"}','{"description":".NET Desktop Runtime 9 is a runtime environment required for running applications developed with .NET 9.","choco":"dotnet-9.0-runtime","category":"Microsoft Tools","content":".NET 9 Desktop Runtime","link":"https://dotnet.microsoft.com/","id":"DblInstallDotnet9","winget":"Microsoft.DotNet.DesktopRuntime.9"}','{"description":".NET Desktop Runtime 10 is a runtime environment required for running applications developed with .NET 10.","choco":"dotnet-10.0-runtime","category":"Microsoft Tools","content":".NET 10 Desktop Runtime","link":"https://dotnet.microsoft.com/","id":"DblInstallDotnet10","winget":"Microsoft.DotNet.DesktopRuntime.10"}','{"description":"1Password is a password manager that allows you to store and manage your passwords securely.","choco":"1password","category":"Utilities","content":"1Password","link":"https://1password.com/","id":"DblInstall1Password","winget":"AgileBits.1Password"}','{"description":"7-Zip is a free and open-source file archiver utility. It supports several compression formats and provides a high compression ratio, making it a popular choice for file compression.","choco":"7zip","category":"Utilities","content":"7-zip","link":"https://7-zip.org/","id":"DblInstall7zip","winget":"7zip.7zip"}','{"description":"Adobe Acrobat Reader is a free PDF viewer with essential features for viewing, printing, and annotating PDF documents.","choco":"adobereader","category":"Document","content":"Adobe","link":"https://www.adobe.com/acrobat/pdf-reader.html","id":"DblInstallAdobe","winget":"Adobe.Acrobat.Reader.64-bit"}','{"description":"Advanced IP Scanner is a fast and easy-to-use network scanner. It is designed to analyze LAN networks and provides information about connected devices.","choco":"advanced-ip-scanner","category":"Pro Tools","content":"Advanced IP Scanner","link":"https://www.advanced-ip-scanner.com/","id":"DblInstallAdvancedipscanner","winget":"Famatech.AdvancedIPScanner"}','{"description":"MSI Afterburner is a graphics card overclocking utility with advanced features.","choco":"msiafterburner","category":"Utilities","content":"Afterburner","link":"https://www.msi.com/Landing/afterburner/graphics-cards","id":"DblInstallMsiafterburner","winget":"Guru3D.Afterburner"}','{"description":"AIMP is a feature-rich music player with support for various audio formats, playlists, and customizable user interface.","choco":"aimp","category":"Multimedia Tools","content":"AIMP (Music Player)","link":"https://www.aimp.ru/","id":"DblInstallAimpmusicplayer","winget":"AIMP.AIMP"}','{"description":"Alacritty is a fast, cross-platform, GPU-accelerated terminal emulator.","choco":"alacritty","category":"Utilities","content":"Alacritty","link":"https://alacritty.org/","id":"DblInstallAlacritty","winget":"Alacritty.Alacritty"}','{"description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","choco":"corretto21jdk","category":"Development","content":"Amazon Corretto 21 (LTS)","link":"https://aws.amazon.com/corretto/","id":"DblInstallAmazoncorretto21lts","winget":"Amazon.Corretto.21.JDK"}','{"description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","choco":"corretto25jdk","category":"Development","content":"Amazon Corretto 25 (LTS)","link":"https://aws.amazon.com/corretto/","id":"DblInstallAmazoncorretto25lts","winget":"Amazon.Corretto.25.JDK"}','{"description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","choco":"corretto8jdk","category":"Development","content":"Amazon Corretto 8 (LTS)","link":"https://aws.amazon.com/corretto/","id":"DblInstallAmazoncorretto8lts","winget":"Amazon.Corretto.8.JDK"}','{"description":"Android Debug Bridge (ADB) is a versatile command-line tool that lets you communicate with a device.","choco":"googleplatformtools","category":"Utilities","content":"Android Debug Bridge","link":"https://developer.android.com/tools/releases/platform-tools","id":"DblInstallADB","winget":"Google.PlatformTools"}','{"description":"Angry IP Scanner is an open-source and cross-platform network scanner. It is used to scan IP addresses and ports, providing information about network connectivity.","choco":"angryip","category":"Pro Tools","content":"Angry IP Scanner","link":"https://angryip.org/","id":"DblInstallAngryipscanner","winget":"angryziber.AngryIPScanner"}','{"description":"Anki is a spaced repetition flashcard program that makes memorization more efficient.","choco":"anki","category":"Document","content":"Anki","link":"https://apps.ankiweb.net/","id":"DblInstallAnki","winget":"Anki.Anki"}','{"description":"AnyDesk is a remote desktop software that enables users to access and control computers remotely. It is known for its fast connection and low latency.","choco":"anydesk","category":"Utilities","content":"AnyDesk","link":"https://anydesk.com/","id":"DblInstallAnydesk","winget":"AnyDesk.AnyDesk"}','{"description":"Any.do is a task management and to-do list application that helps users organize their tasks, set reminders, and collaborate with others.","choco":"anydo","category":"Utilities","content":"Anydo","link":"https://www.any.do/","id":"DblInstallAnydo","winget":"Anydo.Anydo"}','{"description":"Audacity is a free and open-source audio editing software known for its powerful recording and editing capabilities.","choco":"Audacity","category":"Multimedia Tools","content":"Audacity","link":"https://www.audacityteam.org/","id":"DblInstallAudacity","winget":"Audacity.Audacity"}','{"description":"AutoHotkey is a scripting language for Windows that allows users to create custom automation scripts and macros. It is often used for automating repetitive tasks and customizing keyboard shortcuts.","choco":"autohotkey","category":"Utilities","content":"AutoHotkey","link":"https://www.autohotkey.com/","id":"DblInstallAutohotkey","winget":"autohotkey"}','{"description":"This utility shows you what programs are configured to run during system bootup or login.","choco":"autoruns","category":"Microsoft Tools","content":"Autoruns","link":"https://learn.microsoft.com/sysinternals/downloads/autoruns","id":"DblInstallAutoruns","winget":"Microsoft.Sysinternals.Autoruns"}','{"description":"AV1 Video Extension provides support for the AV1 video codec in Windows.","choco":null,"category":"Multimedia Tools","content":"AV1 Video Extension","link":"https://apps.microsoft.com/detail/9mvzqvxjbq9v","id":"DblInstallAV1","winget":"9MVZQVXJBQ9V"}','{"description":"Battle.net is a launcher for games created and developed by Activision Blizzard","choco":null,"category":"Games","content":"Battle.net","link":"https://download.battle.net/en-us/desktop","id":"DblInstallBattlenet","winget":"Blizzard.BattleNet"}','{"description":"Betterbird is a fork of Mozilla Thunderbird with additional features and bugfixes.","choco":"betterbird","category":"Communications","content":"Betterbird","link":"https://www.betterbird.eu/","id":"DblInstallBetterbird","winget":"Betterbird.Betterbird"}','{"description":"Bitwarden is an open-source password management solution. It allows users to store and manage their passwords in a secure and encrypted vault, accessible across multiple devices.","choco":"bitwarden","category":"Utilities","content":"Bitwarden","link":"https://bitwarden.com/","id":"DblInstallBitwarden","winget":"Bitwarden.Bitwarden"}','{"description":"Blender is a powerful open-source 3D creation suite, offering modeling, sculpting, animation, and rendering tools.","choco":"blender","category":"Multimedia Tools","content":"Blender","link":"https://www.blender.org/","id":"DblInstallBlender","winget":"BlenderFoundation.Blender"}','{"description":"BlueStacks is an Android emulator that lets you run Android apps and games on Windows.","choco":"bluestacks","category":"Gaming Launchers","content":"Bluestacks","link":"https://www.bluestacks.com/","id":"DblInstallBluestacks","winget":"BlueStack.BlueStacks"}','{"description":"An Auto-clicker with a few advanced features and generally better performance than popular alternatives.","choco":null,"category":"Utilities","content":"BlurAutoClicker","link":"https://github.com/Blur009/Blur-AutoClicker","id":"DblInstallBlurautoclicker","winget":"Blur009.BlurAutoClicker"}','{"description":"Brave is a privacy-focused web browser that blocks ads and trackers, offering a faster and safer browsing experience.","choco":"brave","category":"Browsers","content":"Brave","link":"https://brave.com/","id":"DblInstallBrave","winget":"Brave.Brave"}','{"description":"Bruno is a local-first API client that stores collections as plain text files for version control and collaboration.","choco":"bruno","category":"Development","content":"Bruno","link":"https://www.usebruno.com/","id":"DblInstallBruno","winget":"Bruno.Bruno"}','{"description":"Bulk Crap Uninstaller is a free and open-source uninstaller utility for Windows. It helps users remove unwanted programs and clean up their system by uninstalling multiple applications at once.","choco":"bulk-crap-uninstaller","category":"Utilities","content":"Bulk Crap Uninstaller","link":"https://www.bcuninstaller.com/","id":"DblInstallBulkcrapuninstaller","winget":"Klocman.BulkCrapUninstaller"}','{"description":"Calibre is a powerful and easy-to-use e-book manager, viewer, and converter.","choco":"calibre","category":"Multimedia Tools","content":"Calibre","link":"https://calibre-ebook.com/","id":"DblInstallCalibre","winget":"calibre.calibre"}','{"description":"Cemu is a highly experimental software to emulate Wii U applications on PC.","choco":"cemu","category":"Gaming Launchers","content":"Cemu","link":"https://cemu.info/","id":"DblInstallCemu","winget":"Cemu.Cemu"}','{"description":"The official ChatGPT desktop app for Windows, distributed through the Microsoft Store.","choco":null,"category":"Development","content":"ChatGPT Desktop","link":"https://chatgpt.com/","id":"DblInstallChatgptdesktop","winget":"msstore:9NT1R1C2HH7J"}','{"description":"Chatterino is a chat client for Twitch chat that offers a clean and customizable interface for a better streaming experience.","choco":"chatterino","category":"Utilities","content":"Chatterino","link":"https://chatterino.com/","id":"DblInstallChatterino","winget":"ChatterinoTeam.Chatterino"}','{"description":"Chromium is the open-source project that serves as the foundation for various web browsers, including Chrome.","choco":"chromium","category":"Browsers","content":"Chromium","link":"https://github.com/ungoogled-software/ungoogled-chromium","id":"DblInstallChromium","winget":"eloston.ungoogled-chromium"}','{"description":"Cider is an open-source Apple Music client for Windows.","choco":null,"category":"Multimedia Tools","content":"Cider","link":"https://cider.sh/","id":"DblInstallCider","winget":"CiderCollective.Cider"}','{"description":"Cinebench R23 is a benchmark tool for comparing CPU rendering performance across systems.","choco":null,"category":"Pro Tools","content":"Cinebench R23","link":"https://www.maxon.net/en/cinebench","id":"DblInstallCinebenchr23","winget":"Maxon.CinebenchR23"}','{"description":"Classic Volume Mixer provides quick access to the classic volume mixer in Windows.","choco":null,"category":"Utilities","content":"ClassicVolumeMixer","link":"https://github.com/popeen/Classic-Volume-Mixer","id":"DblInstallClasicMixer","winget":"PopeenCom.ClassicVolumeMixer"}','{"description":"Anthropics agentic coding tool for terminal and IDE development workflows.","choco":"claude-code","category":"Development","content":"Claude Code","link":"https://claude.com/product/claude-code","id":"DblInstallClaudecode","winget":"Anthropic.ClaudeCode"}','{"description":"Anthropics Claude desktop application for focused AI-assisted work and chat.","choco":"claude","category":"Development","content":"Claude Desktop","link":"https://claude.ai/download","id":"DblInstallClaudedesktop","winget":"Anthropic.Claude"}','{"description":"WARP is a freemium VPN service provided by Cloudflare. Includes usage of Cloudflares DNS","choco":"warp","category":"Utilities","content":"Cloudflare WARP","link":"https://one.one.one.one/","id":"DblInstallCloudflarewarp","winget":"Cloudflare.Warp"}','{"description":"CMake is an open-source, cross-platform family of tools designed to build, test and package software.","choco":"cmake","category":"Development","content":"CMake","link":"https://cmake.org/","id":"DblInstallCmake","winget":"Kitware.CMake"}','{"description":"Codex CLI is an OpenAI coding agent that runs locally in your terminal.","choco":"codex","category":"Development","content":"Codex","link":"https://openai.com/codex/","id":"DblInstallCodex","winget":"OpenAI.Codex"}','{"description":"CPU-Z is a system monitoring and diagnostic tool for Windows. It provides detailed information about the computers hardware components, including the CPU, memory, and motherboard.","choco":"cpu-z","category":"Pro Tools","content":"CPU-Z","link":"https://www.cpuid.com/softwares/cpu-z.html","id":"DblInstallCpuz","winget":"CPUID.CPU-Z"}','{"description":"Cryptomator is a free and open-source tool for encrypting cloud storage files.","choco":"cryptomator","category":"Utilities","content":"Cryptomator","link":"https://cryptomator.org/","id":"DblInstallCryptomator","winget":"Cryptomator.Cryptomator"}','{"description":"Crystal Disk Info is a disk health monitoring tool that provides information about the status and performance of hard drives. It helps users anticipate potential issues and monitor drive health.","choco":"crystaldiskinfo","category":"Utilities","content":"Crystal Disk Info","link":"https://crystalmark.info/en/software/crystaldiskinfo/","id":"DblInstallCrystaldiskinfo","winget":"CrystalDewWorld.CrystalDiskInfo"}','{"description":"Crystal Disk Mark is a disk benchmarking tool that measures the read and write speeds of storage devices. It helps users assess the performance of their hard drives and SSDs.","choco":"crystaldiskmark","category":"Utilities","content":"Crystal Disk Mark","link":"https://crystalmark.info/en/software/crystaldiskmark/","id":"DblInstallCrystaldiskmark","winget":"CrystalDewWorld.CrystalDiskMark"}','{"description":"AI-powered code editor (VS Code-based) with agentic coding features and integrated AI assistance for development workflows.","choco":"cursoride","category":"Development","content":"Cursor","link":"https://cursor.com/","id":"DblInstallCursor","winget":"Anysphere.Cursor"}','{"description":"Deskflow is a free and open-source software KVM that lets you share a single keyboard and mouse across multiple computers.","choco":"deskflow","category":"Utilities","content":"Deskflow","link":"https://github.com/deskflow/deskflow","id":"DblInstallDeskflow","winget":"Deskflow.Deskflow"}','{"description":"Discord is a popular communication platform with voice, video, and text chat, designed for gamers but used by a wide range of communities.","choco":"discord","category":"Communications","content":"Discord","link":"https://discord.com/","id":"DblInstallDiscord","winget":"Discord.Discord"}','{"description":"DISMTools is a fast, customizable GUI for the DISM utility, supporting Windows images from Windows 7 onward. It handles installations on any drive, offers project support, and lets users tweak settings like color modes, language, and DISM versions; powered by both native DISM and a managed DISM API.","choco":"dismtools","category":"Microsoft Tools","content":"DISMTools","link":"https://github.com/CodingWonders/DISMTools","id":"DblInstallDismtools","winget":"CodingWondersSoftware.DISMTools.Stable"}','{"description":"Display Driver Uninstaller (DDU) is a tool for completely uninstalling graphics drivers from NVIDIA, AMD, and Intel. It is useful for troubleshooting graphics driver-related issues.","choco":"ddu","category":"Pro Tools","content":"Display Driver Uninstaller","link":"https://www.wagnardsoft.com/display-driver-uninstaller-ddu","id":"DblInstallDdu","winget":"Wagnardsoft.DisplayDriverUninstaller"}','{"description":"Docker Desktop provides a local environment for building, running, and testing containerized applications on Windows.","choco":"docker-desktop","category":"Development","content":"Docker Desktop","link":"https://www.docker.com/products/docker-desktop/","id":"DblInstallDockerdesktop","winget":"Docker.DockerDesktop"}','{"description":"Tiny alternative Discord client with a smaller footprint, snappier startup, themes, plugins and more!","choco":"dorion","category":"Communications","content":"Dorion","link":"https://github.com/SpikeHD/Dorion","id":"DblInstallDorion","winget":"SpikeHD.Dorion"}','{"description":"draw.io is a free online diagramming tool for creating flowcharts, mind maps, and more.","choco":"drawio","category":"Utilities","content":"Draw.io","link":"https://www.drawio.com/","id":"DblInstallDrawio","winget":"JGraph.Draw"}','{"description":"Dropbox is a cloud storage client for syncing files, sharing content, and keeping documents available across devices.","choco":"dropbox","category":"Utilities","content":"Dropbox","link":"https://www.dropbox.com/","id":"DblInstallDropbox","winget":"Dropbox.Dropbox"}','{"description":"EA App is a platform for accessing and playing Electronic Arts games.","choco":"ea-app","category":"Gaming Launchers","content":"EA Desktop App","link":"https://www.ea.com/ea-app","id":"DblInstallEaapp","winget":"ElectronicArts.EADesktop"}','{"description":"EarTrumpet is an audio control app for Windows, providing a simple and intuitive interface for managing sound settings.","choco":"eartrumpet","category":"Multimedia Tools","content":"EarTrumpet (Audio)","link":"https://eartrumpet.app/","id":"DblInstallEartrumpetaudio","winget":"File-New-Project.EarTrumpet"}','{"description":"Microsoft Edge is a modern web browser built on Chromium, offering performance, security, and integration with Microsoft services.","choco":"microsoft-edge","category":"Browsers","content":"Edge","link":"https://www.microsoft.com/edge","id":"DblInstallEdge","winget":"Microsoft.Edge"}','{"description":"Element is a client for Matrix; an open network for secure, decentralized communication.","choco":"element-desktop","category":"Communications","content":"Element (Matrix)","link":"https://element.io/","id":"DblInstallMatrix","winget":"Element.Element"}','{"description":"EmulationStation Desktop Edition is a frontend for browsing and launching games from your multi-platform game collection.","choco":null,"category":"Gaming Launchers","content":"EmulationStation Desktop Edition","link":"https://es-de.org/","id":"DblInstallEmulationstation","winget":"ES-DE.EmulationStation-DE"}','{"description":"Ente Auth is a free, cross-platform, end-to-end encrypted authenticator app.","choco":"ente-auth","category":"Utilities","content":"Ente Auth","link":"https://ente.io/auth/","id":"DblInstallEnteauth","winget":"ente-io.auth-desktop"}','{"description":"Epic Games Launcher is the client for accessing and playing games from the Epic Games Store.","choco":"epicgameslauncher","category":"Gaming Launchers","content":"Epic Games Store","link":"https://store.epicgames.com/","id":"DblInstallEpicgames","winget":"EpicGames.EpicGamesLauncher"}','{"description":"Everything is a search engine that locates files and folders by filename instantly for Windows. Unlike Windows search Everything initially displays every file and folder on your computer (hence the name Everything). You type in a search filter to limit what files and folders are displayed.","choco":"everything","category":"Utilities","content":"Everything","link":"https://www.voidtools.com/","id":"DblInstallEsearch","winget":"oidtools.Everything"}','{"description":"f.lux adjusts the color temperature of your screen to reduce eye strain during nighttime use.","choco":"flux","category":"Utilities","content":"F.lux","link":"https://justgetflux.com/","id":"DblInstallFlux","winget":"flux.flux"}','{"description":"Fast Node Manager (fnm) is a fast, cross-platform tool for installing and switching between Node.js versions.","choco":"fnm","category":"Development","content":"Fast Node Manager","link":"https://github.com/Schniz/fnm","id":"DblInstallFastnodemanager","winget":"Schniz.fnm"}','{"description":"FFmpeg is a complete, cross-platform solution for recording, converting, and streaming audio and video.","choco":"ffmpeg","category":"Multimedia Tools","content":"FFmpeg","link":"https://ffmpeg.org/","id":"DblInstallFFmpeg","winget":"Gyan.FFmpeg"}','{"description":"Figma is a web-based vector graphics editor and prototyping tool for collaborative design.","choco":"figma","category":"Multimedia Tools","content":"Figma","link":"https://www.figma.com/","id":"DblInstallFigma","winget":"Figma.Figma"}','{"description":"Alternative file explorer.","choco":"files","category":"Utilities","content":"Files","link":"https://files.community/","id":"DblInstallFiles","winget":"FilesCommunity.Files"}','{"description":"Mozilla Firefox is an open-source web browser known for its customization options, privacy features, and extensions. Firefox ESR (Extended Support Release) receives major updates every 42 weeks with minor updates such as crash fixes, security fixes and policy updates as needed, but at least every four weeks.","choco":"FirefoxESR","category":"Browsers","content":"Firefox ESR","link":"https://www.mozilla.org/firefox/enterprise/","id":"DblInstallFirefoxesr","winget":"Mozilla.Firefox.ESR"}','{"description":"Floorp is an open-source web browser project that aims to provide a simple and fast browsing experience.","choco":"floorp","category":"Browsers","content":"Floorp","link":"https://floorp.app/","id":"DblInstallFloorp","winget":"Ablaze.Floorp"}','{"description":"foobar2000 is a highly customizable and extensible music player for Windows, known for its modular design and advanced features.","choco":"foobar2000","category":"Multimedia Tools","content":"foobar2000 (Music Player)","link":"https://www.foobar2000.org/","id":"DblInstallFoobar2000musicplayer","winget":"PeterPawlowski.foobar2000"}','{"description":"Foxit PDF Reader is a free PDF viewer with a familiar ribbon-style interface.","choco":"foxitreader","category":"Document","content":"Foxit PDF Reader","link":"https://www.foxit.com/pdf-reader/","id":"DblInstallFoxitpdfreader","winget":"Foxit.FoxitReader"}','{"description":"GIMP is a versatile open-source raster graphics editor used for tasks such as photo retouching, image editing, and image composition.","choco":"gimp","category":"Multimedia Tools","content":"GIMP (Image Editor)","link":"https://www.gimp.org/","id":"DblInstallGimpimageeditor","winget":"GIMP.GIMP.3"}','{"description":"Git is a distributed version control system widely used for tracking changes in source code during software development.","choco":"git","category":"Development","content":"Git","link":"https://git-scm.com/","id":"DblInstallGit","winget":"Git.Git"}','{"description":"Git Extensions is a graphical Git client for Windows with repository, history, and commit management tools.","choco":"gitextensions","category":"Development","content":"Git Extensions","link":"https://gitextensions.github.io/","id":"DblInstallGitextensions","winget":"GitExtensionsTeam.GitExtensions"}','{"description":"GitHub CLI brings pull requests, issues, releases, and other GitHub workflows to the terminal.","choco":"gh","category":"Development","content":"GitHub CLI","link":"https://cli.github.com/","id":"DblInstallGithubcli","winget":"GitHub.cli"}','{"description":"GitHub Desktop is a visual Git client that simplifies collaboration on GitHub repositories with an easy-to-use interface.","choco":"git;github-desktop","category":"Development","content":"GitHub Desktop","link":"https://desktop.github.com/","id":"DblInstallGithubdesktop","winget":"GitHub.GitHubDesktop"}','{"description":"GlazeWM is a tiling window manager for Windows inspired by i3 and Polybar.","choco":"glazewm","category":"Utilities","content":"GlazeWM","link":"https://github.com/glzr-io/glazewm","id":"DblInstallGlazewm","winget":"glzr-io.glazewm"}','{"description":"Go (or Golang) is a statically typed, compiled programming language designed for simplicity, reliability, and efficiency.","choco":"golang","category":"Development","content":"Go Programming Language","link":"https://go.dev/","id":"DblInstallGolang","winget":"GoLang.Go"}','{"description":"Godot Engine is a free and open-source game engine for 2D and 3D game development.","choco":"godot --pre","category":"Development","content":"Godot Engine","link":"https://godotengine.org/","id":"DblInstallGodotEngine","winget":"GodotEngine.GodotEngine"}','{"description":"GOG Galaxy is a gaming client that offers DRM-free games, additional content, and more.","choco":"goggalaxy","category":"Gaming Launchers","content":"GOG Galaxy","link":"https://www.gog.com/galaxy","id":"DblInstallGog","winget":"GOG.Galaxy"}','{"description":"Google Chrome is a widely used web browser known for its speed, simplicity, and seamless integration with Google services.","choco":"googlechrome","category":"Browsers","content":"Google Chrome","link":"https://www.google.com/chrome/","id":"DblInstallChrome","winget":"Google.Chrome"}','{"description":"File syncing across devices all tied to your Google account.","choco":"googledrive","category":"Utilities","content":"Google Drive","link":"https://www.google.com/drive/","id":"DblInstallGoogleDrive","winget":"Google.GoogleDrive"}','{"description":"GPU-Z provides detailed information about your graphics card and GPU.","choco":"gpu-z","category":"Pro Tools","content":"GPU-Z","link":"https://www.techpowerup.com/gpuz/","id":"DblInstallGpuz","winget":"TechPowerUp.GPU-Z"}','{"description":"Greenshot is a free and open-source screenshot tool for Windows.","choco":"greenshot","category":"Multimedia Tools","content":"Greenshot","link":"https://getgreenshot.org/","id":"DblInstallGreenshot","winget":"Greenshot.Greenshot"}','{"description":"gsudo is a sudo equivalent for Windows. It allows you to run commands with elevated administrative privileges directly within the current console window.","choco":"gsudo","category":"Pro Tools","content":"gsudo","link":"https://gerardog.github.io/gsudo/","id":"DblInstallGsudo","winget":"gerardog.gsudo"}','{"description":"HandBrake is an open-source video transcoder, allowing you to convert video from nearly any format to a selection of widely supported codecs.","choco":"handbrake","category":"Multimedia Tools","content":"Handbrake","link":"https://handbrake.fr/","id":"DblInstallHandbrake","winget":"HandBrake.HandBrake"}','{"description":"HeidiSQL is a free and open-source database management tool for MySQL, MariaDB, and more.","choco":"heidisql","category":"Development","content":"HeidiSQL","link":"https://www.heidisql.com/","id":"DblInstallHeidisql","winget":"HeidiSQL.HeidiSQL"}','{"description":"Private, fast, and honest web browser.","choco":"helium","category":"Browsers","content":"Helium","link":"https://helium.computer/","id":"DblInstallHelium","winget":"ImputNet.Helium"}','{"description":"Heroic Games Launcher is an open-source alternative game launcher for Epic Games Store.","choco":"heroic-games-launcher","category":"Gaming Launchers","content":"Heroic Games Launcher","link":"https://heroicgameslauncher.com/","id":"DblInstallHeroic","winget":"HeroicGamesLauncher.HeroicGamesLauncher"}','{"description":"The worlds fastest framework for building websites.","choco":"hugo-extended","category":"Utilities","content":"Hugo","link":"https://gohugo.io/","id":"DblInstallHugo","winget":"Hugo.Hugo.Extended"}','{"description":"HWiNFO provides comprehensive hardware information and diagnostics for Windows.","choco":"hwinfo","category":"Pro Tools","content":"HWiNFO","link":"https://www.hwinfo.com/","id":"DblInstallHwinfo","winget":"REALiX.HWiNFO"}','{"description":"HWMonitor is a hardware monitoring program that reads PC systems main health sensors.","choco":"hwmonitor","category":"Pro Tools","content":"HWMonitor","link":"https://www.cpuid.com/softwares/hwmonitor.html","id":"DblInstallHwmonitor","winget":"CPUID.HWMonitor"}','{"description":"HxD is a free hex editor that allows you to edit, view, search, and analyze binary files.","choco":"HxD","category":"Microsoft Tools","content":"HxD Hex Editor","link":"https://mh-nexus.de/en/hxd/","id":"DblInstallHxD","winget":"MHNexus.HxD"}','{"description":"HyperX NGENUITY is a configuration software for HyperX peripherals.","choco":null,"category":"Utilities","content":"HyperX NGENUITY","link":"https://hyperx.com/pages/ngenuity","id":"DblInstallNGENUITY","winget":"9P1TBXR6QDCX"}','{"description":"ImageGlass is a versatile image viewer with support for various image formats and a focus on simplicity and speed.","choco":"imageglass","category":"Multimedia Tools","content":"ImageGlass","link":"https://imageglass.org/","id":"DblInstallImageglass","winget":"DuongDieuPhap.ImageGlass"}','{"description":"Internet Download Manager is a download manager for accelerating, resuming, and scheduling file downloads.","choco":"internet-download-manager","category":"Utilities","content":"Internet Download Manager","link":"https://www.internetdownloadmanager.com/","id":"DblInstallInternetdownloadmanager","winget":"Tonec.InternetDownloadManager"}','{"description":"IrfanView is a lightweight, fast, and free image viewer and editor. Supports multiple formats, batch processing, and powerful plugins.","choco":"irfanview","category":"Multimedia Tools","content":"IrfanView","link":"https://www.irfanview.com/","id":"DblInstallIrfanview","winget":"IrfanSkiljan.IrfanView"}','{"description":"Itch.io is a digital distribution platform for indie games and creative projects.","choco":"itch","category":"Gaming Launchers","content":"itch.io","link":"https://itch.io/app","id":"DblInstallItch","winget":"ItchIo.Itch"}','{"description":"iTunes is a media player, media library, and online radio broadcaster application developed by Apple Inc.","choco":"itunes","category":"Multimedia Tools","content":"iTunes","link":"https://www.apple.com/itunes/","id":"DblInstallItunes","winget":"Apple.iTunes"}','{"description":"Java 11 is a long-term support release of the Java Development Kit.","choco":null,"category":"Development","content":"Java 11","link":"https://adoptium.net/","id":"DblInstallJava11","winget":"EclipseAdoptium.Temurin.11.JRE"}','{"description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","choco":"corretto8jdk","category":"Development","content":"Amazon Corretto 8 (LTS)","link":"https://aws.amazon.com/corretto/","id":"DblInstallJava8","winget":"Amazon.Corretto.8.JDK"}','{"description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","choco":"corretto21jdk","category":"Development","content":"Amazon Corretto 21 (LTS)","link":"https://aws.amazon.com/corretto/","id":"DblInstallJava21","winget":"Amazon.Corretto.21.JDK"}','{"description":"Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).","choco":"corretto25jdk","category":"Development","content":"Amazon Corretto 25 (LTS)","link":"https://aws.amazon.com/corretto/","id":"DblInstallJava25","winget":"Amazon.Corretto.25.JDK"}','{"description":"JDownloader is a free, open-source download manager that simplifies downloading files from hosting sites.","choco":"jdownloader","category":"Utilities","content":"JDownloader","link":"https://jdownloader.org/","id":"DblInstallJdownloader","winget":"AppWork.JDownloader"}','{"description":"Jellyfin Media Player is a client application for the Jellyfin media server, providing access to your media library.","choco":"jellyfin-media-player","category":"Selfhosted Tools","content":"Jellyfin Media Player","link":"https://jellyfin.org/","id":"DblInstallJellyfinmediaplayer","winget":"Jellyfin.JellyfinMediaPlayer"}','{"description":"Jellyfin Server is an open-source media server software, allowing you to organize and stream your media library.","choco":"jellyfin","category":"Selfhosted Tools","content":"Jellyfin Server","link":"https://jellyfin.org/","id":"DblInstallJellyfinserver","winget":"Jellyfin.Server"}','{"description":"Jetbrains Toolbox is a platform for easy installation and management of JetBrains developer tools.","choco":"jetbrainstoolbox","category":"Development","content":"Jetbrains Toolbox","link":"https://www.jetbrains.com/toolbox-app/","id":"DblInstallJetbrainstoolbox","winget":"JetBrains.Toolbox"}','{"description":"Joplin is an open-source note-taking and to-do application with synchronization capabilities.","choco":"joplin","category":"Document","content":"Joplin","link":"https://joplinapp.org/","id":"DblInstallJoplin","winget":"Joplin.Joplin"}','{"description":"JPEGView is a lean, fast and highly configurable viewer/editor for JPEG, BMP, PNG, WEBP, TGA, GIF, JXL, HEIC, HEIF, AVIF, and TIFF images with a minimal GUI.","choco":"jpegview","category":"Utilities","content":"JPEG View","link":"https://github.com/sylikc/jpegview","id":"DblInstallJpegview","winget":"sylikc.JPEGView"}','{"description":"K-Lite Codec Pack Standard is a collection of audio and video codecs and related tools, providing essential components for media playback.","choco":"k-litecodecpackstandard","category":"Multimedia Tools","content":"K-Lite Codec Pack","link":"https://codecguide.com/","id":"DblInstallKlite","winget":"CodecGuide.K-LiteCodecPack.Standard"}','{"description":"KDE Connect is a tool that enables communication between your Linux desktop and Android device.","choco":"kdeconnect","category":"Utilities","content":"KDE Connect","link":"https://kdeconnect.kde.org/","id":"DblInstallKDEConnect","winget":"KDE.KDEConnect"}','{"description":"KeePassXC is a modern, secure, and open-source password manager that stores and manages your most sensitive information. You can run KeePassXC on Windows, macOS, and Linux systems. KeePassXC is for people with extremely high demands of secure personal data management. It saves many different types of information, such as usernames, passwords, URLs, attachments, and notes in an offline, encrypted file that can be stored in any location, including private and public cloud solutions. For easy identification and management, user-defined titles and icons can be specified for entries. In addition, entries are sorted into customizable groups. An integrated search function allows you to use advanced patterns to easily find any entry in your database. A customizable, fast, and easy-to-use password generator utility allows you to create passwords with any combination of characters or easy to remember passphrases.","choco":"keepassxc","category":"Utilities","content":"KeePassXC","link":"https://keepassxc.org/","id":"DblInstallKeepass","winget":"KeePassXCTeam.KeePassXC"}','{"description":"Kodi is an open-source media center application that allows you to play and view most videos, music, podcasts, and other digital media files.","choco":"kodi","category":"Selfhosted Tools","content":"Kodi","link":"https://kodi.tv/","id":"DblInstallKodi","winget":"XBMCFoundation.Kodi"}','{"description":"Simple terminal UI for git commands.","choco":"lazygit","category":"Development","content":"Lazygit","link":"https://github.com/jesseduffield/lazygit","id":"DblInstallLazygit","winget":"JesseDuffield.lazygit"}','{"description":"LibreOffice is a powerful and free office suite, compatible with other major office suites.","choco":"libreoffice-fresh","category":"Document","content":"LibreOffice","link":"https://www.libreoffice.org/","id":"DblInstallLibreoffice","winget":"TheDocumentFoundation.LibreOffice"}','{"description":"LibreWolf is a privacy-focused web browser based on Firefox, with additional privacy and security enhancements.","choco":"librewolf","category":"Browsers","content":"Librewolf","link":"https://librewolf.net/","id":"DblInstallLibrewolf","winget":"Librewolf.Librewolf"}','{"description":"An open-source cross-platform alternative to AirDrop.","choco":"localsend.install","category":"Selfhosted Tools","content":"LocalSend","link":"https://localsend.org/","id":"DblInstallLocalsend","winget":"LocalSend.LocalSend"}','{"description":"A batteries included environment for the Lua scripting language on Windows.","choco":"lua","category":"Development","content":"Lua","link":"https://github.com/rjpcomputing/luaforwindows","id":"DblInstallLua","winget":"rjpcomputing.luaforwindows"}','{"description":"Medal is a screen recording and sharing app for gamers.","choco":null,"category":"Gaming Launchers","content":"Medal","link":"https://medal.tv/","id":"DblInstallMedal","winget":"MedalB.V.Medal"}','{"description":"Media Player Classic - Home Cinema (MPC-HC) is a free and open-source video and audio player for Windows. MPC-HC is based on the original Guliverkli project and contains many additional features and bug fixes.","choco":"mpc-hc-clsid2","category":"Multimedia Tools","content":"Media Player Classic - Home Cinema","link":"https://github.com/clsid2/mpc-hc","id":"DblInstallMediaplayerclassichomecinema","winget":"clsid2.mpc-hc"}','{"description":"MediaInfo is a tool that provides detailed information about video and audio files.","choco":"mediainfo","category":"Multimedia Tools","content":"MediaInfo","link":"https://mediaarea.net/MediaInfo","id":"DblInstallMediaInfo","winget":"MediaArea.MediaInfo.GUI"}','{"description":"Microsoft Teams is a collaboration platform that integrates with Office 365 and offers chat, video conferencing, file sharing, and more.","choco":"teams","category":"Communications","content":"Microsoft Teams","link":"https://www.microsoft.com/microsoft-teams/","id":"DblInstallTeams","winget":"Microsoft.Teams"}','{"description":"Comprehensive free partition manager that performs advanced operations Windows natively cannot, such as merging partitions, converting file systems, and organizing disk capacity.","choco":"minitoolpartitionwizard","category":"Utilities","content":"MiniTool Partition Wizard","link":"https://www.partitionwizard.com/","id":"DblInstallMinitoolpartitionwizard","winget":"MiniTool.PartitionWizard.Free"}','{"description":"MKVToolNix is a set of tools for creating, altering, and inspecting Matroska (MKV) files.","choco":"mkvtoolnix","category":"Multimedia Tools","content":"MKVToolNix","link":"https://mkvtoolnix.download/","id":"DblInstallMKVToolNix","winget":"MoritzBunkus.MKVToolNix"}','{"description":"Modrinth App is a desktop application for managing Minecraft mods and modpacks.","choco":"modrinth-app","category":"Games","content":"Modrinth App","link":"https://modrinth.com/app","id":"DblInstallModrinthapp","winget":"Modrinth.ModrinthApp"}','{"description":"Moonlight/GameStream Client allows you to stream PC games to other devices over your local network.","choco":"moonlight-qt","category":"Selfhosted Tools","content":"Moonlight Stream Client","link":"https://moonlight-stream.org/","id":"DblInstallMoonlight","winget":"MoonlightGameStreamingProject.Moonlight"}','{"description":"Mozilla Firefox is an open-source web browser known for its customization options, privacy features, and extensions.","choco":"firefox","category":"Browsers","content":"Mozilla Firefox","link":"https://www.mozilla.org/firefox/","id":"DblInstallFirefox","winget":"Mozilla.Firefox"}','{"description":"Media Player Classic Qute Theater","choco":"mediainfo","category":"Multimedia Tools","content":"mpc-qt","link":"https://github.com/mpc-qt/mpc-qt","id":"DblInstallMpcqt","winget":"mpc-qt.mpc-qt"}','{"description":"mpv is a free, open source, and cross-platform media player supporting a wide variety of media formats, codecs, and subtitle types.","choco":"mpvio","category":"Multimedia Tools","content":"mpv","link":"https://mpv.io/","id":"DblInstallMpv","winget":"shinchiro.mpv"}','{"description":"A Tool to Redirect News, Search, Widgets, Weather, and More to your default browser.","choco":"msedgeredirect","category":"Utilities","content":"MSEdgeRedirect","link":"https://github.com/rcmaehl/MSEdgeRedirect","id":"DblInstallMsedgeredirect","winget":"rcmaehl.MSEdgeRedirect"}','{"description":"Mullvad Browser is a privacy-focused web browser, developed in partnership with the Tor Project.","choco":"null","category":"Browsers","content":"Mullvad Browser","link":"https://mullvad.net/browser","id":"DblInstallMullvad","winget":"MullvadVPN.MullvadBrowser"}','{"description":"This is the VPN client software for the Mullvad VPN service.","choco":"mullvad-app","category":"Pro Tools","content":"Mullvad VPN","link":"https://mullvad.net/","id":"DblInstallMullvadvpn","winget":"MullvadVPN.MullvadVPN"}','{"description":"MySQL is a popular open-source relational database management system.","choco":"mysql","category":"Development","content":"MySQL","link":"https://www.mysql.com/","id":"DblInstallMySQL","winget":"Oracle.MySQL"}','{"description":"NanaZip is a fast and efficient file compression and decompression tool.","choco":"nanazip","category":"Utilities","content":"NanaZip","link":"https://github.com/M2Team/NanaZip","id":"DblInstallNanazip","winget":"M2Team.NanaZip"}','{"description":"NAPS2 is a document scanning application that simplifies the process of creating electronic documents.","choco":"naps2","category":"Document","content":"NAPS2 (Scanner)","link":"https://www.naps2.com/","id":"DblInstallNaps2scanner","winget":"Cyanfish.NAPS2"}','{"description":"Neovim is a highly extensible text editor and an improvement over the original Vim editor.","choco":"neovim","category":"Document","content":"Neovim","link":"https://neovim.io/","id":"DblInstallNeovim","winget":"Neovim.Neovim"}','{"description":"Neovim Nightly is the bleeding-edge build of the Neovim text editor.","choco":"neovim","category":"Document","content":"Neovim","link":"https://neovim.io/","id":"DblInstallNeovim","winget":"Neovim.Neovim"}','{"description":"NetBird is an open-source alternative comparable to TailScale that can be connected to a self-hosted server.","choco":"netbird","category":"Selfhosted Tools","content":"NetBird","link":"https://netbird.io/","id":"DblInstallNetbird","winget":"Netbird.Netbird"}','{"description":"Nextcloud Desktop is the official desktop client for the Nextcloud file synchronization and sharing platform.","choco":"nextcloud-client","category":"Selfhosted Tools","content":"Nextcloud Desktop","link":"https://nextcloud.com/","id":"DblInstallNextclouddesktop","winget":"Nextcloud.NextcloudDesktop"}','{"description":"Shell is an expanded context menu tool that adds extra functionality and customization options to the Windows context menu.","choco":"nilesoft-shell","category":"Utilities","content":"Nilesoft Shell","link":"https://nilesoft.org/","id":"DblInstallNilesoftshell","winget":"Nilesoft.Shell"}','{"description":"Nmap (Network Mapper) is an open-source tool for network exploration and security auditing. It discovers devices on a network and provides information about their ports and services.","choco":"nmap","category":"Pro Tools","content":"Nmap","link":"https://nmap.org","id":"DblInstallNmap","winget":"Insecure.Nmap"}','{"description":"Node Version Manager (NVM) allows you to install and switch between multiple Node.js versions.","choco":"nvm.install","category":"Development","content":"Node Version Manager (NVM)","link":"https://github.com/coreybutler/nvm-windows","id":"DblInstallNodemanager","winget":"CoreyButler.NVMforWindows"}','{"description":"NodeJS is a JavaScript runtime built on Chromes V8 JavaScript engine for building server-side and networking applications.","choco":"nodejs","category":"Development","content":"Node.js","link":"https://nodejs.org/","id":"DblInstallNodejs","winget":"OpenJS.NodeJS"}','{"description":"NodeJS LTS provides Long-Term Support releases for stable and reliable server-side JavaScript development.","choco":"nodejs-lts","category":"Development","content":"Node.js LTS","link":"https://nodejs.org/","id":"DblInstallNodejslts","winget":"OpenJS.NodeJS.LTS"}','{"description":"nomacs is a free, open-source image viewer, which supports multiple platforms. You can use it for viewing all common image formats, including RAW and .psd images.","choco":"nomacs","category":"Multimedia Tools","content":"nomacs","link":"https://nomacs.org/","id":"DblInstallNomacs","winget":"nomacs.nomacs"}','{"description":"Notepad++ is a free, open-source code editor and Notepad replacement with support for multiple languages.","choco":"notepadplusplus","category":"Document","content":"Notepad","link":"https://notepad-plus-plus.org/","id":"DblInstallNotepadplus","winget":"Notepad++.Notepad++"}','{"description":"Notepads is a modern, lightweight text editor for Windows.","choco":null,"category":"Document","content":"Notepads","link":"https://www.notepadsapp.com/","id":"DblInstallNotepadsApp","winget":"JackieLiu.NotepadsApp"}','{"description":"Notion is an all-in-one workspace for notes, tasks, wikis, and databases.","choco":"notion","category":"Document","content":"Notion","link":"https://www.notion.com/","id":"DblInstallNotion","winget":"Notion.Notion"}','{"description":"Integrate updates, drivers, automate Windows and application setup, speedup Windows deployment process and have it all set for the next time.","choco":"ntlite-free","category":"Microsoft Tools","content":"NTLite","link":"https://www.ntlite.com/","id":"DblInstallNtlite","winget":"Nlitesoft.NTLite"}','{"description":"NTop is a network monitoring tool that provides real-time traffic analysis.","choco":"ntop","category":"Utilities","content":"NTop","link":"https://github.com/gsass1/NTop","id":"DblInstallNTop","winget":"gsass1.NTop"}','{"description":"NuGet is a package manager for the .NET framework, enabling developers to manage and share libraries in their .NET applications.","choco":"nuget.commandline","category":"Microsoft Tools","content":"NuGet","link":"https://www.nuget.org/","id":"DblInstallNuget","winget":"Microsoft.NuGet"}','{"description":"NVCleanstall is a tool designed to customize NVIDIA driver installations, allowing advanced users to control more aspects of the installation process.","choco":null,"category":"Utilities","content":"NVCleanstall","link":"https://www.techpowerup.com/nvcleanstall/","id":"DblInstallNvclean","winget":"TechPowerUp.NVCleanstall"}','{"description":"GeForce NOW is a cloud gaming service that allows you to play high-quality PC games on your device.","choco":"nvidia-geforce-now","category":"Gaming Launchers","content":"NVIDIA GeForce NOW","link":"https://www.nvidia.com/geforce-now/","id":"DblInstallGeforcenow","winget":"Nvidia.GeforceNOW"}','{"description":"OBS Studio is a free and open-source software for video recording and live streaming. It supports real-time video/audio capturing and mixing, making it popular among content creators.","choco":"obs-studio","category":"Multimedia Tools","content":"OBS Studio","link":"https://obsproject.com/","id":"DblInstallObs","winget":"OBSProject.OBSStudio"}','{"description":"Obsidian is a powerful note-taking and knowledge management application.","choco":"obsidian","category":"Document","content":"Obsidian","link":"https://obsidian.md/","id":"DblInstallObsidian","winget":"Obsidian.Obsidian"}','{"description":"GUI Tool to remove ads from various places around Windows 11","choco":"ofgb","category":"Utilities","content":"OFGB (Oh Frick Go Back)","link":"https://github.com/xM4ddy/OFGB","id":"DblInstallOfgbohfrickgoback","winget":"xM4ddy.OFGB"}','{"description":"Oh My Posh is a cross-platform prompt theme engine for any shell.","choco":"oh-my-posh","category":"Development","content":"Oh My Posh (Prompt)","link":"https://ohmyposh.dev/","id":"DblInstallOhmyposh","winget":"JanDeDobbeleer.OhMyPosh"}','{"description":"Okular is a versatile document viewer with advanced features.","choco":"okular","category":"Document","content":"Okular","link":"https://okular.kde.org/","id":"DblInstallOkular","winget":"KDE.Okular"}','{"description":"OneDrive is a cloud storage service provided by Microsoft, allowing users to store and share files securely across devices.","choco":"onedrive","category":"Microsoft Tools","content":"OneDrive","link":"https://www.microsoft.com/microsoft-365/onedrive/","id":"DblInstallOnedrive","winget":"Microsoft.OneDrive"}','{"description":"ONLYOFFICE Desktop is a comprehensive office suite for document editing and collaboration.","choco":"onlyoffice","category":"Document","content":"OnlyOffice Desktop","link":"https://www.onlyoffice.com/desktop.aspx","id":"DblInstallOnlyoffice","winget":"ONLYOFFICE.DesktopEditors"}','{"description":"A full-fledged autoclicker with two modes of autoclicking, at your dynamic cursor location or at a prespecified location.","choco":"autoclicker","category":"Utilities","content":"OPAutoClicker","link":"https://www.opautoclicker.com/","id":"DblInstallOpautoclicker","winget":"OPAutoClicker.OPAutoClicker"}','{"description":"OpenRGB is an open-source RGB lighting control software designed to manage and control RGB lighting for various components and peripherals.","choco":"openrgb","category":"Utilities","content":"OpenRGB","link":"https://openrgb.org/","id":"DblInstallOpenrgb","winget":"CalcProgrammer1.OpenRGB"}','{"description":"OpenVPN Connect is a VPN client that allows you to connect securely to a VPN server. It provides a secure and encrypted connection for protecting your online privacy.","choco":"openvpn-connect","category":"Pro Tools","content":"OpenVPN Connect","link":"https://openvpn.net/client/","id":"DblInstallOpenvpnconnect","winget":"OpenVPNTechnologies.OpenVPNConnect"}','{"description":"Popular platform for game overlays and companion apps (mod managers, trackers, etc.), widely used by gamers.","choco":"overwolf","category":"Games","content":"Overwolf","link":"https://www.curseforge.com/","id":"DblInstallOverwolf","winget":"Overwolf.CurseForge"}','{"description":"Paint.NET is a free image and photo editing software for Windows. It features an intuitive user interface and supports a wide range of powerful editing tools.","choco":"paint.net","category":"Multimedia Tools","content":"Paint.NET","link":"https://www.getpaint.net/","id":"DblInstallPaintnet","winget":"dotPDN.PaintDotNet"}','{"description":"Parsec is a low-latency, high-quality remote desktop sharing application for collaborating and gaming across devices.","choco":"parsec","category":"Utilities","content":"Parsec","link":"https://parsec.app/","id":"DblInstallParsec","winget":"Parsec.Parsec"}','{"description":"A comprehensive Windows-based software suite and editor for creating, viewing, editing, annotating, and signing PDF files.","choco":"pdfxchangeeditor","category":"Document","content":"PDF-XChange Editor","link":"https://www.pdf-xchange.com/product/pdf-xchange-editor","id":"DblInstallPdfxchangeeditor","winget":"TrackerSoftware.PDF-XChangeEditor"}','{"description":"Free and easy-to-use online/desktop PDF tools that make you more productive","choco":"pdf24","category":"Document","content":"PDF24 Creator","link":"https://www.pdf24.org/","id":"DblInstallPdf24creator","winget":"geeksoftwareGmbH.PDF24Creator"}','{"description":"PDFgear is a piece of full-featured PDF management software for Windows, macOS, and mobile, and its completely free to use.","choco":"pdfgear","category":"Document","content":"PDFgear","link":"https://www.pdfgear.com/","id":"DblInstallPdfgear","winget":"PDFgear.PDFgear"}','{"description":"PDFsam Basic is a free and open-source tool for splitting, merging, and rotating PDF files.","choco":"pdfsam","category":"Document","content":"PDFsam Basic","link":"https://pdfsam.org/","id":"DblInstallPdfsambasic","winget":"PDFsam.PDFsam"}','{"description":"PeaZip is a free, open-source file archiver utility that supports multiple archive formats and provides encryption features.","choco":"peazip","category":"Utilities","content":"PeaZip","link":"https://peazip.github.io/","id":"DblInstallPeazip","winget":"Giorgiotani.Peazip"}','{"description":"Playnite is an open-source video game library manager with one simple goal: To provide a unified interface for all of your games.","choco":"playnite","category":"Gaming Launchers","content":"Playnite","link":"https://playnite.link/","id":"DblInstallPlaynite","winget":"Playnite.Playnite"}','{"description":"Plex Desktop for Windows is the front end for Plex Media Server.","choco":"plex","category":"Selfhosted Tools","content":"Plex Desktop","link":"https://www.plex.tv/","id":"DblInstallPlex","winget":"Plex.Plex"}','{"description":"Plex Media Server is a media server software that allows you to organize and stream your media library. It supports various media formats and offers a wide range of features.","choco":"plexmediaserver","category":"Selfhosted Tools","content":"Plex Media Server","link":"https://www.plex.tv/","id":"DblInstallPlexServer","winget":"Plex.PlexMediaServer"}','{"description":"pnpm is a fast and disk space efficient package manager for JavaScript and Node.js applications.","choco":"pnpm","category":"Development","content":"pnpm","link":"https://pnpm.io/","id":"DblInstallPnpm","winget":"pnpm.pnpm"}','{"description":"Podman is a daemonless container engine for developing, managing, and running containers.","choco":null,"category":"Development","content":"Podman","link":"https://podman.io/","id":"DblInstallPodman","winget":"RedHat.Podman"}','{"description":"Local Group Policy Editor plus more, for all Windows editions.","choco":null,"category":"Utilities","content":"Policy Plus","link":"https://github.com/Fleex255/PolicyPlus","id":"DblInstallPolicyplus","winget":"Fleex255.PolicyPlus"}','{"description":"Postbox is a powerful email client for professionals and enthusiasts.","choco":null,"category":"Utilities","content":"Postbox","link":"https://www.postbox-inc.com/","id":"DblInstallPostbox","winget":"Postbox.Postbox"}','{"description":"Postman is an API platform and desktop client for designing, testing, documenting, and collaborating on APIs.","choco":"postman","category":"Development","content":"Postman","link":"https://www.postman.com/","id":"DblInstallPostman","winget":"Postman.Postman"}','{"description":"PowerShell is a task automation framework and scripting language designed for system administrators, offering powerful command-line capabilities.","choco":"powershell-core","category":"Microsoft Tools","content":"PowerShell","link":"https://github.com/PowerShell/PowerShell","id":"DblInstallPowershell","winget":"Microsoft.PowerShell"}','{"description":"PowerToys is a set of utilities for power users to enhance productivity, featuring tools like FancyZones, PowerRename, and more.","choco":"powertoys","category":"Microsoft Tools","content":"PowerToys","link":"https://github.com/microsoft/PowerToys","id":"DblInstallPowertoys","winget":"Microsoft.PowerToys"}','{"description":"Prism Launcher is an open-source Minecraft launcher with the ability to manage multiple instances, accounts, and mods.","choco":"prismlauncher","category":"Gaming Launchers","content":"Prism Launcher","link":"https://prismlauncher.org/","id":"DblInstallPrism","winget":"PrismLauncher.PrismLauncher"}','{"description":"Process Explorer is a task manager and system monitor.","choco":"procexp","category":"Microsoft Tools","content":"Process Explorer","link":"https://learn.microsoft.com/sysinternals/downloads/process-explorer","id":"DblInstallProcessExplorer","winget":"Microsoft.Sysinternals.ProcessExplorer"}','{"description":"Process Lasso is a system optimization and automation tool that improves system responsiveness and stability by adjusting process priorities and CPU affinities.","choco":"processlasso","category":"Utilities","content":"Process Lasso","link":"https://bitsum.com/","id":"DblInstallProcesslasso","winget":"BitSum.ProcessLasso"}','{"description":"SysInternals Process Monitor is an advanced monitoring tool that shows real-time file system, registry, and process/thread activity.","choco":"procexp","category":"Microsoft Tools","content":"Process Monitor","link":"https://learn.microsoft.com/sysinternals/downloads/procmon","id":"DblInstallProcessmonitor","winget":"Microsoft.Sysinternals.ProcessMonitor"}','{"description":"2FA app from Proton to securely sync and backup 2FA codes.","choco":"protonauth","category":"Utilities","content":"Proton Authenticator","link":"https://proton.me/authenticator","id":"DblInstallProtonauthenticator","winget":"Proton.ProtonAuthenticator"}','{"description":"Proton Drive is an end-to-end encrypted Swiss vault for your files that protects your data.","choco":"protondrive","category":"Utilities","content":"Proton Drive","link":"https://proton.me/drive","id":"DblInstallProtondrive","winget":"Proton.ProtonDrive"}','{"description":"Proton Mail is an end-to-end encrypted email service by Proton, protecting your privacy with zero-access encryption.","choco":"protonmail","category":"Communications","content":"Proton Mail","link":"https://proton.me/mail","id":"DblInstallProtonmail","winget":"Proton.ProtonMail"}','{"description":"Proton Pass is a cloud-based password manager with end-to-end encryption and unique email aliases.","choco":"protonpass","category":"Utilities","content":"Proton Pass","link":"https://proton.me/pass","id":"DblInstallProtonpass","winget":"Proton.ProtonPass"}','{"description":"Proton VPN is a no-logs VPN service that protects your privacy online with features like Secure Core and Tor over VPN.","choco":"protonvpn","category":"Pro Tools","content":"Proton VPN","link":"https://protonvpn.com/","id":"DblInstallProtonvpn","winget":"Proton.ProtonVPN"}','{"description":"Proxyman is a native, high-performance macOS proxy server app for capturing and inspecting HTTP/HTTPS traffic.","choco":"proxyman","category":"Utilities","content":"Proxyman","link":"https://proxyman.com/","id":"DblInstallProxyman","winget":"ProxymanLLC.Proxyman"}','{"description":"PuTTY is a free and open-source terminal emulator, serial console, and network file transfer application. It supports various network protocols such as SSH, Telnet, and SCP.","choco":"putty","category":"Pro Tools","content":"PuTTY","link":"https://www.chiark.greenend.org.uk/~sgtatham/putty/","id":"DblInstallPutty","winget":"PuTTY.PuTTY"}','{"description":"Python is a versatile programming language used for web development, data analysis, artificial intelligence, and more.","choco":"python","category":"Development","content":"Python3","link":"https://www.python.org/","id":"DblInstallPython3","winget":"Python.Python.3.14"}','{"description":"qBittorrent is a free and open-source BitTorrent client that aims to provide a feature-rich and lightweight alternative to other torrent clients.","choco":"qbittorrent","category":"Utilities","content":"qBittorrent","link":"https://www.qbittorrent.org/","id":"DblInstallQbittorrent","winget":"qBittorrent.qBittorrent"}','{"description":"QOwnNotes is a free open-source note-taking app with Nextcloud/ownCloud integration.","choco":"qownnotes","category":"Document","content":"QOwnNotes","link":"https://www.qownnotes.org/","id":"DblInstallQownnotes","winget":"pbek.QOwnNotes"}','{"description":"QTox is a free and open-source messaging app that prioritizes user privacy and security in its design.","choco":"qtox","category":"Communications","content":"QTox","link":"https://github.com/TokTok/qTox","id":"DblInstallQtox","winget":"Tox.qTox"}','{"description":"Rclone is a command-line program to manage files on cloud storage.","choco":"rclone","category":"Utilities","content":"Rclone","link":"https://rclone.org/","id":"DblInstallRclone","winget":"Rclone.Rclone"}','{"description":"RDCMan manages multiple remote desktop connections. It is useful for managing server labs where you need regular access to each machine such as automated checkin systems and data centers.","choco":"rdcman","category":"Microsoft Tools","content":"RDCMan","link":"https://learn.microsoft.com/sysinternals/downloads/rdcman","id":"DblInstallRdcman","winget":"Microsoft.Sysinternals.RDCMan"}','{"description":"Revo Uninstaller is an advanced uninstaller tool that helps you remove unwanted software and clean up your system.","choco":"revo-uninstaller","category":"Utilities","content":"Revo Uninstaller","link":"https://www.revouninstaller.com/","id":"DblInstallRevo","winget":"RevoUninstaller.RevoUninstaller"}','{"description":"Roblox is a platform and game creation system that allows users to create and play games developed by the community.","choco":null,"category":"Games","content":"Roblox","link":"https://www.roblox.com/","id":"DblInstallRoblox","winget":"Roblox.Roblox"}','{"description":"A Ruby language execution environment with a MSYS2 installation.","choco":"ruby","category":"Development","content":"Ruby","link":"https://rubyinstaller.org/","id":"DblInstallRuby","winget":"RubyInstallerTeam.Ruby.4.0"}','{"description":"Rufus is a utility that helps format and create bootable USB drives, such as USB keys or pen drives.","choco":"rufus","category":"Utilities","content":"Rufus","link":"https://rufus.ie/","id":"DblInstallRufus","winget":"Rufus.Rufus"}','{"description":"Rust is a programming language designed for safety and performance, particularly focused on systems programming.","choco":"rust","category":"Development","content":"Rust","link":"https://www.rust-lang.org/","id":"DblInstallRust","winget":"Rustlang.Rust.MSVC"}','{"description":"ShareX is a free and open-source screen capture and file sharing tool. It supports various capture methods and offers advanced features for editing and sharing screenshots.","choco":"sharex","category":"Multimedia Tools","content":"ShareX (Screenshots)","link":"https://getsharex.com/","id":"DblInstallSharex","winget":"ShareX.ShareX"}','{"description":"SideQuest is a platform for discovering and managing VR apps for standalone headsets.","choco":null,"category":"Gaming Launchers","content":"SideQuestVR","link":"https://sidequestvr.com/","id":"DblInstallSideQuest","winget":"SideQuestVR.SideQuest"}','{"description":"Signal is a privacy-focused messaging app that offers end-to-end encryption for secure and private communication.","choco":"signal","category":"Communications","content":"Signal","link":"https://signal.org/","id":"DblInstallSignal","winget":"OpenWhisperSystems.Signal"}','{"description":"SignalRGB lets you control and sync your favorite RGB devices with one free application.","choco":null,"category":"Utilities","content":"SignalRGB","link":"https://www.signalrgb.com/","id":"DblInstallSignalrgb","winget":"WhirlwindFX.SignalRgb"}','{"description":"Simplenote is an easy way to keep notes, lists, ideas and more.","choco":"simplenote","category":"Document","content":"Simplenote","link":"https://simplenote.com/","id":"DblInstallSimplenote","winget":"Automattic.Simplenote"}','{"description":"Simplewall is a free and open-source firewall application for Windows. It allows users to control and manage the inbound and outbound network traffic of applications.","choco":"simplewall","category":"Pro Tools","content":"Simplewall","link":"https://github.com/henrypp/simplewall","id":"DblInstallSimplewall","winget":"Henry++.simplewall"}','{"description":"Slack is a collaboration hub that connects teams and facilitates communication through channels, messaging, and file sharing.","choco":"slack","category":"Communications","content":"Slack","link":"https://slack.com/","id":"DblInstallSlack","winget":"SlackTechnologies.Slack"}','{"description":"Snappy Driver Installer Origin is a free and open-source driver updater with a vast driver database for Windows.","choco":"sdio","category":"Utilities","content":"Snappy Driver Installer Origin","link":"https://www.glenn.delahoy.com/snappy-driver-installer-origin/","id":"DblInstallSnappydriverinstallerorigin","winget":"GlennDelahoy.SnappyDriverInstallerOrigin"}','{"description":"Speedtest by Ookla is a tool for measuring internet connection speed.","choco":null,"category":"Utilities","content":"Speedtest by Ookla","link":"https://www.speedtest.net/apps/windows","id":"DblInstallSpeedtest","winget":"Ookla.Speedtest.Desktop"}','{"description":"Spotify is a digital music service that gives you access to millions of songs.","choco":"spotify","category":"Multimedia Tools","content":"Spotify","link":"https://www.spotify.com/","id":"DblInstallSpotify","winget":"9NCBCSZSJRSB"}','{"description":"SQL Server 2022 Developer is a free edition of Microsoft SQL Server for development.","choco":null,"category":"Development","content":"SQL Server 2022 Developer","link":"https://www.microsoft.com/sql-server/","id":"DblInstallSQLServer2022","winget":"Microsoft.SQLServer.2022.Developer"}','{"description":"SQLite is a lightweight, file-based SQL database engine.","choco":null,"category":"Development","content":"SQLite","link":"https://sqlitebrowser.org/","id":"DblInstallSQLite","winget":"DBBrowserForSQLite.DBBrowserForSQLite"}','{"description":"Starship is a fast, customizable, cross-platform prompt for PowerShell and other shells.","choco":"starship","category":"Development","content":"Starship (Shell Prompt)","link":"https://starship.rs/","id":"DblInstallStarshipshellprompt","winget":"Starship.Starship"}','{"description":"StartAllBack restores and improves Windows taskbar, Start menu, File Explorer, and shell UI behavior.","choco":"StartAllBack","category":"Utilities","content":"StartAllBack","link":"https://www.startallback.com/","id":"DblInstallStartallback","winget":"StartIsBack.StartAllBack"}','{"description":"Steam is a digital distribution platform for purchasing and playing video games, offering multiplayer gaming, video streaming, and more.","choco":"steam","category":"Gaming Launchers","content":"Steam","link":"https://store.steampowered.com/","id":"DblInstallSteam","winget":"Valve.Steam"}','{"description":"Sublime Text is a sophisticated text editor for code, markup, and prose.","choco":"sublimetext4","category":"Development","content":"Sublime Text","link":"https://www.sublimetext.com/","id":"DblInstallSublimetext","winget":"SublimeHQ.SublimeText.4"}','{"description":"Sumatra PDF is a lightweight and fast PDF viewer with minimalistic design.","choco":"sumatrapdf","category":"Document","content":"Sumatra PDF","link":"https://www.sumatrapdfreader.org/","id":"DblInstallSumatra","winget":"SumatraPDF.SumatraPDF"}','{"description":"Sunshine is a GameStream server that allows you to remotely play PC games on Android devices, offering low-latency streaming.","choco":"sunshine","category":"Selfhosted Tools","content":"Sunshine Stream Server","link":"https://github.com/LizardByte/Sunshine","id":"DblInstallSunshine","winget":"LizardByte.Sunshine"}','{"description":"A free, powerful, multi-purpose tool that helps you monitor system resources, debug software and detect malware.","choco":"systeminformer","category":"Development","content":"System Informer","link":"https://system-informer.com/","id":"DblInstallSysteminformer","winget":"WinsiderSS.SystemInformer"}','{"description":"The Tailscale client allows you to connect all your devices using WireGuard??, without the hassle. Tailscale makes it as easy as installing an app and signing in.","choco":"tailscale","category":"Utilities","content":"Tailscale","link":"https://tailscale.com/","id":"DblInstallTailscale","winget":"Tailscale.Tailscale"}','{"description":"SysInternals TCPView is a network monitoring tool that displays a detailed list of all TCP and UDP endpoints on your system.","choco":"tcpview","category":"Microsoft Tools","content":"TCPView","link":"https://learn.microsoft.com/sysinternals/downloads/tcpview","id":"DblInstallTcpview","winget":"Microsoft.Sysinternals.TCPView"}','{"description":"TEAMSPEAK. YOUR TEAM. YOUR RULES. Use crystal clear sound to communicate with your teammates cross-platform with military-grade security, lag-free performance & unparalleled reliability and uptime.","choco":"teamspeak","category":"Communications","content":"TeamSpeak 3","link":"https://www.teamspeak.com/","id":"DblInstallTeamspeak3","winget":"TeamSpeakSystems.TeamSpeakClient"}','{"description":"TEAMSPEAK. YOUR TEAM. YOUR RULES. Use crystal clear sound to communicate with your teammates cross-platform with military-grade security, lag-free performance & unparalleled reliability and uptime.","choco":null,"category":"Communications","content":"TeamSpeak 6","link":"https://www.teamspeak.com/","id":"DblInstallTeamspeak6","winget":"TeamSpeakSystems.TeamSpeakClient.Beta.6"}','{"description":"TeamViewer is a popular remote access and support software that allows you to connect to and control remote devices.","choco":"teamviewer9","category":"Utilities","content":"TeamViewer","link":"https://www.teamviewer.com/","id":"DblInstallTeamviewer","winget":"TeamViewer.TeamViewer"}','{"description":"Telegram is a cloud-based instant messaging app known for its security features, speed, and simplicity.","choco":"telegram","category":"Communications","content":"Telegram","link":"https://desktop.telegram.org/","id":"DblInstallTelegram","winget":"Telegram.TelegramDesktop"}','{"description":"Thorium is a privacy-focused browser based on Chromium.","choco":"thorium","category":"Browsers","content":"Thorium","link":"https://thorium.rocks/","id":"DblInstallThorium","winget":"Alex313031.Thorium"}','{"description":"Thorium AVX2 is a performance-optimized build of the Thorium browser.","choco":null,"category":"Browsers","content":"Thorium AVX2","link":"https://thorium.rocks/","id":"DblInstallThoriumAVX","winget":"Alex313031.Thorium.AVX2"}','{"description":"Mozilla Thunderbird is a free and open-source email client, news client, and chat client with advanced features.","choco":"thunderbird","category":"Utilities","content":"Thunderbird","link":"https://www.thunderbird.net/","id":"DblInstallThunderbird","winget":"Mozilla.Thunderbird"}','{"description":"TightVNC is a free and open-source remote desktop software that lets you access and control a computer over the network. With its intuitive interface, you can interact with the remote screen as if you were sitting in front of it. You can open files, launch applications, and perform other actions on the remote desktop almost as if you were physically there.","choco":"TightVNC","category":"Utilities","content":"TightVNC","link":"https://www.tightvnc.com/","id":"DblInstallTightvnc","winget":"GlavSoft.TightVNC"}','{"description":"Tor Browser is designed for anonymous web browsing, utilizing the Tor network to protect user privacy and security.","choco":"tor-browser","category":"Browsers","content":"Tor Browser","link":"https://www.torproject.org/","id":"DblInstallTor","winget":"TorProject.TorBrowser"}','{"description":"Total Commander is a file manager for Windows that provides a powerful and intuitive interface for file management.","choco":"TotalCommander","category":"Utilities","content":"Total Commander","link":"https://www.ghisler.com/","id":"DblInstallTotalcommander","winget":"Ghisler.TotalCommander"}','{"description":"TranslucentTB is a tool that allows you to customize the transparency of the Windows Taskbar.","choco":"translucenttb","category":"Utilities","content":"TranslucentTB","link":"https://github.com/TranslucentTB/TranslucentTB","id":"DblInstallTranslucenttb","winget":"CharlesMilette.TranslucentTB"}','{"description":"TreeSize Free is a disk space manager that helps you analyze and visualize the space usage on your drives.","choco":"treesizefree","category":"Utilities","content":"TreeSize Free","link":"https://www.jam-software.com/treesize_free","id":"DblInstallTreesizefree","winget":"JAMSoftware.TreeSize.Free"}','{"description":"TranslucentTB allows you to customize the transparency and appearance of the Windows taskbar.","choco":"translucent-taskbar","category":"Utilities","content":"Ttaskbar","link":"https://github.com/TranslucentTB/TranslucentTB","id":"DblInstallTtaskbar","winget":"9PF4KZ2VN4W9"}','{"description":"Ubisoft Connect is Ubisofts digital distribution and online gaming service, providing access to Ubisofts games and services.","choco":null,"category":"Gaming Launchers","content":"Ubisoft Connect","link":"https://ubisoftconnect.com/","id":"DblInstallUbisoft","winget":"Ubisoft.Connect"}','{"description":"Ungoogled Chromium is a version of Chromium without Googles integration for enhanced privacy and control.","choco":"ungoogled-chromium","category":"Browsers","content":"Ungoogled Chromium","link":"https://github.com/ungoogled-software/ungoogled-chromium","id":"DblInstallUngoogled","winget":"eloston.ungoogled-chromium"}','{"description":"UniGetUI is a GUI for WinGet, Chocolatey, and other Windows CLI package managers.","choco":"wingetui","category":"Utilities","content":"UniGetUI","link":"https://devolutions.net/unigetui/","id":"DblInstallUnigetui","winget":"Devolutions.UniGetUI"}','{"description":"Unity is a powerful game development platform for creating 2D, 3D, augmented reality, and virtual reality games.","choco":"unityhub","category":"Development","content":"Unity Game Engine","link":"https://unity.com/unity-hub","id":"DblInstallUnity","winget":"Unity.UnityHub"}','{"description":"uv is a fast Python package and project manager written in Rust.","choco":"uv","category":"Development","content":"uv","link":"https://docs.astral.sh/uv/","id":"DblInstallUv","winget":"astral-sh.uv"}','{"description":"Vagrant builds and manages reproducible virtual machine development environments from declarative configuration.","choco":"vagrant","category":"Development","content":"Vagrant","link":"https://developer.hashicorp.com/vagrant","id":"DblInstallVagrant","winget":"Hashicorp.Vagrant"}','{"description":"Ventoy is an open-source tool for creating bootable USB drives. It supports multiple ISO files on a single USB drive, making it a versatile solution for installing operating systems.","choco":"ventoy","category":"Pro Tools","content":"Ventoy","link":"https://www.ventoy.net/","id":"DblInstallVentoy","winget":"Ventoy.Ventoy"}','{"description":"A cross-platform electron-based desktop app aiming to give you a snappier Discord experience with Vencord pre-installed.","choco":null,"category":"Communications","content":"Vesktop","link":"https://github.com/Vencord/Vesktop","id":"DblInstallVesktop","winget":"Vencord.Vesktop"}','{"description":"Viber is a free messaging and calling app with features like group chats, video calls, and more.","choco":"viber","category":"Communications","content":"Viber","link":"https://www.viber.com/","id":"DblInstallViber","winget":"Viber.Viber"}','{"description":"Virtual Desktop Streamer is a tool that allows you to stream your desktop screen to VR devices.","choco":null,"category":"Games","content":"Virtual Desktop Streamer","link":"https://www.vrdesktop.net/","id":"DblInstallVirtualdesktopstreamer","winget":"VirtualDesktop.Streamer"}','{"description":"Oracle VirtualBox is a powerful and free open-source virtualization tool for x86 and AMD64/Intel64 architectures.","choco":"virtualbox","category":"Utilities","content":"VirtualBox","link":"https://www.virtualbox.org/","id":"DblInstallOVirtualBox","winget":"Oracle.VirtualBox"}','{"description":"Visual C++ 2015-2022 32-bit redistributable package installs runtime components of Visual C++ libraries required to run 32-bit applications.","choco":"vcredist2015","category":"Microsoft Tools","content":"Visual C++ 2015-2022 32-bit","link":"https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist","id":"DblInstallvc2015_32","winget":"Microsoft.VCRedist.2015+.x86"}','{"description":"Visual C++ 2015-2022 64-bit redistributable package installs runtime components of Visual C++ libraries required to run 64-bit applications.","choco":"vcredist2015","category":"Microsoft Tools","content":"Visual C++ 2015-2022 64-bit","link":"https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist","id":"DblInstallvc2015_64","winget":"Microsoft.VCRedist.2015+.x64"}','{"description":"Visual Studio 2022 is an integrated development environment (IDE) for building, debugging, and deploying applications.","choco":"visualstudio2022community","category":"Development","content":"Visual Studio 2022","link":"https://visualstudio.microsoft.com/","id":"DblInstallVisualstudio2022","winget":"Microsoft.VisualStudio.2022.Community"}','{"description":"Visual Studio 2026 is an integrated development environment (IDE) for building, debugging, and deploying applications.","choco":"visualstudio2026community","category":"Development","content":"Visual Studio 2026","link":"https://visualstudio.microsoft.com/","id":"DblInstallVisualstudio2026","winget":"Microsoft.VisualStudio.Community"}','{"description":"Visual Studio Code is a free, open-source code editor with support for multiple programming languages.","choco":"vscode","category":"Development","content":"VS Code","link":"https://code.visualstudio.com/","id":"DblInstallCode","winget":"Microsoft.VisualStudioCode"}','{"description":"Vivaldi is a highly customizable web browser with a focus on user personalization and productivity features.","choco":"vivaldi","category":"Browsers","content":"Vivaldi","link":"https://vivaldi.com/","id":"DblInstallVivaldi","winget":"VivaldiTechnologies.Vivaldi"}','{"description":"VLC Media Player is a free and open-source multimedia player that supports a wide range of audio and video formats. It is known for its versatility and cross-platform compatibility.","choco":"vlc","category":"Multimedia Tools","content":"VLC Media Player","link":"https://www.videolan.org/vlc/","id":"DblInstallVlc","winget":"VideoLAN.VLC"}','{"description":"VP9 Video Extensions provides support for the VP9 video codec in Windows.","choco":null,"category":"Multimedia Tools","content":"VP9 Video Extensions","link":"https://apps.microsoft.com/detail/9n4d0msmp0pt","id":"DblInstallVP9","winget":"9N4D0MSMP0PT"}','{"description":"VSCodium is a community-driven, freely-licensed binary distribution of Microsofts VS Code.","choco":"vscodium","category":"Development","content":"VS Codium","link":"https://vscodium.com/","id":"DblInstallVscodium","winget":"VSCodium.VSCodium"}','{"description":"Wargaming Game Center is a launcher for Wargaming.net games.","choco":null,"category":"Gaming Launchers","content":"Wargaming Game Center","link":"https://wargaming.net/wgc","id":"DblInstallWargaming","winget":"Wargaming.GameCenter"}','{"description":"Waterfox is a fast, privacy-focused web browser based on Firefox, designed to preserve user choice and privacy.","choco":"waterfox","category":"Browsers","content":"Waterfox","link":"https://www.waterfox.net/","id":"DblInstallWaterfox","winget":"Waterfox.Waterfox"}','{"description":"WhatsApp Desktop is the official Windows desktop messaging app from Meta, distributed through the Microsoft Store.","choco":null,"category":"Communications","content":"WhatsApp Desktop","link":"https://www.whatsapp.com/","id":"DblInstallWhatsappdesktop","winget":"msstore:9NKSQGP7F2NH"}','{"description":"Windows Terminal is a modern, fast, and efficient terminal application for command-line users, supporting multiple tabs, panes, and more.","choco":"microsoft-windows-terminal","category":"Microsoft Tools","content":"Windows Terminal","link":"https://learn.microsoft.com/windows/terminal/","id":"DblInstallTerminal","winget":"Microsoft.WindowsTerminal"}','{"description":"WingetUI is a GUI for managing packages with WinGet, Chocolatey, and other package managers.","choco":"wingetui","category":"Utilities","content":"UniGetUI","link":"https://devolutions.net/unigetui/","id":"DblInstallWingetUI","winget":"Devolutions.UniGetUI"}','{"description":"WinMerge is a free and open-source file comparison and merging tool.","choco":"winmerge","category":"Document","content":"WinMerge","link":"https://winmerge.org/","id":"DblInstallWinmerge","winget":"WinMerge.WinMerge"}','{"description":"WinRAR is a powerful archive manager that allows you to create, manage, and extract compressed files.","choco":"winrar","category":"Utilities","content":"WinRAR","link":"https://www.win-rar.com/","id":"DblInstallWinrar","winget":"RARLab.WinRAR"}','{"description":"WinSCP is a popular open-source SFTP, FTP, and SCP client for Windows. It allows secure file transfers between a local and a remote computer.","choco":"winscp","category":"Pro Tools","content":"WinSCP","link":"https://winscp.net/","id":"DblInstallWinscp","winget":"WinSCP.WinSCP"}','{"description":"WireGuard is a fast and modern VPN (Virtual Private Network) protocol. It aims to be simpler and more efficient than other VPN protocols, providing secure and reliable connections.","choco":"wireguard","category":"Pro Tools","content":"WireGuard","link":"https://www.wireguard.com/","id":"DblInstallWireguard","winget":"WireGuard.WireGuard"}','{"description":"Wireshark is a widely-used open-source network protocol analyzer. It allows users to capture and analyze network traffic in real-time, providing detailed insights into network activities.","choco":"wireshark","category":"Pro Tools","content":"Wireshark","link":"https://www.wireshark.org/","id":"DblInstallWireshark","winget":"WiresharkFoundation.Wireshark"}','{"description":"Wise Program Uninstaller is the perfect solution for uninstalling Windows programs, allowing you to uninstall applications quickly and completely using its simple and user-friendly interface.","choco":null,"category":"Utilities","content":"WiseCleaner Uninstaller","link":"https://www.wisecleaner.com/wise-program-uninstaller.html","id":"DblInstallWiseprogramuninstallerwisecleaner","winget":"WiseCleaner.WiseProgramUninstaller"}','{"description":"WizTree is a fast disk space analyzer that helps you quickly find the files and folders consuming the most space on your hard drive.","choco":"wiztree","category":"Utilities","content":"WizTree","link":"https://diskanalyzer.com/","id":"DblInstallWiztree","winget":"AntibodySoftware.WizTree"}','{"description":"WPS Office is a free office suite with word processing, spreadsheets, and presentations.","choco":null,"category":"Document","content":"WPS Office","link":"https://www.wps.com/","id":"DblInstallWPS","winget":"Kingsoft.WPSOffice"}','{"description":"XEMU is an open-source emulator for the original Microsoft Xbox console.","choco":null,"category":"Gaming Launchers","content":"XEMU","link":"https://xemu.app/","id":"DblInstallXemu","winget":"xemu-project.xemu"}','{"description":"Xournal++ is an open-source handwriting notetaking software with PDF annotation capabilities.","choco":"xournalplusplus","category":"Document","content":"Xournal++","link":"https://xournalpp.github.io/","id":"DblInstallXournal","winget":"Xournal++.Xournal++"}','{"description":"Yarn is a fast, reliable, and secure dependency management tool for JavaScript projects.","choco":"yarn","category":"Development","content":"Yarn","link":"https://yarnpkg.com/","id":"DblInstallYarn","winget":"Yarn.Yarn"}','{"description":"yt-dlp is a command-line program for downloading videos from YouTube and other sites.","choco":"yt-dlp","category":"Multimedia Tools","content":"yt-dlp","link":"https://github.com/yt-dlp/yt-dlp","id":"DblInstallYtdlp","winget":"yt-dlp.yt-dlp"}','{"description":"Zed is a modern, high-performance code editor designed from the ground up for speed and collaboration.","choco":"zed","category":"Development","content":"Zed","link":"https://zed.dev/","id":"DblInstallZed","winget":"ZedIndustries.Zed"}','{"description":"The modern, privacy-focused, performance-driven browser built on Firefox.","choco":"zen-browser","category":"Browsers","content":"Zen Browser","link":"https://zen-browser.app/","id":"DblInstallZenbrowser","winget":"Zen-Team.Zen-Browser"}','{"description":"Zoom is a popular video conferencing and web conferencing service for online meetings, webinars, and collaborative projects.","choco":"zoom","category":"Communications","content":"Zoom","link":"https://zoom.us/","id":"DblInstallZoom","winget":"Zoom.Zoom"}','{"description":"Zotero is a free, easy-to-use tool to help you collect, organize, cite, and share your research materials.","choco":"zotero","category":"Document","content":"Zotero","link":"https://www.zotero.org/","id":"DblInstallZotero","winget":"DigitalScholar.Zotero"}')
+$appx = @('{"id":"Appx2FE3CB00PicsArtPhotoStudio","name":"2FE3CB00.PicsArt-PhotoStudio","content":"Picsart","storeId":"9WZDNCRFJ10M"}','{"id":"Appx4DF9E0F8Netflix","name":"4DF9E0F8.Netflix","content":"Netflix","storeId":"9WZDNCRFJ3TJ"}','{"id":"Appx5319275AWhatsAppDesktop","name":"5319275A.WhatsAppDesktop","content":"WhatsApp","storeId":"9NKSQGP7F2NH"}','{"id":"Appx7EE7776CLinkedInforWindows","name":"7EE7776C.LinkedInforWindows","content":"LinkedIn","storeId":"9WZDNCRFJ4Q7"}','{"id":"AdobeSystemsIncorporatedAdobePhotoshopExpress","name":"AdobeSystemsIncorporated.AdobePhotoshopExpress","content":"Adobe Express Photos","storeId":"9WZDNCRFJ27N"}','{"id":"AmazonVideoPrimeVideo","name":"AmazonVideo.PrimeVideo","content":"Prime Video","storeId":"9P6RC76MSMMJ"}','{"id":"BytedancePteLtdTikTok","name":"BytedancePte.Ltd.TikTok","content":"TikTok","storeId":"9NH2GPH4JZS4"}','{"id":"ClipchampClipchamp","name":"Clipchamp.Clipchamp","content":"Clipchamp","storeId":"9P1J8S7CCWWT"}','{"id":"D5EA27B7DuolingoLearnLanguagesforFree","name":"D5EA27B7.Duolingo-LearnLanguagesforFree","content":"Duolingo","storeId":"9WZDNCRCV5XN"}','{"id":"Disney37853FC22B2CE","name":"Disney.37853FC22B2CE","content":"Disney+","storeId":"9NXQXXLFST89"}','{"id":"Facebook317180B0BB486","name":"Facebook.317180B0BB486","content":"Messenger","storeId":"9WZDNCRF0083"}','{"id":"FacebookInstagramBeta","name":"Facebook.InstagramBeta","content":"Instagram","storeId":"9NBLGGH5L9XT"}','{"id":"kingcomCandyCrushSaga","name":"king.com.CandyCrushSaga","content":"Candy Crush Saga","storeId":"9NBLGGH18846"}','{"id":"kingcomCandyCrushSodaSaga","name":"king.com.CandyCrushSodaSaga","content":"Candy Crush Soda Saga"}','{"id":"MicrosoftBingNews","name":"Microsoft.BingNews","content":"Microsoft News","storeId":"9WZDNCRFHVFW"}','{"id":"MicrosoftBingSearch","name":"Microsoft.BingSearch","content":"Microsoft Bing","storeId":"9NZBF4GT040C"}','{"id":"MicrosoftBingWeather","name":"Microsoft.BingWeather","content":"MSN Weather","storeId":"9WZDNCRFJ3Q2"}','{"id":"MicrosoftCopilot","name":"Microsoft.Copilot","content":"Microsoft Copilot","essential":true,"storeId":"9NHT9RB2F4HD"}','{"id":"MicrosoftEdgeGameAssist","name":"Microsoft.Edge.GameAssist","content":"Edge Game Assist"}','{"id":"MicrosoftGamingApp","name":"Microsoft.GamingApp","content":"Xbox","essential":true,"storeId":"9MV0B5HZVK9Z"}','{"id":"MicrosoftGetHelp","name":"Microsoft.GetHelp","content":"Get Help","storeId":"9PKDZBMV1H3T"}','{"id":"MicrosoftGetstarted","name":"Microsoft.Getstarted","content":"Tips","storeId":"9WZDNCRDTBJJ"}','{"id":"MicrosoftMicrosoftOfficeHub","name":"Microsoft.MicrosoftOfficeHub","content":"Microsoft 365 Copilot (Office)","storeId":"9WZDNCRD29V9"}','{"id":"MicrosoftMicrosoftSolitaireCollection","name":"Microsoft.MicrosoftSolitaireCollection","content":"Microsoft Solitaire Collection"}','{"id":"MicrosoftMicrosoftStickyNotes","name":"Microsoft.MicrosoftStickyNotes","content":"Sticky Notes","essential":true,"storeId":"9NBLGGH4QGHW"}','{"id":"MicrosoftOutlookForWindows","name":"Microsoft.OutlookForWindows","content":"Outlook (new)","essential":true,"storeId":"9NRX63209R7B"}','{"id":"MicrosoftPaint","name":"Microsoft.Paint","content":"Paint","essential":true,"storeId":"9PCFS5B6T72H"}','{"id":"MicrosoftPowerAutomateDesktop","name":"Microsoft.PowerAutomateDesktop","content":"Power Automate","storeId":"9NFTCH6J7FHV"}','{"id":"MicrosoftScreenSketch","name":"Microsoft.ScreenSketch","content":"Snipping Tool","essential":true,"storeId":"9MZ95KL8MR0L"}','{"id":"MicrosoftTodos","name":"Microsoft.Todos","content":"Microsoft To Do","storeId":"9NBLGGH5R558"}','{"id":"MicrosoftWindowsPhotos","name":"Microsoft.Windows.Photos","content":"Photos","essential":true,"storeId":"9WZDNCRFJBH4"}','{"id":"MicrosoftWindowsAlarms","name":"Microsoft.WindowsAlarms","content":"Clock","essential":true,"storeId":"9WZDNCRFJ3PR"}','{"id":"MicrosoftWindowsCalculator","name":"Microsoft.WindowsCalculator","content":"Calculator","essential":true,"storeId":"9WZDNCRFHVN5"}','{"id":"MicrosoftWindowsCamera","name":"Microsoft.WindowsCamera","content":"Camera","essential":true,"storeId":"9WZDNCRFJBBG"}','{"id":"MicrosoftWindowsFeedbackHub","name":"Microsoft.WindowsFeedbackHub","content":"Feedback Hub","storeId":"9NBLGGH4R32N"}','{"id":"MicrosoftWindowsNotepad","name":"Microsoft.WindowsNotepad","content":"Notepad","essential":true,"storeId":"9MSMLRH6LZF3"}','{"id":"MicrosoftWindowsSoundRecorder","name":"Microsoft.WindowsSoundRecorder","content":"Sound Recorder","essential":true,"storeId":"9WZDNCRFHWKN"}','{"id":"MicrosoftWindowsTerminal","name":"Microsoft.WindowsTerminal","content":"Terminal","essential":true,"storeId":"9N0DX20HK701"}','{"id":"MicrosoftXboxTCUI","name":"Microsoft.Xbox.TCUI","content":"Xbox Live in-game experience","essential":true,"storeId":"9NKNC0LD5NN6"}','{"id":"MicrosoftXboxGamingOverlay","name":"Microsoft.XboxGamingOverlay","content":"Game Bar","essential":true,"storeId":"9NZKPSTSNW4P"}','{"id":"MicrosoftXboxIdentityProvider","name":"Microsoft.XboxIdentityProvider","content":"Xbox Identity Provider (sign-in)","essential":true,"storeId":"9WZDNCRD1HKW"}','{"id":"MicrosoftXboxSpeechToTextOverlay","name":"Microsoft.XboxSpeechToTextOverlay","content":"Xbox Game Speech Window","essential":true,"storeId":"9P086NHDNB9W"}','{"id":"MicrosoftYourPhone","name":"Microsoft.YourPhone","content":"Phone Link","essential":true,"storeId":"9NMPJ99VJBWV"}','{"id":"MicrosoftZuneMusic","name":"Microsoft.ZuneMusic","content":"Media Player","essential":true,"storeId":"9WZDNCRFJ3PT"}','{"id":"MicrosoftZuneVideo","name":"Microsoft.ZuneVideo","content":"Movies & TV","essential":true,"storeId":"9WZDNCRFJ3P2"}','{"id":"MicrosoftCorporationIIMicrosoftFamily","name":"MicrosoftCorporationII.MicrosoftFamily","content":"Microsoft Family Safety","essential":true,"storeId":"9PDJDJS743XF"}','{"id":"MicrosoftCorporationIIQuickAssist","name":"MicrosoftCorporationII.QuickAssist","content":"Quick Assist","essential":true,"storeId":"9P7BP5VNWKX5"}','{"id":"MicrosoftWindowsClientWebExperience","name":"MicrosoftWindows.Client.WebExperience","content":"Widgets (Windows Web Experience Pack)","storeId":"9MSSGKG348SP"}','{"id":"MicrosoftWindowsCrossDevice","name":"MicrosoftWindows.CrossDevice","content":"Cross Device Experience Host (phone in Start)","essential":true}','{"id":"ROBLOXCorporationROBLOX","name":"ROBLOXCorporation.ROBLOX","content":"Roblox"}','{"id":"SpotifyABSpotifyMusic","name":"SpotifyAB.SpotifyMusic","content":"Spotify","storeId":"9NCBCSZSJRSB"}')
 $appIcons = @'
 {
   "DblInstall1Password": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD8/f4Uif8AAAAxmP8EKEiQx//i4uJYWFhyuf9Pp/////+t1v/T6f8sSmYqKioXFxfp7O95eXkQMlEEBAQlJSXNzc08PDyAgIBmZmYYGBgAGTzd3d3Ozs6NjY0gj/8gPVpVVVW5ubnMzMy3t7dYb4VTZX1iYmKElKVISEg2UWsfkP+QkJBneo/J0NdAWXO9xs8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABqFFAOAAAAQHRSTlMB/v8v////12X//wL///8PEu9y/0RQuQh5BUz/3MCI//8GoQWf//9p/wf//4v/////AAAAAAAAAAAAAAAAAAAAqM+XgAAAAdFJREFUeNq9Vud6gzAMNIhhRsImJJC9V9v3f7oar0ACDe7Xr/crsXXWnTASCP0/vO0EISBAKNh6b8PPIQnOcEyAM0IKzz+GTxGkeDevIo0gquY7nAJZ7BUTQrqwtRbsRQphj7AJQPEUTikFwKQrPoAs1zqRZxB0xWNxvO+4BoHr+CIJfmWEcKROtZFj6BKGM6KL0RHCZ/2YxVtLvQ2LMXDbhwczqidy9Re49CR7Bl7LAPU7MoQSi0BoM6isvGljCgVNzCJc4VXzWUKD/omh8QSZILchmsNiRzBRMnwNN7nJ8p8O+/3h9FBJD7nBWpQ0teUWK+OqNM1yxcpcry7rZTvlpfUQrneceofLH5tJYo65kXrdqX9h5PGaboRjVxMEAk6g1qjvDa9sAHNxkN9FkDtzUdms4ooMUZx7mTwINHetqcq4acwSG0wpxcVMHgRHvzKxmMVDLI6Rj+Bj1SRYInkMfYTPliRJKHoJxHRSXpQIiZl89UkSpq8P0zVBJngx3VFWKuneV1blB6d8NZQvn7jey6HXe+gLtJAvkPIrOqwJFM0moNpmZCPThjYy5Vap3ozV2736QCEDVHFkqQ9FOXZzMXbzN2OX3iu1wf6LT4e/xzeZeyX7EIJLlQAAAABJRU5ErkJggg==",
@@ -3807,6 +3807,19 @@ $tweakPresets = @'
         "DblWindowsSound",
         "DblModernCursorLight",
         "DblServicesManual"
+    ],
+    "laptopPresetButton": [
+        "DblDisableDeliveryOptimization",
+        "DblTelemetry",
+        "DblAH",
+        "DblExplorerAutoDiscovery",
+        "DblRecallOff",
+        "DblLaptopHibernation",
+        "DblAutoAdjustVolume",
+        "DblWPBT",
+        "DblConsumerFeatures",
+        "DblBackgroundApps",
+        "DblServicesManual"
     ]
 }
 
@@ -6866,8 +6879,8 @@ if ($SmokeTest) {
 
     try {
         $null = $tweakPresets.PSObject.Properties.Name
-        # -Preset Fast|Mega|Ultra reads these lists
-        foreach ($presetKey in @("fastPresetButton", "megaPresetButton", "ultraPresetButton")) {
+        # -Preset Fast|Mega|Ultra|Laptop reads these lists
+        foreach ($presetKey in @("fastPresetButton", "megaPresetButton", "ultraPresetButton", "laptopPresetButton")) {
             if (-not ($tweakPresets.PSObject.Properties.Name -contains $presetKey) -or @($tweakPresets.$presetKey).Count -eq 0) {
                 throw "$presetKey (used by -Preset) is missing or empty"
             }
@@ -6950,7 +6963,7 @@ if ($SmokeTest) {
     Website        : https://vukilis.com
     GitHub         : https://github.com/vukilis
     Name:          : Windows11 Optimizer&Debloater
-    Version        : Release - 2026.12.17
+    Version        : Release - 2026.12.26
 #>
 
 #requires -Version 5.1
@@ -7001,7 +7014,7 @@ Add-Type -AssemblyName PresentationFramework
 
 Start-Transcript $ENV:TEMP\win11deb.log -Append
 
-$ScriptVersion = "Release 2026.12.17"
+$ScriptVersion = "Release 2026.12.26"
 $ErrorActionPreference = 'SilentlyContinue'
 
 # Functions that exist before this script defines any, with their script blocks: built-in and profile
@@ -7349,6 +7362,10 @@ $script:CollapsibleGroups = New-Object System.Collections.Generic.List[object]  
 # App card state, used by Initialize-AppCards and Set-AppCardIcon in functions/private/installs
 $script:PendingAppCards = New-Object System.Collections.Generic.List[object]   # app cards that wait for their icon and tooltip: card and its applications.json entry
 $script:AppIconDownloads = [hashtable]::new()   # favicon downloads still running, keyed by their BitmapImage: card and app name
+$script:UpgradesManager = "winget"   # the package manager of the Available upgrades list (Update-UpgradesView)
+$script:AppxDisplayNames = @{}     # DEBLOAT: per AppX package name, the name the tab shows (Invoke-Debloat.ps1)
+$script:RemovedAppx = @()            # DEBLOAT: the Get-RemovedAppx entries the Restore apps flyout shows
+$script:AppxSearchConfig = [PSCustomObject]@{}   # DEBLOAT: per checkbox name, { Content = name shown }, so the search finds it
 
 # STARTUP tab state, used by Invoke-StartupRefresh, Update-StartupList and Invoke-StartupToggle in functions/*/startup
 $script:StartupLoaded = $false     # true once the list has been read (the tab loads it when first opened)
@@ -7362,7 +7379,7 @@ $script:TweakComboState = @{}      # per dropdown name: the index of the option 
 
 # OPTIMIZATION presets, used by Invoke-TogglePreset and Invoke-OptimizationClear in functions/public/optimization.
 # Each name is the preset switch name and its list in preset.json.
-$script:PresetNames = @("fastPresetButton", "megaPresetButton", "ultraPresetButton")
+$script:PresetNames = @("fastPresetButton", "megaPresetButton", "ultraPresetButton", "laptopPresetButton")
 
 # INSTALL presets, used by Invoke-ToggleAppPreset and Invoke-ClearProgramsButton in functions/public/installs.
 # Each name is the preset switch name and its list of app ids in appPreset.json.
@@ -7379,6 +7396,7 @@ function Invoke-ToggleButtons {
         "wpf_fastPresetButton"  { Invoke-TogglePreset -Name "fastPresetButton" }
         "wpf_megaPresetButton"  { Invoke-TogglePreset -Name "megaPresetButton" }
         "wpf_ultraPresetButton" { Invoke-TogglePreset -Name "ultraPresetButton" }
+        "wpf_laptopPresetButton" { Invoke-TogglePreset -Name "laptopPresetButton" }
         "wpf_litePresetButton"   { Invoke-ToggleAppPreset -Name "litePresetButton" }
         "wpf_devPresetButton"    { Invoke-ToggleAppPreset -Name "devPresetButton" }
         "wpf_gamingPresetButton" { Invoke-ToggleAppPreset -Name "gamingPresetButton" }
@@ -7489,11 +7507,18 @@ $script:ButtonActions = @{
     'wpf_SelectDebloatAll' = { Invoke-SelectApplicationAll }
     'wpf_UnselectDebloatAll' = { Invoke-UnselectApplicationAll }
     'wpf_UninstallDebloat' = { Invoke-UninstallDebloat }
+    'wpf_RestoreDebloat'   = { Invoke-RestoreDebloat }        # finds the removed apps, then opens the Restore apps flyout
+    'wpf_AppxRestoreRun'   = { Invoke-RestoreDebloatRun }
+    'wpf_AppxRestoreClose' = { $wpf_AppxRestorePopup.IsOpen = $false }
     'wpf_StartupRefresh'   = { Invoke-StartupRefresh }
+    'wpf_CopySystemInfo'   = { Invoke-CopySystemInfo }
     'wpf_BatteryReport'    = { Invoke-BatteryReport }
     'wpf_EnergyReport'     = { Invoke-EnergyReport }
     'wpf_ReliabilityRefresh' = { Invoke-ReliabilityHistory }
     'wpf_ReliabilityMonitor' = { Invoke-ReliabilityMonitor }
+    'wpf_BootHistoryRefresh' = { Invoke-BootHistory }
+    'wpf_ReliabilityHide'    = { Switch-CardList -List $wpf_ReliabilityList -Button $wpf_ReliabilityHide }
+    'wpf_BootHistoryHide'    = { Switch-CardList -List $wpf_BootHistoryList -Button $wpf_BootHistoryHide }
     'wpf_optimizationButton' = { Invoke-optimizationButton }
     'wpf_optimizationUndoButton' = { Invoke-OptimizationUndo }
     'wpf_optimizationClearButton' = { Invoke-OptimizationClear }
@@ -7519,6 +7544,7 @@ $script:ButtonActions = @{
             Invoke-ApplyDNS -Provider $Provider
         }
     }
+    'wpf_DnsBenchmark'     = { Invoke-DnsBenchmark }
     'wpf_Updatesdefault'   = { Start-BackgroundTask -Name "Set updates to default" -ScriptBlock { Invoke-UpdatesDefault } }
     'wpf_PauseUpdate'      = { Start-BackgroundTask -Name "Pause Windows Update" -ScriptBlock { Invoke-PauseUpdate } }
     'wpf_FixesUpdate'      = { Start-BackgroundTask -Name "Reset Windows Update" -ScriptBlock { Invoke-FixesUpdate } }
@@ -7549,8 +7575,11 @@ $script:ButtonActions = @{
     'wpf_DblInstall'       = { Invoke-installButton }
     'wpf_DblGetInstalled'  = { Invoke-getInstallButton }
     'wpf_DblUninstall'     = { Invoke-UninstallButton }
-    'wpf_DblUpgrade'       = { Invoke-UpgradeButton }
     'wpf_DblClearPrograms' = { Invoke-ClearProgramsButton }
+    'wpf_CheckUpgrades'    = { Invoke-CheckUpgrades }
+    'wpf_UpgradesRunSelected' = { Invoke-UpgradeAvailable }
+    'wpf_UpgradesRunAll'   = { Invoke-UpgradeAvailable -All }
+    'wpf_UpgradesHide'     = { $wpf_UpgradesPanel.Visibility = "Collapsed" }
     'wpf_DblChocoInstall'  = { Start-BackgroundTask -Name "Install Chocolatey" -ScriptBlock { Invoke-ChocoInstall } }
     'wpf_DblChocoUpgrade'  = { Start-BackgroundTask -Name "Upgrade Chocolatey" -ScriptBlock { Invoke-ChocoUpgrade } }
     'wpf_DblChocoUninstall' = { Start-BackgroundTask -Name "Uninstall Chocolatey" -ScriptBlock { Invoke-ChocoUninstall } }
@@ -7609,6 +7638,7 @@ function Invoke-Button {
 
 $script:CheckboxActions = @{
     'wpf_ToggleXboxPreset'  = { Invoke-ToggleXboxPreseta }
+    'wpf_ToggleRecommendedPreset' = { Invoke-ToggleRecommendedPreset }
 }
 
 function Invoke-Checkbox {
@@ -7947,6 +7977,95 @@ function Complete-BackgroundTask {
         $null = & $task.OnComplete $result
     }
 }
+function Format-SystemInfo {
+    <#
+    .SYNOPSIS
+        Turns what Get-SystemInfo read into the plain-text summary that Copy system info puts on the clipboard.
+
+    .DESCRIPTION
+        One line per fact, the names padded so the values line up in a GitHub issue. A value that is missing
+        shows as "Unknown"; a GPU or disk list that is empty shows as "None". Reads nothing itself, so a
+        Pester test covers it.
+
+    .PARAMETER Info
+        The object Get-SystemInfo returns.
+
+    .EXAMPLE
+        Format-SystemInfo -Info (Get-SystemInfo)
+    #>
+    param(
+        [Parameter(Mandatory)]
+        $Info
+    )
+
+    # Invariant numbers (450.0 GB, never 450,0 GB), so every report reads the same. Format-ByteSize has no TB.
+    function Format-SystemInfoSize([double]$Bytes) {
+        $culture = [System.Globalization.CultureInfo]::InvariantCulture
+        if ($Bytes -ge 1TB) { return ($Bytes / 1TB).ToString("0.0", $culture) + " TB" }
+        return ($Bytes / 1GB).ToString("0.0", $culture) + " GB"
+    }
+    function Get-SystemInfoValue($Value) {
+        $text = "$Value".Trim()
+        if ($text) { return $text }
+        return "Unknown"
+    }
+
+    $lines = New-Object System.Collections.Generic.List[string]
+    $add = { param($Name, $Value) $lines.Add(("{0,-12} {1}" -f "$($Name):", $Value)) }
+
+    & $add "Tool" (Get-SystemInfoValue $Info.Tool)
+    & $add "PowerShell" (Get-SystemInfoValue $Info.PowerShell)
+
+    $edition = (@($Info.Edition, $Info.Architecture) | Where-Object { "$_".Trim() }) -join " "
+    & $add "Windows" (Get-SystemInfoValue $edition)
+    $version = "$($Info.DisplayVersion)".Trim()
+    if ("$($Info.Build)".Trim()) {
+        if ($version) { $version += " (build $($Info.Build))" } else { $version = "build $($Info.Build)" }
+    }
+    & $add "Version" (Get-SystemInfoValue $version)
+    & $add "Language" (Get-SystemInfoValue $Info.Language)
+
+    $cpus = @($Info.Cpu | Where-Object { "$_".Trim() })
+    if ($cpus.Count -eq 0) { & $add "CPU" "Unknown" }
+    # A PC with two sockets has two processors, usually the same model
+    foreach ($group in @($cpus | Group-Object)) {
+        $text = $group.Name
+        if ($group.Count -gt 1) { $text = "$($group.Count) x $text" }
+        & $add "CPU" $text
+    }
+
+    $gpus = @($Info.Gpus | Where-Object { $_ -and "$($_.Name)".Trim() })
+    if ($gpus.Count -eq 0) { & $add "GPU" "None" }
+    foreach ($gpu in $gpus) {
+        $text = "$($gpu.Name)".Trim()
+        if ("$($gpu.DriverVersion)".Trim()) { $text += " (driver $("$($gpu.DriverVersion)".Trim()))" }
+        & $add "GPU" $text
+    }
+
+    $ram = "Unknown"
+    if ([double]$Info.RamBytes -gt 0) {
+        # Rounded up, as on the INFO tab: the total excludes the memory the hardware reserves
+        $ram = "{0} GB" -f [math]::Ceiling([double]$Info.RamBytes / 1GB)
+        if ([int]$Info.RamSpeed -gt 0) { $ram += ", $($Info.RamSpeed) MT/s" }
+    }
+    & $add "RAM" $ram
+
+    $disks = @($Info.Disks | Where-Object { $_ })
+    if ($disks.Count -eq 0) { & $add "Disk" "None" }
+    foreach ($disk in $disks) {
+        $parts = @((Get-SystemInfoValue $disk.Name), (Format-SystemInfoSize $disk.Size))
+        if ("$($disk.PartitionStyle)".Trim()) { $parts += "$($disk.PartitionStyle)".Trim() }
+        if ("$($disk.Health)".Trim()) { $parts += "$($disk.Health)".Trim() }
+        $text = $parts -join ", "
+        $drives = @($disk.Drives | Where-Object { $_ } | ForEach-Object {
+            "{0}: {1} free of {2}" -f $_.Letter, (Format-SystemInfoSize $_.Free), (Format-SystemInfoSize $_.Size)
+        })
+        if ($drives.Count -gt 0) { $text += "; " + ($drives -join "; ") }
+        & $add "Disk" $text
+    }
+
+    $lines -join [Environment]::NewLine
+}
 function Get-BackgroundTaskContext {
     <#
     .SYNOPSIS
@@ -7958,6 +8077,73 @@ function Get-BackgroundTaskContext {
     #>
 
     Get-Variable -Name BackgroundTaskContext -Scope Global -ValueOnly -ErrorAction Ignore
+}
+function Get-BootHistory {
+    <#
+    .SYNOPSIS
+        Reads how long the last full boots took, and which of them came after the first tweak.
+
+    .DESCRIPTION
+        Reads event 100 of the Microsoft-Windows-Diagnostics-Performance/Operational log, which Windows writes after
+        each full boot: BootTime (until Windows settled), MainPathBootTime (until the desktop could be used) and
+        BootPostBootTime (the rest), in milliseconds, and BootStartTime. A start from Fast startup or a resume from
+        sleep is not a full boot, so it is not in the log.
+        Returns the object of Measure-BootHistory, with Error added: $null, or why the log could not be read.
+        Plain objects only, so it runs in a background task. The log needs administrator rights.
+
+    .PARAMETER Count
+        How many boots to read, newest first.
+
+    .EXAMPLE
+        Get-BootHistory -Count 20
+    #>
+    param(
+        [int]$Count = 20
+    )
+
+    $errorText = $null
+    $events = @()
+    try {
+        $events = @(Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-Diagnostics-Performance/Operational'; Id = 100 } -MaxEvents $Count -ErrorAction Stop)
+    } catch {
+        # An empty log is not an error: there is just no boot to show
+        if ("$($_.FullyQualifiedErrorId)" -notlike 'NoMatchingEventsFound*') { $errorText = $_.Exception.Message }
+    }
+
+    $boots = New-Object System.Collections.Generic.List[object]
+    foreach ($record in $events) {
+        $data = @{}
+        try {
+            foreach ($node in @(([xml]$record.ToXml()).Event.EventData.Data)) { $data[$node.GetAttribute('Name')] = $node.InnerText }
+        } catch {
+            Write-Warning "Boot history: could not read the boot event of $($record.TimeCreated): $($_.Exception.Message)"
+            continue
+        }
+        if (-not $data.ContainsKey('BootTime') -or -not $data.ContainsKey('MainPathBootTime')) { continue }
+
+        # BootStartTime is UTC with up to 9 decimals, more than DateTime reads; without it the event time counts
+        $start = $record.TimeCreated
+        if ($data.ContainsKey('BootStartTime')) {
+            $text = $data['BootStartTime'] -replace '(\.\d{7})\d+', '$1'
+            $parsed = [datetime]::MinValue
+            if ([datetime]::TryParse($text, [System.Globalization.CultureInfo]::InvariantCulture, [System.Globalization.DateTimeStyles]::RoundtripKind, [ref]$parsed)) {
+                $start = $parsed.ToLocalTime()
+            }
+        }
+
+        $postBoot = 0
+        if ($data.ContainsKey('BootPostBootTime')) { $postBoot = [int]$data['BootPostBootTime'] }
+        $boots.Add([PSCustomObject]@{
+            Start            = $start
+            BootTime         = [int]$data['BootTime']
+            MainPathBootTime = [int]$data['MainPathBootTime']
+            BootPostBootTime = $postBoot
+        })
+    }
+
+    $result = Measure-BootHistory -Boots $boots.ToArray() -FirstTweak (Get-FirstTweakTime)
+    $result | Add-Member -NotePropertyName Error -NotePropertyValue $errorText
+    return $result
 }
 function Get-NavigateUri {
     <#
@@ -8160,6 +8346,92 @@ function Get-ReliabilityHistory {
         Source = $source
         Total  = $events.Count
         Groups = $groups
+    }
+}
+function Get-SystemInfo {
+    <#
+    .SYNOPSIS
+        Reads the facts that Copy system info puts in a bug report, as plain data.
+
+    .DESCRIPTION
+        Returns an object with Windows (Edition, Architecture, DisplayVersion, Build), Cpu, Gpus (Name,
+        DriverVersion), RamBytes, RamSpeed, Disks (Name, Size, PartitionStyle, Health, Drives of Letter, Size,
+        Free), Language, PowerShell and Tool. Format-SystemInfo turns it into text.
+
+        It reads nothing personal: no user or computer name, no serial number, no IP or MAC address.
+        The queries ask only for the properties they need, so it takes a fraction of a second and can run
+        on the UI thread. It reads the disks again, so the free space is current.
+
+    .EXAMPLE
+        Format-SystemInfo -Info (Get-SystemInfo)
+    #>
+
+    $osInfo = Get-CimInstance -ClassName Win32_OperatingSystem -Property Caption, OSArchitecture
+    $currentVersion = Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion"
+    $build = ""
+    if ($currentVersion -and $currentVersion.PSObject.Properties.Name -contains 'CurrentBuild') {
+        $build = "$($currentVersion.CurrentBuild)"
+        if ($currentVersion.PSObject.Properties.Name -contains 'UBR') { $build += ".$($currentVersion.UBR)" }
+    }
+    $displayVersion = ""
+    if ($currentVersion -and $currentVersion.PSObject.Properties.Name -contains 'DisplayVersion') { $displayVersion = "$($currentVersion.DisplayVersion)" }
+
+    $cpu = @(Get-CimInstance -ClassName Win32_Processor -Property Name | ForEach-Object { "$($_.Name)".Trim() } | Where-Object { $_ })
+
+    $gpus = @(Get-CimInstance -ClassName Win32_VideoController -Property Name, DriverVersion | ForEach-Object {
+        [PSCustomObject]@{ Name = "$($_.Name)".Trim(); DriverVersion = "$($_.DriverVersion)".Trim() }
+    })
+
+    # Installed RAM is the sum of the modules, as on the INFO tab; TotalPhysicalMemory is the fallback for VMs
+    $ramBytes = [double]0
+    $ramSpeed = 0
+    foreach ($module in @(Get-CimInstance -ClassName Win32_PhysicalMemory -Property Capacity, ConfiguredClockSpeed)) {
+        $ramBytes += [double]$module.Capacity
+        if ($ramSpeed -eq 0 -and $module.ConfiguredClockSpeed) { $ramSpeed = [int]$module.ConfiguredClockSpeed }
+    }
+    if ($ramBytes -eq 0) {
+        $csInfo = Get-CimInstance -ClassName Win32_ComputerSystem -Property TotalPhysicalMemory
+        if ($csInfo) { $ramBytes = [double]$csInfo.TotalPhysicalMemory }
+    }
+
+    # The storage classes behind Get-Disk, Get-Partition and Get-Volume, queried directly as in info.ps1.
+    # The disk's FriendlyName is its model; its serial number is not read.
+    $storageNamespace = "root/Microsoft/Windows/Storage"
+    $healthNames = @{ 0 = "Healthy"; 1 = "Warning"; 2 = "Unhealthy"; 5 = "Unknown" }
+    $styleNames = @{ 0 = "RAW"; 1 = "MBR"; 2 = "GPT" }
+    $partitions = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Partition -Property DiskNumber, DriveLetter | Where-Object { $_.DriveLetter })
+    $volumes = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Volume -Property DriveLetter, Size, SizeRemaining | Where-Object { $_.DriveLetter })
+    $disks = @(Get-CimInstance -Namespace $storageNamespace -ClassName MSFT_Disk -Property Number, FriendlyName, HealthStatus, PartitionStyle, Size | Sort-Object Number | ForEach-Object {
+        $number = $_.Number
+        $letters = @($partitions | Where-Object { $_.DiskNumber -eq $number } | ForEach-Object { "$($_.DriveLetter)" } | Sort-Object -Unique)
+        $drives = @(foreach ($letter in $letters) {
+            $volume = @($volumes | Where-Object { "$($_.DriveLetter)" -eq $letter }) | Select-Object -First 1
+            if ($volume) { [PSCustomObject]@{ Letter = $letter; Size = [double]$volume.Size; Free = [double]$volume.SizeRemaining } }
+        })
+        $health = $healthNames[[int]$_.HealthStatus]
+        $style = $styleNames[[int]$_.PartitionStyle]
+        [PSCustomObject]@{
+            Name           = "$($_.FriendlyName)".Trim()
+            Size           = [double]$_.Size
+            PartitionStyle = if ($style) { $style } else { "$($_.PartitionStyle)" }
+            Health         = if ($health) { $health } else { "$($_.HealthStatus)" }
+            Drives         = $drives
+        }
+    })
+
+    [PSCustomObject]@{
+        Edition        = if ($osInfo) { "$($osInfo.Caption)".Trim() } else { "" }
+        Architecture   = if ($osInfo) { "$($osInfo.OSArchitecture)".Trim() } else { "" }
+        DisplayVersion = $displayVersion
+        Build          = $build
+        Cpu            = $cpu
+        Gpus           = $gpus
+        RamBytes       = $ramBytes
+        RamSpeed       = $ramSpeed
+        Disks          = $disks
+        Language       = [System.Globalization.CultureInfo]::CurrentUICulture.Name
+        PowerShell     = "$($PSVersionTable.PSVersion) ($($PSVersionTable.PSEdition))"
+        Tool           = "$ScriptVersion"
     }
 }
 function Get-WindowsAppTheme {
@@ -9251,6 +9523,62 @@ function Invoke-SearchFilter {
 
     Set-SearchIcon -Icon $search.Icon -Filter $filter
 }
+function Measure-BootHistory {
+    <#
+    .SYNOPSIS
+        Marks the boots that came after the first tweak and averages the boots before and after it.
+
+    .DESCRIPTION
+        Takes the boots Get-BootHistory read (Start, BootTime, MainPathBootTime, BootPostBootTime, in milliseconds)
+        and returns the result the Boot time history card shows:
+        - Boots: the same boots, newest first, each with AfterTweaks ($true when it started after FirstTweak);
+        - FirstTweak: the time it compares with, or $null;
+        - BeforeCount, AfterCount: how many boots on each side;
+        - BeforeAverage, AfterAverage: the average time to desktop (MainPathBootTime) in milliseconds, or $null.
+        Reads nothing itself, so a Pester test covers it.
+
+    .PARAMETER Boots
+        The boots, in any order.
+
+    .PARAMETER FirstTweak
+        When this app first changed a tweak (Get-FirstTweakTime), or $null.
+
+    .EXAMPLE
+        Measure-BootHistory -Boots $boots -FirstTweak (Get-FirstTweakTime)
+    #>
+    param(
+        [object[]]$Boots = @(),
+        $FirstTweak = $null
+    )
+
+    $marked = @(foreach ($boot in @($Boots | Where-Object { $_ } | Sort-Object Start -Descending)) {
+        $after = $false
+        if ($null -ne $FirstTweak) { $after = ([datetime]$boot.Start -gt [datetime]$FirstTweak) }
+        [PSCustomObject]@{
+            Start            = [datetime]$boot.Start
+            BootTime         = [int]$boot.BootTime
+            MainPathBootTime = [int]$boot.MainPathBootTime
+            BootPostBootTime = [int]$boot.BootPostBootTime
+            AfterTweaks      = $after
+        }
+    })
+
+    $before = @($marked | Where-Object { -not $_.AfterTweaks })
+    $afterBoots = @($marked | Where-Object { $_.AfterTweaks })
+    $beforeAverage = $null
+    $afterAverage = $null
+    if ($null -ne $FirstTweak -and $before.Count -gt 0) { $beforeAverage = ($before | Measure-Object -Property MainPathBootTime -Average).Average }
+    if ($afterBoots.Count -gt 0) { $afterAverage = ($afterBoots | Measure-Object -Property MainPathBootTime -Average).Average }
+
+    [PSCustomObject]@{
+        Boots         = $marked
+        FirstTweak    = $FirstTweak
+        BeforeCount   = $(if ($null -ne $FirstTweak) { $before.Count } else { 0 })
+        AfterCount    = $afterBoots.Count
+        BeforeAverage = $beforeAverage
+        AfterAverage  = $afterAverage
+    }
+}
 function Invoke-LoadNativeMethods {
     <#
     .SYNOPSIS
@@ -10330,6 +10658,50 @@ function Stop-PowercfgProcess {
         }
     }
 }
+function Switch-CardList {
+    <#
+    .SYNOPSIS
+        The Hide / Show button in the header of a card with a loaded list (Reliability history, Boot time history).
+
+    .DESCRIPTION
+        Hides the list so it takes no room, or shows it again, without reading it again. The button then reads Show
+        or Hide. A new load shows the list and resets the button (Reset). UI thread only.
+
+    .PARAMETER List
+        The list element of the card, such as $wpf_BootHistoryList.
+
+    .PARAMETER Button
+        The Hide / Show button of the card.
+
+    .PARAMETER Reset
+        After a load: show the button when the list has rows, with the label Hide.
+
+    .EXAMPLE
+        Switch-CardList -List $wpf_BootHistoryList -Button $wpf_BootHistoryHide
+    #>
+    param(
+        [Parameter(Mandatory)][System.Windows.FrameworkElement]$List,
+        [Parameter(Mandatory)][System.Windows.Controls.Button]$Button,
+        [switch]$Reset
+    )
+
+    if ($Reset) {
+        $Button.Content = "Hide"
+        $Button.ToolTip = "Hide the list. Show brings it back without loading it again."
+        $Button.Visibility = $List.Visibility   # the view collapses the list when there is nothing to show
+        return
+    }
+
+    if ($List.Visibility -eq "Visible") {
+        $List.Visibility = "Collapsed"
+        $Button.Content = "Show"
+        $Button.ToolTip = "Show the list again"
+    } else {
+        $List.Visibility = "Visible"
+        $Button.Content = "Hide"
+        $Button.ToolTip = "Hide the list. Show brings it back without loading it again."
+    }
+}
 function Update-AppThemeButton {
     <#
     .SYNOPSIS
@@ -10695,6 +11067,62 @@ function Invoke-BatteryReport {
         Open-PowerReport -Task $Task -Name "Battery report"
     } | Out-Null
 }
+function Invoke-BootHistory {
+    <#
+    .SYNOPSIS
+        The Load boot times button of the Boot time history card on the INFO tab.
+
+    .DESCRIPTION
+        Reads the last 20 full boots (Get-BootHistory) in a background task, then shows them on the card
+        (Update-BootHistoryView). It loads only on the button, like the Reliability history card. The button then
+        reads Refresh, and the Hide button in the card header shows.
+
+    .EXAMPLE
+        Invoke-BootHistory
+    #>
+
+    Start-BackgroundTask -Name "Boot time history" -ScriptBlock {
+        Write-TaskProgress "Reading the boot times"
+        Get-BootHistory -Count 20
+    } -OnComplete {
+        param($Task)
+        if ($Task.Status -ne "Completed" -or -not $Task.Result) { return }
+        Update-BootHistoryView -History $Task.Result
+        Switch-CardList -List $wpf_BootHistoryList -Button $wpf_BootHistoryHide -Reset
+        $wpf_BootHistoryRefresh.Content = "Refresh"
+    } | Out-Null
+}
+function Invoke-CopySystemInfo {
+    <#
+    .SYNOPSIS
+        Copies a short plain-text summary of this PC to the clipboard, for a bug report on GitHub.
+
+    .DESCRIPTION
+        The Copy system info button on the INFO tab. Get-SystemInfo reads Windows (edition, version, build),
+        the CPU, the GPUs with their driver versions, the RAM, the disks with their free space, the display
+        language, the PowerShell version and $ScriptVersion; Format-SystemInfo turns that into text. Nothing
+        personal is included: no user or computer name, serial numbers, IP or MAC addresses.
+
+        It runs on the UI thread, because the clipboard needs it and the queries take a fraction of a second.
+        The status bar confirms the copy; while a task is running, only the console does.
+
+    .EXAMPLE
+        Invoke-CopySystemInfo
+    #>
+
+    $text = Format-SystemInfo -Info (Get-SystemInfo)
+    try {
+        # Clipboard.SetDataObject tries again for about a second when another app holds the clipboard
+        [System.Windows.Clipboard]::SetDataObject($text, $true)
+    } catch {
+        Write-Warning "Cannot copy the system info: $($_.Exception.Message)"
+        Show-TaskStatusNotice -Mode Failed -Text "The system info could not be copied. Another app may be holding the clipboard."
+        return
+    }
+    Write-Host "System info copied to the clipboard:"
+    Write-Host $text
+    Show-TaskStatusNotice -Text "System info copied to the clipboard. Paste it into your bug report."
+}
 function Invoke-EnergyReport {
     <#
     .SYNOPSIS
@@ -10738,7 +11166,7 @@ function Invoke-ReliabilityHistory {
     .DESCRIPTION
         Reads the last 30 days of app crashes, blue screens and failed updates (Get-ReliabilityHistory) in a background
         task, because the Win32_ReliabilityRecords query takes seconds, then shows them grouped on the card
-        (Update-ReliabilityView). The button then reads Refresh.
+        (Update-ReliabilityView). The button then reads Refresh, and the Hide button in the card header shows.
 
     .EXAMPLE
         Invoke-ReliabilityHistory
@@ -10750,6 +11178,7 @@ function Invoke-ReliabilityHistory {
         param($Task)
         if ($Task.Status -ne "Completed" -or -not $Task.Result) { return }
         Update-ReliabilityView -History $Task.Result
+        Switch-CardList -List $wpf_ReliabilityList -Button $wpf_ReliabilityHide -Reset
         $wpf_ReliabilityRefresh.Content = "Refresh"
     } | Out-Null
 }
@@ -10768,6 +11197,148 @@ function Invoke-ReliabilityMonitor {
         Write-Warning "Cannot open Reliability Monitor: $($_.Exception.Message)"
         Show-TaskStatusNotice -Mode Failed -Text "Reliability Monitor could not be opened"
     }
+}
+function Update-BootHistoryView {
+    <#
+    .SYNOPSIS
+        Shows the result of Get-BootHistory on the Boot time history card. UI thread only.
+
+    .DESCRIPTION
+        Writes a summary into BootHistorySummary: how many boots, and the average time to desktop before and after
+        the first tweak. Builds one row per boot in BootHistoryList, newest first: the date, a bar, the times and,
+        for a boot after the first tweak, an "After tweaks" badge.
+        The bar is as long as the boot took against the slowest boot shown: the solid part is the time to desktop,
+        the lighter part the time until Windows settled. A boot after the first tweak has the highlight colour.
+        The columns share their width (SharedSizeGroup), so the bars line up. The elements take their look from
+        the theme resources (SetResourceReference), so they follow the theme and the Text size slider.
+
+    .PARAMETER History
+        The object Get-BootHistory returns.
+
+    .EXAMPLE
+        Update-BootHistoryView -History $Task.Result
+    #>
+    param(
+        [Parameter(Mandatory)]
+        $History
+    )
+
+    $list = $wpf_BootHistoryList
+    $list.Children.Clear()
+    $invariant = [System.Globalization.CultureInfo]::InvariantCulture
+    $seconds = { param($ms) ([double]$ms / 1000).ToString("0.0", $invariant) + " s" }
+
+    $boots = @($History.Boots)
+    if ($History.Error) {
+        $wpf_BootHistorySummary.Text = "Could not read the boot log: $($History.Error)"
+        $list.Visibility = "Collapsed"
+        return
+    }
+    if ($boots.Count -eq 0) {
+        $wpf_BootHistorySummary.Text = "Windows has not logged a full boot yet. With Fast startup on, Shut down and start is not a full boot: use Restart."
+        $list.Visibility = "Collapsed"
+        return
+    }
+
+    $text = "The last $($boots.Count) full boots, newest first. Time to desktop is how long Windows took until you could use it; total adds the time until it settled."
+    if ($null -eq $History.FirstTweak) {
+        $text += " No tweak has been applied with this app yet, so there is nothing to compare."
+    } else {
+        $first = ([datetime]$History.FirstTweak).ToString("yyyy-MM-dd HH:mm", $invariant)
+        if ($null -ne $History.BeforeAverage -and $null -ne $History.AfterAverage -and $History.BeforeAverage -gt 0) {
+            $change = (($History.AfterAverage - $History.BeforeAverage) / $History.BeforeAverage) * 100
+            $direction = if ($change -le 0) { "faster" } else { "slower" }
+            $text += " Average time to desktop: $(& $seconds $History.BeforeAverage) before your first tweak ($first, $($History.BeforeCount) boots) and $(& $seconds $History.AfterAverage) after it ($($History.AfterCount) boots), $([math]::Abs($change).ToString('0', $invariant)) % $direction."
+        } elseif ($null -ne $History.AfterAverage) {
+            $text += " Every boot shown came after your first tweak ($first), so there is no boot from before to compare with."
+        } else {
+            $text += " No full boot since your first tweak ($first) yet: restart Windows to see the difference."
+        }
+    }
+    $wpf_BootHistorySummary.Text = $text
+
+    $max = ($boots | Measure-Object -Property BootTime -Maximum).Maximum
+    if (-not $max -or $max -le 0) { $max = 1 }
+    [System.Windows.Controls.Grid]::SetIsSharedSizeScope($list, $true)
+
+    for ($i = 0; $i -lt $boots.Count; $i++) {
+        $boot = $boots[$i]
+
+        $row = New-Object System.Windows.Controls.Border
+        $row.SetResourceReference([System.Windows.FrameworkElement]::StyleProperty, "KeyValueRow")
+        if ($i -eq $boots.Count - 1) { $row.BorderThickness = "0" }
+
+        $grid = New-Object System.Windows.Controls.Grid
+        foreach ($group in "BootDate", "", "BootTimes", "BootBadge") {
+            $column = New-Object System.Windows.Controls.ColumnDefinition
+            if ($group) { $column.Width = [System.Windows.GridLength]::Auto; $column.SharedSizeGroup = $group }
+            else { $column.Width = New-Object System.Windows.GridLength(1, [System.Windows.GridUnitType]::Star) }
+            $grid.ColumnDefinitions.Add($column)
+        }
+
+        $date = New-Object System.Windows.Controls.TextBlock
+        $date.SetResourceReference([System.Windows.FrameworkElement]::StyleProperty, "RowText")
+        $date.Text = $boot.Start.ToString("yyyy-MM-dd HH:mm", $invariant)
+        $date.Margin = "0,0,16,0"
+        [void]$grid.Children.Add($date)
+
+        # The bar: time to desktop, then the time until Windows settled, then the rest up to the slowest boot
+        $track = New-Object System.Windows.Controls.Border
+        $track.SetResourceReference([System.Windows.Controls.Border]::BackgroundProperty, "SubtleFillBrush")
+        $track.CornerRadius = "4"
+        $track.Height = 8
+        $track.VerticalAlignment = "Center"
+        $track.ToolTip = "Time to desktop $(& $seconds $boot.MainPathBootTime), then $(& $seconds $boot.BootPostBootTime) until Windows settled"
+        [System.Windows.Controls.Grid]::SetColumn($track, 1)
+
+        $bar = New-Object System.Windows.Controls.Grid
+        $mainPart = [math]::Min([double]$boot.MainPathBootTime, [double]$max)
+        $postPart = [math]::Max(0, [math]::Min([double]$boot.BootTime, [double]$max) - $mainPart)
+        $restPart = [math]::Max(0, [double]$max - $mainPart - $postPart)
+        foreach ($part in $mainPart, $postPart, $restPart) {
+            $column = New-Object System.Windows.Controls.ColumnDefinition
+            $column.Width = New-Object System.Windows.GridLength($part, [System.Windows.GridUnitType]::Star)
+            $bar.ColumnDefinitions.Add($column)
+        }
+        $mainBrush = if ($boot.AfterTweaks) { "HighlightBrush" } else { "TextTertiaryBrush" }
+        $postBrush = if ($boot.AfterTweaks) { "HighlightBorderBrush" } else { "ControlBorderBrush" }
+        foreach ($segment in @(@(0, $mainBrush, "4,0,0,4"), @(1, $postBrush, "0,4,4,0"))) {
+            $fill = New-Object System.Windows.Controls.Border
+            $fill.SetResourceReference([System.Windows.Controls.Border]::BackgroundProperty, $segment[1])
+            $fill.CornerRadius = $segment[2]
+            [System.Windows.Controls.Grid]::SetColumn($fill, $segment[0])
+            [void]$bar.Children.Add($fill)
+        }
+        $track.Child = $bar
+        [void]$grid.Children.Add($track)
+
+        $times = New-Object System.Windows.Controls.TextBlock
+        $times.SetResourceReference([System.Windows.FrameworkElement]::StyleProperty, "KeyText")
+        $times.Text = "$(& $seconds $boot.MainPathBootTime) to desktop, $(& $seconds $boot.BootTime) total"
+        $times.TextWrapping = "NoWrap"
+        $times.Margin = "16,0,0,0"
+        [System.Windows.Controls.Grid]::SetColumn($times, 2)
+        [void]$grid.Children.Add($times)
+
+        if ($boot.AfterTweaks) {
+            $badge = New-Object System.Windows.Controls.Border
+            $badge.SetResourceReference([System.Windows.FrameworkElement]::StyleProperty, "Badge")
+            $badge.Margin = "12,0,0,0"
+            $badgeText = New-Object System.Windows.Controls.TextBlock
+            $badgeText.Text = "After tweaks"
+            $badgeText.SetResourceReference([System.Windows.Controls.TextBlock]::FontSizeProperty, "FontSizeCaption")
+            $badgeText.SetResourceReference([System.Windows.Controls.TextBlock]::ForegroundProperty, "HighlightTextBrush")
+            $badgeText.FontWeight = "SemiBold"
+            $badge.Child = $badgeText
+            [System.Windows.Controls.Grid]::SetColumn($badge, 3)
+            [void]$grid.Children.Add($badge)
+        }
+
+        $row.Child = $grid
+        [void]$list.Children.Add($row)
+    }
+
+    $list.Visibility = "Visible"
 }
 function Update-ReliabilityView {
     <#
@@ -10890,6 +11461,88 @@ function Update-UpTime {
 ###                                                                                                          ###
 ################################################################################################################
 
+function ConvertFrom-WingetUpgradeTable {
+    <#
+    .SYNOPSIS
+        Reads the packages from the text that `winget upgrade --include-unknown` prints.
+
+    .DESCRIPTION
+        winget prints one or more tables: a header line (Name, Id, Version, Available, Source, in the language of
+        Windows), a line of dashes, then one line per package. A second table follows when some packages need
+        explicit targeting. Text around the tables (the spinner, "15 upgrades available.") is skipped.
+
+        A row is read from the right, because only the Name holds spaces and wide letters in a name shift the
+        columns: the last word is the source (when the header has five columns), then the available version, the
+        installed version ("< 1.2" and "> 1.2" stay one value) and the id. The name is the rest.
+        A row whose id winget cut short (it ends with an ellipsis) is skipped with a warning, because it cannot be
+        upgraded by id.
+
+    .PARAMETER Lines
+        The output of winget, one line per item.
+
+    .EXAMPLE
+        ConvertFrom-WingetUpgradeTable -Lines (winget upgrade --include-unknown)
+    #>
+    param(
+        [AllowEmptyString()][AllowNull()][string[]]$Lines = @()
+    )
+
+    $ellipsis = [string][char]0x2026
+    $clean = @($Lines | ForEach-Object { (("$_" -split "`r")[-1]).TrimEnd() })
+    $result = New-Object System.Collections.Generic.List[object]
+
+    $i = 0
+    while ($i -lt $clean.Count) {
+        # A table starts at a line of dashes under its header
+        if ($i -eq 0 -or $clean[$i] -notmatch '^-{10,}$') { $i++; continue }
+
+        $header = $clean[$i - 1]
+        $columns = @([regex]::Matches($header, '\S+'))
+        $i++
+        if ($columns.Count -lt 4) { continue }
+        $hasSource = $columns.Count -ge 5
+        $lastStart = $columns[$columns.Count - 1].Index
+
+        while ($i -lt $clean.Count) {
+            $line = $clean[$i]
+            # The table ends at a line that does not reach the last column ("15 upgrades available.", an empty line)
+            if ($line.Length -le $lastStart -or $line -match '^-{10,}$') { break }
+            $i++
+
+            $words = New-Object System.Collections.Generic.List[string]
+            foreach ($word in ($line -split '\s+')) { if ($word) { $words.Add($word) } }
+
+            $source = ""
+            if ($hasSource) { $source = $words[$words.Count - 1]; $words.RemoveAt($words.Count - 1) }
+            if ($words.Count -lt 4) { continue }
+
+            $available = $words[$words.Count - 1]; $words.RemoveAt($words.Count - 1)
+            $version = $words[$words.Count - 1]; $words.RemoveAt($words.Count - 1)
+            if ($words.Count -ge 3 -and ($words[$words.Count - 1] -eq '<' -or $words[$words.Count - 1] -eq '>')) {
+                $version = "$($words[$words.Count - 1]) $version"; $words.RemoveAt($words.Count - 1)
+            }
+            $id = $words[$words.Count - 1]; $words.RemoveAt($words.Count - 1)
+            $name = ($words -join ' ')
+
+            if ($id.EndsWith($ellipsis)) {
+                Write-Warning "winget cut the id of '$name' short ($id), so it cannot be upgraded from here. Upgrade it with winget upgrade in a wider console."
+                continue
+            }
+            if (-not $name) { $name = $id }
+
+            $result.Add([PSCustomObject]@{
+                Name      = $name
+                Id        = $id
+                Version   = $version
+                Available = $available
+                Source    = $source
+                Manager   = "winget"
+            })
+        }
+    }
+
+    return $result.ToArray()
+}
 function Get-AppIcon {
     <#
     .SYNOPSIS
@@ -10923,6 +11576,79 @@ function Get-AppIcon {
         Write-Warning "The bundled icon of $Id does not decode: $($_.Exception.Message)"
         return $null
     }
+}
+function Get-AvailableUpgrades {
+    <#
+    .SYNOPSIS
+        Lists every installed package that has a newer version, from winget or Chocolatey.
+
+    .DESCRIPTION
+        winget: Get-WinGetPackage | Where-Object IsUpdateAvailable when the Microsoft.WinGet.Client module is
+        installed, otherwise the table of `winget upgrade --include-unknown` (ConvertFrom-WingetUpgradeTable).
+        Chocolatey: `choco outdated -r`, one "name|current|available|pinned" line per package; pinned packages are left out.
+        Returns plain objects (Name, Id, Version, Available, Source, Manager), so it runs in a background task.
+        Takes several seconds: call it only from a button, never at startup.
+
+    .PARAMETER Manager
+        winget or choco.
+
+    .EXAMPLE
+        Get-AvailableUpgrades -Manager winget
+    #>
+    param(
+        [ValidateSet("winget", "choco")][string]$Manager = "winget"
+    )
+
+    $result = New-Object System.Collections.Generic.List[object]
+
+    if ($Manager -eq "choco") {
+        if (-not (Get-Command choco -ErrorAction Ignore)) {
+            Write-Warning "Chocolatey is not installed: install it first (Chocolatey > Install), or pick Winget"
+            return
+        }
+        foreach ($line in @(& choco outdated -r --ignore-unfound 2>$null)) {
+            $parts = "$line".Split('|')
+            if ($parts.Count -lt 3 -or -not $parts[0]) { continue }
+            if ($parts.Count -ge 4 -and $parts[3] -eq 'true') { continue }
+            $result.Add([PSCustomObject]@{
+                Name = $parts[0]; Id = $parts[0]; Version = $parts[1]; Available = $parts[2]; Source = "chocolatey"; Manager = "choco"
+            })
+        }
+        return $result.ToArray()
+    }
+
+    if (Get-Module -ListAvailable -Name Microsoft.WinGet.Client) {
+        try {
+            Import-Module Microsoft.WinGet.Client -ErrorAction Stop
+            $packages = @(Get-WinGetPackage -ErrorAction Stop | Where-Object { $_.IsUpdateAvailable })
+            foreach ($package in $packages) {
+                $result.Add([PSCustomObject]@{
+                    Name      = [string]$package.Name
+                    Id        = [string]$package.Id
+                    Version   = [string]$package.InstalledVersion
+                    Available = [string]@($package.AvailableVersions)[0]
+                    Source    = [string]$package.Source
+                    Manager   = "winget"
+                })
+            }
+            return $result.ToArray()
+        } catch {
+            Write-Host "Microsoft.WinGet.Client did not answer ($($_.Exception.Message)), reading winget upgrade instead" -ForegroundColor Yellow
+            $result.Clear()
+        }
+    }
+
+    if (-not (Get-Command winget -ErrorAction Ignore)) {
+        Write-Warning "winget is not installed: repair it first (Winget > Repair)"
+        return
+    }
+
+    # winget writes UTF-8: read it as UTF-8, so names keep their letters
+    $encoding = [Console]::OutputEncoding
+    try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { Write-Host "Could not read winget as UTF-8: $($_.Exception.Message)" -ForegroundColor Yellow }
+    $lines = @(& winget upgrade --include-unknown --accept-source-agreements --disable-interactivity 2>$null)
+    try { [Console]::OutputEncoding = $encoding } catch { Write-Warning "Could not set the console encoding back: $($_.Exception.Message)" }
+    return @(ConvertFrom-WingetUpgradeTable -Lines $lines)
 }
 function Get-SelectedPackages {
     <#
@@ -11107,6 +11833,50 @@ function Invoke-ManagePackages {
         Write-TaskProgress "$Manage $($package.Name)" -Step ($i + 1) -Total $packageList.Count
         Invoke-ManageInstall -PackageManger $package.PackageManager -manage $Manage -program $package.Name -PackageName $package.PackageName
     }
+}
+function Invoke-PackageUpgrade {
+    <#
+    .SYNOPSIS
+        Upgrades one package from the Available upgrades list. Returns $true when the package manager reports success.
+
+    .DESCRIPTION
+        winget: winget upgrade --id <id> -e --include-unknown, from the package's own source when it has one.
+        Chocolatey: choco upgrade <id> -y (exit code 0, or 3010 when Windows needs a restart).
+        A failure writes a warning with the exit code. Safe to call in a background task.
+
+    .PARAMETER Package
+        An entry from Get-AvailableUpgrades (Name, Id, Source, Manager).
+
+    .EXAMPLE
+        Get-AvailableUpgrades | Select-Object -First 1 | ForEach-Object { Invoke-PackageUpgrade -Package $_ }
+    #>
+    param(
+        [Parameter(Mandatory)][object]$Package
+    )
+
+    Write-Host "Upgrading $($Package.Name) ($($Package.Id)) to $($Package.Available)" -ForegroundColor Blue
+
+    if ($Package.Manager -eq "choco") {
+        if (-not (Get-Command choco -ErrorAction Ignore)) {
+            Write-Warning "Could not upgrade $($Package.Name): Chocolatey is not installed"
+            return $false
+        }
+        $process = Start-Process -FilePath choco -ArgumentList "upgrade $($Package.Id) -y" -NoNewWindow -Wait -PassThru
+        if ($process.ExitCode -eq 0 -or $process.ExitCode -eq 3010) { return $true }
+        Write-Warning "Chocolatey could not upgrade $($Package.Name) (exit code $($process.ExitCode))"
+        return $false
+    }
+
+    if (-not (Get-Command winget -ErrorAction Ignore)) {
+        Write-Warning "Could not upgrade $($Package.Name): winget is not installed"
+        return $false
+    }
+    $arguments = "upgrade --id `"$($Package.Id)`" -e --include-unknown --accept-source-agreements --accept-package-agreements --disable-interactivity --silent"
+    if ($Package.Source) { $arguments += " --source `"$($Package.Source)`"" }
+    $process = Start-Process -FilePath winget -ArgumentList $arguments -NoNewWindow -Wait -PassThru
+    if ($process.ExitCode -eq 0) { return $true }
+    Write-Warning ("winget could not upgrade {0} (exit code 0x{1:X8})" -f $Package.Name, $process.ExitCode)
+    return $false
 }
 function New-AppIconElement {
     <#
@@ -11363,6 +12133,33 @@ Function Install-ProgramWinget {
 }
 
 
+function Invoke-CheckUpgrades {
+    <#
+    .SYNOPSIS
+        Check for upgrades button of the INSTALL tab: lists every installed package that has a newer version.
+
+    .DESCRIPTION
+        Uses the package manager picked on the tab (Winget or Chocolatey). Get-AvailableUpgrades runs in a background
+        task, then OnComplete shows the Available upgrades group at the top of the app list (Update-UpgradesView).
+        This lists apps installed in any way, not only the apps of the catalog.
+
+    .EXAMPLE
+        Invoke-CheckUpgrades
+    #>
+
+    $manager = "winget"
+    if ($wpf_PkgMgrChoco.IsChecked -eq $true) { $manager = "choco" }
+
+    Start-BackgroundTask -Name "Check for upgrades" -ArgumentList @{ Manager = $manager } -ScriptBlock {
+        param($Manager)
+        Write-TaskProgress "Asking $Manager for newer versions"
+        [PSCustomObject]@{ Manager = $Manager; Packages = @(Get-AvailableUpgrades -Manager $Manager) }
+    } -OnComplete {
+        param($Task)
+        if ($Task.Status -ne "Completed" -or -not $Task.Result) { return }
+        Update-UpgradesView -Manager $Task.Result.Manager -Packages @($Task.Result.Packages)
+    } | Out-Null
+}
 function Invoke-ChocoInstall {
     <#
 
@@ -11641,22 +12438,137 @@ function Invoke-UninstallButton {
         Invoke-ManagePackages -Packages $Packages -Manage "Uninstalling"
     }
 }
-function Invoke-UpgradeButton {
+function Invoke-UpgradeAvailable {
     <#
-
     .SYNOPSIS
-        This function upgrade all selected apps
+        Upgrade selected and Upgrade all buttons of the Available upgrades group: upgrades the packages one by one
+        in a background task.
 
     .DESCRIPTION
-        The selection is read on the UI thread; the upgrades run in the background runspace.
+        Reads the rows of UpgradesList on the UI thread: the ticked ones, or all of them with -All (a row the search
+        hides counts too). Each package goes through Invoke-PackageUpgrade, with progress and Cancel between packages.
+        OnComplete removes the rows of the packages that were upgraded.
+
+    .PARAMETER All
+        Upgrade every package in the list, ticked or not.
+
+    .EXAMPLE
+        Invoke-UpgradeAvailable -All
     #>
+    param(
+        [switch]$All
+    )
 
-    $packages = @(Get-SelectedPackages)
+    $packages = @(foreach ($row in $wpf_UpgradesList.Children) {
+        foreach ($part in $row.Child.Children) {
+            if ($part -is [System.Windows.Controls.CheckBox] -and ($All -or $part.IsChecked -eq $true)) { $part.Tag }
+        }
+    })
 
-    Start-BackgroundTask -Name "Upgrade applications" -ArgumentList @{ Packages = $packages } -ScriptBlock {
-        param($Packages)
-        Invoke-ManagePackages -Packages $Packages -Manage "Upgrading"
+    if ($packages.Count -eq 0) {
+        Write-Host "Upgrade apps: tick the apps to upgrade first" -ForegroundColor Magenta
+        Show-TaskStatusNotice -Mode Warning -Text "Upgrade apps: tick the apps to upgrade first"
+        return
     }
+
+    Start-BackgroundTask -Name "Upgrade apps" -ArgumentList @{ Packages = $packages } -ScriptBlock {
+        param($Packages)
+        $upgraded = New-Object System.Collections.Generic.List[string]
+        for ($i = 0; $i -lt $Packages.Count; $i++) {
+            Assert-TaskNotCancelled
+            Write-TaskProgress "Upgrading $($Packages[$i].Name)" -Step ($i + 1) -Total $Packages.Count
+            if (Invoke-PackageUpgrade -Package $Packages[$i]) { $upgraded.Add([string]$Packages[$i].Id) }
+        }
+        Write-Host "Upgraded $($upgraded.Count) of $($Packages.Count) app(s)" -ForegroundColor DarkCyan
+        [PSCustomObject]@{ Upgraded = $upgraded.ToArray() }
+    } -OnComplete {
+        param($Task)
+        if (-not $Task.Result) { return }
+        $done = @($Task.Result.Upgraded)
+        $left = @(foreach ($row in $wpf_UpgradesList.Children) {
+            foreach ($part in $row.Child.Children) {
+                if ($part -is [System.Windows.Controls.CheckBox] -and $done -notcontains [string]$part.Tag.Id) { $part.Tag }
+            }
+        })
+        Update-UpgradesView -Manager $script:UpgradesManager -Packages $left
+    } | Out-Null
+}
+function Update-UpgradesView {
+    <#
+    .SYNOPSIS
+        Shows the Available upgrades group at the top of the INSTALL app list, one row per package.
+
+    .DESCRIPTION
+        Each row is a Border with a DockPanel: the installed and the available version on the right, and a CheckBox
+        with the package name (its Get-AvailableUpgrades entry in Tag). That makes it a search row that matches on the
+        name (see Initialize-SearchFilter), so the INSTALL search box filters it too.
+        The group sits in UpgradesPanel, which this shows; the search shows and hides only the group inside it, so the
+        list stays hidden until the first check. Reads the search groups again and applies the text already in the box.
+        UI thread only.
+
+    .PARAMETER Manager
+        winget or choco: the package manager the list came from.
+
+    .PARAMETER Packages
+        The entries from Get-AvailableUpgrades. Pass the rows that are left to show the list again after an upgrade.
+
+    .EXAMPLE
+        Update-UpgradesView -Manager winget -Packages (Get-AvailableUpgrades -Manager winget)
+    #>
+    param(
+        [string]$Manager = "winget",
+        [object[]]$Packages = @()
+    )
+
+    $list = $wpf_UpgradesList
+    if (-not $list) { return }
+    $list.Children.Clear()
+
+    $script:UpgradesManager = $Manager   # Invoke-UpgradeAvailable shows the rows that are left from the same manager
+    $managerName = if ($Manager -eq "choco") { "Chocolatey" } else { "winget" }
+    $arrow = [string][char]0x2192
+    $versionStyle = $psform.TryFindResource("KeyText")
+
+    foreach ($package in @($Packages | Where-Object { $_ } | Sort-Object Name)) {
+        $row = New-Object System.Windows.Controls.Border
+        $row.Margin = "0,0,0,2"
+        $row.ToolTip = "$($package.Id)" + $(if ($package.Source) { " ($($package.Source))" } else { "" })
+
+        $panel = New-Object System.Windows.Controls.DockPanel
+
+        $versions = New-Object System.Windows.Controls.TextBlock
+        $versions.Text = "$($package.Version)  $arrow  $($package.Available)"
+        $versions.Style = $versionStyle
+        $versions.Margin = "12,0,0,0"
+        $versions.VerticalAlignment = "Center"
+        [System.Windows.Controls.DockPanel]::SetDock($versions, [System.Windows.Controls.Dock]::Right)
+        $panel.Children.Add($versions) | Out-Null
+
+        $checkBox = New-Object System.Windows.Controls.CheckBox
+        $checkBox.Content = $package.Name
+        $checkBox.Tag = $package
+        $panel.Children.Add($checkBox) | Out-Null
+
+        $row.Child = $panel
+        $list.Children.Add($row) | Out-Null
+    }
+
+    $count = $list.Children.Count
+    if ($count -gt 0) {
+        $wpf_UpgradesSummary.Text = "$count upgrade(s) available from $managerName, for every app on this PC, not only the catalog. Tick the apps to upgrade, or upgrade them all."
+    } else {
+        $wpf_UpgradesSummary.Text = "Every app that $managerName knows is up to date."
+    }
+    $wpf_UpgradesRunSelected.IsEnabled = ($count -gt 0)
+    $wpf_UpgradesRunAll.IsEnabled = ($count -gt 0)
+    $wpf_UpgradesPanel.Visibility = "Visible"
+
+    # The rows are new: read the search groups again, then apply the text already in the box
+    Initialize-SearchFilter -TextBoxName CheckboxFilter -IconName SearchIconPath -RootName AppCatalog
+    Invoke-SearchFilter -TextBoxName CheckboxFilter
+
+    $scroll = $wpf_AppCatalog.Parent
+    if ($scroll -is [System.Windows.Controls.ScrollViewer]) { $scroll.ScrollToTop() }
 }
 
 ################################################################################################################
@@ -11665,26 +12577,172 @@ function Invoke-UpgradeButton {
 ###                                                                                                          ###
 ################################################################################################################
 
-function Invoke-MsAppxDebloat {
-    #$jsonfile = Get-Content ./config/msAppxDebloat.json | ConvertFrom-Json
+function Add-DebloatListEntry {
+    <#
+    .SYNOPSIS
+        Adds an app to the removal list of the DEBLOAT tab (SetDebloat).
+
+    .DESCRIPTION
+        The entry is a Label whose Content is the AppX package name, as Invoke-UninstallDebloat and the config export
+        read it. Its Tag holds the name to show ($script:AppxDisplayNames, from msAppxDebloat.json), and the
+        AppxLabelTemplate of MainWindow.xaml shows that name above the package name. UI thread only.
+
+    .PARAMETER Name
+        The AppX package name, as in msAppxDebloat.json.
+
+    .EXAMPLE
+        Add-DebloatListEntry -Name "Microsoft.BingNews"
+    #>
     param(
-        $state
+        [Parameter(Mandatory)][string]$Name
     )
+
+    $label = New-Object System.Windows.Controls.Label
+    $label.Content = $Name
+    $label.Tag = $Name
+    if ($script:AppxDisplayNames.ContainsKey($Name)) { $label.Tag = $script:AppxDisplayNames[$Name] }
+    $label.ContentTemplate = $psform.TryFindResource("AppxLabelTemplate")
+    $label.Margin = "0,4,0,4"
+    $wpf_SetDebloat.Children.Add($label) | Out-Null
+}
+function Get-RemovedAppx {
+    <#
+    .SYNOPSIS
+        Lists the apps of msAppxDebloat.json that are not installed for the current user, and how each can come back.
+
+    .DESCRIPTION
+        Reads the installed packages in Windows PowerShell (Invoke-WindowsPowerShell): the current user's
+        (Get-AppxPackage), every user's (Get-AppxPackage -AllUsers) and the provisioned ones
+        (Get-AppxProvisionedPackage -Online). An app matches a package the way Remove-WinDebloatAPPX does: *<name>*.
+
+        For each app that the current user does not have, Source says how Restore-WinDebloatAPPX brings it back:
+        - Local: the package files are still on the PC (another user has it, or it is provisioned), so its
+          AppxManifest.xml (Manifest) is registered again;
+        - Store: it is gone, and the entry has a storeId, so it is installed from the Microsoft Store with winget;
+        - None: neither, so it cannot be restored here.
+        Returns plain objects (Id, Name, Content, StoreId, Manifest, Source), so it runs in a background task.
+
+    .PARAMETER Apps
+        The entries of msAppxDebloat.json (id, name, content, optional storeId). Defaults to $appx.
+
+    .EXAMPLE
+        Get-RemovedAppx | Where-Object Source -ne None
+    #>
+    param(
+        [object[]]$Apps
+    )
+
+    if (-not $PSBoundParameters.ContainsKey('Apps')) {
+        $Apps = @($appx | ForEach-Object { $_ | ConvertFrom-Json })
+    }
+
+    $script = @'
+$sortKey = { try { [version]$_.Version } catch { [version]'0.0' } }
+$user = @(Get-AppxPackage | ForEach-Object { $_.Name })
+$all = @(Get-AppxPackage -AllUsers | Where-Object { $_.InstallLocation } | Sort-Object $sortKey -Descending |
+    ForEach-Object { [pscustomobject]@{ Name = $_.Name; Location = $_.InstallLocation } })
+$provisioned = @(Get-AppxProvisionedPackage -Online | Sort-Object $sortKey -Descending |
+    ForEach-Object { [pscustomobject]@{ Name = $_.DisplayName; Location = $_.InstallLocation } })
+[pscustomobject]@{ User = $user; All = $all; Provisioned = $provisioned } | ConvertTo-Json -Depth 3 -Compress
+'@
+
+    $packages = $null
+    try {
+        $packages = Invoke-WindowsPowerShell -Script $script | ConvertFrom-Json -ErrorAction Stop
+    } catch {
+        Write-Warning "Could not read the installed apps: $($_.Exception.Message)"
+        return
+    }
+    if (-not $packages) {
+        Write-Warning "Could not read the installed apps: Windows PowerShell returned nothing"
+        return
+    }
+
+    $userNames = @($packages.User)
+    $locations = @(@($packages.All) + @($packages.Provisioned) | Where-Object { $_ -and $_.Location })
+
+    $result = New-Object System.Collections.Generic.List[object]
+    foreach ($app in $Apps) {
+        $pattern = "*$($app.name)*"
+        if (@($userNames | Where-Object { $_ -like $pattern }).Count -gt 0) { continue }
+
+        # Get-AppxPackage gives the package folder, Get-AppxProvisionedPackage the manifest itself, as %SYSTEMDRIVE%\...
+        $manifest = $null
+        foreach ($package in @($locations | Where-Object { $_.Name -like $pattern })) {
+            $path = [Environment]::ExpandEnvironmentVariables([string]$package.Location)
+            if ($path -notlike "*.xml") { $path = Join-Path $path "AppxManifest.xml" }
+            if (Test-Path -LiteralPath $path) { $manifest = $path; break }
+        }
+
+        $storeId = $null
+        if ($app.PSObject.Properties.Name -contains 'storeId' -and $app.storeId) { $storeId = [string]$app.storeId }
+
+        $content = [string]$app.name
+        if ($app.PSObject.Properties.Name -contains 'content' -and $app.content) { $content = [string]$app.content }
+
+        $source = "None"
+        if ($manifest) { $source = "Local" } elseif ($storeId) { $source = "Store" }
+
+        $result.Add([PSCustomObject]@{
+            Id       = [string]$app.id
+            Name     = [string]$app.name
+            Content  = $content
+            StoreId  = $storeId
+            Manifest = $manifest
+            Source   = $source
+        })
+    }
+
+    return $result.ToArray()
+}
+function Invoke-MsAppxDebloat {
+    <#
+    .SYNOPSIS
+        Returns the entries of msAppxDebloat.json ($appx) as objects: Id, Name (the AppX package name) and Content
+        (the name the DEBLOAT tab shows; the package name when the entry has none) and Essential (true when the
+        Recommended preset keeps the app).
+    #>
     $result = @()
     foreach ($app in $appx) {
         $app = $app | ConvertFrom-Json
-        $id = $app.id
-        $name = $app.name
+        $content = $app.name
+        if ($app.PSObject.Properties.Name -contains 'content' -and $app.content) { $content = $app.content }
 
         $result += [PSCustomObject]@{
-            Id = $id
-            Name = $name
+            Id        = $app.id
+            Name      = $app.name
+            Content   = $content
+            Essential = ($app.PSObject.Properties.Name -contains 'essential' -and $app.essential -eq $true)
         }
     }
 
     return $result
 }
+function Invoke-WindowsPowerShell {
+    <#
+    .SYNOPSIS
+        Runs a script in Windows PowerShell 5.1 (powershell.exe) and returns what it writes to the output.
 
+    .DESCRIPTION
+        The Appx cmdlets (Get-AppxPackage, Add-AppxPackage) do not work in PowerShell 7 without the Windows
+        PowerShell compatibility layer, so the DEBLOAT tab runs them in powershell.exe, as Remove-WinDebloatAPPX does.
+        The script is passed with -EncodedCommand, so quotes in it need no escaping. Safe to call in a background task.
+
+    .PARAMETER Script
+        The script to run. Write the result to the output, for example as JSON (ConvertTo-Json -Compress).
+
+    .EXAMPLE
+        Invoke-WindowsPowerShell -Script "Get-AppxPackage | ForEach-Object { `$_.Name }"
+    #>
+    param(
+        [Parameter(Mandatory)][string]$Script
+    )
+
+    $exe = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
+    $encoded = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes("`$ProgressPreference = 'SilentlyContinue'`n" + $Script))
+    $output = & $exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand $encoded
+    return (@($output) | ForEach-Object { "$_" }) -join "`n"
+}
 function Remove-WinDebloatAPPX {
     <#
         .DESCRIPTION
@@ -11716,20 +12774,148 @@ function Remove-WinDebloatAPPX {
     }
 }
 
+function Restore-WinDebloatAPPX {
+    <#
+    .SYNOPSIS
+        Brings back one app that was removed on the DEBLOAT tab. Returns $true when it is back.
+
+    .DESCRIPTION
+        When the package files are still on the PC (Manifest from Get-RemovedAppx), registers them again for the
+        current user: Add-AppxPackage -Register <manifest> -DisableDevelopmentMode, in Windows PowerShell.
+        When that is not possible or fails, and the app has a Microsoft Store id, installs it with
+        winget install --source msstore. Writes a warning when neither works. Safe to call in a background task.
+
+    .PARAMETER App
+        An entry from Get-RemovedAppx (Name, StoreId, Manifest).
+
+    .EXAMPLE
+        Get-RemovedAppx | Where-Object Name -eq "Microsoft.WindowsCalculator" | ForEach-Object { Restore-WinDebloatAPPX -App $_ }
+    #>
+    param(
+        [Parameter(Mandatory)][object]$App
+    )
+
+    if ($App.Manifest) {
+        Write-Host "Registering $($App.Name) again from $($App.Manifest)"
+        $manifest = ([string]$App.Manifest).Replace("'", "''")
+        $output = Invoke-WindowsPowerShell -Script "try { Add-AppxPackage -Register '$manifest' -DisableDevelopmentMode -ErrorAction Stop; 'OK' } catch { 'ERROR: ' + `$_.Exception.Message }"
+        if ($output -match '(^|\n)OK\s*$') {
+            Write-Host "Restored $($App.Name)" -ForegroundColor Green
+            return $true
+        }
+        Write-Host "Could not register $($App.Name) again: $($output -replace '^ERROR: ', '')" -ForegroundColor Yellow
+    }
+
+    if ($App.StoreId) {
+        if (-not (Get-Command winget -ErrorAction Ignore)) {
+            Write-Warning "Could not restore $($App.Name): winget is not installed (Install apps > Winget > Repair)"
+            return $false
+        }
+        Write-Host "Installing $($App.Name) from the Microsoft Store ($($App.StoreId))"
+        $process = Start-Process -FilePath winget -ArgumentList "install --id $($App.StoreId) --source msstore -e --accept-source-agreements --accept-package-agreements --disable-interactivity --silent" -NoNewWindow -Wait -PassThru
+        if ($process.ExitCode -eq 0) {
+            Write-Host "Restored $($App.Name)" -ForegroundColor Green
+            return $true
+        }
+        Write-Warning ("Could not install {0} from the Microsoft Store (winget exit code 0x{1:X8})" -f $App.Name, $process.ExitCode)
+        return $false
+    }
+
+    Write-Warning "Could not restore $($App.Name): its files are gone from this PC and it has no Microsoft Store id"
+    return $false
+}
+# Builds the app list of the DEBLOAT tab (GetDebloat) from msAppxDebloat.json when this file loads.
+# Each CheckBox keeps the AppX package name in Content, which the other debloat functions and the config files use,
+# and the name to show in Tag: AppxLabelTemplate shows that name above the package name. Sorted by the name shown.
 $DblGetPanel = $psform.FindName("GetDebloat")
 if ($DblGetPanel) {
     $DblGetPanel.Children.Clear()
 }
 $wpf_DblSelected.Content = "Selected: 0 of $($appx.Count)"
 
-# Iterate through each AppxPackage and create a TextBlock for each
-$matchingMsAppx = Invoke-MsAppxDebloat
+$matchingMsAppx = @(Invoke-MsAppxDebloat | Sort-Object Content)
+$appxLabelTemplate = $psform.TryFindResource("AppxLabelTemplate")
+foreach ($app in $matchingMsAppx) {
+    $script:AppxDisplayNames[[string]$app.Name] = [string]$app.Content
+    # The search box also looks in the name shown (Initialize-SearchFilter -Config), keyed by the checkbox name
+    $script:AppxSearchConfig | Add-Member -NotePropertyName ([string]$app.Id) -NotePropertyValue ([PSCustomObject]@{ Content = [string]$app.Content }) -Force
+}
 if ($DblGetPanel) {
     foreach ($app in $matchingMsAppx) {
-        AddCustomCheckBox -Id "$($app.Id)" -Name "$($app.Name)" -panel $DblGetPanel -Margin @(0, 5, 0, 5)
+        $cbox = New-Object System.Windows.Controls.CheckBox
+        $cbox.Name = [string]$app.Id
+        $cbox.Content = [string]$app.Name
+        $cbox.Tag = [string]$app.Content
+        $cbox.ContentTemplate = $appxLabelTemplate
+        $cbox.Margin = "0,4,0,4"
+        $DblGetPanel.Children.Add($cbox) | Out-Null
     }
 }
+function Invoke-RestoreDebloat {
+    <#
+    .SYNOPSIS
+        Restore apps... button of the DEBLOAT tab: finds the removed apps in a background task, then opens the
+        Restore apps flyout with them.
 
+    .DESCRIPTION
+        Get-RemovedAppx lists the msAppxDebloat.json apps the current user does not have. OnComplete builds one row
+        per app in AppxRestoreList (Update-RestoreDebloatView) and opens AppxRestorePopup.
+
+    .EXAMPLE
+        Invoke-RestoreDebloat
+    #>
+
+    Start-BackgroundTask -Name "Find removed apps" -ScriptBlock {
+        Write-TaskProgress "Reading the installed apps"
+        [PSCustomObject]@{ Apps = @(Get-RemovedAppx) }
+    } -OnComplete {
+        param($Task)
+        if ($Task.Status -ne "Completed" -or -not $Task.Result) { return }
+        Update-RestoreDebloatView -Apps @($Task.Result.Apps)
+        $wpf_AppxRestorePopup.IsOpen = $true
+    } | Out-Null
+}
+function Invoke-RestoreDebloatRun {
+    <#
+    .SYNOPSIS
+        Restore button of the Restore apps flyout: brings back the ticked apps, one by one, in a background task.
+
+    .DESCRIPTION
+        Reads the ticked rows of AppxRestoreList on the UI thread, closes the flyout, then runs
+        Restore-WinDebloatAPPX for each app. An app that could not be restored writes a warning, so the
+        status bar reports the task as finished with warnings.
+
+    .EXAMPLE
+        Invoke-RestoreDebloatRun
+    #>
+
+    $apps = @(foreach ($row in $wpf_AppxRestoreList.Children) {
+        foreach ($part in $row.Children) {
+            if ($part -is [System.Windows.Controls.CheckBox] -and $part.IsChecked -eq $true -and $part.IsEnabled) {
+                $script:RemovedAppx | Where-Object { $_.Name -eq [string]$part.Content } | Select-Object -First 1
+            }
+        }
+    })
+
+    if ($apps.Count -eq 0) {
+        Write-Host "Restore apps: tick the apps to bring back first" -ForegroundColor Magenta
+        Show-TaskStatusNotice -Mode Warning -Text "Restore apps: tick the apps to bring back first"
+        return
+    }
+
+    $wpf_AppxRestorePopup.IsOpen = $false
+
+    Start-BackgroundTask -Name "Restore apps" -ArgumentList @{ Apps = $apps } -ScriptBlock {
+        param($Apps)
+        $restored = 0
+        for ($i = 0; $i -lt $Apps.Count; $i++) {
+            Assert-TaskNotCancelled
+            Write-TaskProgress "Restoring $($Apps[$i].Name)" -Step ($i + 1) -Total $Apps.Count
+            if (Restore-WinDebloatAPPX -App $Apps[$i]) { $restored++ }
+        }
+        Write-Host "Restored $restored of $($Apps.Count) app(s)" -ForegroundColor DarkCyan
+    } | Out-Null
+}
 function Invoke-SelectApplication {
     <#
 
@@ -11744,7 +12930,7 @@ function Invoke-SelectApplication {
     $checkedCount = 0
     foreach ($cb in $checkedCheckboxes) {
         if ($cb -is [System.Windows.Controls.CheckBox] -and $cb.IsChecked -eq $true) {
-            AddCustomLabel -content $cb.Content -panel $DblSelectPanel
+            Add-DebloatListEntry -Name $cb.Content
             $checkedCount++
         }
     }
@@ -11761,18 +12947,56 @@ function Invoke-SelectApplicationAll {
     $DblSelectPanel = $psform.FindName("SetDebloat")
     $DblSelectPanel.Children.Clear()
     $DblGetPanel = $psform.FindName("GetDebloat")
+    # Every app is ticked now, so neither preset describes the selection any more
+    $wpf_ToggleXboxPreset.IsChecked = $false
+    $wpf_ToggleRecommendedPreset.IsChecked = $false
     $checkedCheckboxes = $DblGetPanel.Children
     $checkedCount = 0
     foreach ($cb in $checkedCheckboxes) {
         if ($cb -is [System.Windows.Controls.CheckBox]) {
             $cb.IsChecked = $true
-            AddCustomLabel -content $cb.Content -panel $DblSelectPanel
+            Add-DebloatListEntry -Name $cb.Content
             $checkedCount++
         }
     }
     $wpf_DblSelected.Content = "Selected: $checkedCount of $($checkedCheckboxes.Count)"
 }
 
+function Invoke-ToggleRecommendedPreset {
+    <#
+    .SYNOPSIS
+        Recommended preset of the DEBLOAT tab: ticks every app except the ones most people use.
+
+    .DESCRIPTION
+        The apps it keeps have "essential": true in msAppxDebloat.json: Calculator, Camera, Clock, Notepad, Paint,
+        Photos, Snipping Tool, Terminal, Sound Recorder, Media Player, Sticky Notes, Outlook, Phone Link, Quick Assist,
+        Family Safety, Microsoft Copilot, Movies & TV, and the Xbox app with its sign-in parts and Game Bar.
+        Turning it on turns the Gaming preset off, ticks the other apps and builds the removal list from them.
+        Turning it off unticks every app and empties the list. UI thread only.
+
+    .EXAMPLE
+        Invoke-ToggleRecommendedPreset
+    #>
+
+    $wpf_SetDebloat.Children.Clear()
+    $state = $wpf_ToggleRecommendedPreset.IsChecked -eq $true
+    if ($state) { $wpf_ToggleXboxPreset.IsChecked = $false }   # one preset at a time; setting IsChecked raises no Click
+
+    $essential = @(Invoke-MsAppxDebloat | Where-Object { $_.Essential } | ForEach-Object { [string]$_.Name })
+
+    $checkedCount = 0
+    foreach ($cb in $wpf_GetDebloat.Children) {
+        if ($cb -isnot [System.Windows.Controls.CheckBox]) { continue }
+        if ($state -and $essential -notcontains [string]$cb.Content) {
+            $cb.IsChecked = $true
+            Add-DebloatListEntry -Name $cb.Content
+            $checkedCount++
+        } else {
+            $cb.IsChecked = $false
+        }
+    }
+    $wpf_DblSelected.Content = "Selected: $checkedCount of $($wpf_GetDebloat.Children.Count)"
+}
 function Invoke-ToggleXboxPreseta {
     <#
 
@@ -11788,6 +13012,7 @@ function Invoke-ToggleXboxPreseta {
     $DblGetPanel = $psform.FindName("GetDebloat")
     $checkedCheckboxes = $DblGetPanel.Children
     $state = $wpf_ToggleXboxPreset.IsChecked
+    if ($state) { $wpf_ToggleRecommendedPreset.IsChecked = $false }   # one preset at a time; setting IsChecked raises no Click
     
     # Apps the preset keeps. Names must match msAppxDebloat.json; Microsoft.GamingApp is the Xbox app.
     $xboxApps = @(
@@ -11800,7 +13025,7 @@ function Invoke-ToggleXboxPreseta {
         if ($cb -is [System.Windows.Controls.CheckBox]){
             if ($state -and $xboxApps -notcontains $cb.Content) {
                 $cb.IsChecked = $true
-                AddCustomLabel -content $cb.Content -panel $DblSelectPanel
+                Add-DebloatListEntry -Name $cb.Content
                 $checkedCount++
             } else {
                 $cb.IsChecked = $false
@@ -11941,6 +13166,7 @@ function Invoke-UnselectApplicationAll {
     $DblSelectPanel.Children.Clear()
     $DblGetPanel = $psform.FindName("GetDebloat")
     $wpf_ToggleXboxPreset.IsChecked = $false
+    $wpf_ToggleRecommendedPreset.IsChecked = $false
     foreach ($cb in $DblGetPanel.Children) {
         if ($cb -is [System.Windows.Controls.CheckBox]) {
             $cb.IsChecked = $false
@@ -11949,6 +13175,73 @@ function Invoke-UnselectApplicationAll {
     $wpf_DblSelected.Content = "Selected: 0 of $($DblGetPanel.Children.Count)"
 }
 
+function Update-RestoreDebloatView {
+    <#
+    .SYNOPSIS
+        Fills the Restore apps flyout of the DEBLOAT tab with the removed apps.
+
+    .DESCRIPTION
+        One row per app in AppxRestoreList: a CheckBox with the name shown and the package name (AppxLabelTemplate)
+        and where it comes back from. An app that cannot be restored (Source None) gets a disabled checkbox.
+        With no removed app, AppxRestoreEmpty shows instead and the Restore button is disabled.
+        UI thread only.
+
+    .PARAMETER Apps
+        The entries from Get-RemovedAppx.
+
+    .EXAMPLE
+        Update-RestoreDebloatView -Apps (Get-RemovedAppx)
+    #>
+    param(
+        [object[]]$Apps = @()
+    )
+
+    $wpf_AppxRestoreList.Children.Clear()
+    $script:RemovedAppx = @($Apps | Where-Object { $_ })
+    $sources = @{
+        Local = @("On this PC", "The app's files are still on this PC. They are registered again for your account.")
+        Store = @("Microsoft Store", "The app's files are gone. It is installed again from the Microsoft Store with winget.")
+        None  = @("Not available", "The app's files are gone and it has no Microsoft Store id, so it cannot be restored here.")
+    }
+
+    $template = $psform.TryFindResource("AppxLabelTemplate")
+    foreach ($app in @($Apps | Where-Object { $_ } | Sort-Object Content)) {
+        $row = New-Object System.Windows.Controls.DockPanel
+        $row.Margin = "0,2,0,2"
+        $row.ToolTip = $sources[$app.Source][1]
+
+        $source = New-Object System.Windows.Controls.TextBlock
+        $source.Text = $sources[$app.Source][0]
+        $source.Style = $psform.TryFindResource("KeyText")
+        $source.Margin = "12,0,0,0"
+        $source.VerticalAlignment = "Center"
+        [System.Windows.Controls.DockPanel]::SetDock($source, [System.Windows.Controls.Dock]::Right)
+        $row.Children.Add($source) | Out-Null
+
+        $checkBox = New-Object System.Windows.Controls.CheckBox
+        # AppxLabelTemplate shows the Tag above the Content: here the name shown above the package name.
+        # Invoke-RestoreDebloatRun finds the app by its package name in the Get-RemovedAppx entries it keeps.
+        $checkBox.Content = $app.Name
+        $checkBox.Tag = $app.Content
+        $checkBox.ContentTemplate = $template
+        $checkBox.IsEnabled = ($app.Source -ne "None")
+        $row.Children.Add($checkBox) | Out-Null
+
+        $wpf_AppxRestoreList.Children.Add($row) | Out-Null
+    }
+
+    $count = $wpf_AppxRestoreList.Children.Count
+    if ($count -gt 0) {
+        $wpf_AppxRestoreSummary.Text = "$count app(s) of the removal list are not installed for your account. Tick the ones to bring back."
+        $wpf_AppxRestoreScroll.Visibility = "Visible"
+        $wpf_AppxRestoreEmpty.Visibility = "Collapsed"
+    } else {
+        $wpf_AppxRestoreSummary.Text = "Every app of the removal list is installed for your account."
+        $wpf_AppxRestoreScroll.Visibility = "Collapsed"
+        $wpf_AppxRestoreEmpty.Visibility = "Visible"
+    }
+    $wpf_AppxRestoreRun.IsEnabled = ($count -gt 0)
+}
 
 ################################################################################################################
 ###                                                                                                          ###
@@ -12541,6 +13834,31 @@ function Format-ByteSize {
     if ($Bytes -ge 1KB) { return ($Bytes / 1KB).ToString("0", $culture) + " KB" }
     return ([int64]$Bytes).ToString($culture) + " B"
 }
+function Get-DhcpDnsServer {
+    <#
+    .SYNOPSIS
+        Returns the first DNS server the network hands out by DHCP, or $null.
+
+    .DESCRIPTION
+        Reads DhcpNameServer of the adapter with the best default route. Windows keeps that value also while a DNS
+        provider is set by hand, so it is what the Default and DHCP choices of the DNS card go back to.
+
+    .EXAMPLE
+        Get-DhcpDnsServer
+    #>
+
+    $routes = @(Get-NetRoute -DestinationPrefix "0.0.0.0/0" -ErrorAction SilentlyContinue | Sort-Object { $_.RouteMetric + $_.InterfaceMetric })
+    foreach ($route in $routes) {
+        $adapter = Get-NetAdapter -InterfaceIndex $route.InterfaceIndex -ErrorAction SilentlyContinue
+        if (-not $adapter) { continue }
+        $key = "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\$($adapter.InterfaceGuid)"
+        $item = Get-ItemProperty -Path $key -ErrorAction SilentlyContinue
+        if (-not $item -or $item.PSObject.Properties.Name -notcontains "DhcpNameServer") { continue }
+        $servers = @("$($item.DhcpNameServer)" -split "[ ,]+" | Where-Object { $_ })
+        if ($servers.Count -gt 0) { return $servers[0] }
+    }
+    return $null
+}
 function Get-DiskCleanupFolderSize {
     <#
     .SYNOPSIS
@@ -12670,6 +13988,137 @@ function Get-DiskCleanupTargets {
             Paths = @()
         }
     )
+}
+function Get-DnsProviders {
+    <#
+    .SYNOPSIS
+        The DNS providers of the DNS card: per name in the ddlDNS dropdown, its primary and secondary server.
+
+    .DESCRIPTION
+        Returns an ordered dictionary, in the order of the dropdown. Invoke-ApplyDNS sets these servers and
+        Invoke-DnsBenchmark measures the primary ones. "DHCP" as the primary server means the servers the network
+        hands out. A Pester test checks that the names match the items of ddlDNS in MainWindow.xaml.
+
+    .EXAMPLE
+        (Get-DnsProviders)["Google"].Primary
+    #>
+
+    [ordered]@{
+        "Default"                            = @{ Primary = "DHCP"; Secondary = $null }
+        "DHCP"                               = @{ Primary = "DHCP"; Secondary = $null }
+        "Google"                             = @{ Primary = "8.8.8.8"; Secondary = "8.8.4.4" }
+        "Cloudflare"                         = @{ Primary = "1.1.1.1"; Secondary = "1.0.0.1" }
+        "Cloudflare_Malware"                 = @{ Primary = "1.1.1.2"; Secondary = "1.0.0.2" }
+        "Cloudflare_Malware_Adult"           = @{ Primary = "1.1.1.3"; Secondary = "1.0.0.3" }
+        "Open_DNS"                           = @{ Primary = "208.67.222.222"; Secondary = "208.67.220.220" }
+        "Quad9"                              = @{ Primary = "9.9.9.9"; Secondary = "149.112.112.112" }
+        "AdGuard_Ads_Trackers"               = @{ Primary = "94.140.14.14"; Secondary = "94.140.15.15" }
+        "AdGuard_Ads_Trackers_Malware_Adult" = @{ Primary = "94.140.14.18"; Secondary = "94.140.15.18" }
+        "Mulvad"                             = @{ Primary = "194.242.2.2"; Secondary = "5.2.78.30" }
+        "Mulvad_Ads_Trackers"                = @{ Primary = "194.242.2.3"; Secondary = "5.2.79.30" }
+        "Mulvad_Ads_Trackers_Malware"        = @{ Primary = "194.242.2.4"; Secondary = "5.2.80.30" }
+        "Mulvad_Ads_Trackers_Malware_Social" = @{ Primary = "194.242.2.5"; Secondary = "5.2.81.30" }
+        "Mulvad_Ads_Trackers_Malware_Adult_Gambling"        = @{ Primary = "194.242.2.6"; Secondary = "5.2.82.30" }
+        "Mulvad_Ads_Trackers_Malware_Adult_Gambling_Social" = @{ Primary = "194.242.2.9"; Secondary = "5.2.83.30" }
+    }
+}
+function Get-DnsResponseTime {
+    <#
+    .SYNOPSIS
+        Sends one DNS query to a server and returns the response time in milliseconds, or $null when it does not answer.
+
+    .DESCRIPTION
+        Asks for the A record of a domain over UDP, port 53. Resolve-DnsName is not used: with a server that does not
+        answer it takes about 7 seconds per query, even with -QuickTimeout, and its own overhead is part of the time.
+        Only a reply to this query without an error code counts as an answer. Changes nothing on the system.
+
+    .PARAMETER Server
+        The IP address of the DNS server.
+
+    .PARAMETER Domain
+        The domain to look up.
+
+    .PARAMETER TimeoutMs
+        How long to wait for the answer.
+
+    .PARAMETER Port
+        The UDP port of the server (the Pester test uses a local one).
+
+    .EXAMPLE
+        Get-DnsResponseTime -Server 1.1.1.1 -Domain github.com
+    #>
+    param(
+        [Parameter(Mandatory)][string]$Server,
+        [Parameter(Mandatory)][string]$Domain,
+        [int]$TimeoutMs = 1000,
+        [int]$Port = 53
+    )
+
+    # Header: random id, recursion desired, one question. Question: the name as length-prefixed labels, type A, class IN.
+    $id = Get-Random -Minimum 0 -Maximum 65536
+    $query = New-Object System.Collections.Generic.List[byte]
+    $query.AddRange([byte[]]@([math]::Floor($id / 256), ($id % 256), 1, 0, 0, 1, 0, 0, 0, 0, 0, 0))
+    foreach ($label in $Domain.Trim(".").Split(".")) {
+        $bytes = [System.Text.Encoding]::ASCII.GetBytes($label)
+        $query.Add([byte]$bytes.Length)
+        $query.AddRange([byte[]]$bytes)
+    }
+    $query.AddRange([byte[]]@(0, 0, 1, 0, 1))
+    $packet = $query.ToArray()
+
+    $client = $null
+    try {
+        $address = [System.Net.IPAddress]::Parse($Server)
+        $client = New-Object System.Net.Sockets.UdpClient($address.AddressFamily)
+        $client.Client.ReceiveTimeout = $TimeoutMs
+        $client.Connect($address, $Port)
+        $remote = New-Object System.Net.IPEndPoint([System.Net.IPAddress]::Any, 0)
+
+        $watch = [System.Diagnostics.Stopwatch]::StartNew()
+        [void]$client.Send($packet, $packet.Length)
+        $reply = $client.Receive([ref]$remote)
+        $elapsed = $watch.Elapsed.TotalMilliseconds
+
+        $isAnswer = $reply.Length -ge 12 -and $reply[0] -eq $packet[0] -and $reply[1] -eq $packet[1] -and
+            ($reply[2] -band 0x80) -and (($reply[3] -band 0x0F) -eq 0)
+        if ($isAnswer) { return $elapsed }
+        return $null
+    } catch {
+        Write-Verbose "$Server did not answer for ${Domain}: $_"   # a timeout is a result here, not an error
+        return $null
+    } finally {
+        if ($client) { $client.Close() }
+    }
+}
+function Get-FirstTweakTime {
+    <#
+    .SYNOPSIS
+        Returns when this app first changed a tweak on this PC, or $null when it never has.
+
+    .DESCRIPTION
+        Save-TweakSnapshot writes the time of the first snapshot once to %LOCALAPPDATA%\win11deb\first-tweak.txt.
+        Without that file (snapshots made before it existed), the oldest snapshot that is left counts.
+        Safe to call in a background task.
+
+    .EXAMPLE
+        Get-FirstTweakTime
+    #>
+
+    $marker = Join-Path $env:LOCALAPPDATA "win11deb\first-tweak.txt"
+    if (Test-Path -LiteralPath $marker) {
+        $text = ""
+        try { $text = ([string](Get-Content -LiteralPath $marker -Raw -ErrorAction Stop)).Trim() } catch {
+            Write-Warning "Could not read $marker : $($_.Exception.Message)"
+        }
+        $parsed = [datetime]::MinValue
+        if ([datetime]::TryParseExact($text, "yyyy-MM-ddTHH:mm:ss", [System.Globalization.CultureInfo]::InvariantCulture, [System.Globalization.DateTimeStyles]::None, [ref]$parsed)) {
+            return $parsed
+        }
+    }
+
+    $oldest = @(Get-TweakSnapshots | Sort-Object Created | Select-Object -First 1)
+    if ($oldest.Count -gt 0) { return [datetime]$oldest[0].Created }
+    return $null
 }
 function Get-TweakComboSelection {
     <#
@@ -13100,6 +14549,56 @@ function Measure-DiskCleanup {
 
     $results
 }
+function Measure-DnsServer {
+    <#
+    .SYNOPSIS
+        Measures a DNS server: the median response time in milliseconds, or $null when it does not answer.
+
+    .DESCRIPTION
+        Looks up each domain once without counting it, so the server has it in its cache, then a few rounds more.
+        The result is the median of those rounds. A server that answers fewer than half of the queries counts as not
+        answering. After two failed queries with no answer at all it gives up, so a dead server costs two timeouts.
+
+    .PARAMETER Server
+        The IP address of the DNS server.
+
+    .PARAMETER Domains
+        The domains to look up.
+
+    .PARAMETER Rounds
+        How many counted rounds.
+
+    .EXAMPLE
+        Measure-DnsServer -Server 9.9.9.9
+    #>
+    param(
+        [Parameter(Mandatory)][string]$Server,
+        [string[]]$Domains = @("google.com", "microsoft.com", "github.com", "wikipedia.org"),
+        [int]$Rounds = 4
+    )
+
+    $times = New-Object System.Collections.Generic.List[double]
+    $answered = $false
+    $failed = 0
+    for ($round = 0; $round -le $Rounds; $round++) {
+        foreach ($domain in $Domains) {
+            $time = Get-DnsResponseTime -Server $Server -Domain $domain
+            if ($null -eq $time) {
+                $failed++
+                if (-not $answered -and $failed -ge 2) { return $null }
+                continue
+            }
+            $answered = $true
+            if ($round -gt 0) { $times.Add($time) }   # round 0 only fills the server's cache
+        }
+    }
+
+    if ($times.Count -eq 0 -or $times.Count -lt ($Rounds * $Domains.Count / 2)) { return $null }
+    $sorted = @($times | Sort-Object)
+    $middle = [int][math]::Floor($sorted.Count / 2)
+    if ($sorted.Count % 2) { return $sorted[$middle] }
+    return ($sorted[$middle - 1] + $sorted[$middle]) / 2
+}
 function Restore-TweakSnapshot {
     <#
     .SYNOPSIS
@@ -13372,6 +14871,15 @@ function Save-TweakSnapshot {
         return $null
     }
     Write-Host "Snapshot saved: $path ($($registry.Count) registry values, $($services.Count) services, $($tasks.Count) scheduled tasks)" -ForegroundColor DarkGray
+
+    # The time of the first tweak, kept once: the boot history (Get-BootHistory) compares the boots before and after it.
+    # The snapshots cannot tell, because only the newest 10 are kept.
+    $marker = Join-Path $env:LOCALAPPDATA "win11deb\first-tweak.txt"
+    if (-not (Test-Path -LiteralPath $marker)) {
+        try { Set-Content -LiteralPath $marker -Value $snapshot.Created -Encoding ASCII -ErrorAction Stop } catch {
+            Write-Warning "Snapshot: could not write $marker : $($_.Exception.Message)"
+        }
+    }
 
     # Keep the newest 10
     $old = @(Get-ChildItem -LiteralPath $folder -Filter *.json -File | Sort-Object LastWriteTime -Descending | Select-Object -Skip 10)
@@ -13806,26 +15314,9 @@ Function Invoke-ApplyDNS {
         [string]$Provider
     )
 
-    $dnsMap = @{
-        "Default"                = @{ Primary = "DHCP"; Secondary = $null }
-        "DHCP"                   = @{ Primary = "DHCP"; Secondary = $null }
-        "Google"                 = @{ Primary = "8.8.8.8"; Secondary = "8.8.4.4" }
-        "Cloudflare"             = @{ Primary = "1.1.1.1"; Secondary = "1.0.0.1" }
-        "Cloudflare_Malware"     = @{ Primary = "1.1.1.2"; Secondary = "1.0.0.2" }
-        "Cloudflare_Malware_Adult" = @{ Primary = "1.1.1.3"; Secondary = "1.0.0.3" }
-        "Open_DNS"               = @{ Primary = "208.67.222.222"; Secondary = "208.67.220.220" }
-        "Quad9"                  = @{ Primary = "9.9.9.9"; Secondary = "149.112.112.112" }
-        "AdGuard_Ads_Trackers"               = @{ Primary = "94.140.14.14"; Secondary = "94.140.15.15" }
-        "AdGuard_Ads_Trackers_Malware_Adult" = @{ Primary = "94.140.14.18"; Secondary = "94.140.15.18" }
-        "Mulvad"                 = @{ Primary = "194.242.2.2"; Secondary = "5.2.78.30" }
-        "Mulvad_Ads_Trackers"                = @{ Primary = "194.242.2.3"; Secondary = "5.2.79.30" }
-        "Mulvad_Ads_Trackers_Malware"        = @{ Primary = "194.242.2.4"; Secondary = "5.2.80.30" }
-        "Mulvad_Ads_Trackers_Malware_Social" = @{ Primary = "194.242.2.5"; Secondary = "5.2.81.30" }
-        "Mulvad_Ads_Trackers_Malware_Adult_Gambling" = @{ Primary = "194.242.2.6"; Secondary = "5.2.82.30" }
-        "Mulvad_Ads_Trackers_Malware_Adult_Gambling_Social" = @{ Primary = "194.242.2.9"; Secondary = "5.2.83.30" }
-    }
+    $dnsMap = Get-DnsProviders
 
-    if (-not $dnsMap.ContainsKey($Provider)) {
+    if (-not $dnsMap.Contains($Provider)) {
         Write-Warning "Unknown DNS provider: $Provider"
         return
     }
@@ -13928,6 +15419,44 @@ function Invoke-DiskCleanupRun {
             Write-Host "Disk cleanup: $($freedText.ToLower())." -ForegroundColor Green
         }
         Update-DiskCleanupView -Items $Task.Result.Items -Note $freedText
+    } | Out-Null
+}
+function Invoke-DnsBenchmark {
+    <#
+    .SYNOPSIS
+        The Test speed button of the DNS card: measures how fast each DNS provider in the list answers.
+
+    .DESCRIPTION
+        Measures the primary server of each provider (Get-DnsProviders) one after another in a background task
+        (Measure-DnsServer), then lists the results on the card (Update-DnsBenchmarkView). Default and DHCP are one
+        row: the DNS server the network hands out, left out when there is none. Changes no setting: Apply DNS does.
+
+    .EXAMPLE
+        Invoke-DnsBenchmark
+    #>
+
+    Start-BackgroundTask -Name "DNS speed test" -ScriptBlock {
+        $servers = New-Object System.Collections.Generic.List[object]
+        $dhcpServer = Get-DhcpDnsServer
+        if ($dhcpServer) { $servers.Add([PSCustomObject]@{ Name = "Default / DHCP"; Server = $dhcpServer }) }
+        foreach ($provider in (Get-DnsProviders).GetEnumerator()) {
+            if ($provider.Value.Primary -eq "DHCP") { continue }
+            $servers.Add([PSCustomObject]@{ Name = $provider.Key; Server = $provider.Value.Primary })
+        }
+
+        $results = New-Object System.Collections.Generic.List[object]
+        for ($i = 0; $i -lt $servers.Count; $i++) {
+            Assert-TaskNotCancelled
+            $entry = $servers[$i]
+            Write-TaskProgress "Testing $($entry.Name)" -Step ($i + 1) -Total $servers.Count
+            $median = Measure-DnsServer -Server $entry.Server
+            $results.Add([PSCustomObject]@{ Name = $entry.Name; Server = $entry.Server; Median = $median })
+        }
+        [PSCustomObject]@{ Results = $results.ToArray() }
+    } -OnComplete {
+        param($Task)
+        if ($Task.Status -ne "Completed" -or -not $Task.Result) { return }
+        Update-DnsBenchmarkView -Results $Task.Result.Results
     } | Out-Null
 }
 function Invoke-GetInstalledTweaks {
@@ -14275,7 +15804,7 @@ function Invoke-TogglePreset {
         the preset that was on and unticks its tweaks, before it ticks its own.
 
     .PARAMETER Name
-        The preset switch name, which is also its list in preset.json: fastPresetButton, megaPresetButton or ultraPresetButton.
+        The preset switch name, which is also its list in preset.json: fastPresetButton, megaPresetButton, ultraPresetButton or laptopPresetButton.
 
     .EXAMPLE
         Invoke-TogglePreset -Name "ultraPresetButton"
@@ -14783,6 +16312,80 @@ function Update-DiskCleanupView {
     $text = "Total: " + (Format-ByteSize $total)
     if ($Note) { $text += ". $Note" }
     if ($wpf_CleanupTotal) { $wpf_CleanupTotal.Text = $text }
+}
+function Update-DnsBenchmarkView {
+    <#
+    .SYNOPSIS
+        Lists the results of the DNS speed test on the DNS card, fastest first. UI thread only.
+
+    .DESCRIPTION
+        One row per provider in DnsBenchmarkList: the name and the median response time, or "timeout" when the server
+        did not answer. The fastest provider is highlighted. The tooltip of a row shows the server that was measured.
+
+    .PARAMETER Results
+        The results of Invoke-DnsBenchmark: Name, Server and Median (milliseconds, or $null for a timeout).
+
+    .EXAMPLE
+        Update-DnsBenchmarkView -Results $Task.Result.Results
+    #>
+    param(
+        [object[]]$Results = @()
+    )
+
+    $list = $wpf_DnsBenchmarkList
+    if (-not $list) { return }
+    $list.Children.Clear()
+
+    $invariant = [System.Globalization.CultureInfo]::InvariantCulture
+    $answered = @($Results | Where-Object { $_ -and $null -ne $_.Median } | Sort-Object Median)
+    $silent = @($Results | Where-Object { $_ -and $null -eq $_.Median })
+    $rows = @($answered) + @($silent)
+
+    for ($i = 0; $i -lt $rows.Count; $i++) {
+        $result = $rows[$i]
+        $fastest = ($i -eq 0 -and $answered.Count -gt 0)
+
+        $row = New-Object System.Windows.Controls.Border
+        $row.SetResourceReference([System.Windows.FrameworkElement]::StyleProperty, "KeyValueRow")
+        if ($i -eq $rows.Count - 1) { $row.BorderThickness = "0" }
+        $row.ToolTip = if ($null -ne $result.Median) { "Server $($result.Server)" } else { "Server $($result.Server) did not answer unencrypted DNS queries (UDP port 53)" }
+
+        $panel = New-Object System.Windows.Controls.DockPanel
+
+        $time = New-Object System.Windows.Controls.TextBlock
+        $time.SetResourceReference([System.Windows.FrameworkElement]::StyleProperty, "KeyText")
+        $time.Text = if ($null -ne $result.Median) { "$(([double]$result.Median).ToString('0.0', $invariant)) ms" } else { "timeout" }
+        $time.TextWrapping = "NoWrap"
+        $time.Margin = "12,0,0,0"
+        [System.Windows.Controls.DockPanel]::SetDock($time, [System.Windows.Controls.Dock]::Right)
+        [void]$panel.Children.Add($time)
+
+        $name = New-Object System.Windows.Controls.TextBlock
+        $name.SetResourceReference([System.Windows.FrameworkElement]::StyleProperty, "RowText")
+        $name.Text = $result.Name
+        [void]$panel.Children.Add($name)
+
+        if ($fastest) {
+            $time.Text = "Fastest, $($time.Text)"
+            foreach ($text in $name, $time) {
+                $text.FontWeight = "SemiBold"
+                $text.SetResourceReference([System.Windows.Controls.TextBlock]::ForegroundProperty, "HighlightTextBrush")
+            }
+        }
+
+        $row.Child = $panel
+        [void]$list.Children.Add($row)
+    }
+
+    if ($answered.Count -gt 0) {
+        $text = "Median response time from this PC, fastest first. To use a provider, pick it above and press Apply DNS."
+        if ($silent.Count -gt 0) { $text += " Do not pick one that shows timeout: it did not answer, so websites may not open with it." }
+    } else {
+        $text = "No DNS server answered. Check the internet connection, or a firewall that blocks DNS."
+    }
+    $wpf_DnsBenchmarkSummary.Text = $text
+    $wpf_DnsBenchmarkSummary.Visibility = "Visible"
+    $list.Visibility = "Visible"
 }
 
 ################################################################################################################
@@ -15989,17 +17592,17 @@ function Invoke-ApplyPreset {
     .SYNOPSIS
         Applies an OPTIMIZATION preset without launching the GUI (headless -Preset).
     .DESCRIPTION
-        Builds a configuration object from the preset's list in preset.json (fastPresetButton, megaPresetButton or
-        ultraPresetButton): one tweaks entry per listed tweak, set to $true, in the list's order. Invoke-ApplyConfig
+        Builds a configuration object from the preset's list in preset.json (fastPresetButton, megaPresetButton,
+        ultraPresetButton or laptopPresetButton): one tweaks entry per listed tweak, set to $true, in the list's order. Invoke-ApplyConfig
         then applies it as it applies a config file, with the same tweak snapshot and restart notice.
     .PARAMETER Preset
-        Fast, Mega or Ultra.
+        Fast, Mega, Ultra or Laptop.
     .EXAMPLE
         Invoke-ApplyPreset -Preset Fast
     #>
     param(
         [Parameter(Mandatory=$true)]
-        [ValidateSet('Fast', 'Mega', 'Ultra')]
+        [ValidateSet('Fast', 'Mega', 'Ultra', 'Laptop')]
         [string]$Preset
     )
 
@@ -16007,11 +17610,13 @@ function Invoke-ApplyPreset {
         'Fast'  { 'fastPresetButton' }
         'Mega'  { 'megaPresetButton' }
         'Ultra' { 'ultraPresetButton' }
+        'Laptop' { 'laptopPresetButton' }
     }
     $presetName = switch ($Preset) {
         'Fast'  { 'Fast' }
         'Mega'  { 'Mega' }
         'Ultra' { 'Ultra' }
+        'Laptop' { 'Laptop' }
     }
 
     if (-not ($sync.configs.preset.PSObject.Properties.Name -contains $presetKey)) {
@@ -16403,7 +18008,7 @@ function Invoke-ImportConfig {
             $DblSelectPanel.Children.Clear()
             foreach ($appName in $config.debloatedApps) {
                 if (-not [string]::IsNullOrEmpty($appName)) {
-                    AddCustomLabel -content $appName -panel $DblSelectPanel
+                    Add-DebloatListEntry -Name $appName
                     foreach ($child in $DblGetPanel.Children) {
                         if ($child -is [System.Windows.Controls.CheckBox] -and $child.Content -eq $appName) {
                             $child.IsChecked = $true
@@ -17004,6 +18609,7 @@ Initialize-RestartBadges
 # The search boxes filter the INSTALL apps and the OPTIMIZATION tweaks by name. The app checkboxes exist from here on.
 Initialize-SearchFilter -TextBoxName CheckboxFilter -IconName SearchIconPath -RootName AppCatalog
 Initialize-SearchFilter -TextBoxName TweakFilter -IconName TweakSearchIconPath -RootName TweaksList -Config $sync.configs.tweaks
+Initialize-SearchFilter -TextBoxName DebloatFilter -IconName DebloatSearchIconPath -RootName GetDebloat -Config $script:AppxSearchConfig
 
 # Clicking a card or section title on the OPTIMIZATION tab folds or unfolds it
 Initialize-CollapsibleGroups -RootName TweaksList

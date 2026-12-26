@@ -262,6 +262,7 @@ Initialize-RestartBadges
 # The search boxes filter the INSTALL apps and the OPTIMIZATION tweaks by name. The app checkboxes exist from here on.
 Initialize-SearchFilter -TextBoxName CheckboxFilter -IconName SearchIconPath -RootName AppCatalog
 Initialize-SearchFilter -TextBoxName TweakFilter -IconName TweakSearchIconPath -RootName TweaksList -Config $sync.configs.tweaks
+Initialize-SearchFilter -TextBoxName DebloatFilter -IconName DebloatSearchIconPath -RootName GetDebloat -Config $script:AppxSearchConfig
 
 # Clicking a card or section title on the OPTIMIZATION tab folds or unfolds it
 Initialize-CollapsibleGroups -RootName TweaksList

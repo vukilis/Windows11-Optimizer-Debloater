@@ -35,7 +35,7 @@ Save the exported configuration from the GUI to a file, for example `config.json
 & ([ScriptBlock]::Create((irm https://vukilis.com/win11deb))) -Config .\config.json
 ```
 
-Apply one of the OPTIMIZATION presets (`Fast`, `Mega` or `Ultra`) without a config file and without the GUI:
+Apply one of the OPTIMIZATION presets (`Fast`, `Mega`, `Ultra` or `Laptop`) without a config file and without the GUI:
 
 ```powershell
 & ([ScriptBlock]::Create((irm https://vukilis.com/win11deb))) -Preset Fast
@@ -50,8 +50,8 @@ Apply one of the OPTIMIZATION presets (`Fast`, `Mega` or `Ultra`) without a conf
 | Feature | Description |
 |---------|-------------|
 | ℹ️ **Info** | Shows system information |
-| 📦 **Install** | Install applications from winget and choco |
-| 🧹 **Debloat** | Removes unnecessary preinstalled apps |
+| 📦 **Install** | Install applications from winget and choco<br>Lists and upgrades every app with a newer version |
+| 🧹 **Debloat** | Removes unnecessary preinstalled apps<br>Recommended preset keeps the everyday apps<br>Restores removed apps |
 | ⚡ **Optimization** | Optimizes Windows and reduces running processes<br>Has different presets |
 | 🔄 **Updates** | Fixes the default Windows update scheme<br>Reset Windows Update to factory settings<br>Pauses Windows updates to 5 weeks |
 | ⚙️ **Config** | Quick configurations for Windows Installs<br>Has old legacy panels from Windows 7<br>Makes shortcuts and backups<br>Fixes and sets configs for applications<br>Activate Windows with MAS script |

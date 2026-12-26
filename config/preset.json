@@ -71,5 +71,18 @@
         "DblWindowsSound",
         "DblModernCursorLight",
         "DblServicesManual"
+    ],
+    "laptopPresetButton": [
+        "DblDisableDeliveryOptimization",
+        "DblTelemetry",
+        "DblAH",
+        "DblExplorerAutoDiscovery",
+        "DblRecallOff",
+        "DblLaptopHibernation",
+        "DblAutoAdjustVolume",
+        "DblWPBT",
+        "DblConsumerFeatures",
+        "DblBackgroundApps",
+        "DblServicesManual"
     ]
 }

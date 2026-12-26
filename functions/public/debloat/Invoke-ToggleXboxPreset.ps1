@@ -13,6 +13,7 @@ function Invoke-ToggleXboxPreseta {
     $DblGetPanel = $psform.FindName("GetDebloat")
     $checkedCheckboxes = $DblGetPanel.Children
     $state = $wpf_ToggleXboxPreset.IsChecked
+    if ($state) { $wpf_ToggleRecommendedPreset.IsChecked = $false }   # one preset at a time; setting IsChecked raises no Click
     
     # Apps the preset keeps. Names must match msAppxDebloat.json; Microsoft.GamingApp is the Xbox app.
     $xboxApps = @(
@@ -25,7 +26,7 @@ function Invoke-ToggleXboxPreseta {
         if ($cb -is [System.Windows.Controls.CheckBox]){
             if ($state -and $xboxApps -notcontains $cb.Content) {
                 $cb.IsChecked = $true
-                AddCustomLabel -content $cb.Content -panel $DblSelectPanel
+                Add-DebloatListEntry -Name $cb.Content
                 $checkedCount++
             } else {
                 $cb.IsChecked = $false

@@ -197,6 +197,12 @@
         <Geometry x:Key="IconSun">M12,8 A4,4 0 1 1 11.99,8 Z M12,2.5 L12,4.5 M12,19.5 L12,21.5 M2.5,12 L4.5,12 M19.5,12 L21.5,12 M5.3,5.3 L6.7,6.7 M17.3,17.3 L18.7,18.7 M5.3,18.7 L6.7,17.3 M17.3,6.7 L18.7,5.3</Geometry>
         <!-- A large and a small letter A -->
         <Geometry x:Key="IconTextSize">M1.5,19.5 L7.5,4.5 L13.5,19.5 M3.5,14.5 L11.5,14.5 M16,19.5 L19.25,11.5 L22.5,19.5 M17.2,16.5 L21.3,16.5</Geometry>
+        <!-- Button icons (24x24, stroked with ButtonIcon) -->
+        <Geometry x:Key="IconCheck">M4.5,12.5 L9.5,17.5 L19.5,6.5</Geometry>
+        <Geometry x:Key="IconClear">M6.5,6.5 L17.5,17.5 M17.5,6.5 L6.5,17.5</Geometry>
+        <Geometry x:Key="IconArrowRight">M4.5,12 L19,12 M13,6 L19,12 L13,18</Geometry>
+        <Geometry x:Key="IconRestore">M5.07,8 A8,8 0 1 0 12,4 M14.5,1.5 L12,4 L14.5,6.5</Geometry>
+        <Geometry x:Key="IconCopy">M8.5,8.5 L19.5,8.5 L19.5,19.5 L8.5,19.5 Z M15.5,8.5 L15.5,4.5 L4.5,4.5 L4.5,15.5 L8.5,15.5</Geometry>
         <Geometry x:Key="IconWarning">M12,3 A9,9 0 1 1 11.99,3 Z M12,7.5 L12,13 M12,16.3 L12,16.6</Geometry>
         <Geometry x:Key="AboutIcon">M12,11.5 A3.75,3.75 0 1 1 12.01,11.5 Z M4.5,20 C5,16.5 8,14.5 12,14.5 C16,14.5 19,16.5 19.5,20</Geometry>
         <!-- Caption glyphs, 10x10, 1px stroke -->
@@ -340,6 +346,14 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- An app of the DEBLOAT tab (a CheckBox in GetDebloat, a Label in SetDebloat): the name to show, from its Tag,
+             above the AppX package name, which stays its Content because the debloat code and the config files use it -->
+        <DataTemplate x:Key="AppxLabelTemplate">
+            <StackPanel>
+                <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=ContentControl}}" FontSize="{DynamicResource FontSizeBody}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding Mode=OneWay}" FontSize="{DynamicResource FontSizeCaption}" Foreground="{DynamicResource TextTertiaryBrush}" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </DataTemplate>
         <DataTemplate x:Key="RestartLabelTemplate">
             <TextBlock><Run Text="{Binding Mode=OneWay}"/><InlineUIContainer BaselineAlignment="Center"><ContentControl Style="{StaticResource RestartBadge}"/></InlineUIContainer></TextBlock>
         </DataTemplate>
@@ -476,6 +490,38 @@
         <Style x:Key="StackDangerButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource DangerButtonStyle}">
             <Setter Property="HorizontalAlignment" Value="Stretch"/>
             <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+        <!-- Icon in a button: put it in a 14x14 Viewbox with a 24x24 Canvas. It takes the text colour of its button,
+             so it follows the button style, hover, the theme and the disabled look. -->
+        <Style x:Key="ButtonIcon" TargetType="Path">
+            <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+            <Setter Property="StrokeThickness" Value="2"/>
+            <Setter Property="StrokeStartLineCap" Value="Round"/>
+            <Setter Property="StrokeEndLineCap" Value="Round"/>
+            <Setter Property="StrokeLineJoin" Value="Round"/>
+        </Style>
+        <!-- Numbered step in an action card (DEBLOAT): a round badge with the number, next to the step title -->
+        <Style x:Key="StepBadge" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource HighlightSubtleBrush}"/>
+            <Setter Property="CornerRadius" Value="11"/>
+            <Setter Property="MinWidth" Value="22"/>
+            <Setter Property="MinHeight" Value="22"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="StepNumber" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource HighlightTextBrush}"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="StepTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
         <!-- Button in a WrapPanel grid (ItemWidth sets its width) -->
         <Style x:Key="TileButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonStyle}">
@@ -1501,10 +1547,13 @@
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="16"/>
                                     <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="16"/>
+                                    <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <Grid Grid.ColumnSpan="3" Margin="0,0,0,20">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Margin="0,0,16,0">
@@ -1517,6 +1566,13 @@
                                         <TextBlock Text="Up time" Style="{StaticResource KeyText}" Margin="0,0,10,0"/>
                                         <TextBlock Name="upTimeInfo" Text="" FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular"/>
                                     </StackPanel>
+                                    <!-- Copy system info (Invoke-CopySystemInfo): a plain-text summary for a bug report, nothing personal -->
+                                    <Button Name="CopySystemInfo" Grid.Column="2" Style="{StaticResource ButtonStyle}" Margin="20,0,0,0" VerticalAlignment="Center" ToolTip="Copies Windows version and build, CPU, GPU and driver, RAM, disks with free space, and the PowerShell and app versions to the clipboard, for a bug report. No user or computer name, serial numbers, IP or MAC addresses.">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Viewbox Width="14" Height="14" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="{StaticResource IconCopy}" Style="{StaticResource ButtonIcon}"/></Canvas></Viewbox>
+                                            <TextBlock Text="Copy system info" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
                                 </Grid>
 
                                 <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}" Padding="20,16,20,8">
@@ -1653,12 +1709,34 @@
                                      Update-ReliabilityView builds the groups in ReliabilityList. -->
                                 <Border Grid.Row="7" Grid.ColumnSpan="3" Style="{StaticResource Card}" Padding="20,16,20,12">
                                     <StackPanel>
-                                        <TextBlock Text="Reliability history" Style="{StaticResource CardTitle}" Margin="0,0,0,6"/>
+                                        <DockPanel Margin="0,0,0,6">
+                                            <!-- Hide / Show (Switch-CardList): shown once the list has loaded -->
+                                            <Button Name="ReliabilityHide" Content="Hide" Style="{StaticResource ButtonStyle}" DockPanel.Dock="Right" VerticalAlignment="Top" Visibility="Collapsed" ToolTip="Hide the list. Show brings it back without loading it again."/>
+                                            <TextBlock Text="Reliability history" Style="{StaticResource CardTitle}" VerticalAlignment="Center"/>
+                                        </DockPanel>
                                         <TextBlock Name="ReliabilitySummary" Text="App crashes, blue screens and failed updates of the last 30 days. Load reads them from Windows, which takes a few seconds." Style="{StaticResource BodyText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
                                         <StackPanel Name="ReliabilityList" Visibility="Collapsed" Margin="0,0,0,12"/>
                                         <WrapPanel>
                                             <Button Name="ReliabilityRefresh" Content="Load history" Style="{StaticResource ButtonStyle}" Margin="0,0,12,4" ToolTip="Reads the last 30 days of app crashes, blue screens and failed updates."/>
                                             <Button Name="ReliabilityMonitor" Content="Open Reliability Monitor" Style="{StaticResource ButtonStyle}" Margin="0,0,12,4" ToolTip="Opens the Windows Reliability Monitor (perfmon /rel), with a chart of every day."/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Boot time history: the last 20 full boots from the Diagnostics-Performance log (event 100). Load (Invoke-BootHistory)
+                                     reads them in a task, Update-BootHistoryView builds a row with a bar per boot in BootHistoryList and marks the
+                                     boots after the first tweak (Get-FirstTweakTime). -->
+                                <Border Grid.Row="9" Grid.ColumnSpan="3" Style="{StaticResource Card}" Padding="20,16,20,12">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,6">
+                                            <!-- Hide / Show (Switch-CardList): shown once the list has loaded -->
+                                            <Button Name="BootHistoryHide" Content="Hide" Style="{StaticResource ButtonStyle}" DockPanel.Dock="Right" VerticalAlignment="Top" Visibility="Collapsed" ToolTip="Hide the list. Show brings it back without loading it again."/>
+                                            <TextBlock Text="Boot time history" Style="{StaticResource CardTitle}" VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                        <TextBlock Name="BootHistorySummary" Text="How long the last 20 full boots took, so you can see whether the tweaks made Windows start faster. Boots after your first tweak are marked." Style="{StaticResource BodyText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                        <StackPanel Name="BootHistoryList" Visibility="Collapsed" Margin="0,0,0,12"/>
+                                        <WrapPanel>
+                                            <Button Name="BootHistoryRefresh" Content="Load boot times" Style="{StaticResource ButtonStyle}" Margin="0,0,12,4" ToolTip="Reads the last 20 full boots from the Windows boot log. A start from Fast startup is not a full boot: Restart is."/>
                                         </WrapPanel>
                                     </StackPanel>
                                 </Border>
@@ -1749,7 +1827,7 @@
                                             <TextBlock Text="Actions" Style="{StaticResource CardTitle}" Margin="0,0,0,12"/>
                                             <Button x:Name="DblInstall" Content="Install / Upgrade" Style="{StaticResource StackAccentButtonStyle}"/>
                                             <Button x:Name="DblUninstall" Content="Uninstall" Style="{StaticResource StackButtonStyle}"/>
-                                            <Button x:Name="DblUpgrade" Content="Upgrade" Style="{StaticResource StackButtonStyle}"/>
+                                            <Button x:Name="CheckUpgrades" Content="Check for upgrades" Style="{StaticResource StackButtonStyle}" ToolTip="List every app on this PC that has a newer version, also apps that are not in the catalog. Uses the package manager picked below."/>
                                             <Button x:Name="DblGetInstalled" Content="Show installed" Style="{StaticResource StackButtonStyle}"/>
                                             <Button x:Name="DblClearPrograms" Content="Clear selection" Style="{StaticResource StackButtonStyle}"/>
                                             <Separator Margin="0,10,0,4"/>
@@ -1798,6 +1876,26 @@
                                         </WrapPanel>
                                         <ScrollViewer Grid.Row="1" Style="{StaticResource PageScrollViewer}">
                                             <StackPanel Name="AppCatalog" Margin="16,4,16,16">
+                                                <!--
+                                                    Available upgrades (Invoke-CheckUpgrades, Update-UpgradesView fills UpgradesList). UpgradesPanel stays hidden until
+                                                    the first check; the search box shows and hides only the Tag="SearchGroup" inside it.
+                                                -->
+                                                <StackPanel Name="UpgradesPanel" Visibility="Collapsed">
+                                                    <StackPanel Tag="SearchGroup" Margin="0,0,0,12">
+                                                        <Border Background="{DynamicResource SubtleFillBrush}" CornerRadius="6" Padding="12,6,6,6" Margin="0,0,0,6">
+                                                            <DockPanel>
+                                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                                    <Button Name="UpgradesRunSelected" Content="Upgrade selected" Style="{StaticResource AccentButtonStyle}" Margin="0,0,6,0" ToolTip="Upgrade the ticked apps, one by one"/>
+                                                                    <Button Name="UpgradesRunAll" Content="Upgrade all" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0" ToolTip="Upgrade every app in this list, one by one"/>
+                                                                    <Button Name="UpgradesHide" Content="Hide" Style="{StaticResource ButtonStyle}" ToolTip="Hide this list. Check for upgrades shows it again."/>
+                                                                </StackPanel>
+                                                                <TextBlock Text="Available upgrades" Style="{StaticResource CategoryHeaderText}"/>
+                                                            </DockPanel>
+                                                        </Border>
+                                                        <TextBlock Name="UpgradesSummary" Style="{StaticResource CardSubtitle}" TextWrapping="Wrap" Margin="2,0,0,8"/>
+                                                        <StackPanel Name="UpgradesList" Margin="2,0,0,0"/>
+                                                    </StackPanel>
+                                                </StackPanel>
                                                 <StackPanel Tag="SearchGroup">
                                                     <Border Name="HeaderDevelopment" Style="{StaticResource CategoryHeaderStyle}">
                                                         <Grid>
@@ -2037,20 +2135,26 @@
                                             </Popup>
                                             <Button Name="optimizationButton" Content="Run tweaks" Style="{StaticResource AccentButtonStyle}" MinWidth="110" ToolTip="Apply the ticked tweaks"/>
                                         </StackPanel>
-                                        <!-- Two groups, so a narrow window wraps them as pairs -->
+                                        <!-- Three groups (two pairs of presets, then the checkboxes), so a narrow window wraps them as pairs -->
                                         <WrapPanel VerticalAlignment="Center">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,24,0">
                                                 <StackPanel Orientation="Horizontal" Margin="0,4,20,4" ToolTip="Recommended for most users: privacy, telemetry, cleanup and service tweaks. Turns off location and empties the Recycle Bin.">
                                                     <TextBlock Text="Fast preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
                                                     <ToggleButton Name="FastPresetButton" Style="{StaticResource ToggleSwitchStyleGreen}"/>
                                                 </StackPanel>
-                                                <StackPanel Orientation="Horizontal" Margin="0,4,20,4" ToolTip="Fast, plus PowerShell 7, the classic right-click menu, a cleaner Explorer, best-performance visual effects and a modern cursor. Removes OneDrive and turns off UAC, hibernation and Windows sounds.">
+                                                <StackPanel Orientation="Horizontal" Margin="0,4,0,4" ToolTip="Fast, plus PowerShell 7, the classic right-click menu, a cleaner Explorer, best-performance visual effects and a modern cursor. Removes OneDrive and turns off UAC, hibernation and Windows sounds.">
                                                     <TextBlock Text="Mega preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
                                                     <ToggleButton Name="megaPresetButton" Style="{StaticResource ToggleSwitchStylePurple}"/>
                                                 </StackPanel>
-                                                <StackPanel Orientation="Horizontal" Margin="0,4,0,4" ToolTip="Mega, plus Edge and Brave debloat. Turns off Copilot, Store suggestions, Windows Search indexing, notifications, Game Bar, IPv6 and Teredo, and the warning for unsigned RDP files. Sets the clock to UTC for dual boot.">
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,24,0">
+                                                <StackPanel Orientation="Horizontal" Margin="0,4,20,4" ToolTip="Mega, plus Edge and Brave debloat. Turns off Copilot, Store suggestions, Windows Search indexing, notifications, Game Bar, IPv6 and Teredo, and the warning for unsigned RDP files. Sets the clock to UTC for dual boot.">
                                                     <TextBlock Text="Ultra preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
                                                     <ToggleButton Name="ultraPresetButton" Style="{StaticResource ToggleSwitchStyleRed}"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,4,0,4" ToolTip="For laptops: the privacy and service tweaks of Fast, plus longer battery life. Sets hibernation as the default sleep, so standby does not drain the battery, and stops Store apps running in the background. Keeps location on, for the time zone and Find my device.">
+                                                    <TextBlock Text="Laptop preset" Style="{StaticResource RowText}" Margin="0,0,4,0"/>
+                                                    <ToggleButton Name="laptopPresetButton" Style="{StaticResource ToggleSwitchStyleBlue}"/>
                                                 </StackPanel>
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal">
@@ -2333,7 +2437,13 @@
                                                         <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware_Adult_Gambling"/>
                                                         <ComboBoxItem Content="Mulvad_Ads_Trackers_Malware_Adult_Gambling_Social"/>
                                                     </ComboBox>
-                                                    <Button Name="ApplyDNS" Content="Apply DNS" Style="{StaticResource ButtonStyle}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                                                    <WrapPanel Margin="0,10,0,0">
+                                                        <Button Name="ApplyDNS" Content="Apply DNS" Style="{StaticResource ButtonStyle}" Margin="0,0,8,4"/>
+                                                        <Button Name="DnsBenchmark" Content="Test speed" Style="{StaticResource ButtonStyle}" Margin="0,0,8,4" ToolTip="Measures how fast each provider answers from this PC, with lookups of a few common websites. Changes no setting."/>
+                                                    </WrapPanel>
+                                                    <!-- Filled by Update-DnsBenchmarkView after Test speed -->
+                                                    <TextBlock Name="DnsBenchmarkSummary" Style="{StaticResource CardSubtitle}" Margin="0,8,0,4" Visibility="Collapsed"/>
+                                                    <StackPanel Name="DnsBenchmarkList" Visibility="Collapsed"/>
                                                     <!-- Dropdown tweak: Initialize-TweakComboBoxes fills the options from tweaks.json and applies a new choice right away -->
                                                     <Border Margin="0,14,0,0">
                                                         <StackPanel>
@@ -2412,25 +2522,56 @@
                     </TabItem>
 
                     <!-- ============================== DEBLOAT ============================== -->
-                    <!-- GetDebloat and SetDebloat must stay empty: the code reads every child as an app entry -->
+                    <!-- GetDebloat and SetDebloat must stay empty: the code reads every child as an app entry. GetDebloat is the one search group of DebloatFilter. -->
                     <TabItem Header="DEBLOAT" Visibility="Collapsed" Name="Tab4">
                         <Grid Margin="24,20,24,16">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
-                            <StackPanel Margin="0,0,0,16">
-                                <TextBlock Text="Debloat" Style="{StaticResource PageTitle}"/>
-                                <TextBlock Text="Remove preinstalled Microsoft Store apps. Tick apps on the left, add them to the removal list, then uninstall them." Style="{StaticResource PageSubtitle}"/>
-                            </StackPanel>
+                            <Grid Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Debloat" Style="{StaticResource PageTitle}"/>
+                                    <TextBlock Text="Remove the apps that come with Windows 11, and the ones it installs for you, in three steps: tick the apps, update the removal list, then uninstall them. Removed apps can be restored." Style="{StaticResource PageSubtitle}"/>
+                                </StackPanel>
+                                <!-- App search (Initialize-SearchFilter, Invoke-SearchFilter): matches the name shown and the package name -->
+                                <Border Grid.Column="1" Width="280" Height="34" VerticalAlignment="Bottom" Style="{StaticResource SearchBoxFrame}" ToolTip="Type an app name to filter the list. Click the X to clear the filter.">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Search apps" Foreground="{DynamicResource TextTertiaryBrush}" Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Text.Length, ElementName=DebloatFilter}" Value="0">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <TextBox Grid.Column="0" Name="DebloatFilter" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextPrimaryBrush}" CaretBrush="{DynamicResource TextPrimaryBrush}" SelectionBrush="{DynamicResource AccentBrush}" FontSize="{DynamicResource FontSizeBody}" Padding="8,0,0,0" VerticalContentAlignment="Center"/>
+                                        <Path Grid.Column="1" Name="DebloatSearchIconPath" Data="{StaticResource SearchIcon}" Stretch="Uniform" Fill="{DynamicResource TextSecondaryBrush}" Width="14" Height="14" Margin="0,0,12,0" VerticalAlignment="Center" Cursor="Hand"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
                             <Grid Grid.Row="1">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="12"/>
-                                    <ColumnDefinition Width="236"/>
+                                    <ColumnDefinition Width="264"/>
                                     <ColumnDefinition Width="12"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
+
+                                <!-- Apps to pick from (Invoke-Debloat.ps1 fills GetDebloat from msAppxDebloat.json) -->
                                 <Border Grid.Column="0" Style="{StaticResource Card}" Padding="0">
                                     <Grid>
                                         <Grid.RowDefinitions>
@@ -2438,46 +2579,145 @@
                                             <RowDefinition Height="*"/>
                                         </Grid.RowDefinitions>
                                         <StackPanel Margin="16,14,16,10">
-                                            <TextBlock Text="Installed apps" Style="{StaticResource CardTitle}"/>
-                                            <TextBlock Text="Microsoft Store apps found on this PC" Style="{StaticResource CardSubtitle}"/>
+                                            <TextBlock Text="Removable apps" Style="{StaticResource CardTitle}"/>
+                                            <TextBlock Text="Apps that come with Windows 11, and apps it installs or pins in Start for you. Tick the ones you do not need." Style="{StaticResource CardSubtitle}"/>
                                         </StackPanel>
                                         <ScrollViewer Grid.Row="1" Style="{StaticResource PageScrollViewer}">
-                                            <StackPanel Name="GetDebloat" Margin="16,0,16,12"/>
+                                            <StackPanel Name="GetDebloat" Tag="SearchGroup" Margin="16,0,16,12"/>
                                         </ScrollViewer>
                                     </Grid>
                                 </Border>
+
+                                <!-- Actions, in the order they are used: 1 pick, 2 update the list, 3 uninstall; then Undo -->
                                 <Border Grid.Column="2" Style="{StaticResource Card}" Padding="0">
                                     <ScrollViewer Style="{StaticResource PageScrollViewer}">
                                         <StackPanel Margin="16">
-                                            <TextBlock Text="Actions" Style="{StaticResource CardTitle}" Margin="0,0,0,12"/>
-                                            <Button Name="SelectDebloat" Content="Update removal list" Style="{StaticResource StackButtonStyle}" ToolTip="Build the removal list from the apps you ticked."/>
-                                            <Button Name="SelectDebloatAll" Content="Select all apps" Style="{StaticResource StackDangerButtonStyle}" ToolTip="USE WITH CAUTION! Selects every app in the list, including Calculator, Notepad, Paint, Photos, Camera, Snipping Tool and Terminal. The Microsoft Store, App Installer (winget), Windows Security and the media codecs are not in the list."/>
-                                            <Button Name="UnselectDebloatAll" Content="Clear selection" Style="{StaticResource StackButtonStyle}"/>
-                                            <Separator Margin="0,8,0,14"/>
-                                            <Border Style="{StaticResource Badge}" HorizontalAlignment="Left" Margin="0,0,0,10">
-                                                <Label Name="DblSelected" Content="Selected: 0" Foreground="{DynamicResource HighlightTextBrush}" FontWeight="SemiBold"/>
-                                            </Border>
-                                            <Button Name="UninstallDebloat" Content="Uninstall selected" Style="{StaticResource StackAccentButtonStyle}"/>
-                                            <Separator Margin="0,8,0,4"/>
-                                            <TextBlock Text="Presets" Style="{StaticResource SectionTitle}" Margin="0,10,0,6"/>
-                                            <DockPanel Margin="0,2,0,8" ToolTip="Selects every app in the list except the Xbox apps (Xbox app, Game Bar, Xbox sign-in and overlays), so games and Xbox features keep working.">
-                                                <CheckBox Name="ToggleXboxPreset" Style="{StaticResource ToggleSwitchStylePurple}" DockPanel.Dock="Right"/>
-                                                <TextBlock Text="Gaming preset" Style="{StaticResource RowText}"/>
+                                            <TextBlock Text="Actions" Style="{StaticResource CardTitle}"/>
+                                            <TextBlock Text="Work from top to bottom." Style="{StaticResource CardSubtitle}" Margin="0,2,0,16"/>
+
+                                            <!-- Step 1: pick apps -->
+                                            <DockPanel Margin="0,0,0,10">
+                                                <Border Style="{StaticResource StepBadge}"><TextBlock Text="1" Style="{StaticResource StepNumber}"/></Border>
+                                                <TextBlock Text="Pick apps" Style="{StaticResource StepTitle}"/>
                                             </DockPanel>
-                                            <TextBlock Style="{StaticResource CardSubtitle}">Games installed from the Microsoft Store <Bold Foreground="{DynamicResource PurpleBrush}">are not included.</Bold></TextBlock>
+                                            <Grid Margin="0,0,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="8"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Button Name="SelectDebloatAll" Grid.Column="0" Style="{StaticResource ButtonStyle}" ToolTip="USE WITH CAUTION! Ticks every app in the list, including Calculator, Notepad, Paint, Photos, Camera, Snipping Tool and Terminal. The Microsoft Store, App Installer (winget), Windows Security and the media codecs are not in the list.">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Viewbox Width="14" Height="14" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="{StaticResource IconCheck}" Style="{StaticResource ButtonIcon}"/></Canvas></Viewbox>
+                                                        <TextBlock Text="Select all" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button Name="UnselectDebloatAll" Grid.Column="2" Style="{StaticResource ButtonStyle}" ToolTip="Untick every app and empty the removal list">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Viewbox Width="14" Height="14" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="{StaticResource IconClear}" Style="{StaticResource ButtonIcon}"/></Canvas></Viewbox>
+                                                        <TextBlock Text="Clear" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+                                            </Grid>
+                                            <Border Background="{DynamicResource SubtleFillBrush}" CornerRadius="6" Padding="12,8,10,8" Margin="0,0,0,6" ToolTip="Ticks every app except the ones most people use: Calculator, Camera, Clock, Notepad, Paint, Photos, Snipping Tool, Terminal, Sound Recorder, Media Player, Sticky Notes, Outlook, Phone Link, Quick Assist, Family Safety, Microsoft Copilot, Movies &amp; TV, and the Xbox app with its sign-in parts and Game Bar. Removes Widgets, news and weather, Clipchamp, To Do and the apps Windows installed for you, such as Spotify, Netflix or Candy Crush.">
+                                                <DockPanel>
+                                                    <CheckBox Name="ToggleRecommendedPreset" Style="{StaticResource ToggleSwitchStyleGreen}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                                    <StackPanel>
+                                                        <TextBlock Text="Recommended" Style="{StaticResource RowText}"/>
+                                                        <TextBlock Text="Keeps everyday apps." Style="{StaticResource CardSubtitle}"/>
+                                                    </StackPanel>
+                                                </DockPanel>
+                                            </Border>
+                                            <Border Background="{DynamicResource SubtleFillBrush}" CornerRadius="6" Padding="12,8,10,8" ToolTip="Ticks every app in the list except the Xbox apps (Xbox app, Game Bar, Xbox sign-in and overlays), so games and Xbox features keep working.">
+                                                <DockPanel>
+                                                    <CheckBox Name="ToggleXboxPreset" Style="{StaticResource ToggleSwitchStylePurple}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                                    <StackPanel>
+                                                        <TextBlock Text="Gaming" Style="{StaticResource RowText}"/>
+                                                        <TextBlock Text="Keeps the Xbox apps." Style="{StaticResource CardSubtitle}"/>
+                                                    </StackPanel>
+                                                </DockPanel>
+                                            </Border>
+
+                                            <!-- Step 2: copy the ticked apps to the removal list -->
+                                            <DockPanel Margin="0,22,0,10">
+                                                <Border Style="{StaticResource StepBadge}"><TextBlock Text="2" Style="{StaticResource StepNumber}"/></Border>
+                                                <TextBlock Text="Check the list" Style="{StaticResource StepTitle}"/>
+                                            </DockPanel>
+                                            <Button Name="SelectDebloat" Style="{StaticResource StackButtonStyle}" Margin="0" ToolTip="Build the removal list from the apps you ticked.">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="Update removal list" VerticalAlignment="Center"/>
+                                                    <Viewbox Width="14" Height="14" Margin="8,0,0,0"><Canvas Width="24" Height="24"><Path Data="{StaticResource IconArrowRight}" Style="{StaticResource ButtonIcon}"/></Canvas></Viewbox>
+                                                </StackPanel>
+                                            </Button>
+                                            <TextBlock Text="Copies the ticked apps to the removal list on the right." Style="{StaticResource CardSubtitle}" Margin="0,6,0,0"/>
+
+                                            <!-- Step 3: uninstall what is on the list -->
+                                            <DockPanel Margin="0,22,0,10">
+                                                <Border Style="{StaticResource StepBadge}"><TextBlock Text="3" Style="{StaticResource StepNumber}"/></Border>
+                                                <TextBlock Text="Uninstall" Style="{StaticResource StepTitle}"/>
+                                            </DockPanel>
+                                            <Button Name="UninstallDebloat" Style="{StaticResource StackDangerButtonStyle}" FontWeight="SemiBold" MinHeight="36" Margin="0" ToolTip="Uninstall the apps on the removal list">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Viewbox Width="15" Height="15" Margin="0,0,8,0"><Canvas Width="24" Height="24"><Path Data="{StaticResource IconDebloat}" Style="{StaticResource ButtonIcon}"/></Canvas></Viewbox>
+                                                    <TextBlock Text="Uninstall apps on the list" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <TextBlock Text="Removes them for your account and for new accounts. Microsoft Teams is removed too." Style="{StaticResource CardSubtitle}" Margin="0,6,0,0"/>
+
+                                            <!-- Undo: bring back removed apps -->
+                                            <Border BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0" Margin="0,22,0,0" Padding="0,16,0,0">
+                                                <StackPanel>
+                                                    <TextBlock Text="Undo" Style="{StaticResource StepTitle}"/>
+                                                    <TextBlock Text="Bring back apps you removed earlier." Style="{StaticResource CardSubtitle}" Margin="0,2,0,10"/>
+                                                    <Button Name="RestoreDebloat" Style="{StaticResource StackButtonStyle}" Margin="0" ToolTip="List the removed apps of this list and bring back the ones you tick.">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Viewbox Width="14" Height="14" Margin="0,0,8,0"><Canvas Width="24" Height="24"><Path Data="{StaticResource IconRestore}" Style="{StaticResource ButtonIcon}"/></Canvas></Viewbox>
+                                                            <TextBlock Text="Restore apps..." VerticalAlignment="Center"/>
+                                                        </StackPanel>
+                                                    </Button>
+                                                    <!--
+                                                        Restore apps flyout (Invoke-RestoreDebloat fills it from Get-RemovedAppx): the apps of the list that
+                                                        are not installed for this account. Restore (Invoke-RestoreDebloatRun) brings back the ticked ones.
+                                                    -->
+                                                    <Popup Name="AppxRestorePopup" PlacementTarget="{Binding ElementName=RestoreDebloat}" Placement="Bottom" VerticalOffset="4"
+                                                           StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                                                        <Border Width="440" Background="{DynamicResource FlyoutBrush}" BorderBrush="{DynamicResource FlyoutBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16,14,16,16">
+                                                            <StackPanel>
+                                                                <TextBlock Text="Restore removed apps" FontSize="{DynamicResource FontSizeBodyLarge}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                                <TextBlock Name="AppxRestoreSummary" FontSize="{DynamicResource FontSizeCaption}" Foreground="{DynamicResource TextTertiaryBrush}" TextWrapping="Wrap" Margin="0,2,0,10"/>
+                                                                <ScrollViewer Name="AppxRestoreScroll" MaxHeight="320" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                                                    <StackPanel Name="AppxRestoreList" Margin="0,0,8,0"/>
+                                                                </ScrollViewer>
+                                                                <TextBlock Name="AppxRestoreEmpty" Text="Nothing to restore." FontSize="{DynamicResource FontSizeBody}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4" Visibility="Collapsed"/>
+                                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                                                                    <Button Name="AppxRestoreClose" Content="Close" Style="{StaticResource ButtonStyle}" Margin="0,0,6,0"/>
+                                                                    <Button Name="AppxRestoreRun" Content="Restore" Style="{StaticResource AccentButtonStyle}" MinWidth="90" ToolTip="Bring back the ticked apps"/>
+                                                                </StackPanel>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </Popup>
+                                                </StackPanel>
+                                            </Border>
                                         </StackPanel>
                                     </ScrollViewer>
                                 </Border>
+
+                                <!-- Removal list (Invoke-SelectApplication fills SetDebloat with the ticked apps) -->
                                 <Border Grid.Column="4" Style="{StaticResource Card}" Padding="0">
                                     <Grid>
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
                                             <RowDefinition Height="*"/>
                                         </Grid.RowDefinitions>
-                                        <StackPanel Margin="16,14,16,10">
-                                            <TextBlock Text="Removal list" Style="{StaticResource CardTitle}"/>
-                                            <TextBlock Text="These apps are uninstalled when you click Uninstall selected" Style="{StaticResource CardSubtitle}"/>
-                                        </StackPanel>
+                                        <DockPanel Margin="16,14,16,10">
+                                            <Border Style="{StaticResource Badge}" DockPanel.Dock="Right" VerticalAlignment="Top" Margin="12,2,0,0">
+                                                <Label Name="DblSelected" Content="Selected: 0" Foreground="{DynamicResource HighlightTextBrush}" FontWeight="SemiBold"/>
+                                            </Border>
+                                            <StackPanel>
+                                                <TextBlock Text="Removal list" Style="{StaticResource CardTitle}"/>
+                                                <TextBlock Text="Step 3 uninstalls these apps." Style="{StaticResource CardSubtitle}"/>
+                                            </StackPanel>
+                                        </DockPanel>
                                         <ScrollViewer Grid.Row="1" Style="{StaticResource PageScrollViewer}">
                                             <StackPanel Name="SetDebloat" Margin="16,0,16,12"/>
                                         </ScrollViewer>

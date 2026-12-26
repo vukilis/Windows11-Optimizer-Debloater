@@ -39,8 +39,8 @@ param (
 #requires -Version 5.1
 Set-StrictMode -Version Latest
 
-if ($Preset -and @("Fast", "Mega", "Ultra") -notcontains $Preset) {
-    Write-Error "Unknown -Preset ""$Preset"". Use Fast, Mega or Ultra."
+if ($Preset -and @("Fast", "Mega", "Ultra", "Laptop") -notcontains $Preset) {
+    Write-Error "Unknown -Preset ""$Preset"". Use Fast, Mega, Ultra or Laptop."
     return
 }
 
@@ -85,10 +85,10 @@ Get-ChildItem .\config\msAppxDebloat.json | ForEach-Object {
     $jsonObject = (Get-Content $_.FullName) -join "`n" | ConvertFrom-Json
 
     $convertedArray = $jsonObject | ForEach-Object {
-        $objString = @{
-            'id'    = $_.id
-            'name'  = $_.name
-        } | ConvertTo-Json -Compress
+        # The whole entry: id, name, content (the name the DEBLOAT tab shows) and the optional storeId
+        # (the Microsoft Store id that Restore apps installs the app from when its package is gone).
+        # Each item is a single-quoted string, so an apostrophe is doubled.
+        $objString = ($_ | ConvertTo-Json -Compress).Replace("'", "''")
         "'$objString'"
     }
 
@@ -183,8 +183,8 @@ if ($SmokeTest) {
 
     try {
         $null = $tweakPresets.PSObject.Properties.Name
-        # -Preset Fast|Mega|Ultra reads these lists
-        foreach ($presetKey in @("fastPresetButton", "megaPresetButton", "ultraPresetButton")) {
+        # -Preset Fast|Mega|Ultra|Laptop reads these lists
+        foreach ($presetKey in @("fastPresetButton", "megaPresetButton", "ultraPresetButton", "laptopPresetButton")) {
             if (-not ($tweakPresets.PSObject.Properties.Name -contains $presetKey) -or @($tweakPresets.$presetKey).Count -eq 0) {
                 throw "$presetKey (used by -Preset) is missing or empty"
             }

@@ -121,7 +121,7 @@ function Invoke-ImportConfig {
             $DblSelectPanel.Children.Clear()
             foreach ($appName in $config.debloatedApps) {
                 if (-not [string]::IsNullOrEmpty($appName)) {
-                    AddCustomLabel -content $appName -panel $DblSelectPanel
+                    Add-DebloatListEntry -Name $appName
                     foreach ($child in $DblGetPanel.Children) {
                         if ($child -is [System.Windows.Controls.CheckBox] -and $child.Content -eq $appName) {
                             $child.IsChecked = $true

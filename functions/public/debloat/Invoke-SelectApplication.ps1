@@ -12,7 +12,7 @@ function Invoke-SelectApplication {
     $checkedCount = 0
     foreach ($cb in $checkedCheckboxes) {
         if ($cb -is [System.Windows.Controls.CheckBox] -and $cb.IsChecked -eq $true) {
-            AddCustomLabel -content $cb.Content -panel $DblSelectPanel
+            Add-DebloatListEntry -Name $cb.Content
             $checkedCount++
         }
     }
