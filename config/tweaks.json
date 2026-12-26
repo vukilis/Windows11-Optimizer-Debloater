@@ -2641,23 +2641,6 @@
       }
     ]
   },
-  "ToggleNoAutoReboot": {
-    "Type": "Toggle",
-    "Content": "No Automatic Restart for Updates When Signed In",
-    "Description": "Windows Update does not restart the PC on its own while a user is signed in. Updates still install; you restart when it suits you.",
-    "EnableMessage": "Disable automatic restarts for updates while signed in...",
-    "DisableMessage": "Allow automatic restarts for updates...",
-    "registry": [
-      {
-        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
-        "Name": "NoAutoRebootWithLoggedOnUsers",
-        "Value": "1",
-        "Type": "DWord",
-        "OriginalValue": "<RemoveEntry>",
-        "DefaultState": "false"
-      }
-    ]
-  },
   "ToggleRemoteAssistance": {
     "Type": "Toggle",
     "Content": "Remote Assistance",
