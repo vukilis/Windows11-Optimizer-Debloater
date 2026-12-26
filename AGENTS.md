@@ -364,7 +364,7 @@ After any of these recipes, compile, run the smoke test, and run the Pester test
 - `dev` is where work happens. `main` is stable. `vukilis.com/win11dev` serves `dev` and `vukilis.com/win11deb` serves `main`. Pull requests target `dev`.
 - When you merge `dev` into `main`, set `$branch = "main"` in `scripts/main.ps1`, then recompile. On `dev`, keep `$branch = "dev"`. Do not change `$branch` as a side effect of other work.
 - **Release name:** a release is named by its date, as `Release YYYY.MM.DD` (dots, not dashes). There are no version numbers any more; 5.0 was the last one.
-  - Update both places in `scripts/start.ps1`: the `.NOTES` `Version` line and `$ScriptVersion = "Release YYYY.MM.DD"`. The title bar, the About page and the console banner show `$ScriptVersion` as it is.
+  - Update both places in `scripts/start.ps1`: the `.NOTES` `Version` line and `$ScriptVersion = "Release YYYY.MM.DD"`. The title bar, the About page, the console banner and Copy system info show `$ScriptVersion`. Do not write `[DEV]` there: `scripts/main.ps1` adds it when `$branch` is `"dev"`.
   - Add a new section to `CHANGELOG.md` ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format), headed `## Release YYYY.MM.DD`. A release from `dev` gets `[DEV]` after it, as in `## Release 2026.12.04 [DEV]`.
   - If a section for the same date already exists, add the changes to it instead of starting a second one.
   - Recompile.

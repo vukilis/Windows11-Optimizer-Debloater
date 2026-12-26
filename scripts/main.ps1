@@ -11,6 +11,9 @@ Get-ChildItem -Path Function: | ForEach-Object { $script:BaselineFunctions[$_.Na
 $xamlFile = $null
 $branch = "dev"
 
+# Mark the development version wherever the release name shows: title bar, About page, console banner, Copy system info
+if ($branch -eq "dev") { $ScriptVersion = "$ScriptVersion [DEV]" }
+
 if ($PSScriptRoot) {
     $xamlFile = Join-Path $PSScriptRoot "..\xaml\MainWindow.xaml"
     if (-not (Test-Path $xamlFile)) {

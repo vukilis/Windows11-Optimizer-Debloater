@@ -52,6 +52,7 @@ Releases marked `[DEV]` are development releases from the `dev` branch (`vukilis
   - Bing Search in Start Menu sets only `BingSearchEnabled`. It no longer changes the Cortana consent, search highlights and cloud search.
   - Sticky Keys sets the flags 506 instead of 510 when you turn it on.
 - Optimization: clearer descriptions for Activity History, Location Tracking, Power Throttling, Personalization Settings, Bing Search, Sticky Keys, Snap Assist Flyout and Settings Home Page.
+- The version shows `[DEV]` after it when the script comes from the `dev` branch: in the title bar, on the About page, in the console and in Copy system info.
 
 ### Removed
 
